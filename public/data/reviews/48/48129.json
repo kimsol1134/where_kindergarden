@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 16,
-  "kindergartenCount": 11,
+  "version": "2026-12-01",
+  "totalCount": 29,
+  "kindergartenCount": 24,
   "reviews": {
+    "1ecec08c-ed36-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-425210fa06fe720d",
+        "kindergartenId": "1ecec08c-ed36-b044-e053-0a32095ab044",
+        "title": "공기 청정기도 다른곳들보다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156520",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "진해중앙초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 태백서로14번길 23",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-eebf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d2675c01e76794b9",
+        "kindergartenId": "1ecec08c-eebf-b044-e053-0a32095ab044",
+        "title": "딱히 단점 아닌 단점이라면",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156506",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장천초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 충장로 719",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f033-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852447",
@@ -14,6 +54,66 @@
         "date": "2023-10-14",
         "collectedAt": "2026-01-30T03:11:57.632Z",
         "kindergartenId": "1ecec08c-f033-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-f0b7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-eae6c73926a1b6d2",
+        "kindergartenId": "1ecec08c-f0b7-b044-e053-0a32095ab044",
+        "title": "유치원이 성처럼 으리으리하다 숲속에 성을 지어놓은거 같다ㅛ",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156517",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "진해배화유치원",
+          "sourceAddress": "경상남도 창원시 진해구 남의로116번길 25",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08c-f0c4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8e8417df9279fcc9",
+        "kindergartenId": "1ecec08c-f0c4-b044-e053-0a32095ab044",
+        "title": "식구 대하듯 꼼꼼하게 잘 돌",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156380",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "국제유치원",
+          "sourceAddress": "경상남도 창원시 진해구 진해대로802번길 11",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f715-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d61eb853614156eb",
+        "kindergartenId": "1ecec08c-f715-b044-e053-0a32095ab044",
+        "title": "아이 셋을 같은 유치원으로 보내다보니 원장님과 몇몇 오",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156421",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미래로유치원",
+          "sourceAddress": "경상남도 창원시 진해구 충장로 575-1",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f98a-b044-e053-0a32095ab044": [
@@ -247,6 +347,66 @@
         "approvedBy": "codex-manual-sns-wave702"
       }
     ],
+    "1ecec08c-fece-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f83eeffb58c38a57",
+        "kindergartenId": "1ecec08c-fece-b044-e053-0a32095ab044",
+        "title": "아이가 적극적이고 활발하지만",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156372",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "경화초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 경화로38번길 5",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0055-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8b7e62f0b956b288",
+        "kindergartenId": "1ecec08d-0055-b044-e053-0a32095ab044",
+        "title": "또 교육프로그램이 체계적이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156505",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장복초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 진해대로728번길 21",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-074e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0d312f7b361fc89d",
+        "kindergartenId": "1ecec08d-074e-b044-e053-0a32095ab044",
+        "title": "안전사고 없이 활동가능하며",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156489",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "웅동초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 마천로 29",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-07f1-b044-e053-0a32095ab044": [
       {
         "id": "rev-ed237046",
@@ -320,6 +480,26 @@
           "등하원",
           "교육프로그램"
         ]
+      }
+    ],
+    "1ecec08d-0a39-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-35a186e70e8b8a5d",
+        "kindergartenId": "1ecec08d-0a39-b044-e053-0a32095ab044",
+        "title": "단점도 있으나 큰 장점이 있기에 괜찮은 유치원이다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156462",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2025년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "숭림사부설참좋은유치원",
+          "sourceAddress": "경상남도 창원시 진해구 용원중로 11",
+          "attendanceYear": 2025
+        }
       }
     ],
     "1ecec08d-0a43-b044-e053-0a32095ab044": [
@@ -431,6 +611,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0bbf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3f6a6f6bc375dc46",
+        "kindergartenId": "1ecec08d-0bbf-b044-e053-0a32095ab044",
+        "title": "부모가일이생겨좀더맡기고싶을때",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156397",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대야초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 여좌로84번길 7",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0e86-b044-e053-0a32095ab044": [
       {
         "id": "rev-42e2d483",
@@ -493,6 +693,65 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0f1e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a032871808f62cab",
+        "kindergartenId": "1ecec08d-0f1e-b044-e053-0a32095ab044",
+        "title": "학기초에는 낮잠 시간이 없어 힘들어 하고 4시에 하원하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156499",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이삭유치원",
+          "sourceAddress": "경상남도 창원시 진해구 청안로 236",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "28ed49e0-031e-4a0d-b9dc-cf6c6cf56e4c": [
+      {
+        "id": "rev-86219ca2de771612",
+        "kindergartenId": "28ed49e0-031e-4a0d-b9dc-cf6c6cf56e4c",
+        "title": "아주 좋아요 아이들도 좋아해요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2687",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-08-11",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "글로벌리더유치원",
+          "sourceAddress": "경상남도 창원시 진해구 청안로 241-25"
+        }
+      }
+    ],
+    "2b9f4a93-a557-4ab1-9fb8-d50efe0f0cc3": [
+      {
+        "id": "rev-fec636c4ef422b76",
+        "kindergartenId": "2b9f4a93-a557-4ab1-9fb8-d50efe0f0cc3",
+        "title": "그런데 그런 걱정은 안해도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156516",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "진해냉천초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 진해구 냉천로 205",
+          "attendanceYear": 2019
+        }
       }
     ],
     "e762de5b-a0c9-4c8b-9d60-b47c6691951c": [

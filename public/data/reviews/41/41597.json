@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 50,
-  "kindergartenCount": 19,
+  "version": "2026-12-01",
+  "totalCount": 90,
+  "kindergartenCount": 53,
   "reviews": {
     "011a5f3c-7a4b-4884-8e36-5178dd32591f": [
       {
@@ -164,6 +164,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "047b8acf-b4a1-4f30-9cf6-05d62be34c64": [
+      {
+        "id": "rev-262803cf7f1a938d",
+        "kindergartenId": "047b8acf-b4a1-4f30-9cf6-05d62be34c64",
+        "title": "오래걸려 불편할때가 있습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158123",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한율초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄순환대로 429-10",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "09c76a9b-407d-4c1e-b6e9-691941107e92": [
+      {
+        "id": "rev-00352e02ceda7dbe",
+        "kindergartenId": "09c76a9b-407d-4c1e-b6e9-691941107e92",
+        "title": "원장님 마인드가 부모와의",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152238",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "왕배초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄대로12길 101",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "0d3f841b-0cfc-40f4-9bd2-7a1166939f21": [
       {
         "id": "rev-99852366",
@@ -186,6 +226,77 @@
         "date": "2024-09-27",
         "collectedAt": "2026-01-30T03:04:35.959Z",
         "kindergartenId": "0d3f841b-0cfc-40f4-9bd2-7a1166939f21"
+      }
+    ],
+    "18fdcb76-4829-4676-b042-c0841359028a": [
+      {
+        "id": "rev-eb20004ec7f5e233",
+        "kindergartenId": "18fdcb76-4829-4676-b042-c0841359028a",
+        "title": "적응도 빠르고 매일가고싶어하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158070",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤정유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄순환대로 881-10",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-d6ef7fdb1a3bd022",
+        "kindergartenId": "18fdcb76-4829-4676-b042-c0841359028a",
+        "title": "윤정유치원 지하에 수영장 있고 4층건물 좋아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2113",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "수영, 통학에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-06-12",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤정유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄순환대로 881-10"
+        }
+      },
+      {
+        "id": "rev-42520f074c76dbfe",
+        "kindergartenId": "18fdcb76-4829-4676-b042-c0841359028a",
+        "title": "영어와 수영을 유치원에서 해결해요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1919",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "수영, 외국어 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-08-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤정유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄순환대로 881-10"
+        }
+      },
+      {
+        "id": "rev-91e19b0e68930c3d",
+        "kindergartenId": "18fdcb76-4829-4676-b042-c0841359028a",
+        "title": "강북 최고의 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1374",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2015-07-02",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤정유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄순환대로 881-10"
+        }
       }
     ],
     "1d214939-74c9-4d3c-8ccd-24cab4a5cf5f": [
@@ -221,6 +332,43 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%95%84%EC%9D%B4%EB%A6%AC%EB%8D%94%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9E%AC%EC%9B%90%EC%83%9D+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ea8c7d2-42f0-4d4e-9196-3546614f018f": [
+      {
+        "id": "rev-10fad8a85e5232e4",
+        "kindergartenId": "1ea8c7d2-42f0-4d4e-9196-3546614f018f",
+        "title": "동탄에 많은 영리추구 유치원중 그나마 중간은 되는곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152276",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해아뜰유치원",
+          "sourceAddress": "경기도 화성시 동탄청계로 303-13",
+          "attendanceYear": 2020
+        }
+      },
+      {
+        "id": "rev-9093cbe0cbef791c",
+        "kindergartenId": "1ea8c7d2-42f0-4d4e-9196-3546614f018f",
+        "title": "대체적으로 만족합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2575",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "외국어 활동, 야외 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-06-11",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해아뜰유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄청계로 303-13"
         }
       }
     ],
@@ -350,6 +498,26 @@
         "kindergartenId": "1ecec08c-edcd-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-f3a5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bc34a8cfadbb7957",
+        "kindergartenId": "1ecec08c-f3a5-b044-e053-0a32095ab044",
+        "title": "얼마나 좋으면 저럴까하고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152268",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "푸른초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄공원로 21-38",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f3a8-b044-e053-0a32095ab044": [
       {
         "id": "rev-31c33fe4",
@@ -420,6 +588,26 @@
         }
       }
     ],
+    "1ecec08c-f68e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5eb7a2ba706e3cc7",
+        "kindergartenId": "1ecec08c-f68e-b044-e053-0a32095ab044",
+        "title": "처음 보육기관에 들어가서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152177",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동탄초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄감배산로 26",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f81b-b044-e053-0a32095ab044": [
       {
         "id": "rev-be55d43b",
@@ -453,6 +641,236 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%98%A4%EC%A6%88%EC%9D%98%EB%A7%88%EB%B2%95%EC%82%AC%EC%9C%A0%EC%B9%98%EC%9B%90%22+%ED%99%94%EC%84%B1+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f845-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e30b36f077534c24",
+        "kindergartenId": "1ecec08c-f845-b044-e053-0a32095ab044",
+        "title": "보육기관과 함께 운영되고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152270",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하늘빛유치원",
+          "sourceAddress": "경기도 화성시 동탄반석로 259",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fb19-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-127d3dd8903ffad2",
+        "kindergartenId": "1ecec08c-fb19-b044-e053-0a32095ab044",
+        "title": "친구들끼리의 다툼이 거의",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152163",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "능동초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄원천로 315-27",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fb5e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-05f9fb02c3475b62",
+        "kindergartenId": "1ecec08c-fb5e-b044-e053-0a32095ab044",
+        "title": "아이들의 영양에맞게식단도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152293",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "창의샘유치원",
+          "sourceAddress": "경기 화성시 동탄구 10용사3길 22-1",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-44cb91b0f10309f2",
+        "kindergartenId": "1ecec08c-fb5e-b044-e053-0a32095ab044",
+        "title": "2027년 창의샘 유치원 설명회",
+        "url": "https://blog.naver.com/PostView.naver?blogId=hirit__&logNo=224443774010",
+        "source": "naver_blog",
+        "sourceName": "네이버 블로그",
+        "snippet": "보호자가 동탄 창의샘유치원 설명회에서 들은 반 구성과 교사 배치를 기록했습니다.",
+        "date": "2026-10-16",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "public",
+        "evidenceType": "longform_post"
+      },
+      {
+        "id": "rev-9dbdabdeb487aa81",
+        "kindergartenId": "1ecec08c-fb5e-b044-e053-0a32095ab044",
+        "title": "예전 이름이 여러모로 유명하죠",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2651",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-07-23",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "창의샘유치원",
+          "sourceAddress": "경기 화성시 동탄구 10용사3길 22-1"
+        }
+      }
+    ],
+    "1ecec08d-00f8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a07fa8b417a03222",
+        "kindergartenId": "1ecec08d-00f8-b044-e053-0a32095ab044",
+        "title": "아이가 잘 적응하도록 부원장님이하 선생님이 많이 관심 가져주시는거 같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152173",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 교사, 원 운영, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동탄꿈의유치원",
+          "sourceAddress": "경기도 화성시 노작로4길 5-4",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08d-019d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-965955d1710c270f",
+        "kindergartenId": "1ecec08d-019d-b044-e053-0a32095ab044",
+        "title": "잘 접할수없는 도예수업은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152204",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "석우초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄시범한빛길 32",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0460-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f3e5b1e278af0d1a",
+        "kindergartenId": "1ecec08d-0460-b044-e053-0a32095ab044",
+        "title": "처음 보냈을때부터 아이를",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152178",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동탄프라임유치원",
+          "sourceAddress": "경기도 화성시 동탄공원로2길 7",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0518-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-15f72b222e5e6de9",
+        "kindergartenId": "1ecec08d-0518-b044-e053-0a32095ab044",
+        "title": "아이의 문제행동에 대해서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152283",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화성금곡초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄문화센터로 13",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-05e6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e8a90f398de681bb",
+        "kindergartenId": "1ecec08d-05e6-b044-e053-0a32095ab044",
+        "title": "인상도 좋으시고 아이들을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152215",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "숲속초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄공원로2길 10",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0dc1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b3ad7c5250d03e3f",
+        "kindergartenId": "1ecec08d-0dc1-b044-e053-0a32095ab044",
+        "title": "주변 다른 보육기관들보다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152192",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "반송초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄솔빛로 14",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1fc6dd86-ccc4-d1d2-e053-0a32095ad1d2": [
+      {
+        "id": "rev-e176b70351b1c9a6",
+        "kindergartenId": "1fc6dd86-ccc4-d1d2-e053-0a32095ad1d2",
+        "title": "중간 입학이었지만 다행히",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152187",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "무봉초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄청계로 303-34",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -507,6 +925,86 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "26bd38fb-27a9-4a81-b74a-7c10ec501409": [
+      {
+        "id": "rev-fccc9712295d7831",
+        "kindergartenId": "26bd38fb-27a9-4a81-b74a-7c10ec501409",
+        "title": "아직어린 나이라 신경이 많이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158446",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서연유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄순환대로8길 58",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "29ef507f-31a9-40b2-af54-7ecdac395794": [
+      {
+        "id": "rev-17c5cf86d1802d40",
+        "kindergartenId": "29ef507f-31a9-40b2-af54-7ecdac395794",
+        "title": "처음 적응기간에는 아이가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152175",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동탄중앙초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄대로시범길 117",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "2ae87251-8389-40ba-91a2-1556e90e057c": [
+      {
+        "id": "rev-776d86d93eca17fe",
+        "kindergartenId": "2ae87251-8389-40ba-91a2-1556e90e057c",
+        "title": "등원하기 싫어하는 애들이 많네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152222",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아이숲유치원",
+          "sourceAddress": "경기도 화성시 동탄대로12길 57",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "2b446ac0-9f5b-4db9-8629-54ef90cc5f3d": [
+      {
+        "id": "rev-6deb5f1f4af44653",
+        "kindergartenId": "2b446ac0-9f5b-4db9-8629-54ef90cc5f3d",
+        "title": "위험 노출이 되기마련인데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152224",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아인초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄대로시범길 219",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "3bd194a5-dd3a-4e42-b095-5c2014d1b635": [
       {
         "id": "rev-99852361",
@@ -520,6 +1018,46 @@
         "kindergartenId": "3bd194a5-dd3a-4e42-b095-5c2014d1b635"
       }
     ],
+    "50600ef9-e947-4493-a71a-2e224ed7cb6b": [
+      {
+        "id": "rev-1b385cf4b2309652",
+        "kindergartenId": "50600ef9-e947-4493-a71a-2e224ed7cb6b",
+        "title": "학습적인 면에서도 아이가 스",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157931",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿈사랑유치원",
+          "sourceAddress": "경기도 화성시 동탄순환대로20길 104",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "5091e9e1-a618-456c-a701-3270d0eb9b53": [
+      {
+        "id": "rev-580c24591150c744",
+        "kindergartenId": "5091e9e1-a618-456c-a701-3270d0eb9b53",
+        "title": "프로그램이좋음 인력이많아서좋습니다 인력이 많아 조금은 안심이됩니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152182",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "리더스유치원",
+          "sourceAddress": "경기도 화성시 동탄대로시범길 276",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "542f23c0-9702-497a-a5d0-b7b651cecd78": [
       {
         "id": "rev-99852362",
@@ -531,6 +1069,66 @@
         "date": "2025-10-02",
         "collectedAt": "2026-01-30T03:04:17.030Z",
         "kindergartenId": "542f23c0-9702-497a-a5d0-b7b651cecd78"
+      }
+    ],
+    "57d2e1ac-d1bf-4816-ad45-5f10a2033530": [
+      {
+        "id": "rev-3df3b89c1d30fba2",
+        "kindergartenId": "57d2e1ac-d1bf-4816-ad45-5f10a2033530",
+        "title": "원장님이 항상 원에계셔서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152233",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예솔초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄순환대로22길 13",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "59a3ba1b-c4df-4015-bd70-144f42ce8810": [
+      {
+        "id": "rev-ceeee181a62b9997",
+        "kindergartenId": "59a3ba1b-c4df-4015-bd70-144f42ce8810",
+        "title": "매주 금요일 사진을 100장가량 보내주셔서 무엇을 하며",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157737",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "솔빛유치원",
+          "sourceAddress": "경기도 화성시 동탄중앙로 122",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "655d8ce0-9a94-412a-bf06-18f8dca99cdc": [
+      {
+        "id": "rev-27f9fd657583ac73",
+        "kindergartenId": "655d8ce0-9a94-412a-bf06-18f8dca99cdc",
+        "title": "처음2세반일때담임선생님은 무",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158018",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서연초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄대로4가길 25",
+          "attendanceYear": 2017
+        }
       }
     ],
     "6f2c727f-f268-486e-9b37-91a8330344af": [
@@ -877,6 +1475,86 @@
         "collectedAt": "2026-04-07T07:37:27.041Z"
       }
     ],
+    "72d30784-9e18-47d5-9b67-dc574dc04230": [
+      {
+        "id": "rev-4f2fe36766682f79",
+        "kindergartenId": "72d30784-9e18-47d5-9b67-dc574dc04230",
+        "title": "보육기관 내부도 깨끗하고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152274",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한백초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄순환대로26길 37",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "7bbaa995-7196-4fad-b6d8-0e43e5512179": [
+      {
+        "id": "rev-0d9c243b056e339c",
+        "kindergartenId": "7bbaa995-7196-4fad-b6d8-0e43e5512179",
+        "title": "창의적인 교육, 아이들이 즐겁고 행복한 유치원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152176",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동탄창의나라유치원",
+          "sourceAddress": "경기도 화성시 동탄대로24길 136",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "86b5938c-4bce-446f-9fb7-e221e9317ee9": [
+      {
+        "id": "rev-a88971809c505a41",
+        "kindergartenId": "86b5938c-4bce-446f-9fb7-e221e9317ee9",
+        "title": "일주일에2회에서 3회 정도는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158085",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정현초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄산척로 122",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "a68e9c87-2f59-43a9-aa4b-c4bf2fdee90d": [
+      {
+        "id": "rev-88f740c68ffb501c",
+        "kindergartenId": "a68e9c87-2f59-43a9-aa4b-c4bf2fdee90d",
+        "title": "큰아이의 경우 팔을 크게",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152158",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿈드림유치원",
+          "sourceAddress": "경기도 화성시 동탄대로시범길 122",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "a7832877-d07c-4082-bf4e-5922998d70d1": [
       {
         "id": "rev-5a526bc3",
@@ -910,6 +1588,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%B2%AD%EA%B3%84%EC%9C%A0%EC%B9%98%EC%9B%90%22+%ED%99%94%EC%84%B1+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "af436cbf-d3de-48b9-b0d2-a6a5945a7101": [
+      {
+        "id": "rev-c110dc7135c430db",
+        "kindergartenId": "af436cbf-d3de-48b9-b0d2-a6a5945a7101",
+        "title": "유치원 언제가? 라고 말하더라고요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157911",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "도담유치원",
+          "sourceAddress": "경기도 화성시 동탄순환대로20길 31",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -1383,6 +2081,26 @@
         }
       }
     ],
+    "be58186f-2d7a-48bb-a862-4efea5b31b14": [
+      {
+        "id": "rev-4ad415adec1305e7",
+        "kindergartenId": "be58186f-2d7a-48bb-a862-4efea5b31b14",
+        "title": "애가 조금이라도 다치면 선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158349",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다원초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄구 동탄대로24길 112",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "cfc84c3b-ccf4-4ac9-b3cf-c7fc6f05fba2": [
       {
         "id": "rev-99852364",
@@ -1394,6 +2112,26 @@
         "date": "2025-10-29",
         "collectedAt": "2026-01-30T03:04:24.708Z",
         "kindergartenId": "cfc84c3b-ccf4-4ac9-b3cf-c7fc6f05fba2"
+      }
+    ],
+    "d0ccebc3-19dc-4c84-a17d-00934e1256f1": [
+      {
+        "id": "rev-a28d2011b95c4721",
+        "kindergartenId": "d0ccebc3-19dc-4c84-a17d-00934e1256f1",
+        "title": "이번에 새로 등원하게 될 어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158104",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "치동초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄순환대로 881-34",
+          "attendanceYear": 2018
+        }
       }
     ],
     "d259f081-0bac-4baf-9a0c-ac707ad62850": [
@@ -1552,6 +2290,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "e6ebb6a9-f90a-4a6c-aa63-a8b4de3f7ce9": [
+      {
+        "id": "rev-def60664ac6184f6",
+        "kindergartenId": "e6ebb6a9-f90a-4a6c-aa63-a8b4de3f7ce9",
+        "title": "영유아 전담이라 야외활동",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152262",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청목초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄순환대로21길 10",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "e97f7833-b9b1-4f92-af26-6dacca41b859": [
       {
         "id": "rev-sns-wave689-fb5c0553",
@@ -1588,6 +2346,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:58.000Z",
         "approvedBy": "codex-manual-sns-wave689"
+      }
+    ],
+    "f0046cbc-3aaa-4fd7-9648-350fa6643e03": [
+      {
+        "id": "rev-67b940e9150b04cb",
+        "kindergartenId": "f0046cbc-3aaa-4fd7-9648-350fa6643e03",
+        "title": "아이들이 문제행동을 했을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152290",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화성청계초등학교병설유치원",
+          "sourceAddress": "경기도 화성시 동탄대로시범길 39",
+          "attendanceYear": 2017
+        }
       }
     ],
     "f8c6ac64-9b1a-41c7-887d-01bd4768550c": [

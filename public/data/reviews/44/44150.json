@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 5,
-  "kindergartenCount": 5,
+  "version": "2026-12-01",
+  "totalCount": 25,
+  "kindergartenCount": 25,
   "reviews": {
+    "1ecec08c-f075-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8edd453839ba257c",
+        "kindergartenId": "1ecec08c-f075-b044-e053-0a32095ab044",
+        "title": "아이에말을들으면 선생님의인",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154200",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "탄천초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 통산로 168",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f076-b044-e053-0a32095ab044": [
       {
         "id": "rev-69679eb1",
@@ -52,6 +72,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f077-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-691894cf05cf64e3",
+        "kindergartenId": "1ecec08c-f077-b044-e053-0a32095ab044",
+        "title": "아파트 단지안에 있어 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154181",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "귀산초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 귀산길 81-15",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f134-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1dfc6b0c354b5444",
+        "kindergartenId": "1ecec08c-f134-b044-e053-0a32095ab044",
+        "title": "아이와 함께 등원하는 2주",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154198",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "자람터유치원",
+          "sourceAddress": "충청남도 공주시 신금1길 62-9",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-f1ee-b044-e053-0a32095ab044": [
@@ -109,6 +169,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f4a7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ce188f3ae67bb111",
+        "kindergartenId": "1ecec08c-f4a7-b044-e053-0a32095ab044",
+        "title": "아이의 담임선생님께서도 아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154197",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이인초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 은행길 56",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f6a0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-268670fda2ff44c1",
+        "kindergartenId": "1ecec08c-f6a0-b044-e053-0a32095ab044",
+        "title": "아이와 엄마의 마음을 이해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154199",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정안초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 정안중앙길 79",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f6a3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8ef29c84fa6add17",
+        "kindergartenId": "1ecec08c-f6a3-b044-e053-0a32095ab044",
+        "title": "아이의 성향과 잘 맞는 것",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154195",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "유구초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 유구초교길 12",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f969-b044-e053-0a32095ab044": [
       {
         "id": "rev-59cc98be",
@@ -160,6 +280,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-fb81-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ac826bdc577b03fd",
+        "kindergartenId": "1ecec08c-fb81-b044-e053-0a32095ab044",
+        "title": "아이의 행동이나 상황에대해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154191",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신관유치원",
+          "sourceAddress": "충청남도 공주시 번영1로 97-9",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fbcc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-227bbf51894217fb",
+        "kindergartenId": "1ecec08c-fbcc-b044-e053-0a32095ab044",
+        "title": "아프지 않은 이상 아이 보",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154180",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "구산초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 유구마곡사로 61-1",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-ff09-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave667-a9999f32",
@@ -198,6 +358,106 @@
         "approvedBy": "codex-manual-sns-wave667"
       }
     ],
+    "1ecec08d-01f8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8c6fa7c129854423",
+        "kindergartenId": "1ecec08d-01f8-b044-e053-0a32095ab044",
+        "title": "아침부터 기분 좋게요~~~",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154185",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "반포초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 반포초교길 97",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0419-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6ee2dd69f430884d",
+        "kindergartenId": "1ecec08d-0419-b044-e053-0a32095ab044",
+        "title": "친절하고아이에대해 최선을 다함맞벌이하는 우리부부",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154182",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "근화유치원",
+          "sourceAddress": "충청남도 공주시 성당길 9",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-061d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2a93a0f67cc98e9d",
+        "kindergartenId": "1ecec08d-061d-b044-e053-0a32095ab044",
+        "title": "아이에 대해서 엄마와 대화",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154203",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한국영상대학교부설유치원",
+          "sourceAddress": "충청남도 공주시 화봉평정길 48",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-061e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b7d74e0e1edf6e5b",
+        "kindergartenId": "1ecec08d-061e-b044-e053-0a32095ab044",
+        "title": "아침에 등원할때마다 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154184",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "마곡초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 운정길 29-10",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-061f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6ddeca6d8a6904d1",
+        "kindergartenId": "1ecec08d-061f-b044-e053-0a32095ab044",
+        "title": "아이의 평소 습관이나 마음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154192",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신풍초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 신풍길 50-11",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0722-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852401",
@@ -209,6 +469,146 @@
         "date": "2025-01-06",
         "collectedAt": "2026-01-30T03:06:48.964Z",
         "kindergartenId": "1ecec08d-0722-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-07d8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-fb91f79c527fe427",
+        "kindergartenId": "1ecec08d-07d8-b044-e053-0a32095ab044",
+        "title": "애정을 가지고 지켜봐줍니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154172",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "경천초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 신원사로 112",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0be9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-46db43bab21c8fa1",
+        "kindergartenId": "1ecec08d-0be9-b044-e053-0a32095ab044",
+        "title": "안전에 대한 부분도 잘 신",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154178",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "공주신월초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 번영1로 193",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0c5b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4182a04d867e0301",
+        "kindergartenId": "1ecec08d-0c5b-b044-e053-0a32095ab044",
+        "title": "애기도 선생님을 좋아하는게",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154174",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "공주교동초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 용당길 69-6",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0ee3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c8d915bc781c7774",
+        "kindergartenId": "1ecec08d-0ee3-b044-e053-0a32095ab044",
+        "title": "알고보니 화장실에서 실수로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154177",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "공주봉황초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 오거리길 5",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0ee5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1b69d964a47dc446",
+        "kindergartenId": "1ecec08d-0ee5-b044-e053-0a32095ab044",
+        "title": "애들 조금먹는다고 저리 줬",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154173",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "계룡초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 영규대사로 459",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0ee7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1bc67e0d2b8b2466",
+        "kindergartenId": "1ecec08d-0ee7-b044-e053-0a32095ab044",
+        "title": "아이의 투약이나 연고, 로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154193",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "우성초등학교병설유치원",
+          "sourceAddress": "충청남도 공주시 동대리길 33",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "c04e96b3-9f4e-4e56-9cf1-8f877cd740dc": [
+      {
+        "id": "rev-7a97909cd3bf4e1a",
+        "kindergartenId": "c04e96b3-9f4e-4e56-9cf1-8f877cd740dc",
+        "title": "아이에 대해 물어봐도 아는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154204",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "행복한울타리유치원",
+          "sourceAddress": "충청남도 공주시 월송동현로 70",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

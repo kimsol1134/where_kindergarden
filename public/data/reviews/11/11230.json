@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 55,
-  "kindergartenCount": 13,
+  "version": "2026-12-01",
+  "totalCount": 75,
+  "kindergartenCount": 24,
   "reviews": {
     "1ecec08c-ed83-b044-e053-0a32095ab044": [
       {
@@ -163,6 +163,43 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-efaa-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3ce41319cffb48c9",
+        "kindergartenId": "1ecec08c-efaa-b044-e053-0a32095ab044",
+        "title": "지금은 어느정도 안정이 되",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148294",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예일유치원",
+          "sourceAddress": "서울특별시 동대문구 사가정로 190",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-969f5456f62b72ae",
+        "kindergartenId": "1ecec08c-efaa-b044-e053-0a32095ab044",
+        "title": "체험활동이 좋은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2531",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-02-25",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예일유치원",
+          "sourceAddress": "서울특별시 동대문구 사가정로 190"
+        }
+      }
+    ],
     "1ecec08c-f054-b044-e053-0a32095ab044": [
       {
         "id": "rev-32ee8f5d",
@@ -264,6 +301,80 @@
         "snippet": "희수랭이19 리뷰 48사진 139팔로워 1 2025학년도 삼성유치원 입학설명회 설명회 듣고 선생님들 열정과 아이들을 사랑하는 따듯함을 느꼈습니다. 현장학습 같은 외부활동도 많이 하는 거 같고 좋은 인연이 되어 우리 아이도 다닐 수 있었으면 좋겠네요. ^^ 더보기 1번째 방문 삼성유치원 안녕하십니까 사랑합니다! 저희 삼성유치원을 좋게 봐주시고 이렇게 따뜻한 ",
         "date": "2024-10-26",
         "collectedAt": "2026-04-06T14:26:48.032Z"
+      }
+    ],
+    "1ecec08c-f1fc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4297f79ffae4106a",
+        "kindergartenId": "1ecec08c-f1fc-b044-e053-0a32095ab044",
+        "title": "직접체험활동을많이하며 유치",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148286",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울전동초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 전농로16길 61",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f491-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-99c3298a15400a68",
+        "kindergartenId": "1ecec08c-f491-b044-e053-0a32095ab044",
+        "title": "직장맘으로써 시시때때로 생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148288",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울휘경유치원",
+          "sourceAddress": "서울특별시 동대문구 망우로6길 48",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-3c05148c67e26a5f",
+        "kindergartenId": "1ecec08c-f491-b044-e053-0a32095ab044",
+        "title": "아이는 만족하나 학부모는 불만족, 코로나 대처 미흡",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3191",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-10-21",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울휘경유치원",
+          "sourceAddress": "서울특별시 동대문구 망우로6길 48"
+        }
+      },
+      {
+        "id": "rev-8c97486d48fe4a64",
+        "kindergartenId": "1ecec08c-f491-b044-e053-0a32095ab044",
+        "title": "아이들에 최적화된 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2248",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-01-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울휘경유치원",
+          "sourceAddress": "서울특별시 동대문구 망우로6길 48"
+        }
       }
     ],
     "1ecec08c-f8dc-b044-e053-0a32095ab044": [
@@ -1375,6 +1486,111 @@
         "collectedAt": "2026-04-06T14:26:22.017Z"
       }
     ],
+    "1ecec08d-0135-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ca46a737be4c5c8d",
+        "kindergartenId": "1ecec08d-0135-b044-e053-0a32095ab044",
+        "title": "지금 5세이구, 3세때 담",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148296",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "젬마유치원",
+          "sourceAddress": "서울특별시 동대문구 이문로12길 20",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-f2ecdb3f69981f50",
+        "kindergartenId": "1ecec08d-0135-b044-e053-0a32095ab044",
+        "title": "담임교사가 아이에게 애정이 없는것 같음",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3757",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-12-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "젬마유치원",
+          "sourceAddress": "서울특별시 동대문구 이문로12길 20"
+        }
+      },
+      {
+        "id": "rev-d855d5a48e83b273",
+        "kindergartenId": "1ecec08d-0135-b044-e053-0a32095ab044",
+        "title": "부모에게 유치원의 규칙을 잘 지켜달라고 자주 이야기함.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3753",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "등원과 적응에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-12-08",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "젬마유치원",
+          "sourceAddress": "서울특별시 동대문구 이문로12길 20"
+        }
+      },
+      {
+        "id": "rev-3119193bd59df971",
+        "kindergartenId": "1ecec08d-0135-b044-e053-0a32095ab044",
+        "title": "선생님이 원칙 지향적이고 딱딱한 분위기",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3568",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2024-04-09",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "젬마유치원",
+          "sourceAddress": "서울특별시 동대문구 이문로12길 20"
+        }
+      },
+      {
+        "id": "rev-4591f80048b1555b",
+        "kindergartenId": "1ecec08d-0135-b044-e053-0a32095ab044",
+        "title": "아이를 보듬는 성당유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1375",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2015-07-03",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "젬마유치원",
+          "sourceAddress": "서울특별시 동대문구 이문로12길 20"
+        }
+      },
+      {
+        "id": "rev-9a3190a4b75f9798",
+        "kindergartenId": "1ecec08d-0135-b044-e053-0a32095ab044",
+        "title": "인성교육이 너무 잘되있어요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=942",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-08-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "젬마유치원 ",
+          "sourceAddress": "서울특별시 동대문구 이문로12길 20"
+        }
+      }
+    ],
     "1ecec08d-04a0-b044-e053-0a32095ab044": [
       {
         "id": "rev-77ffb74c",
@@ -1691,6 +1907,66 @@
         "collectedAt": "2026-04-06T14:26:16.797Z"
       }
     ],
+    "1ecec08d-078e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2ffd4cd441e9120a",
+        "kindergartenId": "1ecec08d-078e-b044-e053-0a32095ab044",
+        "title": "집 근처라 자가용이나 걸어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148285",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울장평초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 답십리로69길 27",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-09ef-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9d7b5f721010c6a7",
+        "kindergartenId": "1ecec08d-09ef-b044-e053-0a32095ab044",
+        "title": "직장을 다니고 있기에 신경",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148287",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울홍파초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 고산자로 518",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-09f1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5a7fcdd8f3689f55",
+        "kindergartenId": "1ecec08d-09f1-b044-e053-0a32095ab044",
+        "title": "세명의 자녀가 모두 같은 유치원을 다녔고, 큰 아이때",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148289",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울휘봉초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 장안벚꽃로 309",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0c05-b044-e053-0a32095ab044": [
       {
         "id": "rev-b59976c8",
@@ -1795,6 +2071,83 @@
         }
       }
     ],
+    "1ecec08d-0c08-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-037cc337b33e7ee2",
+        "kindergartenId": "1ecec08d-0c08-b044-e053-0a32095ab044",
+        "title": "집에 오면 재잘거리며 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148282",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울답십리초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 전농로3길 23",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0c8c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b6dd527995506bcb",
+        "kindergartenId": "1ecec08d-0c8c-b044-e053-0a32095ab044",
+        "title": "집에서 제일 가까운 어린이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148281",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울군자초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 한천로6길 21",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-f39a599e256e91d6",
+        "kindergartenId": "1ecec08d-0c8c-b044-e053-0a32095ab044",
+        "title": "좋습니다. 아이가 유치원 가는 걸 좋아합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2875",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-11-09",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울군자초등학교병설유치원",
+          "sourceAddress": "서울특별시 동대문구 한천로6길 21"
+        }
+      }
+    ],
+    "1ecec08d-0ca7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-58eb3199d5859236",
+        "kindergartenId": "1ecec08d-0ca7-b044-e053-0a32095ab044",
+        "title": "담임선생님이 너무 좋아요 전문성이 느껴지고 아이에 대해 정확히 파악하고 있어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148272",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동안유치원",
+          "sourceAddress": "서울특별시 동대문구 회기로25길 67",
+          "attendanceYear": 2021
+        }
+      }
+    ],
     "1ecec08d-0d38-b044-e053-0a32095ab044": [
       {
         "id": "rev-e3ccfd69",
@@ -1848,6 +2201,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T23:59:54.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "51d03296-c765-4e9c-900f-217f6a1d50f3": [
+      {
+        "id": "rev-40ac070de69c4d3e",
+        "kindergartenId": "51d03296-c765-4e9c-900f-217f6a1d50f3",
+        "title": "저는 동네에 교육기관이 별",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158033",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울이문유치원",
+          "sourceAddress": "서울특별시 동대문구 신이문로 16",
+          "attendanceYear": 2019
+        }
       }
     ],
     "663b5e8a-86f7-433a-bedd-f46a8bd1c7b1": [

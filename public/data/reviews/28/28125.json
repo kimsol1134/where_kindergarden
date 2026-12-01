@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 55,
-  "kindergartenCount": 6,
+  "version": "2026-12-01",
+  "totalCount": 64,
+  "kindergartenCount": 14,
   "reviews": {
     "0c403998-490f-4067-87f8-51a11625e05f": [
       {
@@ -1186,6 +1186,106 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f5cd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4e9716124fcb99a5",
+        "kindergartenId": "1ecec08c-f5cd-b044-e053-0a32095ab044",
+        "title": "아무래도 아이의 안정감을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149842",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천서림초등학교병설유치원",
+          "sourceAddress": "인천광역시 제물포구 금곡로 105",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f5ce-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-426379865b05fe66",
+        "kindergartenId": "1ecec08c-f5ce-b044-e053-0a32095ab044",
+        "title": "아들이 워낙 활동적이어서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149843",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천서흥초등학교병설유치원",
+          "sourceAddress": "인천광역시 제물포구 샛골로 189",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f8d3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d06670108370110b",
+        "kindergartenId": "1ecec08c-f8d3-b044-e053-0a32095ab044",
+        "title": "아이들도 보육기관 적응에",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149829",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천신선초등학교병설유치원",
+          "sourceAddress": "인천광역시 제물포구 축항대로291번길 33",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fc71-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3ead3774b0264b11",
+        "kindergartenId": "1ecec08c-fc71-b044-e053-0a32095ab044",
+        "title": "부모에게 많이 맞추어주는곳 요구를 잘 들어줌",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149839",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2025년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송현유치원",
+          "sourceAddress": "인천광역시 제물포구 화수로 40",
+          "attendanceYear": 2025
+        }
+      }
+    ],
+    "1ecec08c-fd21-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-142827732cf1e0f2",
+        "kindergartenId": "1ecec08c-fd21-b044-e053-0a32095ab044",
+        "title": "아이가 조금만 상처가나도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149833",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "자유유치원",
+          "sourceAddress": "인천광역시 제물포구 자유공원로 105",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-fe23-b044-e053-0a32095ab044": [
       {
         "id": "rev-6cb9e640",
@@ -1219,6 +1319,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%86%94%EB%B9%9B%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9D%B8%EC%B2%9C+%EB%8F%99%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-fea1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-565fd9b7d079e698",
+        "kindergartenId": "1ecec08c-fea1-b044-e053-0a32095ab044",
+        "title": "실내 활동보다는 실외활동",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149845",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천송현초등학교병설유치원",
+          "sourceAddress": "인천광역시 제물포구 송화로 45",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -1695,6 +1815,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0b8b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-094137b63047ec49",
+        "kindergartenId": "1ecec08d-0b8b-b044-e053-0a32095ab044",
+        "title": "신생아반 선생님께서 정말",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149847",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천창영초등학교병설유치원",
+          "sourceAddress": "인천광역시 제물포구 우각로15번길 16",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0b8c-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave734-4fd64ce5",
@@ -2150,6 +2290,43 @@
               "인형극"
             ]
           }
+        }
+      }
+    ],
+    "1ecec08d-0c17-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-299d013a3600e6d0",
+        "kindergartenId": "1ecec08d-0c17-b044-e053-0a32095ab044",
+        "title": "식사도 질이 좋고 긴식도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149849",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한울유치원",
+          "sourceAddress": "인천광역시 제물포구 솔빛로 17",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-20752b58f97de165",
+        "kindergartenId": "1ecec08d-0c17-b044-e053-0a32095ab044",
+        "title": "원장선생님의 적극적인 관심이 최고",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3634",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-01-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한울유치원",
+          "sourceAddress": "인천광역시 제물포구 솔빛로 17 (송현동)"
         }
       }
     ]

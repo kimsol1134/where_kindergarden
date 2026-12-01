@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 20,
-  "kindergartenCount": 4,
+  "version": "2026-12-01",
+  "totalCount": 24,
+  "kindergartenCount": 8,
   "reviews": {
     "1ecec08c-ef43-b044-e053-0a32095ab044": [
       {
@@ -755,6 +755,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f377-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-11dc4537916fb33a",
+        "kindergartenId": "1ecec08c-f377-b044-e053-0a32095ab044",
+        "title": "야외 활동이 조금 더 많았으면 좋겠습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149059",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉학초등학교병설유치원",
+          "sourceAddress": "부산광역시 영도구 태종로 242",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f584-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1418f33dcb18ca61",
+        "kindergartenId": "1ecec08c-f584-b044-e053-0a32095ab044",
+        "title": "또래들이 많이 모이는 곳에 위치해서 좋습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149068",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "태종대초등학교병설유치원",
+          "sourceAddress": "부산광역시 영도구 태종로802번길 38",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f827-b044-e053-0a32095ab044": [
       {
         "id": "rev-ca63ee97",
@@ -956,6 +996,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T17:40:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0d9b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-805ac3245bd75fbe",
+        "kindergartenId": "1ecec08d-0d9b-b044-e053-0a32095ab044",
+        "title": "아침에 등원 시키고 출근하기에 거리가 좀 멀어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149062",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영도중앙유치원",
+          "sourceAddress": "부산광역시 영도구 하나길 760",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "7faf3588-ed5f-4184-b070-c109f4f420e4": [
+      {
+        "id": "rev-76a237ec4340da20",
+        "kindergartenId": "7faf3588-ed5f-4184-b070-c109f4f420e4",
+        "title": "아이가 좋아하니 큰 문제는 없습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149069",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한마음유치원",
+          "sourceAddress": "부산광역시 영도구 함지로79번길 23-26",
+          "attendanceYear": 2019
+        }
       }
     ]
   }

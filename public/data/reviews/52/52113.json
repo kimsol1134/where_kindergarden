@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 46,
-  "kindergartenCount": 13,
+  "version": "2026-12-01",
+  "totalCount": 70,
+  "kindergartenCount": 37,
   "reviews": {
+    "001a671f-3582-48c1-a4c1-56cb92ee93f4": [
+      {
+        "id": "rev-6e6be699de3fd34f",
+        "kindergartenId": "001a671f-3582-48c1-a4c1-56cb92ee93f4",
+        "title": "선생님들이 모두 착하게 생기셨어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154653",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주원동초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 원동로 3",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "003d3467-9fd8-4ad2-8896-b0de838b85c2": [
       {
         "id": "rev-f28f8088",
@@ -104,6 +124,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%A0%84%EC%A3%BC%EC%95%84%EB%A6%84%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%A0%84%EC%A3%BC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "129d0931-f3e6-474a-9a54-a4ca7ee758d3": [
+      {
+        "id": "rev-30b2f7e3e252c230",
+        "kindergartenId": "129d0931-f3e6-474a-9a54-a4ca7ee758d3",
+        "title": "직장맘이라 고민을 많이 했었는데 결과적으로는 도움이 되요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154647",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주온빛초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 틀못3길 7",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -222,6 +262,86 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f030-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0f3c4365efcc34b9",
+        "kindergartenId": "1ecec08c-f030-b044-e053-0a32095ab044",
+        "title": "선생님의 손재주가 정말 좋다고 느꼈습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154582",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "루소의숲유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 무삼지6길 7-4",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f179-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-492bad8489a12e8e",
+        "kindergartenId": "1ecec08c-f179-b044-e053-0a32095ab044",
+        "title": "시설이 좋고 집과 가까운 유치원이예요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154683",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2024년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하버드유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 오송1길 13-7",
+          "attendanceYear": 2024
+        }
+      }
+    ],
+    "1ecec08c-f17a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-66b851f1aaf0bafa",
+        "kindergartenId": "1ecec08c-f17a-b044-e053-0a32095ab044",
+        "title": "한 아이 한 아이 세세하게 관찰해주는 것이 느껴짐",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154678",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "큰동그라미유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 무삼지로 32",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f46d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1bb255718db19e06",
+        "kindergartenId": "1ecec08c-f46d-b044-e053-0a32095ab044",
+        "title": "단조로워 보이는 외부 활동과 너무 단순한 동선",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154614",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예일유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 한배미5길 12-6",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f654-b044-e053-0a32095ab044": [
       {
         "id": "rev-5f47bd2f",
@@ -275,6 +395,186 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T21:15:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f6a9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b0163b896f20da74",
+        "kindergartenId": "1ecec08c-f6a9-b044-e053-0a32095ab044",
+        "title": "아이도 좋아하고, 특별한 문제는 없어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154669",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "제이그림나라유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 와룡로 58-3",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fbab-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ddef5b278184db51",
+        "kindergartenId": "1ecec08c-fbab-b044-e053-0a32095ab044",
+        "title": "아이가 좋아해서 저는 좋습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154684",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한샘유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 초포로 228-9",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fd5d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-366bf94116d1b985",
+        "kindergartenId": "1ecec08c-fd5d-b044-e053-0a32095ab044",
+        "title": "원에 다녀와서 아이가 즐거워 합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154650",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주용덕초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 용덕길 30",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fd5f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-93fcb66812297ff4",
+        "kindergartenId": "1ecec08c-fd5f-b044-e053-0a32095ab044",
+        "title": "적당한 원아수와 선생님 수가 맘에 들었습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154659",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주초포초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 초포로 171",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-000d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-80445c8feb1bebaa",
+        "kindergartenId": "1ecec08d-000d-b044-e053-0a32095ab044",
+        "title": "아이들이 지루해하지 않습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154570",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "그린유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 용신길 19",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0197-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2c8658b8187f707b",
+        "kindergartenId": "1ecec08d-0197-b044-e053-0a32095ab044",
+        "title": "집에서 좀 멀고 처음 보내는 곳이라 망설였는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154656",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주장동초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 원장동길 91-12",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-02e3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-60b738f28d1e8f28",
+        "kindergartenId": "1ecec08d-02e3-b044-e053-0a32095ab044",
+        "title": "엄마가 많은 부분 신경 쓰지 않도록 배려해주십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154569",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "가나유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 안덕원1길 39",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0378-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e38c6c7dbec24d3e",
+        "kindergartenId": "1ecec08d-0378-b044-e053-0a32095ab044",
+        "title": "선생님의 여러가지 세심한 배려가 돋보입니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154589",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "비사벌유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 도당산로 48",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0379-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2b3d5137c90ece3c",
+        "kindergartenId": "1ecec08d-0379-b044-e053-0a32095ab044",
+        "title": "겨울철에도 야외 활동이 많은 편이라 좋음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154594",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새봄유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 초포다리로 50",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-06fd-b044-e053-0a32095ab044": [
@@ -456,6 +756,26 @@
         "evidenceChecksum": "332c5ffc"
       }
     ],
+    "1ecec08d-06fe-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e3fa2d63aa0bb48c",
+        "kindergartenId": "1ecec08d-06fe-b044-e053-0a32095ab044",
+        "title": "믿고 보낼만한 곳을 찾는게 가장 힘드네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154629",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주덕진초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 들사평로 61",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0793-b044-e053-0a32095ab044": [
       {
         "id": "rev-6d532f93",
@@ -506,6 +826,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0b6a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-be6d8673243c5eef",
+        "kindergartenId": "1ecec08d-0b6a-b044-e053-0a32095ab044",
+        "title": "그냥 잠시 보내기에 무난한 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154631",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주동신초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 우아9길 1",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0b6b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-915b8e5c35467c42",
+        "kindergartenId": "1ecec08d-0b6b-b044-e053-0a32095ab044",
+        "title": "원아들이 많이 다니는 곳이라 좋아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154634",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주미산초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 전미로 160",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-0cdb-b044-e053-0a32095ab044": [
@@ -1428,6 +1788,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0e77-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-697efe962047305c",
+        "kindergartenId": "1ecec08d-0e77-b044-e053-0a32095ab044",
+        "title": "겨울에 원이 좀 추운게 아닌가 합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154642",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주송천초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 송천1길 10",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0f3b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cf1d5ed8af441e10",
+        "kindergartenId": "1ecec08d-0f3b-b044-e053-0a32095ab044",
+        "title": "너무 오버하지 않고, 무난해요. 좋아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154648",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주온샘유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 심방죽로 24",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0fb9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-32d930b951039b19",
+        "kindergartenId": "1ecec08d-0fb9-b044-e053-0a32095ab044",
+        "title": "그냥 대체로 무난한것 같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154623",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주금평초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 명주3길 16",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0fc5-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave736-29a8d100",
@@ -1681,6 +2101,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:58:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "26b34635-4a15-4ada-b151-57a453fabae8": [
+      {
+        "id": "rev-50ece337f87a9268",
+        "kindergartenId": "26b34635-4a15-4ada-b151-57a453fabae8",
+        "title": "그냥 그래요. 불만은 없습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154663",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주하가초등학교병설유치원",
+          "sourceAddress": "전북특별자치도 전주시 덕진구 경동로 11",
+          "attendanceYear": 2018
+        }
       }
     ],
     "52520bff-ea5f-4ff5-bc69-ba6880699d82": [
@@ -2028,6 +2468,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "7c719717-b387-43d7-aca9-ca0ef36bade7": [
+      {
+        "id": "rev-59ad9544519ab946",
+        "kindergartenId": "7c719717-b387-43d7-aca9-ca0ef36bade7",
+        "title": "부모입장에서는 좋은 데, 아이는 그다지 좋아하진 않아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154620",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이튼유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 틀못1길 6-7",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "ae18d51c-975f-4d45-b6a4-39a11ebb67b9": [
       {
         "id": "rev-3705d060",
@@ -2077,6 +2537,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "cdf26650-0369-48d9-9f13-21bcf8487c65": [
+      {
+        "id": "rev-169f72127cd490db",
+        "kindergartenId": "cdf26650-0369-48d9-9f13-21bcf8487c65",
+        "title": "제 기준은 보육기관이 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158083",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "전주화정초등학교병설유치원",
+          "sourceAddress": "전라북도 전주시 덕진구 세병로 55",
+          "attendanceYear": 2019
+        }
       }
     ],
     "df9fb2c2-425e-46c8-aba8-dfe5ea36e29a": [

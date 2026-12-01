@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 32,
-  "kindergartenCount": 7,
+  "version": "2026-12-01",
+  "totalCount": 73,
+  "kindergartenCount": 30,
   "reviews": {
     "1ecec08c-ed30-b044-e053-0a32095ab044": [
       {
@@ -52,6 +52,137 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-eecc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6d1f947e53161ddf",
+        "kindergartenId": "1ecec08c-eecc-b044-e053-0a32095ab044",
+        "title": "아이를 위한 환경 및 즐거운 수업시간 학부모와 함께 수업참여 기회를 통해 아이들의 생활을 함께 알아갈 수 있어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148799",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "큰나무유치원",
+          "sourceAddress": "서울특별시 영등포구 도신로 31",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08c-eecd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0b998686fea5a90c",
+        "kindergartenId": "1ecec08c-eecd-b044-e053-0a32095ab044",
+        "title": "가까우면 무난히 보낼 수 있는 곳입니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148802",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "평강유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 27",
+          "attendanceYear": 2021
+        }
+      },
+      {
+        "id": "rev-6b5aa57234eb5409",
+        "kindergartenId": "1ecec08c-eecd-b044-e053-0a32095ab044",
+        "title": "활동이 많고 활발한 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3792",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-03-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "평강유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 27"
+        }
+      },
+      {
+        "id": "rev-9efebf474000540b",
+        "kindergartenId": "1ecec08c-eecd-b044-e053-0a32095ab044",
+        "title": "사랑과 믿음으로 돌봐주시는 선생님들이 계신 곳",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2087",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-05-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "평강유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 27"
+        }
+      },
+      {
+        "id": "rev-2e033d83d627a439",
+        "kindergartenId": "1ecec08c-eecd-b044-e053-0a32095ab044",
+        "title": "아이들이 행복한 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1660",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-10-07",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "평강유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 27"
+        }
+      }
+    ],
+    "1ecec08c-efb3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b8b4e525190e08e1",
+        "kindergartenId": "1ecec08c-efb3-b044-e053-0a32095ab044",
+        "title": "아이 초등학생 되어서도 계",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148796",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "은하유치원",
+          "sourceAddress": "서울특별시 영등포구 당산로28길 11",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f1b5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4f7ac6c4b6ccdd94",
+        "kindergartenId": "1ecec08c-f1b5-b044-e053-0a32095ab044",
+        "title": "아이가 수료식을 할때도 원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148780",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울윤중초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 여의나루로2길 14",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f497-b044-e053-0a32095ab044": [
@@ -114,6 +245,94 @@
         "relevanceScore": 7
       }
     ],
+    "1ecec08c-f600-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-eba56bf152a9d618",
+        "kindergartenId": "1ecec08c-f600-b044-e053-0a32095ab044",
+        "title": "인성교육을 시키고 싶다면 이곳으로 보내면 될 것",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148771",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "살레시오성미유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 93",
+          "attendanceYear": 2021
+        }
+      },
+      {
+        "id": "rev-06caa24bb3e95f6a",
+        "kindergartenId": "1ecec08c-f600-b044-e053-0a32095ab044",
+        "title": "사랑으로 돌봐주시는 인성중심 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3743",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-12-05",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "살레시오성미유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 93"
+        }
+      },
+      {
+        "id": "rev-a6a3f4ef1e7e873b",
+        "kindergartenId": "1ecec08c-f600-b044-e053-0a32095ab044",
+        "title": "인성교육, 자연교육, 환경교육",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2578",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동, 체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-06-14",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "살레시오성미유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 93"
+        }
+      },
+      {
+        "id": "rev-4b673d56f1ea870b",
+        "kindergartenId": "1ecec08c-f600-b044-e053-0a32095ab044",
+        "title": "아이들 인성교육에 좋습니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1313",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2014-12-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "살레시오성미유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 93"
+        }
+      },
+      {
+        "id": "rev-f9d95a3d96369c5e",
+        "kindergartenId": "1ecec08c-f600-b044-e053-0a32095ab044",
+        "title": "영등포 내 좋은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=847",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-01-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "살레시오성미유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로 93"
+        }
+      }
+    ],
     "1ecec08c-f7c4-b044-e053-0a32095ab044": [
       {
         "id": "rev-/806-wadt",
@@ -152,6 +371,26 @@
         "relevanceScore": 9
       }
     ],
+    "1ecec08c-f88e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2a8a530ede3398f1",
+        "kindergartenId": "1ecec08c-f88e-b044-e053-0a32095ab044",
+        "title": "선생님들이 너무 좋아요~밝고 친절하세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148769",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명신유치원",
+          "sourceAddress": "서울특별시 영등포구 신길로41라길 13-9",
+          "attendanceYear": 2023
+        }
+      }
+    ],
     "1ecec08c-f89f-b044-e053-0a32095ab044": [
       {
         "id": "rev-5fde0b75",
@@ -185,6 +424,46 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%9A%B0%EC%84%B1%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-fa13-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-501fb5e628ce356a",
+        "kindergartenId": "1ecec08c-fa13-b044-e053-0a32095ab044",
+        "title": "아이가 보육기관 등원후 더",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148776",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영동초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 국회대로53길 20",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fa8b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c853e7f9f09d9263",
+        "kindergartenId": "1ecec08c-fa8b-b044-e053-0a32095ab044",
+        "title": "아이가 안경을 쓰는데 혹시",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148777",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영등포초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 경인로 756",
+          "attendanceYear": 2019
         }
       }
     ],
@@ -1260,6 +1539,452 @@
         }
       }
     ],
+    "1ecec08c-fc05-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-94244bff02f7f3a0",
+        "kindergartenId": "1ecec08c-fc05-b044-e053-0a32095ab044",
+        "title": "전반적으로 좋아요 케어를 많이해주십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148801",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "파랑새유치원",
+          "sourceAddress": "서울특별시 영등포구 가마산로 384",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08c-fcff-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7bc88b55d170aa51",
+        "kindergartenId": "1ecec08c-fcff-b044-e053-0a32095ab044",
+        "title": "여의도에서 40년이 넘은 전통깊은 유치원이지만 개인적으로는 불만족스러웠어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148791",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "여의유치원",
+          "sourceAddress": "서울특별시 영등포구 국제금융로7길 3",
+          "attendanceYear": 2020
+        }
+      },
+      {
+        "id": "rev-bd022f745c96e7b2",
+        "kindergartenId": "1ecec08c-fcff-b044-e053-0a32095ab044",
+        "title": "최대한 늦게 하원하기를 원하게 만드는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3616",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "등원과 적응에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2024-10-25",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "여의유치원",
+          "sourceAddress": "서울특별시 영등포구 국제금융로7길 3"
+        }
+      }
+    ],
+    "1ecec08c-fd97-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0cdd9f3426b37d13",
+        "kindergartenId": "1ecec08c-fd97-b044-e053-0a32095ab044",
+        "title": "여러가지 다양한 수업이 있는 곳입니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148765",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "굿프랜드유치원",
+          "sourceAddress": "서울특별시 영등포구 대방천로 180",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-012b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f518a059a2ddaf25",
+        "kindergartenId": "1ecec08d-012b-b044-e053-0a32095ab044",
+        "title": "편안한 마음으로 믿고 보낼 수 있는 유치원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148767",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "돈보스꼬유치원",
+          "sourceAddress": "서울특별시 영등포구 도영로22길 22",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-e15c5f85370f2cb7",
+        "kindergartenId": "1ecec08d-012b-b044-e053-0a32095ab044",
+        "title": "선생님도 원장님도 좋습니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2132",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-07-11",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "돈보스꼬유치원",
+          "sourceAddress": "서울특별시 영등포구 도영로22길 22"
+        }
+      },
+      {
+        "id": "rev-07fb1425cd32d46e",
+        "kindergartenId": "1ecec08d-012b-b044-e053-0a32095ab044",
+        "title": "전국 인성교육2위 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1618",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-08-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "돈보스꼬유치원",
+          "sourceAddress": "서울특별시 영등포구 도영로22길 22"
+        }
+      }
+    ],
+    "1ecec08d-013f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b02cf8f481b26160",
+        "kindergartenId": "1ecec08d-013f-b044-e053-0a32095ab044",
+        "title": "재밌는 활동이 많으나 부모 참여수업등이없어서 아쉬운곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148790",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2022년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "여의도유치원",
+          "sourceAddress": "서울특별시 영등포구 여의동로 257",
+          "attendanceYear": 2022
+        }
+      },
+      {
+        "id": "rev-38da5eeca1927753",
+        "kindergartenId": "1ecec08d-013f-b044-e053-0a32095ab044",
+        "title": "여의도 오래된 최고의 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3088",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-04-22",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "여의도유치원",
+          "sourceAddress": "서울특별시 영등포구 여의동로 257"
+        }
+      },
+      {
+        "id": "rev-84ac91ee5f02db71",
+        "kindergartenId": "1ecec08d-013f-b044-e053-0a32095ab044",
+        "title": "좋은 유치원입니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=794",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-11-08",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "여의도유치원 ",
+          "sourceAddress": "서울특별시 영등포구 여의동로 257"
+        }
+      }
+    ],
+    "1ecec08d-0336-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2d74dfc7a107251b",
+        "kindergartenId": "1ecec08d-0336-b044-e053-0a32095ab044",
+        "title": "많은 인원이 함께하는 집단생활에 잘 적응할까 걱정되었지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148785",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성요셉유치원",
+          "sourceAddress": "서울특별시 영등포구 63로 45",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0568-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7dbbd56b728ef237",
+        "kindergartenId": "1ecec08d-0568-b044-e053-0a32095ab044",
+        "title": "믿고 맡길수 있는 유치원으로 아이가 늘 즐거워 하며 등원 합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148788",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신라유치원",
+          "sourceAddress": "서울특별시 영등포구 영등포로64길 8",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08d-056a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ca4e2ec432e04bb3",
+        "kindergartenId": "1ecec08d-056a-b044-e053-0a32095ab044",
+        "title": "아이가 다쳐서 온적은 없어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148793",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영은유치원",
+          "sourceAddress": "서울특별시 영등포구 양산로 61",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-4dcf574f030c7552",
+        "kindergartenId": "1ecec08d-056a-b044-e053-0a32095ab044",
+        "title": "가성비 좋고 안정적인 운영",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3622",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2024-11-22",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영은유치원",
+          "sourceAddress": "서울특별시 영등포구 양산로 61"
+        }
+      }
+    ],
+    "1ecec08d-056b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a9df6d4beab04869",
+        "kindergartenId": "1ecec08d-056b-b044-e053-0a32095ab044",
+        "title": "시설도좋고 아이가즐겁게다녀서안심할수있었어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148794",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영중유치원",
+          "sourceAddress": "서울특별시 영등포구 영중로 163",
+          "attendanceYear": 2021
+        }
+      },
+      {
+        "id": "rev-a8e8a2c2019b101e",
+        "kindergartenId": "1ecec08d-056b-b044-e053-0a32095ab044",
+        "title": "인성중심이라고 매번 말하지만 프로그램과 교육이란게 전혀 없는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2710",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-08-23",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영중유치원",
+          "sourceAddress": "서울특별시 영등포구 영중로 163"
+        }
+      }
+    ],
+    "1ecec08d-0726-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-338357310f959006",
+        "kindergartenId": "1ecec08d-0726-b044-e053-0a32095ab044",
+        "title": "원아들이 행복한 유치원이에요~",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2936",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-12-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울당중초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 선유로 131"
+        }
+      }
+    ],
+    "1ecec08d-0749-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1a59d583b08b07ac",
+        "kindergartenId": "1ecec08d-0749-b044-e053-0a32095ab044",
+        "title": "아이가 스스로 따라와주기까",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148779",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영중초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 양산로 185",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-e2d88976b6bf6239",
+        "kindergartenId": "1ecec08d-0749-b044-e053-0a32095ab044",
+        "title": "아이에게 부모에게 최고의 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2003",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-12-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영중초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 양산로 185"
+        }
+      },
+      {
+        "id": "rev-54f76ee6781ed29f",
+        "kindergartenId": "1ecec08d-0749-b044-e053-0a32095ab044",
+        "title": "병설유치원 정말 좋아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1308",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2014-12-11",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영중초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 양산로 185"
+        }
+      }
+    ],
+    "1ecec08d-080b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-59c5c713fe386028",
+        "kindergartenId": "1ecec08d-080b-b044-e053-0a32095ab044",
+        "title": "아이가 어릴때 하나하나 신",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148773",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울대동초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 대림로21길 6",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0d36-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1399d2239103f449",
+        "kindergartenId": "1ecec08d-0d36-b044-e053-0a32095ab044",
+        "title": "아이 맡길곳이 없어서 걱정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148798",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "침례유치원",
+          "sourceAddress": "서울특별시 영등포구 국제금융로 118",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-94d069c532dcc3b7",
+        "kindergartenId": "1ecec08d-0d36-b044-e053-0a32095ab044",
+        "title": "따뜻한 사랑과 이해의 마음을 배우게 해주는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2940",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-12-15",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "침례유치원",
+          "sourceAddress": "서울특별시 영등포구 국제금융로 118"
+        }
+      },
+      {
+        "id": "rev-92b2272f7680b176",
+        "kindergartenId": "1ecec08d-0d36-b044-e053-0a32095ab044",
+        "title": "좋은 유치원 인 것 같아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=668",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-06-14",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "침례유치원 ",
+          "sourceAddress": "서울특별시 영등포구 국제금융로 118"
+        }
+      }
+    ],
     "1ecec08d-0d37-b044-e053-0a32095ab044": [
       {
         "id": "rev-ab5e105f",
@@ -1346,6 +2071,45 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%8B%A0%EA%B8%B8%EC%97%90%EB%8D%B4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC+%EB%A7%98%EC%B9%B4%ED%8E%98+%ED%9B%84%EA%B8%B0&where=article",
             "accessMode": "login"
           }
+        }
+      }
+    ],
+    "1ecec08d-0e56-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3f6dd70e368c5f59",
+        "kindergartenId": "1ecec08d-0e56-b044-e053-0a32095ab044",
+        "title": "아이가 아빠와 함께 등하원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148778",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영림초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 시흥대로173길 14",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "514a9da1-09dd-41f1-80ad-6ae2336cc998": [
+      {
+        "id": "rev-cb5c84e9721ee051",
+        "kindergartenId": "514a9da1-09dd-41f1-80ad-6ae2336cc998",
+        "title": "따뜻함이 있는 유치원 적극추천해요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3691",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-09-11",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울대길초등학교병설유치원",
+          "sourceAddress": "서울특별시 영등포구 대방천로 206"
         }
       }
     ]

@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 3,
-  "kindergartenCount": 2,
+  "version": "2026-12-01",
+  "totalCount": 11,
+  "kindergartenCount": 10,
   "reviews": {
+    "1ecec08c-ef37-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2217c15440aa4e33",
+        "kindergartenId": "1ecec08c-ef37-b044-e053-0a32095ab044",
+        "title": "아이가 울거나 보채도 인내",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157048",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "쌍백초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 평구3길 17",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f097-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave724-3f28357d",
@@ -80,6 +100,126 @@
         "approvedBy": "codex-manual-sns-wave725"
       }
     ],
+    "1ecec08c-f974-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a3c4f114e0f4fa9a",
+        "kindergartenId": "1ecec08c-f974-b044-e053-0a32095ab044",
+        "title": "아이가 안경을 쓰는데 혹시",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157054",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "초계초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 초계중앙로 33-6",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fc63-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-77eb1e77855b3c06",
+        "kindergartenId": "1ecec08c-fc63-b044-e053-0a32095ab044",
+        "title": "아이가 작년에비해 징난꾸러",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157045",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "삼가초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 소오길 12",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fc64-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5c12b89947b20fe2",
+        "kindergartenId": "1ecec08c-fc64-b044-e053-0a32095ab044",
+        "title": "아이가 보육기관에 다녀와서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157052",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청덕초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 송기2길 16",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-00bc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0a23884f06650344",
+        "kindergartenId": "1ecec08d-00bc-b044-e053-0a32095ab044",
+        "title": "아이가 적응한 후에도 가정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157044",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉산초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 김봉길 25-7",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-00bd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-970662add94522f9",
+        "kindergartenId": "1ecec08d-00bd-b044-e053-0a32095ab044",
+        "title": "아이가 어릴때 하나하나 신",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157051",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "적중초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 상중부우회길 115",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-04f1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-fffbcf3425ea0769",
+        "kindergartenId": "1ecec08d-04f1-b044-e053-0a32095ab044",
+        "title": "아이가 엄청 잘먹어서 너무",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157050",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "야로초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 미숭산로 89",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0ac7-b044-e053-0a32095ab044": [
       {
         "id": "rev-21425cbc",
@@ -131,6 +271,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T00:05:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0d93-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a49e8a87b2f6d7c8",
+        "kindergartenId": "1ecec08d-0d93-b044-e053-0a32095ab044",
+        "title": "아이가 처음 등원할때 저를",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157041",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "가회초등학교병설유치원",
+          "sourceAddress": "경상남도 합천군 황매산로 58-2",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

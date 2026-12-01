@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 66,
-  "kindergartenCount": 17,
+  "version": "2026-12-01",
+  "totalCount": 85,
+  "kindergartenCount": 34,
   "reviews": {
     "1ecec08c-ee17-b044-e053-0a32095ab044": [
       {
@@ -584,6 +584,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-ef32-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-73ba6631fa61ff0a",
+        "kindergartenId": "1ecec08c-ef32-b044-e053-0a32095ab044",
+        "title": "청소상태가 좋습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149496",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "사과나무유치원",
+          "sourceAddress": "대구광역시 동구 아양로8길 31-4",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f171-b044-e053-0a32095ab044": [
       {
         "id": "rev-73a1672c",
@@ -737,6 +757,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f1c1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b39986a0d8eb9e3c",
+        "kindergartenId": "1ecec08c-f1c1-b044-e053-0a32095ab044",
+        "title": "시설이 좋다 아이들이 좋아할 정도이다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149522",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "행복유치원",
+          "sourceAddress": "대구광역시 동구 신암북로7길 75",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f1c3-b044-e053-0a32095ab044": [
       {
         "id": "rev-16963915",
@@ -786,6 +826,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f216-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-beba75d93ec41110",
+        "kindergartenId": "1ecec08c-f216-b044-e053-0a32095ab044",
+        "title": "활동이 다양해서 좋습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149470",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구가톨릭대학교부설유치원",
+          "sourceAddress": "대구광역시 동구 안심로 300",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f340-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0f4c774bb6e328bf",
+        "kindergartenId": "1ecec08c-f340-b044-e053-0a32095ab044",
+        "title": "두번째로 보내고 싶은곳이었는데 잘되었다고 생각합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149477",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구불로초등학교병설유치원",
+          "sourceAddress": "대구광역시 동구 방천로3길 19",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f35c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4df90462cec80470",
+        "kindergartenId": "1ecec08c-f35c-b044-e053-0a32095ab044",
+        "title": "이 동네에서는 최고라고 생각합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149474",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구동신초등학교병설유치원",
+          "sourceAddress": "대구광역시 동구 송라로 123",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f5b0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-39157afb3c38eae6",
+        "kindergartenId": "1ecec08c-f5b0-b044-e053-0a32095ab044",
+        "title": "선생님 휴가? 이런부분이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149469",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "우리나현유치원",
+          "sourceAddress": "대구광역시 동구 화랑로88길 80",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-f60b-b044-e053-0a32095ab044": [
@@ -1270,6 +1390,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.999Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f6fb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1266635555ba46e1",
+        "kindergartenId": "1ecec08c-f6fb-b044-e053-0a32095ab044",
+        "title": "이사 온 다음에 친구가 많아졌어요^^",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149478",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구새론유치원",
+          "sourceAddress": "대구광역시 동구 과학로 51",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-f7eb-b044-e053-0a32095ab044": [
@@ -1768,6 +1908,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-fe7d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5a974dfc49900b1c",
+        "kindergartenId": "1ecec08c-fe7d-b044-e053-0a32095ab044",
+        "title": "가장 보내고 싶은곳이었음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149476",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구봉무초등학교병설유치원",
+          "sourceAddress": "대구광역시 동구 팔공로53길 30",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fe85-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-114821cb0544ab08",
+        "kindergartenId": "1ecec08c-fe85-b044-e053-0a32095ab044",
+        "title": "가끔씩은 아쉬운 순간들이 있었지만 괜찮았습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149473",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구덕성초등학교병설유치원",
+          "sourceAddress": "대구광역시 동구 아양로34길 50",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0136-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-68e5976621e1d4fa",
+        "kindergartenId": "1ecec08d-0136-b044-e053-0a32095ab044",
+        "title": "원래부터 좋은 말씀을 많이 들었습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149475",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구동호초등학교병설유치원",
+          "sourceAddress": "대구광역시 동구 동호로 25",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-025f-b044-e053-0a32095ab044": [
       {
         "id": "rev-0ce780e5",
@@ -2173,6 +2373,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0811-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e699820f710f5c8c",
+        "kindergartenId": "1ecec08d-0811-b044-e053-0a32095ab044",
+        "title": "아이들이 즐거워합니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149502",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신천가온유치원",
+          "sourceAddress": "대구광역시 동구 송라로6길 5",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-098b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-16e3d267eae0b5d4",
+        "kindergartenId": "1ecec08d-098b-b044-e053-0a32095ab044",
+        "title": "아이들이 좋아합니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149489",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구효신초등학교병설유치원",
+          "sourceAddress": "대구광역시 동구 동부로34길 70",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0b76-b044-e053-0a32095ab044": [
       {
         "id": "rev-2fe4a21e",
@@ -2285,6 +2525,26 @@
         "snippet": "새솔17 리뷰 159사진 47 에벤에셀 유치원 좋아요 원장선생님의 교육 신념에 따라 아이들이 다양한 체험을 할 수 있어요. 1번째 방문",
         "date": "2019-10-28",
         "collectedAt": "2026-04-05T14:15:20.722Z"
+      }
+    ],
+    "1ecec08d-0b82-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3bfc3890144e4ac4",
+        "kindergartenId": "1ecec08d-0b82-b044-e053-0a32095ab044",
+        "title": "그래도 이 동네에서 추천하고 싶은 곳입니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149466",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꽃동산유치원",
+          "sourceAddress": "대구광역시 동구 동촌로48길 24-7",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-0c8f-b044-e053-0a32095ab044": [
@@ -2641,6 +2901,43 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "3a2ef780-b658-488f-9855-4a9f9226e94b": [
+      {
+        "id": "rev-4e1b91e75e4d749c",
+        "kindergartenId": "3a2ef780-b658-488f-9855-4a9f9226e94b",
+        "title": "기본여건은 나쁘지 않습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149499",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "바움유치원",
+          "sourceAddress": "대구광역시 동구 메디밸리로8길 11",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-3c864f6c70ac11a7",
+        "kindergartenId": "3a2ef780-b658-488f-9855-4a9f9226e94b",
+        "title": "숲놀이도 하고 경제교육도 하는 선생님들이 다정한 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3672",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 야외 활동, 체험 활동, 놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-06-25",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "바움유치원",
+          "sourceAddress": "대구광역시 동구 메디밸리로8길 11"
+        }
+      }
+    ],
     "ac688cc6-9707-434b-af74-27223747a14e": [
       {
         "id": "rev-577d7136",
@@ -2694,6 +2991,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T23:05:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "c105a7d6-d38a-4357-80bd-22da0e56bd12": [
+      {
+        "id": "rev-c2474c05e418b86f",
+        "kindergartenId": "c105a7d6-d38a-4357-80bd-22da0e56bd12",
+        "title": "국공립유치원이라 그런지 교육비가 따로 들지 않는점은 매",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149480",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구숙천유치원",
+          "sourceAddress": "대구광역시 동구 숙천로 15",
+          "attendanceYear": 2017
+        }
       }
     ],
     "d80fdc44-3b94-4cb6-86e8-25361533eb3d": [
@@ -2822,6 +3139,59 @@
         "date": "2025-07-26",
         "collectedAt": "2026-02-18T06:13:58.396Z",
         "relevanceScore": 6
+      }
+    ],
+    "ee25223f-786f-4d27-b33c-ed38db2f0907": [
+      {
+        "id": "rev-6b6c6aee3e2f1fad",
+        "kindergartenId": "ee25223f-786f-4d27-b33c-ed38db2f0907",
+        "title": "최고입니다. 정말",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149514",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "으뜸유치원",
+          "sourceAddress": "대구광역시 동구 위남로2길 38",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "f0e86bfd-f8d8-4b45-8bad-19fe183e6cf8": [
+      {
+        "id": "rev-9a6e1454c82a466c",
+        "kindergartenId": "f0e86bfd-f8d8-4b45-8bad-19fe183e6cf8",
+        "title": "선생님다들친절하시고상냥하시다 아이들한테도잘해주셔서단시간",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149517",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정원유치원",
+          "sourceAddress": "대구광역시 동구 이노밸리로29길 76",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-866bd0379577bd2f",
+        "kindergartenId": "f0e86bfd-f8d8-4b45-8bad-19fe183e6cf8",
+        "title": "2027 대구 동구 정원유치원 입학 설명회 후기",
+        "url": "https://blog.naver.com/PostView.naver?blogId=wjddbwls9562&logNo=224462840985",
+        "source": "naver_blog",
+        "sourceName": "네이버 블로그",
+        "snippet": "대구 동구 정원유치원 설명회 참석자가 교사와 시설을 둘러본 경험을 적었습니다.",
+        "date": "2026-11-02",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "public",
+        "evidenceType": "longform_post"
       }
     ]
   }

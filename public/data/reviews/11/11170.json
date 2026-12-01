@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 19,
-  "kindergartenCount": 6,
+  "version": "2026-12-01",
+  "totalCount": 26,
+  "kindergartenCount": 12,
   "reviews": {
     "1ecec08c-ee46-b044-e053-0a32095ab044": [
       {
@@ -161,6 +161,26 @@
         "collectedAt": "2026-04-06T14:22:59.546Z"
       }
     ],
+    "1ecec08c-f024-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3dd692d36349cc29",
+        "kindergartenId": "1ecec08c-f024-b044-e053-0a32095ab044",
+        "title": "특히 아이가 겪는 어려움을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148192",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울한남초등학교병설유치원",
+          "sourceAddress": "서울특별시 용산구 한남대로 112",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f04b-b044-e053-0a32095ab044": [
       {
         "id": "rev-7cada92a",
@@ -242,6 +262,26 @@
         "collectedAt": "2026-02-18T06:13:58.257Z"
       }
     ],
+    "1ecec08c-f48f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-17dd4265454977ac",
+        "kindergartenId": "1ecec08c-f48f-b044-e053-0a32095ab044",
+        "title": "직장 맘들이 보내기 좋음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148197",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "일민유치원",
+          "sourceAddress": "서울특별시 용산구 효창원로 17",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f913-b044-e053-0a32095ab044": [
       {
         "id": "rev-de31d7bc",
@@ -275,6 +315,83 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%9B%90%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%9A%A9%EC%82%B0%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-fd90-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b4125ba3dbcdf20d",
+        "kindergartenId": "1ecec08c-fd90-b044-e053-0a32095ab044",
+        "title": "장소는 부족하지만 따뜻하고 감사하고 둘째도 보낼예정입니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148200",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한가람유치원",
+          "sourceAddress": "서울특별시 용산구 이촌로89길 50",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-0849d8911020a0ce",
+        "kindergartenId": "1ecec08c-fd90-b044-e053-0a32095ab044",
+        "title": "사랑이 넘칩니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=787",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 야외 활동, 체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-11-07",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한가람유치원 ",
+          "sourceAddress": "서울특별시 용산구 이촌로89길 50"
+        }
+      }
+    ],
+    "1ecec08c-ffe4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2bbc89b9df051134",
+        "kindergartenId": "1ecec08c-ffe4-b044-e053-0a32095ab044",
+        "title": "특히, 아이들이 너무 행복해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148187",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "도원유치원",
+          "sourceAddress": "서울특별시 용산구 새창로12길 11-8",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-019f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-798e3536f61d766e",
+        "kindergartenId": "1ecec08d-019f-b044-e053-0a32095ab044",
+        "title": "특히 아이들이 먹는 간식과",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148189",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울남정초등학교병설유치원",
+          "sourceAddress": "서울특별시 용산구 원효로64길 17-10",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -371,6 +488,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%8C%80%EA%B1%B4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%9A%A9%EC%82%B0%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-0e80-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b87ef709442527d6",
+        "kindergartenId": "1ecec08d-0e80-b044-e053-0a32095ab044",
+        "title": "특히 아이들에게 새로운 학",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148190",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울서빙고초등학교병설유치원",
+          "sourceAddress": "서울특별시 용산구 서빙고로51길 14",
+          "attendanceYear": 2019
         }
       }
     ],

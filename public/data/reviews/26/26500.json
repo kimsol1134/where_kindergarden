@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 6,
-  "kindergartenCount": 4,
+  "version": "2026-12-01",
+  "totalCount": 20,
+  "kindergartenCount": 15,
   "reviews": {
     "11e409a8-b8ae-45e8-b669-f901c05532fa": [
       {
@@ -58,6 +58,103 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-ef00-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7db1c4ad0b57e2ae",
+        "kindergartenId": "1ecec08c-ef00-b044-e053-0a32095ab044",
+        "title": "큰아이는 교육기관으로 옮기지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149383",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "호암유치원",
+          "sourceAddress": "부산광역시 수영구 수영로545번길 29",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f7f1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c06c1ee5c7ebbd5d",
+        "kindergartenId": "1ecec08c-f7f1-b044-e053-0a32095ab044",
+        "title": "성당과 연계된 곳이라 차분하고 따뜻한 분위기로 수녀님과",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149381",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천사유치원",
+          "sourceAddress": "부산광역시 수영구 수영로427번길 15",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-35422f04d2be160f",
+        "kindergartenId": "1ecec08c-f7f1-b044-e053-0a32095ab044",
+        "title": "급식이 좋고 인성교육에도 좋습니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2417",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "급식·간식에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-10-01",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천사유치원",
+          "sourceAddress": "부산광역시 수영구 수영로427번길 15"
+        }
+      }
+    ],
+    "1ecec08c-f86b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-efb8796d57523075",
+        "kindergartenId": "1ecec08c-f86b-b044-e053-0a32095ab044",
+        "title": "3살 4살 아이를 차량에 태",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149374",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 통학에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성모유치원",
+          "sourceAddress": "부산광역시 수영구 민락본동로27번길 15",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fa87-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-be425e92f1995b6b",
+        "kindergartenId": "1ecec08c-fa87-b044-e053-0a32095ab044",
+        "title": "7세 합반 운영하는곳이 많은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149370",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "민락초등학교병설유치원",
+          "sourceAddress": "부산광역시 수영구 광남로257번길 12",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-fec5-b044-e053-0a32095ab044": [
       {
         "id": "rev-9441-hvf3",
@@ -70,6 +167,26 @@
         "date": "2025-10-19",
         "collectedAt": "2026-02-18T06:13:58.392Z",
         "relevanceScore": 11
+      }
+    ],
+    "1ecec08c-ff34-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9c299ff6f8249df0",
+        "kindergartenId": "1ecec08c-ff34-b044-e053-0a32095ab044",
+        "title": "(만4세) 우선 봉사를 했을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149378",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "에버그린유치원",
+          "sourceAddress": "부산광역시 수영구 망미배산로 104-7",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-010b-b044-e053-0a32095ab044": [
@@ -192,6 +309,62 @@
         }
       }
     ],
+    "1ecec08d-010c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f1c692b72078452c",
+        "kindergartenId": "1ecec08d-010c-b044-e053-0a32095ab044",
+        "title": "수영로유치원 정말 정말 좋은 곳이예요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3075",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 원 운영, 수영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-03-25",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수영로유치원",
+          "sourceAddress": "부산광역시 수영구 수영로679번길 9"
+        }
+      },
+      {
+        "id": "rev-3a909483ac3b11f4",
+        "kindergartenId": "1ecec08d-010c-b044-e053-0a32095ab044",
+        "title": "아이를 사랑으로 대해줍니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1814",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-03-21",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수영로유치원",
+          "sourceAddress": "부산광역시 수영구 수영로679번길 9"
+        }
+      }
+    ],
+    "1ecec08d-0334-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-18f5c89d23ad114a",
+        "kindergartenId": "1ecec08d-0334-b044-e053-0a32095ab044",
+        "title": "5살당시 아이가 자주 입원을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149373",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "삼성유치원",
+          "sourceAddress": "부산광역시 수영구 망미로30번길 23",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0538-b044-e053-0a32095ab044": [
       {
         "id": "rev-d33dfcd9",
@@ -237,6 +410,103 @@
         "date": "2024-06-26",
         "collectedAt": "2026-07-26T08:27:42.550669",
         "kindergartenId": "1ecec08d-0538-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0743-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3c17e1f747fac8e3",
+        "kindergartenId": "1ecec08d-0743-b044-e053-0a32095ab044",
+        "title": "아이가 내성적이라 5세부터 쭉 한반으로지내온 다른 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149363",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "광남초등학교병설유치원",
+          "sourceAddress": "부산광역시 수영구 광안해변로 115",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0745-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-92749a968fe327c4",
+        "kindergartenId": "1ecec08d-0745-b044-e053-0a32095ab044",
+        "title": "가끔조금더낫다는 생각이 들기",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149369",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명성유치원",
+          "sourceAddress": "부산광역시 수영구 망미번영로 88",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "59c58a32-79d0-421b-8019-00058e911a68": [
+      {
+        "id": "rev-1a87c1b8f90c19a2",
+        "kindergartenId": "59c58a32-79d0-421b-8019-00058e911a68",
+        "title": "^ 18개월때부터 같은시에있",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149377",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수영초등학교병설유치원",
+          "sourceAddress": "부산광역시 수영구 광서로16번길 33",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "99cd1379-2fd3-408a-b2c8-e5dc83a1499c": [
+      {
+        "id": "rev-b3b91cdc4f5a48b2",
+        "kindergartenId": "99cd1379-2fd3-408a-b2c8-e5dc83a1499c",
+        "title": "가정식 보육기관을 선택을 했",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149368",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "남천유치원",
+          "sourceAddress": "부산광역시 수영구 남천서로 14",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-3579c4c2c604ed2d",
+        "kindergartenId": "99cd1379-2fd3-408a-b2c8-e5dc83a1499c",
+        "title": "아이보다 교육청 관련 업무에 치중된 듯 한 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3280",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2022-02-13",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "남천유치원",
+          "sourceAddress": "부산광역시 수영구 남천서로 14"
+        }
       }
     ]
   }

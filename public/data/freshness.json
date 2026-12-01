@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-25T23:21:27.844Z",
+  "generatedAt": "2026-12-01T07:58:40.082Z",
   "overallStatus": "stale",
   "staleSources": [
-    "vacancy"
+    "kindergartens",
+    "vacancy",
+    "regionCodes"
   ],
-  "attentionSources": [
-    "reviewContent"
-  ],
+  "attentionSources": [],
   "sources": {
     "kindergartens": {
       "status": "complete",
@@ -20,16 +20,16 @@
     },
     "reviews": {
       "status": "complete",
-      "buildVersion": "2026-10-25",
-      "catalogReconciledAt": "2026-10-25T23:21:26.505Z",
+      "buildVersion": "2026-12-01",
+      "catalogReconciledAt": "2026-12-01T07:58:39.569Z",
       "catalogMaxAgeHours": 336,
-      "contentLatestCollectedAt": "2026-07-26T10:10:52.619701",
+      "contentLatestCollectedAt": "2026-12-01T07:57:20Z",
       "contentTargetAgeHours": 720,
-      "contentAgeHours": 2206.176451388889,
-      "contentStatus": "needs_discovery",
-      "totalCount": 6055,
-      "kindergartenCount": 1892,
-      "catalogCoverage": 0.2646523989369143,
+      "contentAgeHours": 0.022245,
+      "contentStatus": "within_target",
+      "totalCount": 10891,
+      "kindergartenCount": 6293,
+      "catalogCoverage": 0.8802629738424954,
       "excludedOrphanReviewCount": 0,
       "duplicateReviewCount": 0,
       "retiredReviewCount": 193,

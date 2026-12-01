@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 100,
-  "kindergartenCount": 23,
+  "version": "2026-12-01",
+  "totalCount": 125,
+  "kindergartenCount": 47,
   "reviews": {
     "1c02626d-1a65-4e1d-b906-675902bb5a27": [
       {
@@ -989,6 +989,26 @@
         "evidenceChecksum": "cd16b8cc"
       }
     ],
+    "1ecec08c-ed58-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2ef2abcd283d3df0",
+        "kindergartenId": "1ecec08c-ed58-b044-e053-0a32095ab044",
+        "title": "사립교육기관에 다닐때는 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155756",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포항중앙초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 삼호로 30",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-ee7b-b044-e053-0a32095ab044": [
       {
         "id": "rev-77d9ac27",
@@ -1187,6 +1207,106 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f1d1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7d646de1e6c56696",
+        "kindergartenId": "1ecec08c-f1d1-b044-e053-0a32095ab044",
+        "title": "시설과 선생님들 원장선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155664",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사, 원 운영, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꽃동산유치원",
+          "sourceAddress": "경상북도 포항시 북구 장량로17번길 58",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f1dd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-821c1de87f77eb91",
+        "kindergartenId": "1ecec08c-f1dd-b044-e053-0a32095ab044",
+        "title": "부모가 곤의하거나 걱정하는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155770",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "흥해서부초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 북송길 53",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f1de-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-10724a6c7c96fba7",
+        "kindergartenId": "1ecec08c-f1de-b044-e053-0a32095ab044",
+        "title": "부모, 아이, 선생님 모두",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155771",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "흥해초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 흥해로 107",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f2c1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d82f91e3ccb86cad",
+        "kindergartenId": "1ecec08c-f2c1-b044-e053-0a32095ab044",
+        "title": "선생님들도 사랑으로 대해주",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155717",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용흥초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 용흥로 118",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f2e0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-98d5806fb1dc5547",
+        "kindergartenId": "1ecec08c-f2e0-b044-e053-0a32095ab044",
+        "title": "가까이 살아서 좋아용",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155759",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포항해맞이초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 환호로 37",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f510-b044-e053-0a32095ab044": [
@@ -1907,6 +2027,26 @@
         }
       }
     ],
+    "1ecec08c-f511-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-552fc1b51b4a29d5",
+        "kindergartenId": "1ecec08c-f511-b044-e053-0a32095ab044",
+        "title": "새로운 교사를 급하게 구한",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155747",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포항송곡초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 장량중앙로 17",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f519-b044-e053-0a32095ab044": [
       {
         "id": "rev-874eb4bf",
@@ -1950,6 +2090,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T15:45:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f51c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-de0f06a1605aefa3",
+        "kindergartenId": "1ecec08c-f51c-b044-e053-0a32095ab044",
+        "title": "소심하고 겁도 많은 아이라",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155678",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동산유치원",
+          "sourceAddress": "경상북도 포항시 북구 새천년대로 1201-26",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-f96c-b044-e053-0a32095ab044": [
@@ -2158,6 +2318,66 @@
         "date": "2025-09-27",
         "collectedAt": "2026-02-18T06:13:58.475Z",
         "relevanceScore": 6
+      }
+    ],
+    "1ecec08c-f9c6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4f3c33a159a22ddd",
+        "kindergartenId": "1ecec08c-f9c6-b044-e053-0a32095ab044",
+        "title": "시설도 괜찮았고 케어면에선",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155663",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "기계초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 기계로 122",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fab9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-661249fb83d80a88",
+        "kindergartenId": "1ecec08c-fab9-b044-e053-0a32095ab044",
+        "title": "선생님께서 원칙을 정하신대",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155739",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청하초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 청하로217번길 19",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fba4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8d843bd804f4fe88",
+        "kindergartenId": "1ecec08c-fba4-b044-e053-0a32095ab044",
+        "title": "선생님들께서도 같은 연령대",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155720",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "월포초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 월포로 146",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-fba5-b044-e053-0a32095ab044": [
@@ -2899,6 +3119,66 @@
         "approvedBy": "codex-manual-sns-wave665"
       }
     ],
+    "1ecec08c-ff9a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d7c3a39326771807",
+        "kindergartenId": "1ecec08c-ff9a-b044-e053-0a32095ab044",
+        "title": "선생님들께서 꼼꼼하셔서 아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155724",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이룸유치원",
+          "sourceAddress": "경상북도 포항시 북구 신흥로861번길 7",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0016-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-490a6ee4fdfc4be3",
+        "kindergartenId": "1ecec08d-0016-b044-e053-0a32095ab044",
+        "title": "선생님들이 모두 자녀를 키",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155703",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아띠유치원",
+          "sourceAddress": "경상북도 포항시 북구 용흥로292번길 35-3",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0017-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-be6c822b2595fbd6",
+        "kindergartenId": "1ecec08d-0017-b044-e053-0a32095ab044",
+        "title": "선생님들도 다들 친절하시고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155718",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "우리아이유치원",
+          "sourceAddress": "경상북도 포항시 북구 양덕남로 13",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0353-b044-e053-0a32095ab044": [
       {
         "id": "rev-07332e72",
@@ -3132,6 +3412,106 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%ED%96%89%EB%B3%B5%ED%95%9C%EC%9C%A0%EC%B9%98%EC%9B%90%22+%ED%8F%AC%ED%95%AD+%EB%A7%98%EC%B9%B4%ED%8E%98+%ED%9B%84%EA%B8%B0&where=article",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-059d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7988978eb2b8a401",
+        "kindergartenId": "1ecec08d-059d-b044-e053-0a32095ab044",
+        "title": "선생님의 중요한것은 자신이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155693",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새싹발트유치원",
+          "sourceAddress": "경상북도 포항시 북구 용흥로291번길 15",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0628-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2c5a833c406e588c",
+        "kindergartenId": "1ecec08d-0628-b044-e053-0a32095ab044",
+        "title": "세련된 원장님과 밝은 선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155682",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "리라유치원",
+          "sourceAddress": "경상북도 포항시 북구 소티재로126번길 14-9",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-067b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6f275291929be65a",
+        "kindergartenId": "1ecec08d-067b-b044-e053-0a32095ab044",
+        "title": "선생님이 아이를 잘 안아주",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155690",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "상지아이들유치원",
+          "sourceAddress": "경상북도 포항시 북구 장량로140번길 17",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-076a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7fcff2d93a367c5f",
+        "kindergartenId": "1ecec08d-076a-b044-e053-0a32095ab044",
+        "title": "생일도 늦고 배변훈련도 완",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155744",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포항대흥초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 용흥로292번길 33",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-085a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-51f9844d6b88032d",
+        "kindergartenId": "1ecec08d-085a-b044-e053-0a32095ab044",
+        "title": "선생님도 아이를 키워보신분",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155733",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "죽장초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 새마을로 3575",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -3575,6 +3955,26 @@
         }
       }
     ],
+    "1ecec08d-0aec-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-400c618f48683de1",
+        "kindergartenId": "1ecec08d-0aec-b044-e053-0a32095ab044",
+        "title": "선생님들 여가를 위해 칼퇴",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155727",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "자연과아이유치원",
+          "sourceAddress": "경상북도 포항시 북구 법원로40번길 81",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0aee-b044-e053-0a32095ab044": [
       {
         "id": "rev-cda5e5d0",
@@ -3734,6 +4134,63 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T23:59:50.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0aef-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0bd6e8204c9cd0e0",
+        "kindergartenId": "1ecec08d-0aef-b044-e053-0a32095ab044",
+        "title": "숲이 교육기관 바로 옆에 위",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155667",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "달전초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 흥해읍 이인로101번길 27-10",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0af0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3ac39c4e975a102d",
+        "kindergartenId": "1ecec08d-0af0-b044-e053-0a32095ab044",
+        "title": "저희 둘째도 가고싶어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155670",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대동유치원",
+          "sourceAddress": "경상북도 포항시 북구 중앙로419번길 27",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-0faa0147ae8d0817",
+        "kindergartenId": "1ecec08d-0af0-b044-e053-0a32095ab044",
+        "title": "책놀이 활동 많은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3804",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "놀이, 시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-04-14",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대동유치원",
+          "sourceAddress": "경상북도 포항시 북구 중앙로419번길 27"
+        }
       }
     ],
     "1ecec08d-0bdf-b044-e053-0a32095ab044": [
@@ -4263,6 +4720,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0ee9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7d10c210a05b808d",
+        "kindergartenId": "1ecec08d-0ee9-b044-e053-0a32095ab044",
+        "title": "선생님들이 아이들을 이뻐해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155701",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신광초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 토성길 31",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0f44-b044-e053-0a32095ab044": [
       {
         "id": "rev-c1e834e3",
@@ -4418,6 +4895,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T15:45:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "9ccef88b-7465-4e5b-a28b-708c2c26324a": [
+      {
+        "id": "rev-933aa59b45547780",
+        "kindergartenId": "9ccef88b-7465-4e5b-a28b-708c2c26324a",
+        "title": "세심한 케어가 있는지는 모",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155681",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "두호남부초등학교병설유치원",
+          "sourceAddress": "경상북도 포항시 북구 두호로52번길 13",
+          "attendanceYear": 2019
+        }
       }
     ],
     "a51e9939-6d3e-487b-87d7-e29f8bba46b4": [

@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 53,
-  "kindergartenCount": 17,
+  "version": "2026-12-01",
+  "totalCount": 81,
+  "kindergartenCount": 40,
   "reviews": {
     "1e1cd35b-d484-4ba4-a527-cdcc7d4a798f": [
       {
@@ -26,6 +26,26 @@
         "date": "2024-12-31",
         "collectedAt": "2026-07-26T08:54:20.537552",
         "kindergartenId": "1e1cd35b-d484-4ba4-a527-cdcc7d4a798f"
+      }
+    ],
+    "1ecec08c-edb1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d71e1ff7b3f87ed7",
+        "kindergartenId": "1ecec08c-edb1-b044-e053-0a32095ab044",
+        "title": "가정어린이집 에서도 민간어린이집에서도선생님과의 문제",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151540",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "건영무궁화유치원",
+          "sourceAddress": "경기도 안양시 동안구 동안로 23",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-edbc-b044-e053-0a32095ab044": [
@@ -120,6 +140,26 @@
         "date": null,
         "collectedAt": "2026-01-30T03:00:26.194Z",
         "kindergartenId": "1ecec08c-f07a-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-f07b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-41f6e2a667c1e8da",
+        "kindergartenId": "1ecec08c-f07b-b044-e053-0a32095ab044",
+        "title": "소심하고 겁도 많은 아이라",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151549",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동은유치원",
+          "sourceAddress": "경기도 안양시 동안구 관악대로434번길 27",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-f07c-b044-e053-0a32095ab044": [
@@ -483,6 +523,97 @@
         "kindergartenId": "1ecec08c-f09d-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-f203-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-25a5f515f6085310",
+        "kindergartenId": "1ecec08c-f203-b044-e053-0a32095ab044",
+        "title": "손을 만져보면 아이가 지금",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151543",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿈열매유치원",
+          "sourceAddress": "경기도 안양시 동안구 학의로408번길 13",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f434-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f3a5f70e130fb0b0",
+        "kindergartenId": "1ecec08c-f434-b044-e053-0a32095ab044",
+        "title": "아이와 부모와 선생님들이 행복한 유치원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151594",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2025년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예인유치원",
+          "sourceAddress": "경기도 안양시 동안구 관평로138번길 63",
+          "attendanceYear": 2025
+        }
+      },
+      {
+        "id": "rev-43ecdd6bfd6a5ee0",
+        "kindergartenId": "1ecec08c-f434-b044-e053-0a32095ab044",
+        "title": "아이들을 사랑하고 친절해요.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1639",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-09-05",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예인유치원",
+          "sourceAddress": "경기도 안양시 동안구 관평로138번길 63"
+        }
+      },
+      {
+        "id": "rev-489eba22077f76bf",
+        "kindergartenId": "1ecec08c-f434-b044-e053-0a32095ab044",
+        "title": "뭘 자꾸 주고싶어합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1476",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-02-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예인유치원",
+          "sourceAddress": "경기도 안양시 동안구 관평로138번길 63"
+        }
+      },
+      {
+        "id": "rev-d4631fd9e84e0c16",
+        "kindergartenId": "1ecec08c-f434-b044-e053-0a32095ab044",
+        "title": "아이의 인성을 키워주는 예인유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1405",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "등원과 적응에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2015-08-20",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예인유치원",
+          "sourceAddress": "경기도 안양시 동안구 관평로138번길 63"
+        }
+      }
+    ],
     "1ecec08c-f4c0-b044-e053-0a32095ab044": [
       {
         "id": "rev-3811e6ab",
@@ -575,6 +706,66 @@
         "date": "2024-10-31",
         "collectedAt": "2026-02-18T06:13:58.320Z",
         "relevanceScore": 3
+      }
+    ],
+    "1ecec08c-f4c2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6d64ddcdec89a22c",
+        "kindergartenId": "1ecec08c-f4c2-b044-e053-0a32095ab044",
+        "title": "선생님이 겉모습만 치장하기",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151565",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "비산초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 운곡로52번길 9",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f653-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ae8a7886e881ac99",
+        "kindergartenId": "1ecec08c-f653-b044-e053-0a32095ab044",
+        "title": "다중지능 프로그램으로 자신의 아이를 파악하기에 최적화 된 어린이집",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151548",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "돈보스코유치원",
+          "sourceAddress": "경기도 안양시 동안구 동안로 75",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08c-f76b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-92cf02e839138596",
+        "kindergartenId": "1ecec08c-f76b-b044-e053-0a32095ab044",
+        "title": "선생님께서도 아이에게 신경",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151616",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해오름초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 동편로 117",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f950-b044-e053-0a32095ab044": [
@@ -1183,6 +1374,86 @@
         "kindergartenId": "1ecec08c-fd3d-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08d-0179-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-94500e549d86c159",
+        "kindergartenId": "1ecec08d-0179-b044-e053-0a32095ab044",
+        "title": "선생님들께서 보여주기식 업",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151599",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인덕원초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 관양로 311",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-01ae-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6273b978da882ef0",
+        "kindergartenId": "1ecec08d-01ae-b044-e053-0a32095ab044",
+        "title": "선생님들과 원장선생님이 친절",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151544",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "늘푸른유치원",
+          "sourceAddress": "경기도 안양시 동안구 경수대로 462",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-01ed-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a34bb5fafc8a3edc",
+        "kindergartenId": "1ecec08d-01ed-b044-e053-0a32095ab044",
+        "title": "선생님들의 관심과배려가 사",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151582",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "안양부안초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 달안로 113",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-01fa-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a7e1c8461f224679",
+        "kindergartenId": "1ecec08d-01fa-b044-e053-0a32095ab044",
+        "title": "선생님이 칭찬도 많이 해주",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151560",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "벌말초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 학의로408번길 25",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0377-b044-e053-0a32095ab044": [
       {
         "id": "rev-08c4f719",
@@ -1318,6 +1589,43 @@
         "date": "2025-10-28",
         "collectedAt": "2026-02-18T06:13:58.319Z",
         "relevanceScore": 3
+      }
+    ],
+    "1ecec08d-0596-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d07d2c92d6be9176",
+        "kindergartenId": "1ecec08d-0596-b044-e053-0a32095ab044",
+        "title": "선생님들이나 조리사 분들이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151570",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "샘모루초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 관악대로 155",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-e82d5b2aba3700dc",
+        "kindergartenId": "1ecec08d-0596-b044-e053-0a32095ab044",
+        "title": "아이가 다니기 너무 좋아합니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1212",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2014-07-05",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "샘모루초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 관악대로 155"
+        }
       }
     ],
     "1ecec08d-05a0-b044-e053-0a32095ab044": [
@@ -1470,6 +1778,166 @@
         "relevanceScore": 3
       }
     ],
+    "1ecec08d-05a2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-edcb488c9edf2e17",
+        "kindergartenId": "1ecec08d-05a2-b044-e053-0a32095ab044",
+        "title": "선생님께서 학기초 힘든일도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151619",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "호성초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 호성로 43-2",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-061a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e6a02a1855746923",
+        "kindergartenId": "1ecec08d-061a-b044-e053-0a32095ab044",
+        "title": "선생님들의 지적수준도 솦으",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151581",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "안양동초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 임곡로80번길 34",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-061c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b3f926c4ad6bb53e",
+        "kindergartenId": "1ecec08d-061c-b044-e053-0a32095ab044",
+        "title": "선생님들도 여러모로 교육을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151587",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "안양중앙초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 경수대로 883번길 11",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0760-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cd981fabe02891df",
+        "kindergartenId": "1ecec08d-0760-b044-e053-0a32095ab044",
+        "title": "전에 유치원에서는 미술영역이 단순한 작업으로 했는데 지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151607",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "평촌초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 평촌대로180번길 56",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0870-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a5185da55419abbb",
+        "kindergartenId": "1ecec08d-0870-b044-e053-0a32095ab044",
+        "title": "선생님이 진짜 좋아도 이렇",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151562",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "부림초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 달안로 161",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-09fd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2ef5d03bf1407a66",
+        "kindergartenId": "1ecec08d-09fd-b044-e053-0a32095ab044",
+        "title": "선생님들께서도 같은 연령대",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151598",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "은하수숲유치원",
+          "sourceAddress": "경기도 안양시 동안구 시민대로159번길 62",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-09fe-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ba5d8435e6a4a28c",
+        "kindergartenId": "1ecec08d-09fe-b044-e053-0a32095ab044",
+        "title": "활동음 많이 하지만 케어는 잘 못받는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151604",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천사유치원",
+          "sourceAddress": "경기도 안양시 동안구 흥안대로414번길 34",
+          "attendanceYear": 2023
+        }
+      }
+    ],
+    "1ecec08d-09ff-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-303c764c7002a951",
+        "kindergartenId": "1ecec08d-09ff-b044-e053-0a32095ab044",
+        "title": "선생님께서 이번에는 단오한",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151620",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "호원초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 동안구 경수대로623번길 72",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0a7e-b044-e053-0a32095ab044": [
       {
         "id": "rev-0e98270b",
@@ -1528,6 +1996,43 @@
         "kindergartenId": "1ecec08d-0a7e-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08d-0a93-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-21e7639696b17432",
+        "kindergartenId": "1ecec08d-0a93-b044-e053-0a32095ab044",
+        "title": "선생님들이 아이들에게 관심이많아요 방과후가 좀더 발전했으면좋을거같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151546",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 교사, 방과후 돌봄에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대림유치원",
+          "sourceAddress": "경기도 안양시 동안구 귀인로 247",
+          "attendanceYear": 2020
+        }
+      },
+      {
+        "id": "rev-4f0c3c63983182fb",
+        "kindergartenId": "1ecec08d-0a93-b044-e053-0a32095ab044",
+        "title": "유치원비 주위에서 가장 저렴한 것 같아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2097",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-05-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대림유치원",
+          "sourceAddress": "경기도 안양시 동안구 귀인로 247"
+        }
+      }
+    ],
     "1ecec08d-0cd6-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852292",
@@ -1539,6 +2044,26 @@
         "date": "2021-11-30",
         "collectedAt": "2026-01-30T03:00:26.194Z",
         "kindergartenId": "1ecec08d-0cd6-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0e5b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-08803547b1aedcfd",
+        "kindergartenId": "1ecec08d-0e5b-b044-e053-0a32095ab044",
+        "title": "선생님들께서 다양한 활동을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151600",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "일심유치원",
+          "sourceAddress": "경기도 안양시 동안구 갈산로 55",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0e5c-b044-e053-0a32095ab044": [
@@ -1564,6 +2089,26 @@
         "date": "2016-12-06",
         "collectedAt": "2026-07-26T08:27:42.550687",
         "kindergartenId": "1ecec08d-0e5c-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0ed5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3b6e8d948ae526cf",
+        "kindergartenId": "1ecec08d-0ed5-b044-e053-0a32095ab044",
+        "title": "사랑으로 잘 보살펴 주심. 세세하게 유아에게 필요한 것을 알려주시고 트러블 시 중재 잘함",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151595",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2022년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "우암숲유치원",
+          "sourceAddress": "경기도 안양시 동안구 평촌대로211번길 21",
+          "attendanceYear": 2022
+        }
       }
     ]
   }

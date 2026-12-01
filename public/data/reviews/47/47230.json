@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 11,
-  "kindergartenCount": 3,
+  "version": "2026-12-01",
+  "totalCount": 24,
+  "kindergartenCount": 16,
   "reviews": {
     "1ecec08c-f06e-b044-e053-0a32095ab044": [
       {
@@ -216,6 +216,126 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T17:55:00.000Z",
         "approvedBy": "codex-manual-sns-wave667"
+      }
+    ],
+    "1ecec08c-f0dc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-25d047c3636d1721",
+        "kindergartenId": "1ecec08c-f0dc-b044-e053-0a32095ab044",
+        "title": "저는 동네에 교육기관이 별",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156056",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "임고초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 포은로 491-2",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f4b0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5b9ee90a536d6e27",
+        "kindergartenId": "1ecec08c-f4b0-b044-e053-0a32095ab044",
+        "title": "저는 일주일만에 적응끝",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156045",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대창초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 금창로 787",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f4b1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0960c47700543d79",
+        "kindergartenId": "1ecec08c-f4b1-b044-e053-0a32095ab044",
+        "title": "저는 선생님의 개인사정으",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156053",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영천초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 천문로 253",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f95a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3dc5286dd2caebb3",
+        "kindergartenId": "1ecec08c-f95a-b044-e053-0a32095ab044",
+        "title": "저는 지내다보니 원장님과",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156049",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신녕초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 큰골길 9",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fdac-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3e28cc422c05c39b",
+        "kindergartenId": "1ecec08c-fdac-b044-e053-0a32095ab044",
+        "title": "그런원장님의 마인드 때문에",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156047",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "북안초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 운북로 1984",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fdad-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-40015f08e95e3257",
+        "kindergartenId": "1ecec08c-fdad-b044-e053-0a32095ab044",
+        "title": "저는 지금 선생님을 너무",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156050",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영천동부초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 호국로 209",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-024b-b044-e053-0a32095ab044": [
@@ -489,6 +609,146 @@
         "date": "2025-11-06",
         "collectedAt": "2026-02-18T06:13:58.479Z",
         "relevanceScore": 7
+      }
+    ],
+    "1ecec08d-024d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7cac2745e61d075d",
+        "kindergartenId": "1ecec08d-024d-b044-e053-0a32095ab044",
+        "title": "저는 지금 아이는 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156063",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화산초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 장수로 942-9",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0673-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bd4b981d041e2497",
+        "kindergartenId": "1ecec08d-0673-b044-e053-0a32095ab044",
+        "title": "저는 대학교 내에 있어서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156057",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "자천초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 화북길 75",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0a86-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-48eef861d76ef6e9",
+        "kindergartenId": "1ecec08d-0a86-b044-e053-0a32095ab044",
+        "title": "저는 각 수업 별 강사들",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156043",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "금호초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 금호로 179",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0a87-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b08da6cb85171f16",
+        "kindergartenId": "1ecec08d-0a87-b044-e053-0a32095ab044",
+        "title": "저는 여기 교육기관을 다니",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156051",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영천중앙유치원",
+          "sourceAddress": "경상북도 영천시 조양길 71",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0d48-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8197e79b03aead25",
+        "kindergartenId": "1ecec08d-0d48-b044-e053-0a32095ab044",
+        "title": "저는 교육기관에 입학을 하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156061",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포은초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 망정4길 72",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0eda-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c0c79ed4ddd5d7ac",
+        "kindergartenId": "1ecec08d-0eda-b044-e053-0a32095ab044",
+        "title": "저는 건의사항에 대한것도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156042",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "고경초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 호국로 1276",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0f3d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3f5cd0dd7fc085bf",
+        "kindergartenId": "1ecec08d-0f3d-b044-e053-0a32095ab044",
+        "title": "저는 보육기관에 빠르",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156059",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청통초등학교병설유치원",
+          "sourceAddress": "경상북도 영천시 청통초등길 43",
+          "attendanceYear": 2019
+        }
       }
     ]
   }

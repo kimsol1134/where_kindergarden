@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 14,
-  "kindergartenCount": 9,
+  "version": "2026-12-01",
+  "totalCount": 36,
+  "kindergartenCount": 30,
   "reviews": {
+    "1ecec08c-ee71-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-016c2594597dd899",
+        "kindergartenId": "1ecec08c-ee71-b044-e053-0a32095ab044",
+        "title": "여기가 전에 있던 곳보다 훨 좋아서 만족스럽습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152440",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "나룰초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 덕풍북로 260",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-efac-b044-e053-0a32095ab044": [
       {
         "id": "rev-1677-vypm",
@@ -15,6 +35,106 @@
         "date": null,
         "collectedAt": "2026-02-18T06:13:58.334Z",
         "relevanceScore": 2
+      }
+    ],
+    "1ecec08c-f15a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d550ee970c3ff21b",
+        "kindergartenId": "1ecec08c-f15a-b044-e053-0a32095ab044",
+        "title": "이사를 왔는데 아이가 적응을 잘 못하고 있어서 안쓰럽습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152455",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신평초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 신장동로 67",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f269-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-984604c65252b20b",
+        "kindergartenId": "1ecec08c-f269-b044-e053-0a32095ab044",
+        "title": "시설이 넓어서 뛰어놀기 좋은 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152453",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "소화유치원",
+          "sourceAddress": "경기도 하남시 신평로73번길 38",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f3ef-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-839d2183db172f59",
+        "kindergartenId": "1ecec08c-f3ef-b044-e053-0a32095ab044",
+        "title": "선생님 수준이 참….",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152461",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "창우초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 대청로 99",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f3f0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-776f0662ee811b06",
+        "kindergartenId": "1ecec08c-f3f0-b044-e053-0a32095ab044",
+        "title": "아이들과 오래오래 친분을 유지해서 좋네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152465",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하남초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 천현로 109",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f681-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-820cd9163c45e58b",
+        "kindergartenId": "1ecec08c-f681-b044-e053-0a32095ab044",
+        "title": "밥을 영양가있고 맛있게 주네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152447",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미사강변초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 미사강변북로55번길 70",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f7c0-b044-e053-0a32095ab044": [
@@ -53,6 +173,66 @@
         }
       }
     ],
+    "1ecec08c-f7c1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-20bfa46da31e95b7",
+        "kindergartenId": "1ecec08c-f7c1-b044-e053-0a32095ab044",
+        "title": "여기서 탑쓰리 안에 드는 곳이 아닐까 싶습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152452",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서부초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 서하남로 161",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f892-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-298a6eb2cdbfafdf",
+        "kindergartenId": "1ecec08c-f892-b044-e053-0a32095ab044",
+        "title": "여러가지 프로그램이 다양합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152441",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "덕풍초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 덕풍공원로 20",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fc04-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-af2862d7de3165c7",
+        "kindergartenId": "1ecec08c-fc04-b044-e053-0a32095ab044",
+        "title": "다시 돌아간다면 이 곳을 선택할까?",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152454",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신장초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 신평로 100",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-fc5e-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852340",
@@ -64,6 +244,26 @@
         "date": "2025-02-25",
         "collectedAt": "2026-01-30T03:02:53.483Z",
         "kindergartenId": "1ecec08c-fc5e-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0063-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-01ad0e96cdf10c43",
+        "kindergartenId": "1ecec08d-0063-b044-e053-0a32095ab044",
+        "title": "선생님 미소가 한결같으셔서 마음이 놓여요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152443",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동부초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 역말로 55",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-0066-b044-e053-0a32095ab044": [
@@ -148,6 +348,86 @@
         "relevanceScore": 3
       }
     ],
+    "1ecec08d-07bf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-925b1569df450de7",
+        "kindergartenId": "1ecec08d-07bf-b044-e053-0a32095ab044",
+        "title": "초등학교 급식실을 함께 사용한다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152449",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미사초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 미사강변한강로 200",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0c4f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-75b1bce6406ceb28",
+        "kindergartenId": "1ecec08d-0c4f-b044-e053-0a32095ab044",
+        "title": "무난해서 아이 보내기 나쁘지 않아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152466",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하남풍산초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 덕풍북로 100",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0e0b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f2c9676e1a3248ac",
+        "kindergartenId": "1ecec08d-0e0b-b044-e053-0a32095ab044",
+        "title": "사회성을 잘 기를 수 있는 곳이에요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152464",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하남천현초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 천현로 45",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "2d58f764-e4bc-4d4e-b032-a0b8784ed205": [
+      {
+        "id": "rev-addd1424da6ca54b",
+        "kindergartenId": "2d58f764-e4bc-4d4e-b032-a0b8784ed205",
+        "title": "식사가 맛있다고 아이가 집밥마저 거부하는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152448",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미사중앙초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 미사강변한강로334번길 46",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "4169e9b0-51fb-440a-b5c4-81a08649c4a9": [
       {
         "id": "rev-287c5960",
@@ -198,6 +478,85 @@
         "relevanceScore": 2
       }
     ],
+    "6a8938f8-4a02-4116-81e8-f9dbeeee1d81": [
+      {
+        "id": "rev-3ad2e3093a1ee75b",
+        "kindergartenId": "6a8938f8-4a02-4116-81e8-f9dbeeee1d81",
+        "title": "텃밭에서 직접 심고 따먹는활",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157987",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미사랑유치원",
+          "sourceAddress": "경기도 하남시 미사강변대로54번길 108",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "7caba140-60ae-499e-b863-cf3eda8e591d": [
+      {
+        "id": "rev-7173795a159802da",
+        "kindergartenId": "7caba140-60ae-499e-b863-cf3eda8e591d",
+        "title": "시설,분위기 좋은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2117",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-06-20",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미담유치원",
+          "sourceAddress": "경기도 하남시 미사강변북로85번길 16 ."
+        }
+      }
+    ],
+    "8f35f8d5-91ce-40d2-a3b7-bc918cbf1468": [
+      {
+        "id": "rev-cffd4c38a26b91f3",
+        "kindergartenId": "8f35f8d5-91ce-40d2-a3b7-bc918cbf1468",
+        "title": "모든  면에서 평균이나 그 이상은 되는 듯 합니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152444",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "망월초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 미사강변북로24번길 10",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "b942a555-b508-4dc4-a7ce-a4e81c39c058": [
+      {
+        "id": "rev-6f10bc5df828c5ab",
+        "kindergartenId": "b942a555-b508-4dc4-a7ce-a4e81c39c058",
+        "title": "다 좋은데 가끔 선생님이……",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152460",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤슬초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 미사강변서로 151",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "c64ff9ed-d5b5-4ab4-a9f1-1ab884c51266": [
       {
         "id": "rev-np-9822-0-uizj",
@@ -220,6 +579,26 @@
         "snippet": "꽃송이3356 리뷰 9사진 6 봄봄봄 거점형 방과후 과정 일시 돌봄 서비스 급할때 믿고 아이를 맡길 수 있어서 너무 감사했습니다 표정을 눌러 반응을 남겨 보세요! 1번째 방문",
         "date": "2023-11-15",
         "collectedAt": "2026-04-07T07:20:10.487Z"
+      }
+    ],
+    "ca104081-222f-4e80-bfe3-478032c0e4e5": [
+      {
+        "id": "rev-2bb229fc3ef72b60",
+        "kindergartenId": "ca104081-222f-4e80-bfe3-478032c0e4e5",
+        "title": "미사지구에 신설된 유치원이라 개원이 늦어져대기기간이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157734",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "달봄유치원",
+          "sourceAddress": "경기도 하남시 미사강변북로30번길 56",
+          "attendanceYear": 2017
+        }
       }
     ],
     "d7a0f6ea-2f58-4920-a45b-70e26156e8a1": [
@@ -269,6 +648,26 @@
         "kindergartenId": "d7a0f6ea-2f58-4920-a45b-70e26156e8a1"
       }
     ],
+    "db6ad342-b6b2-488d-ac54-fe75c0d878b1": [
+      {
+        "id": "rev-5fc2a0b6d0803ef7",
+        "kindergartenId": "db6ad342-b6b2-488d-ac54-fe75c0d878b1",
+        "title": "딱히 생각나는 좋은 점이 없네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152467",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한홀초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 미사강변서로 68",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "dbe693ba-7404-4500-a731-55f236c30228": [
       {
         "id": "rev-23d21ae6",
@@ -314,6 +713,43 @@
         "date": "2024-10-18",
         "collectedAt": "2026-07-26T08:29:21.020268",
         "kindergartenId": "dbe693ba-7404-4500-a731-55f236c30228"
+      }
+    ],
+    "ded6ce0a-ce25-4be0-b8c4-40b2e6772bfc": [
+      {
+        "id": "rev-d1cc89c824baabd7",
+        "kindergartenId": "ded6ce0a-ce25-4be0-b8c4-40b2e6772bfc",
+        "title": "지금보다 처음이 더 나았던 것 같기도 해요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/152459",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "위례초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 위례순환로 333",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-5d49dd4a67c0a123",
+        "kindergartenId": "ded6ce0a-ce25-4be0-b8c4-40b2e6772bfc",
+        "title": "아이가 너무 좋아합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1472",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-02-04",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "위례초등학교병설유치원",
+          "sourceAddress": "경기도 하남시 위례순환로 333"
+        }
       }
     ]
   }

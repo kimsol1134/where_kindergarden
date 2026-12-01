@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 1,
-  "kindergartenCount": 1,
+  "version": "2026-12-01",
+  "totalCount": 8,
+  "kindergartenCount": 8,
   "reviews": {
+    "1ecec08c-edfb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8766d49bfd6f717e",
+        "kindergartenId": "1ecec08c-edfb-b044-e053-0a32095ab044",
+        "title": "시간배분도 확실하고 책임감 있게 봐주세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155562",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "월야초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 금석길 95",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f4f3-b044-e053-0a32095ab044": [
       {
         "id": "rev-aecf5130",
@@ -46,6 +66,126 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:05:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f778-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-dbeb2756bdcc0f02",
+        "kindergartenId": "1ecec08c-f778-b044-e053-0a32095ab044",
+        "title": "보내길 잘한 것 같습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155554",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "기산초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 기산길 63",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fb47-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7166c73b02de9eb9",
+        "kindergartenId": "1ecec08c-fb47-b044-e053-0a32095ab044",
+        "title": "아무리 생각해도 보내길 잘한 것 같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155558",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "손불서초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 양재길 15",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fbda-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-aadc1629b148c4fe",
+        "kindergartenId": "1ecec08c-fbda-b044-e053-0a32095ab044",
+        "title": "선생님이 저보다 좋대요 ㅡ ㅡ;",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155565",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해보초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 해삼로 313",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fde5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-56629bdbc9d2e59f",
+        "kindergartenId": "1ecec08c-fde5-b044-e053-0a32095ab044",
+        "title": "그 나이땐 실수하는것도 당연한건데, 그런 아이들이 여러명 있는데도 계속 웃어주세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155556",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대동향교초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 대동길 6-9",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0472-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3da6672afe273b95",
+        "kindergartenId": "1ecec08d-0472-b044-e053-0a32095ab044",
+        "title": "아이들을 사랑으로 가르치는게 느껴져요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155561",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "엄다초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 엄다길 35",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0fd9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0fb0ff38053f123b",
+        "kindergartenId": "1ecec08d-0fd9-b044-e053-0a32095ab044",
+        "title": "시설부터 다르다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155563",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "학다리중앙초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 함평군 백학길 100",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 23,
-  "kindergartenCount": 10,
+  "version": "2026-12-01",
+  "totalCount": 58,
+  "kindergartenCount": 33,
   "reviews": {
+    "1ecec08c-ed7f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d6415fc3094801c7",
+        "kindergartenId": "1ecec08c-ed7f-b044-e053-0a32095ab044",
+        "title": "보육기관 교육도 체계적으로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148625",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새서울유치원",
+          "sourceAddress": "서울특별시 양천구 목동서로 340",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-ed80-b044-e053-0a32095ab044": [
       {
         "id": "rev-d854841d",
@@ -36,6 +56,236 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%83%98%ED%84%B0%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%96%91%EC%B2%9C%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-ed81-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-31da95b6ef6b569f",
+        "kindergartenId": "1ecec08c-ed81-b044-e053-0a32095ab044",
+        "title": "어리지만 가기싫다는 얘기가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148629",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울경인유치원",
+          "sourceAddress": "서울특별시 양천구 안양천로 1009",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-31807480dea2349f",
+        "kindergartenId": "1ecec08c-ed81-b044-e053-0a32095ab044",
+        "title": "가성비가 좋아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1841",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-04-24",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울경인유치원",
+          "sourceAddress": "서울특별시 양천구 안양천로 1009"
+        }
+      },
+      {
+        "id": "rev-3b7e4bbb7a484c1a",
+        "kindergartenId": "1ecec08c-ed81-b044-e053-0a32095ab044",
+        "title": "유치원은 정말 잘 보냈던 것 같아요.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1652",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-09-27",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울경인유치원",
+          "sourceAddress": "서울특별시 양천구 안양천로 1009"
+        }
+      }
+    ],
+    "1ecec08c-ef9b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0315c89e7a4ccf57",
+        "kindergartenId": "1ecec08c-ef9b-b044-e053-0a32095ab044",
+        "title": "병설유치원이라서 경제적 부담도 없고 학교 교실을 유치원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148637",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울월촌초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙로 132",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f320-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-78942a8a8e87f82e",
+        "kindergartenId": "1ecec08c-f320-b044-e053-0a32095ab044",
+        "title": "개념위주의 학습입니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=576",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-02-22",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "원일유치원 ",
+          "sourceAddress": "서울특별시 양천구 목동동로 350"
+        }
+      }
+    ],
+    "1ecec08c-f3d6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cc948b340f7aa190",
+        "kindergartenId": "1ecec08c-f3d6-b044-e053-0a32095ab044",
+        "title": "할말하않.정적이고 딱딱한 권위.분위기가 좋지는않다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148636",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2024년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영도초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙로 70",
+          "attendanceYear": 2024
+        }
+      }
+    ],
+    "1ecec08c-f44a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-762654eeff8adddb",
+        "kindergartenId": "1ecec08c-f44a-b044-e053-0a32095ab044",
+        "title": "인기있는 유치원으로 단기간 다녔지만 만족",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148620",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "목성유치원",
+          "sourceAddress": "서울특별시 양천구 목동동로 50",
+          "attendanceYear": 2020
+        }
+      },
+      {
+        "id": "rev-2e2a778e523d631a",
+        "kindergartenId": "1ecec08c-f44a-b044-e053-0a32095ab044",
+        "title": "여러 활동을 하는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3349",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2022-09-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "목성유치원",
+          "sourceAddress": "서울특별시 양천구 목동동로 50"
+        }
+      }
+    ],
+    "1ecec08c-f5de-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a3ab2a65d9809983",
+        "kindergartenId": "1ecec08c-f5de-b044-e053-0a32095ab044",
+        "title": "교육비 부담없이 양질의 교육을 받을 수 있는 유치원임.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148630",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울서정초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 목동로8길 19",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f7f5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-56a7964906d9670a",
+        "kindergartenId": "1ecec08c-f7f5-b044-e053-0a32095ab044",
+        "title": "계상 유치원은 어린이집과 달리  선생님들이 유아교육과",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148609",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2016년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "계상유치원",
+          "sourceAddress": "서울특별시 양천구 남부순환로86길 22",
+          "attendanceYear": 2016
+        }
+      }
+    ],
+    "1ecec08c-f883-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-68af5de3c455e779",
+        "kindergartenId": "1ecec08c-f883-b044-e053-0a32095ab044",
+        "title": "야채 스틱이 간식으로 나올",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148634",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울양목초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 목동로11길 30",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f8f6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bcd9780d81ed213e",
+        "kindergartenId": "1ecec08c-f8f6-b044-e053-0a32095ab044",
+        "title": "아이가 즐겁게 다녔어요. 프로젝트수업으로 아이가 잘 배운것 같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148618",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "목동다솜유치원",
+          "sourceAddress": "서울특별시 양천구 월정로9길 23-4",
+          "attendanceYear": 2021
         }
       }
     ],
@@ -75,6 +325,26 @@
         }
       }
     ],
+    "1ecec08c-fead-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-31ecbfff09b5c2fb",
+        "kindergartenId": "1ecec08c-fead-b044-e053-0a32095ab044",
+        "title": "야외활동비를 참가든비참가든",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148635",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울양화초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙북로16길 57",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-005d-b044-e053-0a32095ab044": [
       {
         "id": "rev-np-4710-0-e457",
@@ -86,6 +356,167 @@
         "snippet": "청가미 리뷰 713사진 760팔로워 4테마 1 아이가 즐겁게 지낼 수 있는 유치원 ㅎ 표정을 눌러 반응을 남겨 보세요! 1번째 방문",
         "date": "2024-12-16",
         "collectedAt": "2026-04-06T14:38:17.835Z"
+      }
+    ],
+    "1ecec08d-00ac-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-aa473792dc78bfdd",
+        "kindergartenId": "1ecec08d-00ac-b044-e053-0a32095ab044",
+        "title": "약간의 외진곳이라 선생님의",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148633",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울신은초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 신정이펜2로 30",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0121-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9288f062fa3a1ad5",
+        "kindergartenId": "1ecec08d-0121-b044-e053-0a32095ab044",
+        "title": "시설이 깨끗하진 않지만 어린이집치고는 넓은 공간",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148652",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이의정원유치원",
+          "sourceAddress": "서울특별시 양천구 목동남로4길 6-46",
+          "attendanceYear": 2021
+        }
+      },
+      {
+        "id": "rev-196555712366657b",
+        "kindergartenId": "1ecec08d-0121-b044-e053-0a32095ab044",
+        "title": "학습, 놀이, 체험, 인성, 예체능, 건강 등 빠질거 없이 배우는 곳. 아이가 쑥쑥 자라나고 건강해지는 곳. 명문 유치원. 명문사립초 축소버전.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3892",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "체험 활동, 놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-11-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이의정원유치원",
+          "sourceAddress": "서울특별시 양천구 목동남로4길 6-46"
+        }
+      },
+      {
+        "id": "rev-a8ddae297613a14d",
+        "kindergartenId": "1ecec08d-0121-b044-e053-0a32095ab044",
+        "title": "신정동 어린이의 정원유치원 후기(만 3세)",
+        "url": "https://blog.naver.com/PostView.naver?blogId=bingusis&logNo=224417334125",
+        "source": "naver_blog",
+        "sourceName": "네이버 블로그",
+        "snippet": "대기 후 입학한 만 3세 자녀의 보호자가 신정동 유치원에서 지낸 경험을 돌아봅니다.",
+        "date": "2026-09-20",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "public",
+        "evidenceType": "longform_post"
+      },
+      {
+        "id": "rev-74acbbeee1cf846b",
+        "kindergartenId": "1ecec08d-0121-b044-e053-0a32095ab044",
+        "title": "엄마도 아이들도 모두 만족하며 다닐 수 있는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3433",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2023-01-26",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이의정원유치원",
+          "sourceAddress": "서울특별시 양천구 목동남로4길 6-46"
+        }
+      },
+      {
+        "id": "rev-de6da43e5f58124d",
+        "kindergartenId": "1ecec08d-0121-b044-e053-0a32095ab044",
+        "title": "다양한 프로그램이 좋아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2070",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-04-27",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이의정원유치원",
+          "sourceAddress": "서울특별시 양천구 목동남로4길 6-46"
+        }
+      },
+      {
+        "id": "rev-6afaab276dc42e4e",
+        "kindergartenId": "1ecec08d-0121-b044-e053-0a32095ab044",
+        "title": "체험할 수 있는 기회가 다양합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=620",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "체험 활동, 교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-04-16",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이의정원유치원 ",
+          "sourceAddress": "서울특별시 양천구 목동남로4길 6-46"
+        }
+      }
+    ],
+    "1ecec08d-018d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3c12cead33d8c298",
+        "kindergartenId": "1ecec08d-018d-b044-e053-0a32095ab044",
+        "title": "광영여자고등학교 내에 있는 유치원이라 일단 믿음이갔고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148610",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2014년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "광영유치원",
+          "sourceAddress": "서울특별시 양천구 남부순환로30길 17",
+          "attendanceYear": 2014
+        }
+      }
+    ],
+    "1ecec08d-02b0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ff00f6024fd5d77d",
+        "kindergartenId": "1ecec08d-02b0-b044-e053-0a32095ab044",
+        "title": "둘째도 여기 보낼예정입니다 전체적으로 만족합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148627",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울강신초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 월정로 280",
+          "attendanceYear": 2021
+        }
       }
     ],
     "1ecec08d-054c-b044-e053-0a32095ab044": [
@@ -124,6 +555,26 @@
         }
       }
     ],
+    "1ecec08d-0599-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f6f7e7888b8d2b3c",
+        "kindergartenId": "1ecec08d-0599-b044-e053-0a32095ab044",
+        "title": "다양한 놀이활동 좋음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148638",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울장수초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 신정로13가길 30",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-05b8-b044-e053-0a32095ab044": [
       {
         "id": "rev-49559d52",
@@ -157,6 +608,43 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%93%B1%EB%8C%80%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%96%91%EC%B2%9C%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-08bb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e803e7e7382b66ca",
+        "kindergartenId": "1ecec08d-08bb-b044-e053-0a32095ab044",
+        "title": "안락한 규모이며 선생님들이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148655",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한서유치원",
+          "sourceAddress": "서울특별시 양천구 목동동로 430",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-11f47526253905d3",
+        "kindergartenId": "1ecec08d-08bb-b044-e053-0a32095ab044",
+        "title": "철저한 개인 학습 관리",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=798",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-11-13",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한서유치원 ",
+          "sourceAddress": "서울특별시 양천구 목동동로 430"
         }
       }
     ],
@@ -223,6 +711,60 @@
         "collectedAt": "2026-04-06T14:37:15.696Z"
       }
     ],
+    "1ecec08d-0913-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bcf945795ecfb671",
+        "kindergartenId": "1ecec08d-0913-b044-e053-0a32095ab044",
+        "title": "담임쌤도 좋으시고 여러가지로 좋아요 추천합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148646",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2025년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신목유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙북로10길 7-10",
+          "attendanceYear": 2025
+        }
+      },
+      {
+        "id": "rev-1e10208ff98e18d9",
+        "kindergartenId": "1ecec08d-0913-b044-e053-0a32095ab044",
+        "title": "그저그런대로 몬테소리로 굴러가는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3741",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-11-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신목유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙북로10길 7-10"
+        }
+      },
+      {
+        "id": "rev-76f10cccb7d29f5a",
+        "kindergartenId": "1ecec08d-0913-b044-e053-0a32095ab044",
+        "title": "전통있는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1500",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-03-04",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신목유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙북로10길 7-10"
+        }
+      }
+    ],
     "1ecec08d-0c03-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852662",
@@ -234,6 +776,26 @@
         "date": "2026-06-27",
         "collectedAt": "2026-07-26T10:05:59.472619",
         "kindergartenId": "1ecec08d-0c03-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0c04-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-608cc8517b725e18",
+        "kindergartenId": "1ecec08d-0c04-b044-e053-0a32095ab044",
+        "title": "어떤 요구를 들였을때 힘드",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148631",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울신기초등학교병설유치원",
+          "sourceAddress": "서울특별시 양천구 신정로 292",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-0e6c-b044-e053-0a32095ab044": [
@@ -583,6 +1145,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0e6d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d88caf39b56ba338",
+        "kindergartenId": "1ecec08d-0e6d-b044-e053-0a32095ab044",
+        "title": "보육기관에 대한 수요가 많",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148616",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "등촌유치원",
+          "sourceAddress": "서울특별시 양천구 목동중앙북로8길 46",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0ef0-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852660",
@@ -594,6 +1176,26 @@
         "date": "2026-07-21",
         "collectedAt": "2026-07-26T10:05:59.472614",
         "kindergartenId": "1ecec08d-0ef0-b044-e053-0a32095ab044"
+      }
+    ],
+    "1fc6dd86-cccf-d1d2-e053-0a32095ad1d2": [
+      {
+        "id": "rev-62a436d8626ac054",
+        "kindergartenId": "1fc6dd86-cccf-d1d2-e053-0a32095ad1d2",
+        "title": "교육에 관심이 많고 다양한 프로그램이 있어 아이에게 좋은 경험을 해준다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148619",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "목동유치원",
+          "sourceAddress": "서울특별시 양천구 오목로42길 13",
+          "attendanceYear": 2023
+        }
       }
     ],
     "9c26aa7f-0f07-4613-9136-4984c723803f": [
@@ -954,6 +1556,62 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.500Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "a59a057e-4f5c-411a-bb2a-60068691c766": [
+      {
+        "id": "rev-e551f29254378bc8",
+        "kindergartenId": "a59a057e-4f5c-411a-bb2a-60068691c766",
+        "title": "야외시설이나 내부시설 모두",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148640",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세신유치원",
+          "sourceAddress": "서울특별시 양천구 목동동로1길 38",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-363a20bc6bc433ab",
+        "kindergartenId": "a59a057e-4f5c-411a-bb2a-60068691c766",
+        "title": "아이가 즐겁게 다녔던 유치원 입니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2740",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-09-09",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세신유치원",
+          "sourceAddress": "서울특별시 양천구 목동동로1길 38"
+        }
+      }
+    ],
+    "d72d2e90-cf0d-4a9b-8697-a47e692aa3ea": [
+      {
+        "id": "rev-6a71a3ff0dc06a2b",
+        "kindergartenId": "d72d2e90-cf0d-4a9b-8697-a47e692aa3ea",
+        "title": "교육비 부담 없고 체계적임",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3662",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2025-05-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울신정유치원",
+          "sourceAddress": "서울특별시 양천구 신정로7길 81-4"
+        }
       }
     ]
   }

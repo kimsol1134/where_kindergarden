@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 6,
-  "kindergartenCount": 4,
+  "version": "2026-12-01",
+  "totalCount": 21,
+  "kindergartenCount": 18,
   "reviews": {
+    "1ecec08c-eec1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2a69ae4a90211316",
+        "kindergartenId": "1ecec08c-eec1-b044-e053-0a32095ab044",
+        "title": "매일매일이 새로운 이벤트로 시작",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156399",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대자유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 문신길 214",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f013-b044-e053-0a32095ab044": [
       {
         "id": "rev-bc3d2f60",
@@ -56,6 +76,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f270-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0c7f6c926ca22a45",
+        "kindergartenId": "1ecec08c-f270-b044-e053-0a32095ab044",
+        "title": "아이가 교육기관을 가기싫어하는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156376",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "교방초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 교방동1길 63",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f9d2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d54c69e4cd363e26",
+        "kindergartenId": "1ecec08c-f9d2-b044-e053-0a32095ab044",
+        "title": "그리고 아기를 이뻐하는게 눈",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156436",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "산호초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 회원동북로 53",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f9d4-b044-e053-0a32095ab044": [
       {
         "id": "rev-7aca059c",
@@ -105,6 +165,183 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-fdbc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-00519fdab9b05e83",
+        "kindergartenId": "1ecec08c-fdbc-b044-e053-0a32095ab044",
+        "title": "한참 어려서 보육기관에 잘",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156547",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한사랑유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 월영마을로 42",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-018b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d93a49ead1c89882",
+        "kindergartenId": "1ecec08d-018b-b044-e053-0a32095ab044",
+        "title": "한명 케어하기엔 역부족으로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156550",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "합포초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 허당로 73",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0199-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2ec6be0a85981c9d",
+        "kindergartenId": "1ecec08d-0199-b044-e053-0a32095ab044",
+        "title": "다행히 아이들을 대하는 선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156425",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "반달유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 자산서14길 65",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-020f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9eccbf1e68a362d5",
+        "kindergartenId": "1ecec08d-020f-b044-e053-0a32095ab044",
+        "title": "7세 합반 운영하는곳이 많은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156458",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세종유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 월영동남로 3",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-a63d79fc3c99025f",
+        "kindergartenId": "1ecec08d-020f-b044-e053-0a32095ab044",
+        "title": "규모가 큰 유치원입니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2456",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-11-25",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세종유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 월영동남로 3"
+        }
+      }
+    ],
+    "1ecec08d-05b4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8674a7878eb2da4f",
+        "kindergartenId": "1ecec08d-05b4-b044-e053-0a32095ab044",
+        "title": "그리고 오전반오후반선생님이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156514",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "진전초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 팔의사로 727",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-063f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-229bd858460ff6d6",
+        "kindergartenId": "1ecec08d-063f-b044-e053-0a32095ab044",
+        "title": "항상 알림장에는 아이가 잘",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156469",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아람유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 자산서13길 49",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0687-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-247f8fbe40729d0f",
+        "kindergartenId": "1ecec08d-0687-b044-e053-0a32095ab044",
+        "title": "대신 주임선생님이 상담도 하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156420",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "무학초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 자산동8길 6",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0688-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e6154ca3df6a1a49",
+        "kindergartenId": "1ecec08d-0688-b044-e053-0a32095ab044",
+        "title": "다이긴 하지만 이유식 만들어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156426",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "반동초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 해양관광로 1460-14",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0800-b044-e053-0a32095ab044": [
@@ -250,6 +487,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0a0d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-31e25fcb085f51ef",
+        "kindergartenId": "1ecec08d-0a0d-b044-e053-0a32095ab044",
+        "title": "항상 어린이의 입장에서 생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156544",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하북초등학교병설유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 지산5길 36",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0aa8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ccef1ecad53ad8d2",
+        "kindergartenId": "1ecec08d-0aa8-b044-e053-0a32095ab044",
+        "title": "한주 계획안도 자세히 안내",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156548",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한솔유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 요장1길 110",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "6d50129b-4a91-45b8-87f6-a6ce32b643e4": [
       {
         "id": "rev-b4d5d60e",
@@ -303,6 +580,25 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T23:59:59.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "d12544fc-972b-432d-9565-f99ac86cdbe1": [
+      {
+        "id": "rev-ff0f700f9faa79da",
+        "kindergartenId": "d12544fc-972b-432d-9565-f99ac86cdbe1",
+        "title": "놀이중심유치원 전면 무상교육",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3561",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2024-03-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "현동숲유치원",
+          "sourceAddress": "경상남도 창원시 마산합포구 현동9길 22"
+        }
       }
     ]
   }

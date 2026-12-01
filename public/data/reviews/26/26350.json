@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 30,
-  "kindergartenCount": 10,
+  "version": "2026-12-01",
+  "totalCount": 52,
+  "kindergartenCount": 25,
   "reviews": {
     "1ecec08c-ef8b-b044-e053-0a32095ab044": [
       {
@@ -98,6 +98,83 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%ED%95%B4%EC%9A%B4%EB%8C%80%EC%9E%90%EC%97%B0%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9E%AC%EC%9B%90%EC%83%9D+%EB%A7%98%EC%B9%B4%ED%8E%98&where=article",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f211-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-75b7e120ee8b9a36",
+        "kindergartenId": "1ecec08c-f211-b044-e053-0a32095ab044",
+        "title": "아이를 위한 유치원, 학교가기전 학습태도 잡아줌",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149229",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2010년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "센텀유치원",
+          "sourceAddress": "부산광역시 해운대구 센텀중앙로 142",
+          "attendanceYear": 2010
+        }
+      },
+      {
+        "id": "rev-a3fd46a1599b3c72",
+        "kindergartenId": "1ecec08c-f211-b044-e053-0a32095ab044",
+        "title": "체계가 잘 잡혀있어요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=868",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-02-25",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "센텀유치원 ",
+          "sourceAddress": "부산광역시 해운대구 센텀중앙로 142"
+        }
+      }
+    ],
+    "1ecec08c-f34b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d02c5fc613097da4",
+        "kindergartenId": "1ecec08c-f34b-b044-e053-0a32095ab044",
+        "title": "아이들의 입장과 마음을 최우선으로 보는 유치원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149248",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해강유치원",
+          "sourceAddress": "부산광역시 해운대구 해운대해변로 87",
+          "attendanceYear": 2023
+        }
+      }
+    ],
+    "1ecec08c-f3c9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e69d2a15d3e95c63",
+        "kindergartenId": "1ecec08c-f3c9-b044-e053-0a32095ab044",
+        "title": "처음2세반일때담임선생님은 무",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149224",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "반여초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 재반로 301",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -515,6 +592,120 @@
         "date": "2025-11-04",
         "collectedAt": "2026-01-30T02:53:50.431Z",
         "kindergartenId": "1ecec08c-f7f2-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-f7fe-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9be7b5a549e16586",
+        "kindergartenId": "1ecec08c-f7fe-b044-e053-0a32095ab044",
+        "title": "소문듣고 보냈는데 막상 다니니 달랐다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149230",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "센텀항도유치원",
+          "sourceAddress": "부산광역시 해운대구 해운대로61번길 107-22",
+          "attendanceYear": 2023
+        }
+      }
+    ],
+    "1ecec08c-f86c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-71f0d1a8ab9341e1",
+        "kindergartenId": "1ecec08c-f86c-b044-e053-0a32095ab044",
+        "title": "전체적으로 원장님이 아이들에",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149234",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "왕자와공주유치원",
+          "sourceAddress": "부산광역시 해운대구 좌동순환로299번길 11",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-edaf8f742ec4e962",
+        "kindergartenId": "1ecec08c-f86c-b044-e053-0a32095ab044",
+        "title": "아이들이 아이들답게 클 수 있는 곳",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3876",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-10-22",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "왕자와공주유치원",
+          "sourceAddress": "부산광역시 해운대구 좌동순환로299번길 11"
+        }
+      }
+    ],
+    "1ecec08c-f9bf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d716411e5e39cc1f",
+        "kindergartenId": "1ecec08c-f9bf-b044-e053-0a32095ab044",
+        "title": "지역사회가좁아서학부모와원장선",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149226",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "쁘띠포레유치원",
+          "sourceAddress": "부산광역시 해운대구 양운로 182",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f9c2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e8de8db41525ed39",
+        "kindergartenId": "1ecec08c-f9c2-b044-e053-0a32095ab044",
+        "title": "주1회 정도 야외놀이가 있어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149231",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송수초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 해운대로76번길 35",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-0cb29588c333c324",
+        "kindergartenId": "1ecec08c-f9c2-b044-e053-0a32095ab044",
+        "title": "아이가 좋아합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1592",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-06-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송수초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 해운대로76번길 35"
+        }
       }
     ],
     "1ecec08c-fcba-b044-e053-0a32095ab044": [
@@ -1207,6 +1398,103 @@
         "evidenceChecksum": "5b03aa0e"
       }
     ],
+    "1ecec08d-010d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1aeba510fca2f627",
+        "kindergartenId": "1ecec08d-010d-b044-e053-0a32095ab044",
+        "title": "적응도 빠르고 매일가고싶어하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149235",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "센텀해운대유치원",
+          "sourceAddress": "부산광역시 해운대구 선수촌로 95",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-04cd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-16eb8d1417f90327",
+        "kindergartenId": "1ecec08d-04cd-b044-e053-0a32095ab044",
+        "title": "작년에는 아이들이 좋아했는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149236",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "운봉초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 신반송로 11-20",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-08f3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2a740e57da33ca64",
+        "kindergartenId": "1ecec08d-08f3-b044-e053-0a32095ab044",
+        "title": "유아반같은 경우는 선생님들오",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149242",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "중일유치원",
+          "sourceAddress": "부산광역시 해운대구 좌동순환로468번길 29",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-4765e5f3b1237571",
+        "kindergartenId": "1ecec08d-08f3-b044-e053-0a32095ab044",
+        "title": "모든 것이 마음에 듭니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2237",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영, 급식·간식에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-12-27",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "중일유치원",
+          "sourceAddress": "부산광역시 해운대구 좌동순환로468번길 29"
+        }
+      }
+    ],
+    "1ecec08d-097d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-63c0b9f1ea676b75",
+        "kindergartenId": "1ecec08d-097d-b044-e053-0a32095ab044",
+        "title": "자연스레 물들고 습관이되도록",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149237",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "은혜유치원",
+          "sourceAddress": "부산광역시 해운대구 선수촌로21번길 35",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0bb5-b044-e053-0a32095ab044": [
       {
         "id": "rev-ae8f5a2d",
@@ -1260,6 +1548,137 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T14:25:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0bb6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f39920e58cd4e027",
+        "kindergartenId": "1ecec08d-0bb6-b044-e053-0a32095ab044",
+        "title": "처음이라 어색하기도 하고 어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149222",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "마리나유치원",
+          "sourceAddress": "부산광역시 해운대구 해운대해변로 139",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-62bad8f9d08be4b7",
+        "kindergartenId": "1ecec08d-0bb6-b044-e053-0a32095ab044",
+        "title": "학습 보다는 체험과 활동 위주의 유치원입니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1045",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-11-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "마리나유치원 ",
+          "sourceAddress": "부산광역시 해운대구 해운대해변로 139"
+        }
+      }
+    ],
+    "1ecec08d-0d63-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-26b27fb01d432691",
+        "kindergartenId": "1ecec08d-0d63-b044-e053-0a32095ab044",
+        "title": "오래걸려 불편할때가 있습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149250",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해성유치원",
+          "sourceAddress": "부산광역시 해운대구 중동2로 20-3",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "85fc9e22-57f9-4ade-ae04-73277732e874": [
+      {
+        "id": "rev-3f275ea9eaca523a",
+        "kindergartenId": "85fc9e22-57f9-4ade-ae04-73277732e874",
+        "title": "공립이라 매주 마을나들이,미술관방문을하며 일주일에 두번",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149213",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "강동유치원",
+          "sourceAddress": "부산광역시 해운대구 해운대로349번길 10",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "9125bfd7-945e-473f-aabd-6115d62e4faa": [
+      {
+        "id": "rev-1f69fb5d06223e45",
+        "kindergartenId": "9125bfd7-945e-473f-aabd-6115d62e4faa",
+        "title": "좋은 주변의 평가도 있었지만",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149232",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "양운초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 대천로67번길 36",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-69624a3a281a99ea",
+        "kindergartenId": "9125bfd7-945e-473f-aabd-6115d62e4faa",
+        "title": "맞벌이가 보내기 힘든 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2954",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-12-18",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "양운초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 대천로67번길 36 양운초등학교"
+        }
+      },
+      {
+        "id": "rev-ac3a45c9f13c95dd",
+        "kindergartenId": "9125bfd7-945e-473f-aabd-6115d62e4faa",
+        "title": "공립유치원 맘에 들어요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1819",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-03-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "양운초등학교병설유치원",
+          "sourceAddress": "부산광역시 해운대구 대천로67번길 36 양운초등학교"
+        }
       }
     ]
   }

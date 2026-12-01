@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 22,
-  "kindergartenCount": 9,
+  "version": "2026-12-01",
+  "totalCount": 50,
+  "kindergartenCount": 24,
   "reviews": {
     "0764f8c8-364c-495b-9fbc-b389148b7b4f": [
       {
@@ -125,6 +125,80 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f053-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4c5a67f2d6d92fa9",
+        "kindergartenId": "1ecec08c-f053-b044-e053-0a32095ab044",
+        "title": "졸업하고도 아이들이 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148314",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울면동초등학교병설유치원",
+          "sourceAddress": "서울특별시 중랑구 면목로57길 32",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f3e9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1d42dba8533eedd1",
+        "kindergartenId": "1ecec08c-f3e9-b044-e053-0a32095ab044",
+        "title": "제 생각엔 여기는 담임선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148325",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영은유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로19길 42",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-43de80c9fcfd5568",
+        "kindergartenId": "1ecec08c-f3e9-b044-e053-0a32095ab044",
+        "title": "체험 학습 인성을 균형있게 지도하는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2120",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-06-29",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영은유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로19길 42"
+        }
+      },
+      {
+        "id": "rev-a7cdc40d7c328860",
+        "kindergartenId": "1ecec08c-f3e9-b044-e053-0a32095ab044",
+        "title": "재활용을 잘 이용합니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1816",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "외국어 활동, 교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-03-24",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영은유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로19길 42"
+        }
+      }
+    ],
     "1ecec08c-f56b-b044-e053-0a32095ab044": [
       {
         "id": "rev-cd4538e5",
@@ -158,6 +232,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%84%9C%EC%9A%B8%EB%A9%B4%EB%AA%A9%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90%EB%B3%91%EC%84%A4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%A4%91%EB%9E%91%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "login"
           }
+        }
+      }
+    ],
+    "1ecec08c-f720-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9ccc1c74cb1005c5",
+        "kindergartenId": "1ecec08c-f720-b044-e053-0a32095ab044",
+        "title": "주변 보육기관들과 비고ㅡ해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148302",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "솔방울유치원",
+          "sourceAddress": "서울특별시 중랑구 용마산로 250-14",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -228,6 +322,97 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%B4%84%EB%82%B4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%A4%91%EB%9E%91%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f894-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5eea1679815a8fb5",
+        "kindergartenId": "1ecec08c-f894-b044-e053-0a32095ab044",
+        "title": "정말 믿고맡길 수 있는 어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148329",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤경유치원",
+          "sourceAddress": "서울특별시 중랑구 숙선옹주로 91",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-79f8a2ce21ae764c",
+        "kindergartenId": "1ecec08c-f894-b044-e053-0a32095ab044",
+        "title": "선생님들이 좋습니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1635",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-08-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤경유치원",
+          "sourceAddress": "서울특별시 중랑구 숙선옹주로 91"
+        }
+      },
+      {
+        "id": "rev-5dbd43986c491631",
+        "kindergartenId": "1ecec08c-f894-b044-e053-0a32095ab044",
+        "title": "아이들이 좋아하는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1468",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-02-04",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤경유치원",
+          "sourceAddress": "서울특별시 중랑구 숙선옹주로 91"
+        }
+      },
+      {
+        "id": "rev-8b5f88ecf6523299",
+        "kindergartenId": "1ecec08c-f894-b044-e053-0a32095ab044",
+        "title": "믿을 수 있는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=750",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영, 보호자와의 소통에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-10-04",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "윤경유치원 ",
+          "sourceAddress": "서울특별시 중랑구 숙선옹주로 91"
+        }
+      }
+    ],
+    "1ecec08c-fa6b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4a1cc7b36c25d527",
+        "kindergartenId": "1ecec08c-fa6b-b044-e053-0a32095ab044",
+        "title": "제대로 알려주지않아 집에돌",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148317",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울묵현초등학교병설유치원",
+          "sourceAddress": "서울특별시 중랑구 동일로157길 75",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -539,6 +724,148 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-ffcd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6743f694b533d2c2",
+        "kindergartenId": "1ecec08c-ffcd-b044-e053-0a32095ab044",
+        "title": "평범한 유치원이지만 동생도 보낼것 같음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148303",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동성유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로 110",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-3d4f73283f30ba54",
+        "kindergartenId": "1ecec08c-ffcd-b044-e053-0a32095ab044",
+        "title": "아이들을 사랑으로 봐주세요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2486",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-01-14",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동성유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로 110"
+        }
+      },
+      {
+        "id": "rev-ed7f571306e1fc11",
+        "kindergartenId": "1ecec08c-ffcd-b044-e053-0a32095ab044",
+        "title": "학습과 놀이의 균형을 맞추는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2228",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-12-07",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동성유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로 110"
+        }
+      },
+      {
+        "id": "rev-289edbf0bd38b8b4",
+        "kindergartenId": "1ecec08c-ffcd-b044-e053-0a32095ab044",
+        "title": "두아이가 모두 다녔어요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1823",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "원 운영에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-03-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동성유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로 110"
+        }
+      }
+    ],
+    "1ecec08d-01ff-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2db9e2487491979a",
+        "kindergartenId": "1ecec08d-01ff-b044-e053-0a32095ab044",
+        "title": "아이들이 유치원에서 다양한 경험을 하고 직원 모두가 친절하십니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148331",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이루니유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로7다길 57",
+          "attendanceYear": 2023
+        }
+      },
+      {
+        "id": "rev-24e6a79af8ef7a65",
+        "kindergartenId": "1ecec08d-01ff-b044-e053-0a32095ab044",
+        "title": "교육프로그램이 많은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3352",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2022-09-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이루니유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로7다길 57"
+        }
+      },
+      {
+        "id": "rev-563b8db549f2e6f8",
+        "kindergartenId": "1ecec08d-01ff-b044-e053-0a32095ab044",
+        "title": "꿈과 희망을 이루는 이루니유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2204",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-11-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이루니유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로7다길 57"
+        }
+      },
+      {
+        "id": "rev-58ce4e8b16589d0c",
+        "kindergartenId": "1ecec08d-01ff-b044-e053-0a32095ab044",
+        "title": "아이들 체험활동 및 인성교육을 잘 시키는것 같아요.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1550",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-05-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이루니유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로7다길 57"
+        }
+      }
+    ],
     "1ecec08d-0376-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave705-2148ef4c",
@@ -648,6 +975,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:55.000Z",
         "approvedBy": "codex-manual-sns-wave686"
+      }
+    ],
+    "1ecec08d-078d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3265562a7fa4c81f",
+        "kindergartenId": "1ecec08d-078d-b044-e053-0a32095ab044",
+        "title": "종일반 선생님이 청소 일정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148313",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울동원초등학교병설유치원",
+          "sourceAddress": "서울특별시 중랑구 송림길 114",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0831-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0b7de876393b0209",
+        "kindergartenId": "1ecec08d-0831-b044-e053-0a32095ab044",
+        "title": "주변 보육기관을 알아본결과",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148301",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "누리에유치원",
+          "sourceAddress": "서울특별시 중랑구 중랑천로 20",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-09a8-b044-e053-0a32095ab044": [
@@ -802,6 +1169,63 @@
         "relevanceScore": 5
       }
     ],
+    "1ecec08d-0a6b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4a3d32e12888fe60",
+        "kindergartenId": "1ecec08d-0a6b-b044-e053-0a32095ab044",
+        "title": "공립유치원이라 시설이 좋고 거의 무료로 아이가 교육을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148318",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울새솔유치원",
+          "sourceAddress": "서울특별시 중랑구 신내역로1길 136",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-1df32c1c7fc88c12",
+        "kindergartenId": "1ecec08d-0a6b-b044-e053-0a32095ab044",
+        "title": "아이가 행복했던 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3812",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-05-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울새솔유치원",
+          "sourceAddress": "서울특별시 중랑구 신내역로1길 136 136"
+        }
+      }
+    ],
+    "1ecec08d-0c06-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e1f792ec2ab9ee97",
+        "kindergartenId": "1ecec08d-0c06-b044-e053-0a32095ab044",
+        "title": "투철한 교육관과 사명감있는 교사진",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148310",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새아랑유치원",
+          "sourceAddress": "서울특별시 중랑구 신내로 151",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0e09-b044-e053-0a32095ab044": [
       {
         "id": "rev-7338ccf2",
@@ -851,6 +1275,103 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.999Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "274fc57a-1928-4d00-8b7d-ca05e3a5d20c": [
+      {
+        "id": "rev-10df6d74d6e473cb",
+        "kindergartenId": "274fc57a-1928-4d00-8b7d-ca05e3a5d20c",
+        "title": "조금 아쉬운점은 주변 환경",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148316",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울면북초등학교병설유치원",
+          "sourceAddress": "서울특별시 중랑구 용마공원로5길 32",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "4ce05486-64ac-428e-84b9-69c07789c249": [
+      {
+        "id": "rev-2c0b6ef1f5d9a65b",
+        "kindergartenId": "4ce05486-64ac-428e-84b9-69c07789c249",
+        "title": "기독교세계관으로 운영되는 기관 중 최고의 기관입니다! 사랑으로 지도하시는 선생님들이 계신 곳!",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148332",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정암유치원",
+          "sourceAddress": "서울특별시 중랑구 용마산로118길 55",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-f068402933df0e34",
+        "kindergartenId": "4ce05486-64ac-428e-84b9-69c07789c249",
+        "title": "성품교육과 자연교육이 어울러진 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2380",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-08-21",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정암유치원",
+          "sourceAddress": "서울특별시 중랑구 용마산로118길 55"
+        }
+      }
+    ],
+    "94432cea-3906-4d55-bf04-527173edcac1": [
+      {
+        "id": "rev-117d3f356ba9bed5",
+        "kindergartenId": "94432cea-3906-4d55-bf04-527173edcac1",
+        "title": "제가 사는 지역은 2018",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148320",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울중랑초등학교병설유치원",
+          "sourceAddress": "서울특별시 중랑구 봉우재로6길 26",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "b6a058d4-d077-4426-a262-864967ac2010": [
+      {
+        "id": "rev-e7e967c5f5bc7da8",
+        "kindergartenId": "b6a058d4-d077-4426-a262-864967ac2010",
+        "title": "저는 대학교 내에 있어서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158034",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울중흥초등학교병설유치원",
+          "sourceAddress": "서울특별시 중랑구 봉화산로 82",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

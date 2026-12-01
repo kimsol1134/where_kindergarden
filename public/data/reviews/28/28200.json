@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 93,
-  "kindergartenCount": 22,
+  "version": "2026-12-01",
+  "totalCount": 122,
+  "kindergartenCount": 51,
   "reviews": {
     "1ecec08c-ed9e-b044-e053-0a32095ab044": [
       {
@@ -83,6 +83,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-efc4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-211031b47573eb04",
+        "kindergartenId": "1ecec08c-efc4-b044-e053-0a32095ab044",
+        "title": "방학이 조금만 더 길었으면 하는 아쉬움이 남습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149993",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천동부초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 만수서로33번길 25",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-eff2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9bf2062bc288d40e",
+        "kindergartenId": "1ecec08c-eff2-b044-e053-0a32095ab044",
+        "title": "다양한 체험학습을 제공합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149997",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천서창초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 장아산로174번길 8",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f019-b044-e053-0a32095ab044": [
       {
         "id": "rev-8818a6d4",
@@ -116,6 +156,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%8F%99%EC%8B%AC%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9D%B8%EC%B2%9C+%EB%82%A8%EB%8F%99%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f0fa-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8ad4bf7e363e29bd",
+        "kindergartenId": "1ecec08c-f0fa-b044-e053-0a32095ab044",
+        "title": "일단 겉보기에는 괜찮아보이긴 한데…",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150008",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천한빛초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 서창남순환로 190-28",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -275,6 +335,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%ED%95%B4%EB%8F%8B%EC%9D%B4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9D%B8%EC%B2%9C+%EB%82%A8%EB%8F%99%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f197-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-115874b8df01b51a",
+        "kindergartenId": "1ecec08c-f197-b044-e053-0a32095ab044",
+        "title": "그리고 다양한 프로그램이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149986",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천고잔초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 아암대로1503번길 48",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -686,6 +766,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f3fd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-580c154176a7703b",
+        "kindergartenId": "1ecec08c-f3fd-b044-e053-0a32095ab044",
+        "title": "그리고 선생님과 함께하는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149984",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천간석초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 석산로208번길 37",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f528-b044-e053-0a32095ab044": [
       {
         "id": "rev-5926c9d3",
@@ -735,6 +835,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f5c0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-062eec40f2e08c54",
+        "kindergartenId": "1ecec08c-f5c0-b044-e053-0a32095ab044",
+        "title": "다 좋은데 가끔 선생님이……",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150006",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천정각초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 구월로 228",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f8af-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-33f036b1a11fbe7c",
+        "kindergartenId": "1ecec08c-f8af-b044-e053-0a32095ab044",
+        "title": "여러가지 프로그램이 다양합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149990",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천논곡초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 함박뫼로 429",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f8b0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-90d2ebc801c55488",
+        "kindergartenId": "1ecec08c-f8b0-b044-e053-0a32095ab044",
+        "title": "이사를 왔는데 아이가 적응을 잘 못하고 있어서 안쓰럽습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150002",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천인동초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 백범로248번길 38",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f8d5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-27d2291bb487da77",
+        "kindergartenId": "1ecec08c-f8d5-b044-e053-0a32095ab044",
+        "title": "아이가 토실토실해지는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149991",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천도림초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 논고개로334번길 21",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-fa67-b044-e053-0a32095ab044": [
@@ -797,6 +977,26 @@
         "snippet": "발타요발타요 리뷰 2,156사진 11 사랑이 넘치는 좋은 유치원이에요 13번째 방문",
         "date": "2024-12-16",
         "collectedAt": "2026-04-05T15:22:17.350Z"
+      }
+    ],
+    "1ecec08c-faeb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-be86746d02d8b685",
+        "kindergartenId": "1ecec08c-faeb-b044-e053-0a32095ab044",
+        "title": "선생님 미소가 한결같으셔서 마음이 놓여요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149992",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천동방초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 논현역로 31",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-fb54-b044-e053-0a32095ab044": [
@@ -1112,6 +1312,126 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-fd2b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-849186b95b1372b4",
+        "kindergartenId": "1ecec08c-fd2b-b044-e053-0a32095ab044",
+        "title": "시설이 넓어서 뛰어놀기 좋은 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150000",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천신월초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 인주대로776번길 14",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fe25-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-982cbb5d525952e1",
+        "kindergartenId": "1ecec08c-fe25-b044-e053-0a32095ab044",
+        "title": "밥을 영양가있고 맛있게 주네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149995",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천사리울초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 아암대로1437번길 50",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-ff32-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e560e64baf013a06",
+        "kindergartenId": "1ecec08c-ff32-b044-e053-0a32095ab044",
+        "title": "별로에요 별도로 준비할 거 있으면 준비하고 가세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150003",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천장도초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 포구로 112",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ff3b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-aea44157ba2048ea",
+        "kindergartenId": "1ecec08c-ff3b-b044-e053-0a32095ab044",
+        "title": "선생님들이 정말 친절하십니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150023",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해승유치원",
+          "sourceAddress": "인천광역시 남동구 석정로539번길 41",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-00f0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-314cfda9dd9636d2",
+        "kindergartenId": "1ecec08d-00f0-b044-e053-0a32095ab044",
+        "title": "대기가 길면 어쩌나 엄청",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149944",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿈의보람유치원",
+          "sourceAddress": "인천광역시 남동구 인주대로721번길 56",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-00f1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bb11f6ffc99a5d69",
+        "kindergartenId": "1ecec08d-00f1-b044-e053-0a32095ab044",
+        "title": "다른 곳을 다니고 있다가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149959",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새예지유치원",
+          "sourceAddress": "인천광역시 남동구 용천로 50",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-00f2-b044-e053-0a32095ab044": [
@@ -2419,6 +2739,26 @@
         "collectedAt": "2026-04-05T15:20:24.369Z"
       }
     ],
+    "1ecec08d-058b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-58fec479d9d67625",
+        "kindergartenId": "1ecec08d-058b-b044-e053-0a32095ab044",
+        "title": "여기서 탑쓰리 안에 드는 곳이 아닐까 싶습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149999",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천소래초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 장도로 2",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-05c4-b044-e053-0a32095ab044": [
       {
         "id": "rev-d9dad5dd",
@@ -2649,6 +2989,26 @@
         }
       }
     ],
+    "1ecec08d-068c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e763a000098b759a",
+        "kindergartenId": "1ecec08d-068c-b044-e053-0a32095ab044",
+        "title": "다시 돌아간다면 이 곳을 선택할까?",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150001",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천원동초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 논고개로 38",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-068d-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave698-6829114e",
@@ -2777,6 +3137,26 @@
         "kindergartenId": "1ecec08d-068d-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08d-07a6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-785d2252cfb69a6c",
+        "kindergartenId": "1ecec08d-07a6-b044-e053-0a32095ab044",
+        "title": "활동이 너무 많다보니 연속성이 떨어지고, 애한테 그리 좋지 않은거 같습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150024",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해와달유치원",
+          "sourceAddress": "인천광역시 남동구 호구포로535번길 67",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0a17-b044-e053-0a32095ab044": [
       {
         "id": "rev-8d4acc74",
@@ -2831,6 +3211,46 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0a18-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2ef76d41c2f7c589",
+        "kindergartenId": "1ecec08d-0a18-b044-e053-0a32095ab044",
+        "title": "낮잠시간이 따로 없어서요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149970",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신명유치원",
+          "sourceAddress": "인천광역시 남동구 백범로101번길 25",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0a21-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b7254ce28fca217c",
+        "kindergartenId": "1ecec08d-0a21-b044-e053-0a32095ab044",
+        "title": "식사가 맛있다고 아이가 집밥마저 거부하는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149996",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천상아초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 석산로184번길 66",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0afe-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave748-cd523dac",
@@ -2882,6 +3302,26 @@
         "relevanceScore": 7
       }
     ],
+    "1ecec08d-0dc4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7b4609aaa770a7e7",
+        "kindergartenId": "1ecec08d-0dc4-b044-e053-0a32095ab044",
+        "title": "숲유치원치고 너무 많은 활동",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149966",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "소담숲유치원",
+          "sourceAddress": "인천광역시 남동구 남동대로 860-1",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0dc5-b044-e053-0a32095ab044": [
       {
         "id": "rev-60ba1e44",
@@ -2928,6 +3368,26 @@
         "evidenceChecksum": "fca75d68"
       }
     ],
+    "1ecec08d-0e72-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b33b8f0d36d1ace0",
+        "kindergartenId": "1ecec08d-0e72-b044-e053-0a32095ab044",
+        "title": "다닌지 얼마되진 않았지만",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149960",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새인예유치원",
+          "sourceAddress": "인천광역시 남동구 구월남로 52-1",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0ef8-b044-e053-0a32095ab044": [
       {
         "id": "rev-4758-bjo1",
@@ -2940,6 +3400,26 @@
         "date": "2025-11-07",
         "collectedAt": "2026-02-18T06:13:58.246Z",
         "relevanceScore": 2
+      }
+    ],
+    "1fc6dd86-ccc9-d1d2-e053-0a32095ad1d2": [
+      {
+        "id": "rev-7de13e96ee3fec91",
+        "kindergartenId": "1fc6dd86-ccc9-d1d2-e053-0a32095ad1d2",
+        "title": "외부시설이 깔끔하고 내부도 청결합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150009",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "자연발도르프유치원",
+          "sourceAddress": "인천광역시 남동구 백범로297번길 26",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1fd6777e-14fb-e0b0-e053-0a32095ae0b0": [
@@ -3028,6 +3508,66 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "70905504-3dff-47c8-8efa-a9c0be1f8095": [
+      {
+        "id": "rev-efce81734d91b867",
+        "kindergartenId": "70905504-3dff-47c8-8efa-a9c0be1f8095",
+        "title": "아이가 가장 좋아하는 유치원 바로 이곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150007",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천주원초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 주안로259번길 28",
+          "attendanceYear": 2021
+        }
+      }
+    ],
+    "80a49ea7-a390-408a-ac3a-9a0b76ff3e34": [
+      {
+        "id": "rev-bb0dc2c68cbf9582",
+        "kindergartenId": "80a49ea7-a390-408a-ac3a-9a0b76ff3e34",
+        "title": "호불호가 너무 갈리는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150004",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천장서초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 서창남순환로 109",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "9b067115-585f-4c9b-81e3-1a69072573ef": [
+      {
+        "id": "rev-39007b8fbe68cedc",
+        "kindergartenId": "9b067115-585f-4c9b-81e3-1a69072573ef",
+        "title": "그리고 7월에는 보육기관",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149988",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천구월유치원",
+          "sourceAddress": "인천광역시 남동구 인하로 622",
+          "attendanceYear": 2019
+        }
       }
     ],
     "e64421da-365c-4536-807c-a75bd6a666e0": [
@@ -3564,6 +4104,46 @@
               "마술쇼"
             ]
           }
+        }
+      }
+    ],
+    "f6195f6a-466f-472f-890e-2fc0cbb297cf": [
+      {
+        "id": "rev-1de14461e70139c4",
+        "kindergartenId": "f6195f6a-466f-472f-890e-2fc0cbb297cf",
+        "title": "이걸 어떻게 말해야될지 잘…",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149994",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천만월초등학교병설유치원",
+          "sourceAddress": "인천광역시 남동구 선수촌로 28",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "f848dbf4-1c90-414e-8f36-68dcd83d0f6f": [
+      {
+        "id": "rev-805a68dc4867ef76",
+        "kindergartenId": "f848dbf4-1c90-414e-8f36-68dcd83d0f6f",
+        "title": "나이에 맞게 교육적인면은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149972",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아이큰별유치원",
+          "sourceAddress": "인천광역시 남동구 선수촌공원로 56",
+          "attendanceYear": 2018
         }
       }
     ]

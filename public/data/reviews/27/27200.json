@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 23,
-  "kindergartenCount": 8,
+  "version": "2026-12-01",
+  "totalCount": 24,
+  "kindergartenCount": 9,
   "reviews": {
+    "1ecec08c-f346-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b85fb7b048961a2e",
+        "kindergartenId": "1ecec08c-f346-b044-e053-0a32095ab044",
+        "title": "저희 아이 좀 예뻐해주세요.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149554",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "룸비니유치원",
+          "sourceAddress": "대구광역시 남구 대명남로 140",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f5ee-b044-e053-0a32095ab044": [
       {
         "id": "rev-6dd85210",

@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 16,
-  "kindergartenCount": 10,
+  "version": "2026-12-01",
+  "totalCount": 50,
+  "kindergartenCount": 39,
   "reviews": {
+    "10c58c55-16ac-4b2c-9e3c-016d3a93615b": [
+      {
+        "id": "rev-63f75a005b9cb2f7",
+        "kindergartenId": "10c58c55-16ac-4b2c-9e3c-016d3a93615b",
+        "title": "또한 사회성을 바탕으로 아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151779",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "베스아이유치원",
+          "sourceAddress": "경기도 용인시 수지구 고기로139번길 26",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ed4c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-fed9d39a2576f7cb",
+        "kindergartenId": "1ecec08c-ed4c-b044-e053-0a32095ab044",
+        "title": "또한 아이에게 어떠한 일이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151771",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "매봉초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 수지로 75-1",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-edc1-b044-e053-0a32095ab044": [
       {
         "id": "rev-104ee6eb",
@@ -87,6 +127,66 @@
         }
       }
     ],
+    "1ecec08c-ee72-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cf202b643c052c2e",
+        "kindergartenId": "1ecec08c-ee72-b044-e053-0a32095ab044",
+        "title": "단지 임신하고잇을 때 우연",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151850",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인한빛초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 동천로153번길 23",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-ef9a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7dac1be860143fcf",
+        "kindergartenId": "1ecec08c-ef9a-b044-e053-0a32095ab044",
+        "title": "맞벌이라 보내고 있는데 마",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151746",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "나리유치원",
+          "sourceAddress": "경기도 용인시 수지구 용구대로2771번길 80",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f00f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d35f8a8a5c57e4c4",
+        "kindergartenId": "1ecec08c-f00f-b044-e053-0a32095ab044",
+        "title": "선생님 근속연수가 짧음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151893",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "현대유치원",
+          "sourceAddress": "경기도 용인시 수지구 정평로 139",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f01b-b044-e053-0a32095ab044": [
       {
         "id": "rev-c7029010",
@@ -139,6 +239,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T20:30:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f138-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b59b75ed981c2a97",
+        "kindergartenId": "1ecec08c-f138-b044-e053-0a32095ab044",
+        "title": "도시화된 요즘엔 숲을 접하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151810",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 야외 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수지초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 정평로13번길 30",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f1e0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5d513b404720eccc",
+        "kindergartenId": "1ecec08c-f1e0-b044-e053-0a32095ab044",
+        "title": "둘째를 낳자마자 자리가 나",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151804",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "솔개초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 상현로 79",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f688-b044-e053-0a32095ab044": [
@@ -284,6 +424,123 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f700-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-201c8d09d63d38d5",
+        "kindergartenId": "1ecec08c-f700-b044-e053-0a32095ab044",
+        "title": "또 제가 워킹맘이라 아이가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151786",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새빛초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 광교마을로 63",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f760-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-fda9154a78554106",
+        "kindergartenId": "1ecec08c-f760-b044-e053-0a32095ab044",
+        "title": "등현교육기관은 그러한 점에서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151798",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성서초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 성복2로 210",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f8eb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b9278ce7360e1753",
+        "kindergartenId": "1ecec08c-f8eb-b044-e053-0a32095ab044",
+        "title": "선생님이 매우 친절하고 정통 유아교육을 하는 정통 유치",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151885",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2016년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한국유치원",
+          "sourceAddress": "경기도 용인시 수지구 정평로 8",
+          "attendanceYear": 2016
+        }
+      },
+      {
+        "id": "rev-8ea9c6721a20fd26",
+        "kindergartenId": "1ecec08c-f8eb-b044-e053-0a32095ab044",
+        "title": "괜찮은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=738",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-09-24",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한국유치원 ",
+          "sourceAddress": "경기도 용인시 수지구 정평로 8"
+        }
+      }
+    ],
+    "1ecec08c-f904-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-641c1a1218fca441",
+        "kindergartenId": "1ecec08c-f904-b044-e053-0a32095ab044",
+        "title": "담임선생님도 마음이 예뻐서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151839",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인대덕초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 죽전로293번길 14",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f90f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-69bb2ad80fcda16e",
+        "kindergartenId": "1ecec08c-f90f-b044-e053-0a32095ab044",
+        "title": "달리 사교육이 필요없을 정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151847",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인심곡초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 심곡로 59",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-fa10-b044-e053-0a32095ab044": [
       {
         "id": "rev-1530-5ini",
@@ -296,6 +553,46 @@
         "date": "2025-11-27",
         "collectedAt": "2026-02-18T06:13:58.339Z",
         "relevanceScore": 3
+      }
+    ],
+    "1ecec08c-fa32-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ed0980877ee80ea2",
+        "kindergartenId": "1ecec08c-fa32-b044-e053-0a32095ab044",
+        "title": "다니는동안 한번도 가기싫다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151895",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "홍천초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 신봉2로14번길 49",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fad5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-95cfa65c33c8792e",
+        "kindergartenId": "1ecec08c-fad5-b044-e053-0a32095ab044",
+        "title": "원장님께 감사드려용 ㅎㅎ",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151819",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신일초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 신봉2로48번길 28",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-fae1-b044-e053-0a32095ab044": [
@@ -331,6 +628,86 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%ED%82%A4%EB%93%9C%EB%B9%8C%EB%A6%AC%EC%A7%80%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9A%A9%EC%9D%B8+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-fb0e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c1948cb66093b3e3",
+        "kindergartenId": "1ecec08c-fb0e-b044-e053-0a32095ab044",
+        "title": "또한 올해 담임선생님께서는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151764",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동천초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 고기로 71",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fc54-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d5ad4313a799074a",
+        "kindergartenId": "1ecec08c-fc54-b044-e053-0a32095ab044",
+        "title": "늦게마치는 워킹맘으로서 누",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151897",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "효자초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 성복1로 106-1",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fcd7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-18743cf3e7da94e5",
+        "kindergartenId": "1ecec08c-fcd7-b044-e053-0a32095ab044",
+        "title": "막상 부모와 떨어지려고 하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151752",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대지초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 대지로51번길 6",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fd4a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5209e15ab7253f9b",
+        "kindergartenId": "1ecec08c-fd4a-b044-e053-0a32095ab044",
+        "title": "다른 교육기관보다 환경도 좋",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151883",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "풍천초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 진산로66번길 20",
+          "attendanceYear": 2017
         }
       }
     ],
@@ -404,6 +781,294 @@
         "date": "2023-10-25",
         "collectedAt": "2026-07-26T09:37:29.616989",
         "kindergartenId": "1ecec08c-ff53-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-ff57-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e6a69cd354d66ea5",
+        "kindergartenId": "1ecec08c-ff57-b044-e053-0a32095ab044",
+        "title": "또한 특활비가 아주아주 착",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151755",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "도담유치원",
+          "sourceAddress": "경기도 용인시 수지구 진산로 24",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0166-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-086a8298b983ed3a",
+        "kindergartenId": "1ecec08d-0166-b044-e053-0a32095ab044",
+        "title": "등원하는데 오래 바로 했습",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151802",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "소현초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 만현로133번길 78",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-4a2cbe28e94ee459",
+        "kindergartenId": "1ecec08d-0166-b044-e053-0a32095ab044",
+        "title": "재밌고 매일가고 싶은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3253",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 야외 활동, 체험 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-12-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "소현초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 만현로133번길 78"
+        }
+      },
+      {
+        "id": "rev-0dceb7cce2478f5e",
+        "kindergartenId": "1ecec08d-0166-b044-e053-0a32095ab044",
+        "title": "믿고 맡길 수 있는 최고의 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3097",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-05-08",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "소현초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 만현로133번길 78"
+        }
+      }
+    ],
+    "1ecec08d-0185-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3e9aa0991252a773",
+        "kindergartenId": "1ecec08d-0185-b044-e053-0a32095ab044",
+        "title": "다툼이 있을 때에는 중재도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151861",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정평초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 정평로 64",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-02ac-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1a4521feb4e47b3e",
+        "kindergartenId": "1ecec08d-02ac-b044-e053-0a32095ab044",
+        "title": "더 봐주실땐 차량운행이 안",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151818",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 통학에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신월초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 풍덕천로 86",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-05c6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3d4f26d064a9da00",
+        "kindergartenId": "1ecec08d-05c6-b044-e053-0a32095ab044",
+        "title": "등원이나 하원시 상담할때도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151803",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 보호자와의 소통, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "손곡초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 손곡로 68",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-06c6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ef6fbb8459bc198d",
+        "kindergartenId": "1ecec08d-06c6-b044-e053-0a32095ab044",
+        "title": "등하원시 식재료 납품하는것",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151799",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성음유치원",
+          "sourceAddress": "경기도 용인시 수지구 용구대로 2718",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0866-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-dc405d4bebe7c912",
+        "kindergartenId": "1ecec08d-0866-b044-e053-0a32095ab044",
+        "title": "담임 선생님께서도 많이 신",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151845",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인신봉초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 신봉2로 115",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-07b994a7834db2ca",
+        "kindergartenId": "1ecec08d-0866-b044-e053-0a32095ab044",
+        "title": "걸어다녀서 편해요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=919",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "통학에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-06-22",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인신봉초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 신봉2로 115"
+        }
+      }
+    ],
+    "1ecec08d-090f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d1aa51cf06057eff",
+        "kindergartenId": "1ecec08d-090f-b044-e053-0a32095ab044",
+        "title": "담임선생님도 경력이 많으시",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151840",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인대일초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 푸른솔로 98",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0a19-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ff2246f27e1dcf99",
+        "kindergartenId": "1ecec08d-0a19-b044-e053-0a32095ab044",
+        "title": "담임 선생님께서 아이를 사",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151846",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용인신촌초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 죽전로27번길 14-19",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0c46-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-964bb49b09ba4167",
+        "kindergartenId": "1ecec08d-0c46-b044-e053-0a32095ab044",
+        "title": "또 보육기관에서 오늘은 무",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151790",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서원초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 상현로 45",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0df6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d84dc212f072bafe",
+        "kindergartenId": "1ecec08d-0df6-b044-e053-0a32095ab044",
+        "title": "매일 하원시간에는 청소하는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151734",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "고기초등학교병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 고기로 385",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-95712de8ba7f6a2b",
+        "kindergartenId": "1ecec08d-0df6-b044-e053-0a32095ab044",
+        "title": "무난하게 다닐 수 있는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3252",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "등원과 적응에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-12-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "고기초병설유치원",
+          "sourceAddress": "경기도 용인시 수지구 고기로 385"
+        }
       }
     ],
     "1ecec08d-0e3e-b044-e053-0a32095ab044": [

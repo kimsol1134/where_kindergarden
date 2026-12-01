@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 99,
-  "kindergartenCount": 22,
+  "version": "2026-12-01",
+  "totalCount": 123,
+  "kindergartenCount": 46,
   "reviews": {
     "07535359-d0bd-4165-9180-8d3f922a8706": [
       {
@@ -14,6 +14,26 @@
         "date": "2017-03-14",
         "collectedAt": "2026-01-30T03:06:33.628Z",
         "kindergartenId": "07535359-d0bd-4165-9180-8d3f922a8706"
+      }
+    ],
+    "16b86352-cc49-475f-9928-942a9d13c922": [
+      {
+        "id": "rev-8e96981246b96ead",
+        "kindergartenId": "16b86352-cc49-475f-9928-942a9d13c922",
+        "title": "보육기관에서 따로 학습지를",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154143",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천안불무초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 불당23로 29",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-ed3f-b044-e053-0a32095ab044": [
@@ -65,6 +85,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-ee37-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e7c9522f906ae417",
+        "kindergartenId": "1ecec08c-ee37-b044-e053-0a32095ab044",
+        "title": "연령대도 비됴적 높으시고,",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154117",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예랑유치원",
+          "sourceAddress": "충청남도 천안시 서북구 쌍용11길 33",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-ee38-b044-e053-0a32095ab044": [
@@ -1542,6 +1582,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-ee8f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-297b11d0d70e6521",
+        "kindergartenId": "1ecec08c-ee8f-b044-e053-0a32095ab044",
+        "title": "요즘은 믿고 보육기관에 맞",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154086",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "사랑유치원",
+          "sourceAddress": "충청남도 천안시 서북구 신방로 336-11",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ee9a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0466fd847a7466a3",
+        "kindergartenId": "1ecec08c-ee9a-b044-e053-0a32095ab044",
+        "title": "예를 들면 식사시간에 변이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154104",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신가초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 성환신흥2길 2",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f24a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3d2c905f51d32226",
+        "kindergartenId": "1ecec08c-f24a-b044-e053-0a32095ab044",
+        "title": "학원을 다니는 우리아이는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154089",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "삼은초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 삼은2길 11",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f2f5-b044-e053-0a32095ab044": [
       {
         "id": "rev-d29533fd",
@@ -1640,6 +1740,26 @@
         "kindergartenId": "1ecec08c-f396-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-f4e6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-65e6dc08b9152fc5",
+        "kindergartenId": "1ecec08c-f4e6-b044-e053-0a32095ab044",
+        "title": "원에서 아이가 어떤 활동을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154067",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "늘푸른유치원",
+          "sourceAddress": "충청남도 천안시 서북구 늘푸른6길 41",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f4e7-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave722-96f65e92",
@@ -1688,6 +1808,26 @@
         "date": "2025-02-22",
         "collectedAt": "2026-01-30T03:06:41.233Z",
         "kindergartenId": "1ecec08c-f4e7-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-f6b6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-069f5c5b5360bca1",
+        "kindergartenId": "1ecec08c-f6b6-b044-e053-0a32095ab044",
+        "title": "이유치원에 다닌걸 후회하진않아요 아이가 잘다녔어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154145",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천안성정유치원",
+          "sourceAddress": "충청남도 천안시 서북구 성정7길 3",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-f725-b044-e053-0a32095ab044": [
@@ -2084,6 +2224,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f72e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9fc3d83b45dd7ed6",
+        "kindergartenId": "1ecec08c-f72e-b044-e053-0a32095ab044",
+        "title": "여러가지 다양한 활동(안전",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154120",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "우리유치원",
+          "sourceAddress": "충청남도 천안시 서북구 부성1길 51-10",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f782-b044-e053-0a32095ab044": [
       {
         "id": "rev-09169aea",
@@ -2182,6 +2342,106 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f78a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a0590bbeb9e3a81e",
+        "kindergartenId": "1ecec08c-f78a-b044-e053-0a32095ab044",
+        "title": "오직 교육기관 시기에만 누릴",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154097",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성환초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 성환12길 37",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f957-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c29a77d69179f5d0",
+        "kindergartenId": "1ecec08c-f957-b044-e053-0a32095ab044",
+        "title": "올해 처음 생긴 보육기관이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154094",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성거초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 소댕이3길 606-21",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fb7f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f6cd406d493949cb",
+        "kindergartenId": "1ecec08c-fb7f-b044-e053-0a32095ab044",
+        "title": "올해는 숲체험도 한달에 1",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154092",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "색동유치원",
+          "sourceAddress": "충청남도 천안시 서북구 성정6길 8-7",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fddd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-40f16ea9a95a54cc",
+        "kindergartenId": "1ecec08c-fddd-b044-e053-0a32095ab044",
+        "title": "오후 늦은 시간에 갔는데도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154096",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성신초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 성환12길 7",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fdde-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c5080012ed2e907b",
+        "kindergartenId": "1ecec08c-fdde-b044-e053-0a32095ab044",
+        "title": "보육기관을 많이 알아보고,",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154142",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천안부대초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 공대길 37",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-fde0-b044-e053-0a32095ab044": [
@@ -2297,6 +2557,66 @@
         "date": "2025-10-27",
         "collectedAt": "2026-01-30T03:06:45.102Z",
         "kindergartenId": "1ecec08c-ffdf-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0422-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ba26e0f8ba709706",
+        "kindergartenId": "1ecec08d-0422-b044-e053-0a32095ab044",
+        "title": "원감선생님이 친근한 편이시",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154070",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "도담유치원",
+          "sourceAddress": "충청남도 천안시 서북구 양당율금길 4-24",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0470-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4cae98ee25a513fe",
+        "kindergartenId": "1ecec08d-0470-b044-e053-0a32095ab044",
+        "title": "야외 활동 수업이나 다양한",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154170",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 야외 활동, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화랑유치원",
+          "sourceAddress": "충청남도 천안시 서북구 하장1길 10-6",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0892-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0b2622f83282a58e",
+        "kindergartenId": "1ecec08d-0892-b044-e053-0a32095ab044",
+        "title": "여기는 친절한 부분이 많아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154125",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "입장초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 하장4길 19",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-0893-b044-e053-0a32095ab044": [
@@ -2805,6 +3125,26 @@
         "collectedAt": "2026-02-18T06:13:58.458Z"
       }
     ],
+    "1ecec08d-094e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c8b55101f0cc008e",
+        "kindergartenId": "1ecec08d-094e-b044-e053-0a32095ab044",
+        "title": "예상대로 아이가 많이 울었",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154102",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "소망초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 역전말3길 102",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-09f6-b044-e053-0a32095ab044": [
       {
         "id": "rev-5a1e7996",
@@ -2886,6 +3226,26 @@
         "date": "2025-10-02",
         "collectedAt": "2026-01-30T03:06:37.364Z",
         "kindergartenId": "1ecec08d-0abc-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0abd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-88266489f2a2ddea",
+        "kindergartenId": "1ecec08d-0abd-b044-e053-0a32095ab044",
+        "title": "웃는모습의 사진도 많이 남",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154077",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미래유치원",
+          "sourceAddress": "충청남도 천안시 서북구 백석로 17-17",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-0b32-b044-e053-0a32095ab044": [
@@ -3006,6 +3366,26 @@
         "relevanceScore": 6
       }
     ],
+    "1ecec08d-0bed-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c287789190acfc5c",
+        "kindergartenId": "1ecec08d-0bed-b044-e053-0a32095ab044",
+        "title": "예기치 못한 사정때문에 유",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154106",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신방초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 신방로 73",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0cac-b044-e053-0a32095ab044": [
       {
         "id": "rev-9ae2fa47",
@@ -3055,6 +3435,66 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.999Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0cad-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-360d672c72775c60",
+        "kindergartenId": "1ecec08d-0cad-b044-e053-0a32095ab044",
+        "title": "보육기관 분위기, 선생님들",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154149",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천안업성초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 업성5길 20",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0cbb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ab7c8dc8933bffab",
+        "kindergartenId": "1ecec08d-0cbb-b044-e053-0a32095ab044",
+        "title": "야채 스틱이 간식으로 나올",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154166",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "행복한리더로유치원",
+          "sourceAddress": "충청남도 천안시 서북구 오성6길 27",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0db3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e074a72ec5df70e9",
+        "kindergartenId": "1ecec08d-0db3-b044-e053-0a32095ab044",
+        "title": "보육기관 선생님이 너무좋으",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154148",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천안쌍용초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 쌍용6길 9",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-0f15-b044-e053-0a32095ab044": [
@@ -4180,6 +4620,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "98c3c885-42ca-444e-9623-2e04ab954129": [
+      {
+        "id": "rev-7725b1c2e9547f5c",
+        "kindergartenId": "98c3c885-42ca-444e-9623-2e04ab954129",
+        "title": "집이랑 가까운 유치원이라 정말 관심이있었습니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154164",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해여림유치원",
+          "sourceAddress": "충청남도 천안시 서북구 한들4로 75",
+          "attendanceYear": 2020
+        }
+      }
+    ],
     "a9d887a5-e402-43a8-9acb-320a243043a1": [
       {
         "id": "rev-99852394",
@@ -4204,6 +4664,26 @@
         "date": "2022-10-24",
         "collectedAt": "2026-01-30T03:06:37.364Z",
         "kindergartenId": "b678831b-953d-444b-a34c-d2b504b7f84d"
+      }
+    ],
+    "c82ee9e9-a164-4e31-b645-efba1c19a737": [
+      {
+        "id": "rev-dab424af388b17fc",
+        "kindergartenId": "c82ee9e9-a164-4e31-b645-efba1c19a737",
+        "title": "집에갈까? 라는 말을 제일 좋아한다네요.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154154",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천안차암초등학교병설유치원",
+          "sourceAddress": "충청남도 천안시 서북구 스마일시티1로 50",
+          "attendanceYear": 2018
+        }
       }
     ],
     "d99da73b-4dee-497e-b3e3-7a8e38c0edf0": [

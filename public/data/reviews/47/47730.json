@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 2,
-  "kindergartenCount": 2,
+  "version": "2026-12-01",
+  "totalCount": 8,
+  "kindergartenCount": 8,
   "reviews": {
+    "158903a6-888b-4b1b-a8c0-00263007085e": [
+      {
+        "id": "rev-0c7fcfe3f72672d6",
+        "kindergartenId": "158903a6-888b-4b1b-a8c0-00263007085e",
+        "title": "무엇보다 첫째, 둘째보낸",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158075",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "비안초등학교병설유치원",
+          "sourceAddress": "경상북도 의성군 강변길 105",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f326-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0e7ba3c250c5978e",
+        "kindergartenId": "1ecec08c-f326-b044-e053-0a32095ab044",
+        "title": "특히 모서리에 자주 찧는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156212",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "의성남부초등학교병설유치원",
+          "sourceAddress": "경상북도 의성군 문소1길 24",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f73d-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave749-3edaa54e",
@@ -41,6 +81,26 @@
         "approvedBy": "codex-manual-sns-wave749"
       }
     ],
+    "1ecec08c-ffef-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8bc6a92c5155beff",
+        "kindergartenId": "1ecec08c-ffef-b044-e053-0a32095ab044",
+        "title": "적극적인 곳으로 가야할듯",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156203",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다인초등학교병설유치원",
+          "sourceAddress": "경상북도 의성군 서릉1길 19-6",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0431-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave749-081ffd35",
@@ -77,6 +137,66 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:59.999Z",
         "approvedBy": "codex-manual-sns-wave749"
+      }
+    ],
+    "1ecec08d-0432-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-554a7bcd899816bb",
+        "kindergartenId": "1ecec08d-0432-b044-e053-0a32095ab044",
+        "title": "유치원에서 아이에게 사소한변화라도 있으면 그때그때 바로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156210",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "에덴유치원",
+          "sourceAddress": "경상북도 의성군 문소1길 94",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-049c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-dc36620f822e83f7",
+        "kindergartenId": "1ecec08d-049c-b044-e053-0a32095ab044",
+        "title": "특별활동이 무척 다양하게",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156213",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "점곡초등학교병설유치원",
+          "sourceAddress": "경상북도 의성군 점곡길 8",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0d47-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-63888dafef1e30f0",
+        "kindergartenId": "1ecec08d-0d47-b044-e053-0a32095ab044",
+        "title": "아이를 보내기 좋은지 모르겠어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156202",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "금성초등학교병설유치원",
+          "sourceAddress": "경상북도 의성군 탑리길 131",
+          "attendanceYear": 2017
+        }
       }
     ]
   }

@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 5,
-  "kindergartenCount": 2,
+  "version": "2026-12-01",
+  "totalCount": 27,
+  "kindergartenCount": 24,
   "reviews": {
     "08016ef7-f72e-4ba8-98ea-ed2ae8a852fc": [
       {
@@ -85,6 +85,126 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%8F%84%EB%8B%B4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EB%82%98%EC%A3%BC+%EB%A7%98%EC%B9%B4%ED%8E%98+%ED%9B%84%EA%B8%B0&where=article",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "10e64ce9-bf88-443a-acf7-9403e1f813fe": [
+      {
+        "id": "rev-23fcb6fc68a85211",
+        "kindergartenId": "10e64ce9-bf88-443a-acf7-9403e1f813fe",
+        "title": "저희 아이가 예민한지 낮잠을 잘 못자고 왔어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155313",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "라온유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 그린로 103",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-eea8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d4c4b857674228ba",
+        "kindergartenId": "1ecec08c-eea8-b044-e053-0a32095ab044",
+        "title": "전염병 관리에 더 신경 써주시면 좋을 듯",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155305",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "남평초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 지석로 95",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ef23-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ab499b2b3475d6d5",
+        "kindergartenId": "1ecec08c-ef23-b044-e053-0a32095ab044",
+        "title": "선생님들이 자리를 자주 비우시는 듯?",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155309",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다시초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 다시로 203",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-ef24-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-dcd9bf280e51d6cd",
+        "kindergartenId": "1ecec08c-ef24-b044-e053-0a32095ab044",
+        "title": "원장님이 좀 깐깐하세요~",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155316",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉황초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 죽석길 31",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f261-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7147fe0805af211d",
+        "kindergartenId": "1ecec08c-f261-b044-e053-0a32095ab044",
+        "title": "아이 반찬투정이 늘었어요ㅠㅠ",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155312",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동산유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 나주로 41-17",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f2de-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f87c50eb75634ffa",
+        "kindergartenId": "1ecec08c-f2de-b044-e053-0a32095ab044",
+        "title": "애기 양말이 더러워질 때까 종종 잇음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155306",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "노안남초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 만호길 20-11",
+          "attendanceYear": 2019
         }
       }
     ],
@@ -189,6 +309,326 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%82%98%EC%A3%BC%EC%9D%B4%ED%99%94%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EB%8B%A4%EB%85%80%EB%B3%B4%EB%8B%88&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f62a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5ea9ebcc59c086c6",
+        "kindergartenId": "1ecec08c-f62a-b044-e053-0a32095ab044",
+        "title": "원생이 적어서 아이 친구가 없네요ㅠㅠ",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155319",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "산포초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 산포로 400",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fabc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-331becae1cbcfeff",
+        "kindergartenId": "1ecec08c-fabc-b044-e053-0a32095ab044",
+        "title": "선생님 중에 좀 예민한 분이 계신 것 같네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155314",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "문평초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 문평로 15",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fbbe-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f6b74476416ccb75",
+        "kindergartenId": "1ecec08c-fbbe-b044-e053-0a32095ab044",
+        "title": "대기기간이 너무 기네요ㅠㅠ",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155303",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "나주북초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 청암길 47-23",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fc55-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-952c407ea13815a5",
+        "kindergartenId": "1ecec08c-fc55-b044-e053-0a32095ab044",
+        "title": "나쁘지도 좋지도 않은 무난한곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155324",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "왕곡초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 나주서부로 554",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-feff-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-77d8a8af85061b40",
+        "kindergartenId": "1ecec08c-feff-b044-e053-0a32095ab044",
+        "title": "아무래도 맞춤 보육은 잘 안돼요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155321",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "양산초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 고분로 1560",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ff7c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f1a337263ab6beb9",
+        "kindergartenId": "1ecec08c-ff7c-b044-e053-0a32095ab044",
+        "title": "밥이 별로였던 것 같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155308",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다도초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 다도로 636",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-ff7d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5249e2b9f1febe0a",
+        "kindergartenId": "1ecec08c-ff7d-b044-e053-0a32095ab044",
+        "title": "큰 장점은 없었어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155323",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영산포초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 금영로 2-6",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-ff7e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-af8e211dcc38cf8c",
+        "kindergartenId": "1ecec08c-ff7e-b044-e053-0a32095ab044",
+        "title": "크게 좋은 점은 기억이 안나요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155301",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "금천초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 금영로 960",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-04da-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-87af2a02eb71c392",
+        "kindergartenId": "1ecec08d-04da-b044-e053-0a32095ab044",
+        "title": "다닌지 오래되서 기억이 잘 안나지만 평균정도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155322",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영강초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 영강길 14",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0771-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5f49a5404e048acf",
+        "kindergartenId": "1ecec08d-0771-b044-e053-0a32095ab044",
+        "title": "거리가 좀 있어서 보내기 힘들엇어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155320",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세지초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 동창로 111",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-07eb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1f379cd8d498d5d3",
+        "kindergartenId": "1ecec08d-07eb-b044-e053-0a32095ab044",
+        "title": "선생님이 자주 바뀌는 것 같네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155302",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "까리따스성모유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 정렬사길 15-14",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0d81-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-320ee6c292b2f2d4",
+        "kindergartenId": "1ecec08d-0d81-b044-e053-0a32095ab044",
+        "title": "선생님들이 좀 까칠하세요ㅠㅠㅠ아이한테는 어떤지 모르겠지만",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155307",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "노안초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 노안로 165",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0f42-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bc6a0599ad1804a5",
+        "kindergartenId": "1ecec08d-0f42-b044-e053-0a32095ab044",
+        "title": "상담했는데 그냥 그랬어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155328",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한아름유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 그린로 292",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1f13a164-5c13-4ff6-abb0-0e95b412c123": [
+      {
+        "id": "rev-84d398e4758a1906",
+        "kindergartenId": "1f13a164-5c13-4ff6-abb0-0e95b412c123",
+        "title": "공립 유치원이라서 사립에 비해서 성의나 열의가 부족하지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155310",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다야유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 한빛로 126",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1fc6dd86-ccc0-d1d2-e053-0a32095ad1d2": [
+      {
+        "id": "rev-10d90d2b2a9c71ef",
+        "kindergartenId": "1fc6dd86-ccc0-d1d2-e053-0a32095ad1d2",
+        "title": "장점은 딱히 없었던 것 같네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155318",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "빛누리유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 한빛로 130",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "b3e89b97-c8aa-4ada-b82a-47c4b7aa2706": [
+      {
+        "id": "rev-8fd0eca25d9d3bc2",
+        "kindergartenId": "b3e89b97-c8aa-4ada-b82a-47c4b7aa2706",
+        "title": "보육시간 조절이 힘든편",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155327",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한빛유치원",
+          "sourceAddress": "전남광주통합특별시 나주시 매화1길 22-1",
+          "attendanceYear": 2017
         }
       }
     ]

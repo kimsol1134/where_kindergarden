@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 46,
-  "kindergartenCount": 11,
+  "version": "2026-12-01",
+  "totalCount": 80,
+  "kindergartenCount": 45,
   "reviews": {
+    "1ecec08c-eeba-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7b721a2153fa6c89",
+        "kindergartenId": "1ecec08c-eeba-b044-e053-0a32095ab044",
+        "title": "민간보육기관이다 보니 규모",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155794",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "불국사초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 불국사초등길 27",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-eebb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c41f427cd2827cb1",
+        "kindergartenId": "1ecec08c-eebb-b044-e053-0a32095ab044",
+        "title": "물론 식단이 좋은편이었구요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155807",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "양남초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 양남로 335-1",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-eed9-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave728-ce7825d6",
@@ -872,6 +912,66 @@
         "relevanceScore": 8
       }
     ],
+    "1ecec08c-eefb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ca93c4c037b36e72",
+        "kindergartenId": "1ecec08c-eefb-b044-e053-0a32095ab044",
+        "title": "모든 선생님들께서 아이들에",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155815",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예일유치원",
+          "sourceAddress": "경상북도 경주시 강동로 129",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f262-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e6c3da24305ba786",
+        "kindergartenId": "1ecec08c-f262-b044-e053-0a32095ab044",
+        "title": "부끄럽지만 저한테도 엄마같",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155772",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "감포초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 감포로10길 21",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f293-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2c95c684a1d32620",
+        "kindergartenId": "1ecec08c-f293-b044-e053-0a32095ab044",
+        "title": "매시간 무엇을 하고 있는지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155833",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "흥무초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 금성로347번길 30",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f2e1-b044-e053-0a32095ab044": [
       {
         "id": "rev-0d67afc2",
@@ -1711,6 +1811,86 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f31d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9f421802491eef19",
+        "kindergartenId": "1ecec08c-f31d-b044-e053-0a32095ab044",
+        "title": "미끄럼틀 하나만 있음원장선",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155802",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신라초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 금성로183번길 28",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f348-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-844e1b3ccdc77eb1",
+        "kindergartenId": "1ecec08c-f348-b044-e053-0a32095ab044",
+        "title": "매일매일 노래와 율동하면서",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155825",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천포초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 단석로 1929",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f6bb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cb926bc3fe5998fe",
+        "kindergartenId": "1ecec08c-f6bb-b044-e053-0a32095ab044",
+        "title": "복지법인 재단이라 늦게까지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155774",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "건천초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 내서로 1105",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f6bc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-95a4983be60f73a6",
+        "kindergartenId": "1ecec08c-f6bc-b044-e053-0a32095ab044",
+        "title": "보조선생님 없이 혼자 20",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155777",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "경주초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 충효2길 20",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f6bd-b044-e053-0a32095ab044": [
       {
         "id": "rev-ed0328f6",
@@ -1803,6 +1983,146 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-f6be-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d0959daa17c6bb1e",
+        "kindergartenId": "1ecec08c-f6be-b044-e053-0a32095ab044",
+        "title": "나름 괜찮은 거 같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155787",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동방초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 산업로 3485-8",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f76a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e024c774c6e36913",
+        "kindergartenId": "1ecec08c-f76a-b044-e053-0a32095ab044",
+        "title": "몇군데 설명회도 다녀왔지만",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155817",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용강초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 승삼2길 9",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f7ae-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-44578ca0325b7889",
+        "kindergartenId": "1ecec08c-f7ae-b044-e053-0a32095ab044",
+        "title": "반면 첫째가 다니는 문정어",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155790",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "모량초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 내서로 1504",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f7af-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e65727d7022c4efa",
+        "kindergartenId": "1ecec08c-f7af-b044-e053-0a32095ab044",
+        "title": "아이가 원하는 것을 해주세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155799",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "샛별유치원",
+          "sourceAddress": "경상북도 경주시 비화원로 112",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f7b0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-333bad52cd432769",
+        "kindergartenId": "1ecec08c-f7b0-b044-e053-0a32095ab044",
+        "title": "미세먼지가 많은 날엔 좀",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155801",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "석계초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 석계평리길 79-31",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f7ef-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7e10f279787012d7",
+        "kindergartenId": "1ecec08c-f7ef-b044-e053-0a32095ab044",
+        "title": "먼저 좋은 점은 선생님들께",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155818",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용황유치원",
+          "sourceAddress": "경상북도 경주시 원지길12번길 49",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f7f0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d375c2169761a760",
+        "kindergartenId": "1ecec08c-f7f0-b044-e053-0a32095ab044",
+        "title": "매일 아침에 갈때마다 제일",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155829",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "현대유치원",
+          "sourceAddress": "경상북도 경주시 용담로92번길 43-9",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-fb3c-b044-e053-0a32095ab044": [
       {
         "id": "rev-a5681b69",
@@ -1881,6 +2201,126 @@
         "evidenceChecksum": "cd1ed921"
       }
     ],
+    "1ecec08c-fb3e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0e66518ce80835f7",
+        "kindergartenId": "1ecec08c-fb3e-b044-e053-0a32095ab044",
+        "title": "좋은 느낌은 있는데 참…",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155785",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "내남초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 경덕로 286",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fbf3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ec594a32b1d2ff85",
+        "kindergartenId": "1ecec08c-fbf3-b044-e053-0a32095ab044",
+        "title": "믿고 맡길 수 있어서 좋았",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155793",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "모화초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 계동1길 12",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fbf4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-65f2da60d7190334",
+        "kindergartenId": "1ecec08c-fbf4-b044-e053-0a32095ab044",
+        "title": "미세먼지가 있을 때는 실내",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155800",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서라벌초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 천군2길 24",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fc30-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c42e4c44cd4a6683",
+        "kindergartenId": "1ecec08c-fc30-b044-e053-0a32095ab044",
+        "title": "매일 예체능과 관련해서 다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155828",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "현곡초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 다경길 16-7",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ff80-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1c138c32f62537b6",
+        "kindergartenId": "1ecec08c-ff80-b044-e053-0a32095ab044",
+        "title": "복직 후에도 늦게까지 맡아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155773",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "강동초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 강동로 80",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-ff81-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c6500a0b0e0b0704",
+        "kindergartenId": "1ecec08c-ff81-b044-e053-0a32095ab044",
+        "title": "보육내용 모두 원장선생님이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155779",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "괘릉초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 신계입실길 139-5",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-001f-b044-e053-0a32095ab044": [
       {
         "id": "rev-a86a74ab",
@@ -1933,6 +2373,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T22:05:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0052-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3e2ea93dbade04b4",
+        "kindergartenId": "1ecec08d-0052-b044-e053-0a32095ab044",
+        "title": "뭔가 하는 것도 없는것 같",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155803",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아화초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 내서로 461",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0087-b044-e053-0a32095ab044": [
@@ -2027,6 +2487,186 @@
         "approvedBy": "codex-manual-sns-wave668"
       }
     ],
+    "1ecec08d-07ed-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5ee3db7045f15dcc",
+        "kindergartenId": "1ecec08d-07ed-b044-e053-0a32095ab044",
+        "title": "밥이며 간식이며 잘챙겨주고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155788",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동천초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 알천북로249번길 20",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-07fd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e03d4ae0fe23c6ef",
+        "kindergartenId": "1ecec08d-07fd-b044-e053-0a32095ab044",
+        "title": "발달이 늦어 많이 힘드실텐",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155789",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "마루유치원",
+          "sourceAddress": "경상북도 경주시 불국로 80-8",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0822-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-597f704fb7b0d80f",
+        "kindergartenId": "1ecec08d-0822-b044-e053-0a32095ab044",
+        "title": "매우 자식처럼 아껴주고 칭",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155832",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "황성초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 양정로287번길 12",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-08b0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0d578f2aaae4fabe",
+        "kindergartenId": "1ecec08d-08b0-b044-e053-0a32095ab044",
+        "title": "믿을 수 있는 보육기관입니",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155792",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "모아초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 산업로 4974-5",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-08ee-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d95ae6dce0eb5f3e",
+        "kindergartenId": "1ecec08d-08ee-b044-e053-0a32095ab044",
+        "title": "무슨일이 있으면 작은일이라",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155810",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "연안초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 연안1길 15",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-08ef-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6b22b7e8bb0c6034",
+        "kindergartenId": "1ecec08d-08ef-b044-e053-0a32095ab044",
+        "title": "먹거리에도 많이 신경써주시",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155820",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "유림초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 용담로104번길 43-4",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-08f0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b8ab59877978102f",
+        "kindergartenId": "1ecec08d-08f0-b044-e053-0a32095ab044",
+        "title": "먹거리 또한 친환경 유기농",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155822",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "입실초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 입실로1길 94",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-08f1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-522451ff2328577f",
+        "kindergartenId": "1ecec08d-08f1-b044-e053-0a32095ab044",
+        "title": "매주 잘 놀아서 보기 좋네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155824",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천북초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 천북로 343",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-08f2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c8ed98d3aabf66e7",
+        "kindergartenId": "1ecec08d-08f2-b044-e053-0a32095ab044",
+        "title": "매일 식단과 중요활동사진을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155830",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화랑초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 임해로 116",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0c74-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave750-bdaf262f",
@@ -2063,6 +2703,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:59.999Z",
         "approvedBy": "codex-manual-sns-wave750"
+      }
+    ],
+    "1ecec08d-0d24-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c7be8b975bfa0bc7",
+        "kindergartenId": "1ecec08d-0d24-b044-e053-0a32095ab044",
+        "title": "통합보육을 하는 작은 병설유치원입니다. 5세부터 7세까",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155796",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "사방초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 사방검단길 54",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0d60-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bf548d79e58f17a7",
+        "kindergartenId": "1ecec08d-0d60-b044-e053-0a32095ab044",
+        "title": "먹는거에서 부터 하는 행동",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155819",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "월성초등학교병설유치원",
+          "sourceAddress": "경상북도 경주시 원효로 67",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0d61-b044-e053-0a32095ab044": [

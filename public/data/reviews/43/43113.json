@@ -1,8 +1,88 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 51,
-  "kindergartenCount": 8,
+  "version": "2026-12-01",
+  "totalCount": 76,
+  "kindergartenCount": 33,
   "reviews": {
+    "1ecec08c-edd5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8f72559e1e64a37e",
+        "kindergartenId": "1ecec08c-edd5-b044-e053-0a32095ab044",
+        "title": "저는 동네에 교육기관이 별",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153836",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "증안초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 진재로47번길 45",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ee56-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7bcaee3452b62c0b",
+        "kindergartenId": "1ecec08c-ee56-b044-e053-0a32095ab044",
+        "title": "근데 지금 보육기관은 선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153784",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서원유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 가로수로 1340-6",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f059-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c69d391538e61f3a",
+        "kindergartenId": "1ecec08c-f059-b044-e053-0a32095ab044",
+        "title": "끝까지 아이들을 책임지려는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153765",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉명초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 봉명로141번길 3",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f247-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7721eb7b20e546af",
+        "kindergartenId": "1ecec08c-f247-b044-e053-0a32095ab044",
+        "title": "저는 매년초에 오리엔테이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153813",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "옥산유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 옥산시내1길 19",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f248-b044-e053-0a32095ab044": [
       {
         "id": "rev-0ec4785c",
@@ -575,6 +655,45 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T21:35:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f2be-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c114783e5b80f9b5",
+        "kindergartenId": "1ecec08c-f2be-b044-e053-0a32095ab044",
+        "title": "인성과 습관을 잘 길려주는 곳",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3867",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-09-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "복대초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 홍골로 58"
+        }
+      }
+    ],
+    "1ecec08c-f38d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5ba25f6a5da75ee0",
+        "kindergartenId": "1ecec08c-f38d-b044-e053-0a32095ab044",
+        "title": "아이가 즐거워하는 신뢰도 높은 공립유치원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153787",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2025년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서현초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 서현중로 7",
+          "attendanceYear": 2025
+        }
       }
     ],
     "1ecec08c-f63d-b044-e053-0a32095ab044": [
@@ -1355,6 +1474,126 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.991Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f7da-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0b61c7d0d851f099",
+        "kindergartenId": "1ecec08c-f7da-b044-e053-0a32095ab044",
+        "title": "시설도 넓고 아이들이 안정적으로 지낼 수 있어요.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153730",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2026년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "경산초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 경산로 82-12",
+          "attendanceYear": 2026
+        }
+      }
+    ],
+    "1ecec08c-fae4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ab0f99871984d474",
+        "kindergartenId": "1ecec08c-fae4-b044-e053-0a32095ab044",
+        "title": "근데 어느순간 시간이 지나",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153786",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서촌초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 동촌로 126",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fb1e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3b7ae92a0089e5dd",
+        "kindergartenId": "1ecec08c-fb1e-b044-e053-0a32095ab044",
+        "title": "저는 한글 교육이이나 위",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153794",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "솔밭초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 대농로 42",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fb26-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-53e6d880996f48d4",
+        "kindergartenId": "1ecec08c-fb26-b044-e053-0a32095ab044",
+        "title": "급식이나 간식도 영양을 고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153775",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "산새소리유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 풍산로89번길 35-11",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fb8a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-da50c124e405831a",
+        "kindergartenId": "1ecec08c-fb8a-b044-e053-0a32095ab044",
+        "title": "나중에 졸업하기전에 1년정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153760",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "미호유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 사인1길 78",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-ff2c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-441211ac02e7c96d",
+        "kindergartenId": "1ecec08c-ff2c-b044-e053-0a32095ab044",
+        "title": "저는 각 수업 별 강사들",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153821",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "운천초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 무심서로 721",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-ff6a-b044-e053-0a32095ab044": [
@@ -2199,6 +2438,126 @@
         "kindergartenId": "1ecec08c-ff6a-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-ffc8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ecabb2ec8991d98a",
+        "kindergartenId": "1ecec08c-ffc8-b044-e053-0a32095ab044",
+        "title": "저는 선생님들에대해서 더",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153858",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "흥덕초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 흥덕로 121",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-000c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-abb9a1d42a925c9c",
+        "kindergartenId": "1ecec08d-000c-b044-e053-0a32095ab044",
+        "title": "근로자(교사)들이 만족도가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153783",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서경초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 서경로 19",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0013-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-52f0b5c9319f3177",
+        "kindergartenId": "1ecec08d-0013-b044-e053-0a32095ab044",
+        "title": "저는 일찍부터 시작하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153838",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "직지초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 공단로99번길 22",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0079-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1e8f722451580e3c",
+        "kindergartenId": "1ecec08d-0079-b044-e053-0a32095ab044",
+        "title": "다양한 활동들이 매일 있고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153720",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "가경초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 장구봉로 93",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-00dc-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-dac6e78f28181896",
+        "kindergartenId": "1ecec08d-00dc-b044-e053-0a32095ab044",
+        "title": "저는 제가 아이에게 오늘",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153849",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "풍광초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 풍산로47번길 58",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-03b3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-28ac6d63ab47eae9",
+        "kindergartenId": "1ecec08d-03b3-b044-e053-0a32095ab044",
+        "title": "저는 아이가 처음엔 힘겨워했는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153809",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "오송유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 오송생명3로 101",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-083c-b044-e053-0a32095ab044": [
       {
         "id": "rev-9fc554b6",
@@ -2266,6 +2625,66 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%B3%B4%EB%AC%B8%EC%A0%95%EC%82%AC%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EB%8B%A4%EB%85%80%EB%B3%B4%EB%8B%88&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-0845-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-04a4eef97390cb13",
+        "kindergartenId": "1ecec08d-0845-b044-e053-0a32095ab044",
+        "title": "저는 아이를 맡기면서 너무 좋은점이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153810",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "오송초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 오송2길 26",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0a72-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-47780084a467193d",
+        "kindergartenId": "1ecec08d-0a72-b044-e053-0a32095ab044",
+        "title": "다양한 경험을 겪을 수 있",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153724",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "강내초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 태성탑연로 117",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0b15-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-03f11bb82a846d6c",
+        "kindergartenId": "1ecec08d-0b15-b044-e053-0a32095ab044",
+        "title": "아이들의 활동성과 역량을 고려한 프로그램과선생님들의",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153780",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2015년 등원 후기로, 교사, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새청주유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 사운로187번길 64-1",
+          "attendanceYear": 2015
         }
       }
     ],
@@ -2372,6 +2791,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0ca4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-894281f75f3c98a3",
+        "kindergartenId": "1ecec08d-0ca4-b044-e053-0a32095ab044",
+        "title": "집과 거리가있어 차량운행이필요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153726",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 통학에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "강서초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 비하로9번길 38",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0cb6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cdbeb91e090b4879",
+        "kindergartenId": "1ecec08d-0cb6-b044-e053-0a32095ab044",
+        "title": "급식 모니터링도 했는데 염",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153778",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "상봉초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 상봉길 9",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0cd9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7657fb517ebe9418",
+        "kindergartenId": "1ecec08d-0cd9-b044-e053-0a32095ab044",
+        "title": "나이가 있고 결혼한 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153764",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉덕초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 덕암로68번길 9",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "2c8c3c80-b3f3-477a-bb34-67c6d7603c01": [
       {
         "id": "rev-99852380",
@@ -2383,6 +2862,26 @@
         "date": "2025-12-17",
         "collectedAt": "2026-01-30T03:05:36.375Z",
         "kindergartenId": "2c8c3c80-b3f3-477a-bb34-67c6d7603c01"
+      }
+    ],
+    "576d2f68-57fe-4fb3-ae2f-79db48b296b8": [
+      {
+        "id": "rev-491c753a27289549",
+        "kindergartenId": "576d2f68-57fe-4fb3-ae2f-79db48b296b8",
+        "title": "다니는동안 한번도 가기싫다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153742",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청주내곡초등학교병설유치원",
+          "sourceAddress": "충청북도 청주시 흥덕구 송화로214번길 30",
+          "attendanceYear": 2017
+        }
       }
     ]
   }

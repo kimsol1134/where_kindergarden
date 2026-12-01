@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 32,
-  "kindergartenCount": 10,
+  "version": "2026-12-01",
+  "totalCount": 50,
+  "kindergartenCount": 28,
   "reviews": {
+    "1ecec08c-ee2c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2a11f7e15b046171",
+        "kindergartenId": "1ecec08c-ee2c-b044-e053-0a32095ab044",
+        "title": "아이가 아쉬워할때가 많네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153922",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "신백초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 관전로1길 28",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-ee53-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852387",
@@ -14,6 +34,106 @@
         "date": "2025-03-14",
         "collectedAt": "2026-01-30T03:05:59.429Z",
         "kindergartenId": "1ecec08c-ee53-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-ef5a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d0184cb239f0089c",
+        "kindergartenId": "1ecec08c-ef5a-b044-e053-0a32095ab044",
+        "title": "원장선생님이 친절해요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153910",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "내토초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 관전로 99",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ef5b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b869e2544acf2a7e",
+        "kindergartenId": "1ecec08c-ef5b-b044-e053-0a32095ab044",
+        "title": "간식도 간식 타임에만 주는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153927",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장락초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 죽하로 25",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f2ae-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-fb4daef1c69e1502",
+        "kindergartenId": "1ecec08c-f2ae-b044-e053-0a32095ab044",
+        "title": "인원이 적어서 좀 아쉬워요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153931",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "제천중앙초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 고암로 7",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f656-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9e4898b3fc860bb8",
+        "kindergartenId": "1ecec08c-f656-b044-e053-0a32095ab044",
+        "title": "겁이많은 아이라 그런지 처",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153920",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송학초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 시곡포전로 7",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f697-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-643a76ef704ddf28",
+        "kindergartenId": "1ecec08c-f697-b044-e053-0a32095ab044",
+        "title": "갑자기 일이 생겨서 늦게가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153925",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "의림유치원",
+          "sourceAddress": "충청북도 제천시 용두대로7길 13",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-f699-b044-e053-0a32095ab044": [
@@ -174,6 +294,46 @@
         "approvedBy": "codex-manual-sns-wave752"
       }
     ],
+    "1ecec08c-f947-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-07581deb68b8bec2",
+        "kindergartenId": "1ecec08c-f947-b044-e053-0a32095ab044",
+        "title": "장단점이 확실한 곳이에요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153934",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한송초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 미륵송계로6길 12",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f999-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0cb216316b89fcd2",
+        "kindergartenId": "1ecec08c-f999-b044-e053-0a32095ab044",
+        "title": "견학건이많아 아이들이 흥미",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153913",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명지초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 강명길 21",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-fb89-b044-e053-0a32095ab044": [
       {
         "id": "rev-fc72cf22",
@@ -229,6 +389,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-fb96-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6f2ad41e0285c589",
+        "kindergartenId": "1ecec08c-fb96-b044-e053-0a32095ab044",
+        "title": "겨울방학때도 동의서를 보내",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153916",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉양초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 팔송로 59",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-fc83-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852386",
@@ -240,6 +420,26 @@
         "date": "2016-12-19",
         "collectedAt": "2026-01-30T03:05:59.429Z",
         "kindergartenId": "1ecec08c-fc83-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-fde3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bde0bd3657fe62fd",
+        "kindergartenId": "1ecec08c-fde3-b044-e053-0a32095ab044",
+        "title": "경황이 없던 상황이지만 큰",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153907",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "금성초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 국사봉로 1615",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-ffdc-b044-e053-0a32095ab044": [
@@ -254,6 +454,46 @@
         "date": null,
         "collectedAt": "2026-02-18T06:13:58.454Z",
         "relevanceScore": 8
+      }
+    ],
+    "1ecec08c-ffe8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a848fb41b18e85da",
+        "kindergartenId": "1ecec08c-ffe8-b044-e053-0a32095ab044",
+        "title": "아이에게 도움이 될까요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153929",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "제천덕산초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 약초로 133",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0226-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-93ea88002317a671",
+        "kindergartenId": "1ecec08d-0226-b044-e053-0a32095ab044",
+        "title": "경력이 있으시다 보니 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153909",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "남천초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 풍양로21안길 25",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-028c-b044-e053-0a32095ab044": [
@@ -994,6 +1234,86 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0798-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-094e6671267e6873",
+        "kindergartenId": "1ecec08d-0798-b044-e053-0a32095ab044",
+        "title": "가령 담임교사의 핸드폰 번",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153937",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화당초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 화당로 33",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0844-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-341d1e1e5f4a9de0",
+        "kindergartenId": "1ecec08d-0844-b044-e053-0a32095ab044",
+        "title": "거리상으로 가까운곳은아니지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153923",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "왕미초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 용두대로 575",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0ac3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8d47c2883b431b18",
+        "kindergartenId": "1ecec08d-0ac3-b044-e053-0a32095ab044",
+        "title": "시설은 맘에드는데 아이는 별로랠요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153933",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청풍초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 청풍호로 2194",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0cbf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-70750cccfcc44d0c",
+        "kindergartenId": "1ecec08d-0cbf-b044-e053-0a32095ab044",
+        "title": "가끔 원에서 활동하면서 부",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153938",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화산초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 내토로41길 18",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0cc6-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave710-a5e4842d",
@@ -1213,6 +1533,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-0ccd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-76b69888f4a6412f",
+        "kindergartenId": "1ecec08d-0ccd-b044-e053-0a32095ab044",
+        "title": "견학 갈 때도 원에서 김밥",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153914",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "백운초등학교병설유치원",
+          "sourceAddress": "충청북도 제천시 구학산로 45",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0f69-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave743-fd631ebc",
@@ -1286,6 +1626,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:45.000Z",
         "approvedBy": "codex-manual-sns-wave684"
+      }
+    ],
+    "2b83dd3d-ea1d-461e-b441-605c1aa483c1": [
+      {
+        "id": "rev-98b56f2dc71971c8",
+        "kindergartenId": "2b83dd3d-ea1d-461e-b441-605c1aa483c1",
+        "title": "인원수가 많아서 좋아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153932",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "창의놀이유치원",
+          "sourceAddress": "충청북도 제천시 내토로35나길 21",
+          "attendanceYear": 2017
+        }
       }
     ]
   }

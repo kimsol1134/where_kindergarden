@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 34,
-  "kindergartenCount": 10,
+  "version": "2026-12-01",
+  "totalCount": 45,
+  "kindergartenCount": 20,
   "reviews": {
+    "1ecec08c-edb7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-07efa863c342834c",
+        "kindergartenId": "1ecec08c-edb7-b044-e053-0a32095ab044",
+        "title": "아이 등하원 및 세부적인 사항까지 연락을 받을 수 있습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150595",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예지유치원",
+          "sourceAddress": "대전광역시 동구 비래서로42번길 58",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f045-b044-e053-0a32095ab044": [
       {
         "id": "rev-8da77a8c",
@@ -52,6 +72,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.999Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f135-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-592341e393d9264f",
+        "kindergartenId": "1ecec08c-f135-b044-e053-0a32095ab044",
+        "title": "여카가 깊은만큼 원장님의 노하우와 섬세함이 느껴집니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150587",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새봄유치원",
+          "sourceAddress": "대전광역시 동구 용운로164번길 50",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f224-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c6de6846b120a6c3",
+        "kindergartenId": "1ecec08c-f224-b044-e053-0a32095ab044",
+        "title": "아이가 어떤 것에 흥미를 가지는 지 알게 되었어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150576",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대전자양초등학교병설유치원",
+          "sourceAddress": "대전광역시 동구 계족로 184-55",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-f367-b044-e053-0a32095ab044": [
@@ -449,6 +509,43 @@
         "kindergartenId": "1ecec08c-f80f-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-fa9f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2643fb5071cf7ee0",
+        "kindergartenId": "1ecec08c-fa9f-b044-e053-0a32095ab044",
+        "title": "안전지도에 힘을 써주는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150599",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천사유치원",
+          "sourceAddress": "대전광역시 동구 동구청로 206",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-955fa0d8bfada435",
+        "kindergartenId": "1ecec08c-fa9f-b044-e053-0a32095ab044",
+        "title": "아이들 모두가 좋아하는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1396",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2015-07-23",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "천사유치원",
+          "sourceAddress": "대전광역시 동구 동구청로 206"
+        }
+      }
+    ],
     "1ecec08c-fb0a-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave728-e12d17d0",
@@ -622,6 +719,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.999Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-fe64-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d7e814bb8d148352",
+        "kindergartenId": "1ecec08c-fe64-b044-e053-0a32095ab044",
+        "title": "참된 교육자들이 모여있는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150577",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대전판암초등학교병설유치원",
+          "sourceAddress": "대전광역시 동구 옥천로180번길 32",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-fe6c-b044-e053-0a32095ab044": [
@@ -1125,6 +1242,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08d-02cd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-91df259e8cb6a2d3",
+        "kindergartenId": "1ecec08d-02cd-b044-e053-0a32095ab044",
+        "title": "전반적으로 괜찮으신 원장선생님, 선생님들이 계십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150603",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "홍도유치원",
+          "sourceAddress": "대전광역시 동구 홍도로39번길 37",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-05fb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-664eb52d4225fbd0",
+        "kindergartenId": "1ecec08d-05fb-b044-e053-0a32095ab044",
+        "title": "아이가 사랑을 듬뿍 받을 수 있는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150582",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동심유치원",
+          "sourceAddress": "대전광역시 동구 새울로109번길 26-24",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-07aa-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-51716d4e0a29292e",
+        "kindergartenId": "1ecec08d-07aa-b044-e053-0a32095ab044",
+        "title": "나름 큰 규모의 유치원이라서 원생도 많고 선생님들도 많",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157753",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿈나무유치원(동부)",
+          "sourceAddress": "대전광역시 동구 옻밭2길 77",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-0915-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave694-6db83d5e",
@@ -1502,6 +1679,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T16:35:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0c3d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b47e1881f4f021fa",
+        "kindergartenId": "1ecec08d-0c3d-b044-e053-0a32095ab044",
+        "title": "세심하게 아이를 케어해주는 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150575",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대전은어송초등학교병설유치원",
+          "sourceAddress": "대전광역시 동구 대전로 396",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0f83-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-66d499b1907189fc",
+        "kindergartenId": "1ecec08d-0f83-b044-e053-0a32095ab044",
+        "title": "현재 다니고 있는 유치원에 장점은 아이와 소통하는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150588",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성모유치원",
+          "sourceAddress": "대전광역시 동구 동서대로1692번길 64",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

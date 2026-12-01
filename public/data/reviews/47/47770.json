@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 1,
-  "kindergartenCount": 1,
+  "version": "2026-12-01",
+  "totalCount": 3,
+  "kindergartenCount": 3,
   "reviews": {
     "1ecec08c-fdf4-b044-e053-0a32095ab044": [
       {
@@ -56,6 +56,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T23:59:55.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0040-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-03d826f29d9b8875",
+        "kindergartenId": "1ecec08d-0040-b044-e053-0a32095ab044",
+        "title": "지금도 사랑한다 해주시고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156238",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "지품초등학교병설유치원",
+          "sourceAddress": "경상북도 영덕군 지영로 7-4",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-065e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e7e8e9f23c866cc2",
+        "kindergartenId": "1ecec08d-065e-b044-e053-0a32095ab044",
+        "title": "처음 보냈을때부터 아이를",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156235",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영덕야성초등학교병설유치원",
+          "sourceAddress": "경상북도 영덕군 덕곡길 96",
+          "attendanceYear": 2019
+        }
       }
     ]
   }

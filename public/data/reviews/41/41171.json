@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 12,
-  "kindergartenCount": 7,
+  "version": "2026-12-01",
+  "totalCount": 22,
+  "kindergartenCount": 16,
   "reviews": {
     "1ecec08c-ee5f-b044-e053-0a32095ab044": [
       {
@@ -15,6 +15,43 @@
         "date": "2024-10-23",
         "collectedAt": "2026-02-18T06:13:58.317Z",
         "relevanceScore": 2
+      }
+    ],
+    "1ecec08c-f003-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8d8c4aec6f07d590",
+        "kindergartenId": "1ecec08c-f003-b044-e053-0a32095ab044",
+        "title": "그저 좋다. 따뜻함이 느껴지는 유치원이었다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151610",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한라유치원",
+          "sourceAddress": "경기도 안양시 만안구 박달로 451",
+          "attendanceYear": 2023
+        }
+      },
+      {
+        "id": "rev-97837696cbe2ffe1",
+        "kindergartenId": "1ecec08c-f003-b044-e053-0a32095ab044",
+        "title": "경기도 안양시 한라유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1302",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2014-12-03",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한라유치원",
+          "sourceAddress": "경기도 안양시 만안구 박달로 451"
+        }
       }
     ],
     "1ecec08c-f004-b044-e053-0a32095ab044": [
@@ -67,6 +104,86 @@
         "date": "2023-10-16",
         "collectedAt": "2026-02-18T06:13:58.318Z",
         "relevanceScore": 2
+      }
+    ],
+    "1ecec08c-f006-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9815114cd6c5524b",
+        "kindergartenId": "1ecec08c-f006-b044-e053-0a32095ab044",
+        "title": "탁월한 선택이였던 유치원, 다시 시간을 돌려도 보내고 싶은 유치원.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151614",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2026년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해관유치원",
+          "sourceAddress": "경기도 안양시 만안구 예술공원로70번길 70",
+          "attendanceYear": 2026
+        }
+      }
+    ],
+    "1ecec08c-f064-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-85a26c5041c524b5",
+        "kindergartenId": "1ecec08c-f064-b044-e053-0a32095ab044",
+        "title": "선생님들도 아이들을 진심으",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151588",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "안양초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 만안구 현충로28번길 54",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f436-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3db33e1769b9c49e",
+        "kindergartenId": "1ecec08c-f436-b044-e053-0a32095ab044",
+        "title": "선생님도 이제 아기를 낳은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151611",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한림유치원",
+          "sourceAddress": "경기도 안양시 만안구 석천로197번길 47",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f4be-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5a45ef69fa444cf4",
+        "kindergartenId": "1ecec08c-f4be-b044-e053-0a32095ab044",
+        "title": "소풍갈 때 점심도시락도 직",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151547",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "덕천초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 만안구 전파로 27",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f4bf-b044-e053-0a32095ab044": [
@@ -182,6 +299,26 @@
         "kindergartenId": "1ecec08d-01ee-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08d-0619-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0ec01468f8a1804f",
+        "kindergartenId": "1ecec08d-0619-b044-e053-0a32095ab044",
+        "title": "놀이중심이 잘 이루어지는 유치원 이다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151573",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성결유치원",
+          "sourceAddress": "경기도 안양시 만안구 성결대학로 53",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-062d-b044-e053-0a32095ab044": [
       {
         "id": "rev-14711dd5",
@@ -215,6 +352,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%82%BC%EC%84%B1%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90%EB%B3%91%EC%84%A4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%95%88%EC%96%91+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-091e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c4aa7f4e7b5bd76b",
+        "kindergartenId": "1ecec08d-091e-b044-e053-0a32095ab044",
+        "title": "엄마가 직접키우는게 아니라면 믿고 맡기세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151593",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예나유치원",
+          "sourceAddress": "경기도 안양시 만안구 태평로134번길 39",
+          "attendanceYear": 2019
         }
       }
     ],
@@ -285,6 +442,46 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%84%B1%EC%9B%90%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%95%88%EC%96%91+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-0a94-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3377981c5e1ba666",
+        "kindergartenId": "1ecec08d-0a94-b044-e053-0a32095ab044",
+        "title": "스스로하게하는건 좋지만 본인이 하기싫어서 스스로 해야한다는..쫌이해안되고상담도못하고 아이들 활동사진이같은것도 없습니다 그분만 유독그런것같아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151558",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "박달초등학교병설유치원",
+          "sourceAddress": "경기도 안양시 만안구 삼봉로 38",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "65baf910-a01a-44e5-b1cd-e14b56910137": [
+      {
+        "id": "rev-ffd57c0b663c1302",
+        "kindergartenId": "65baf910-a01a-44e5-b1cd-e14b56910137",
+        "title": "선생님들도 다들 친절하시고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151596",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "유일유치원",
+          "sourceAddress": "경기도 안양시 만안구 석수로26번길 31",
+          "attendanceYear": 2018
         }
       }
     ],

@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 4,
-  "kindergartenCount": 2,
+  "version": "2026-12-01",
+  "totalCount": 14,
+  "kindergartenCount": 12,
   "reviews": {
+    "1ecec08c-f2ea-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d625e7139b1d69aa",
+        "kindergartenId": "1ecec08c-f2ea-b044-e053-0a32095ab044",
+        "title": "아이들에게 쏟아붓는 정성이 마음으로 느껴집니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155476",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "효성유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 흥성로 37-8",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f380-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1bbdd91df11956cc",
+        "kindergartenId": "1ecec08c-f380-b044-e053-0a32095ab044",
+        "title": "교구랑 놀이시설을 정기적으로 청소해주십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155469",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 놀이, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장동초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 흥성로 1500",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f52e-b044-e053-0a32095ab044": [
       {
         "id": "rev-d2a279a2",
@@ -44,6 +84,26 @@
           ]
         },
         "evidenceChecksum": "c61bbe0a"
+      }
+    ],
+    "1ecec08c-f530-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-347c8d9a4156100f",
+        "kindergartenId": "1ecec08c-f530-b044-e053-0a32095ab044",
+        "title": "교구를 위생적으로 관리해주는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155470",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장평초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 등촌길 10",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-fe2e-b044-e053-0a32095ab044": [
@@ -205,6 +265,146 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.980Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0024-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9c5526f1c791feef",
+        "kindergartenId": "1ecec08d-0024-b044-e053-0a32095ab044",
+        "title": "외국인 선생님이 계셔서 아이 영어지도하기 좋습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155472",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 외국어 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장흥서초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 칠거리예양로 40",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-01bd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0b13726bc726df99",
+        "kindergartenId": "1ecec08d-01bd-b044-e053-0a32095ab044",
+        "title": "전반적으로 괜찮으신 원장선생님, 선생님들이 계십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155471",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장흥남초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 장흥대로 3298",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-02ff-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3d4e6a47fcc76fa9",
+        "kindergartenId": "1ecec08d-02ff-b044-e053-0a32095ab044",
+        "title": "아이를 꼼꼼하게 케어해주십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155463",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대덕초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 대대로 947",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0501-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8bd0845f8e826480",
+        "kindergartenId": "1ecec08d-0501-b044-e053-0a32095ab044",
+        "title": "원장선생님 및 모든 선생님들께서 생활지도를 꼼꼼히 해주십니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155466",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "안양초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 운정2길 14",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-07e8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d98295443d7ecac0",
+        "kindergartenId": "1ecec08d-07e8-b044-e053-0a32095ab044",
+        "title": "쾌적하고 깨끗한 공간에서 아이를 뛰어놀게 하는 곳",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155462",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "관산초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 관산로 64",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0ea2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4b55bfe3f683406d",
+        "kindergartenId": "1ecec08d-0ea2-b044-e053-0a32095ab044",
+        "title": "아이 및 학부모 상담이 친절함",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155461",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "관산남초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 장흥대로 1350",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0fcd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c8ddbb63b5dbe56a",
+        "kindergartenId": "1ecec08d-0fcd-b044-e053-0a32095ab044",
+        "title": "아이 등하원 및 세부적인 사항까지 연락을 받을 수 있습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/155464",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "부산초등학교병설유치원",
+          "sourceAddress": "전남광주통합특별시 장흥군 부유로 25-16",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

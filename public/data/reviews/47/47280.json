@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 3,
-  "kindergartenCount": 3,
+  "version": "2026-12-01",
+  "totalCount": 16,
+  "kindergartenCount": 16,
   "reviews": {
+    "1ecec08c-ee3c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-52020526dc41a60e",
+        "kindergartenId": "1ecec08c-ee3c-b044-e053-0a32095ab044",
+        "title": "결국 이일을 원장님께 얘기",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156121",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "점촌중앙초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 중앙초등길 9",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f265-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave751-78d7db35",
@@ -42,6 +62,46 @@
         "approvedBy": "codex-manual-sns-wave751"
       }
     ],
+    "1ecec08c-f266-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0afa3190bff1bba1",
+        "kindergartenId": "1ecec08c-f266-b044-e053-0a32095ab044",
+        "title": "과한 보육 시스템보다 선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156110",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "산양초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 산양로 51",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f727-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9a22663a661e0258",
+        "kindergartenId": "1ecec08c-f727-b044-e053-0a32095ab044",
+        "title": "견학건이많아 아이들이 흥미",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156123",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "호계초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 막곡길 16",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-ff84-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave750-e229211f",
@@ -78,6 +138,126 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:59.999Z",
         "approvedBy": "codex-manual-sns-wave750"
+      }
+    ],
+    "1ecec08c-ff85-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f6e03f1bb4b54041",
+        "kindergartenId": "1ecec08c-ff85-b044-e053-0a32095ab044",
+        "title": "교실마다 있는 화장실이 아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156104",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동성초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 동성길 80",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-ff86-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-28ab86ccaa52416f",
+        "kindergartenId": "1ecec08c-ff86-b044-e053-0a32095ab044",
+        "title": "교사가 자주 바껴서 걱정이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156108",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "산북초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 금천로 553-12",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ffd6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-69eef46cde6b9f67",
+        "kindergartenId": "1ecec08c-ffd6-b044-e053-0a32095ab044",
+        "title": "원장선생님이 친절해요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156120",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "점촌북초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 유곡불정로 154",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ffd7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-25ce145e527cca39",
+        "kindergartenId": "1ecec08c-ffd7-b044-e053-0a32095ab044",
+        "title": "견학을 너무 멀리다녀 불만",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156122",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "점촌초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 중앙로 63-16",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-03db-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b0d62a050e0e039d",
+        "kindergartenId": "1ecec08d-03db-b044-e053-0a32095ab044",
+        "title": "교육과 시설이 깨끗하며 선",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156102",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "당포초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 여우목로 580",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-07ee-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8c41790129f25a65",
+        "kindergartenId": "1ecec08d-07ee-b044-e053-0a32095ab044",
+        "title": "교사분이 3~4분 정도 계",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156107",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "문경초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 청운로 23",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-0836-b044-e053-0a32095ab044": [
@@ -132,6 +312,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T21:05:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0c75-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-20de1c04eb244241",
+        "kindergartenId": "1ecec08d-0c75-b044-e053-0a32095ab044",
+        "title": "교싫환경, 바깥놀이등 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156103",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동로초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 노은2길 4",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0c77-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9d686741bed6c956",
+        "kindergartenId": "1ecec08d-0c77-b044-e053-0a32095ab044",
+        "title": "예쁜 친구들과 함께한다ㅕㅁ",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156111",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "상지유치원",
+          "sourceAddress": "경상북도 문경시 점촌5길 39-9",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0cae-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2fac95a28e17834e",
+        "kindergartenId": "1ecec08d-0cae-b044-e053-0a32095ab044",
+        "title": "경황이 없던 상황이지만 큰",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156117",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영순초등학교병설유치원",
+          "sourceAddress": "경상북도 문경시 사근2길 14",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "e1a1ea27-cc98-4db5-94b9-f46e75c7a4f4": [
+      {
+        "id": "rev-021344e2a00bfb3d",
+        "kindergartenId": "e1a1ea27-cc98-4db5-94b9-f46e75c7a4f4",
+        "title": "반마다 문을 닫고 활동도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/157986",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "문경유치원",
+          "sourceAddress": "경상북도 문경시 점촌로 60",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

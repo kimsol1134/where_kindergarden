@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 54,
-  "kindergartenCount": 20,
+  "version": "2026-12-01",
+  "totalCount": 77,
+  "kindergartenCount": 38,
   "reviews": {
     "009c017d-43bd-4d9f-ac64-d217abdd570e": [
       {
@@ -248,6 +248,46 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%9E%80%ED%82%A4%EC%A6%88%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%86%A1%ED%8C%8C%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-ed94-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c450f43651e5510b",
+        "kindergartenId": "1ecec08c-ed94-b044-e053-0a32095ab044",
+        "title": "선생님들 여가를 위해 칼퇴",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148944",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿀벌유치원",
+          "sourceAddress": "서울특별시 송파구 양산로8길 8",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-eee8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7ac15f173e1569df",
+        "kindergartenId": "1ecec08c-eee8-b044-e053-0a32095ab044",
+        "title": "새로운 교육활동을 도입하고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148965",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울신천초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 올림픽로 215",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -1074,6 +1114,80 @@
         "kindergartenId": "1ecec08c-f706-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-f7e4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5ba52905207b1e45",
+        "kindergartenId": "1ecec08c-f7e4-b044-e053-0a32095ab044",
+        "title": "위치적 특성으로 숲체험, 소풍 등 다양한 실외활동이 많고 프로그램이 다채로움",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148994",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2022년 등원 후기로, 야외 활동, 체험 활동, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "햇빛유치원",
+          "sourceAddress": "서울특별시 송파구 올림픽로 419",
+          "attendanceYear": 2022
+        }
+      },
+      {
+        "id": "rev-e7e5d61fcbe87f9b",
+        "kindergartenId": "1ecec08c-f7e4-b044-e053-0a32095ab044",
+        "title": "무난하게 다니기 좋아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3490",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2023-08-18",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "햇빛유치원",
+          "sourceAddress": "서울특별시 송파구 올림픽로 419"
+        }
+      },
+      {
+        "id": "rev-42d299ab0b0b9032",
+        "kindergartenId": "1ecec08c-f7e4-b044-e053-0a32095ab044",
+        "title": "인성교육이 강점이라 만족합니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2376",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-08-20",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "햇빛유치원",
+          "sourceAddress": "서울특별시 송파구 올림픽로 419"
+        }
+      }
+    ],
+    "1ecec08c-f93e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-eab831df8700ff17",
+        "kindergartenId": "1ecec08c-f93e-b044-e053-0a32095ab044",
+        "title": "선생님 선생님 들이넘ᆢ좋습",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148961",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울방이초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 위례성대로10길 4",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-fb64-b044-e053-0a32095ab044": [
       {
         "id": "rev-abd2c6f7",
@@ -1155,6 +1269,66 @@
         "date": "2024-07-05",
         "collectedAt": "2026-07-26T10:05:59.472634",
         "kindergartenId": "1ecec08c-fc57-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-feb2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-53627a8df3b13493",
+        "kindergartenId": "1ecec08c-feb2-b044-e053-0a32095ab044",
+        "title": "부모님 참여 프로그램도 다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148991",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "티움유치원",
+          "sourceAddress": "서울특별시 송파구 송파대로36길 32-6",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-018c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1401e0811698c752",
+        "kindergartenId": "1ecec08d-018c-b044-e053-0a32095ab044",
+        "title": "상담을 갔을때 얼마되지않았",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148968",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울잠일초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 올림픽로 95",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-01d2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-75c5050ce72f66f4",
+        "kindergartenId": "1ecec08d-01d2-b044-e053-0a32095ab044",
+        "title": "아이 성향이 내성적이다보니 친구 사귀기도 쉽지않고 선뜻",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148963",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울솔가람유치원",
+          "sourceAddress": "서울특별시 송파구 위례순환로 419",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-0380-b044-e053-0a32095ab044": [
@@ -1405,6 +1579,46 @@
         "collectedAt": "2026-02-18T06:13:58.284Z"
       }
     ],
+    "1ecec08d-04b9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8ceab546646e6570",
+        "kindergartenId": "1ecec08d-04b9-b044-e053-0a32095ab044",
+        "title": "선생님과 상담도 자주 있는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148959",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울거여초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 마천로25길 18",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-059a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b6678b99727a5b16",
+        "kindergartenId": "1ecec08d-059a-b044-e053-0a32095ab044",
+        "title": "밥이랑 간식이 진짜 별로임. 보낼 곳 없어서 보냄",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148995",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "리틀바움유치원",
+          "sourceAddress": "서울특별시 송파구 올림픽로 525",
+          "attendanceYear": 2020
+        }
+      }
+    ],
     "1ecec08d-06af-b044-e053-0a32095ab044": [
       {
         "id": "rev-61dd5a79",
@@ -1438,6 +1652,83 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%ED%98%9C%EB%A6%BC%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EC%86%A1%ED%8C%8C%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-079a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-595d071ed78cde6e",
+        "kindergartenId": "1ecec08d-079a-b044-e053-0a32095ab044",
+        "title": "영어학습 굿, 다른 교육은 미흡",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148947",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 외국어 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동화나라유치원",
+          "sourceAddress": "서울특별시 송파구 강동대로3길 23",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-e6a925b4dcaeadcc",
+        "kindergartenId": "1ecec08d-079a-b044-e053-0a32095ab044",
+        "title": "영어교육이 좋은 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2478",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 외국어 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-01-07",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동화나라유치원",
+          "sourceAddress": "서울특별시 송파구 강동대로3길 23"
+        }
+      }
+    ],
+    "1ecec08d-08de-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d9d1b14010ea0f7a",
+        "kindergartenId": "1ecec08d-08de-b044-e053-0a32095ab044",
+        "title": "생일도 늦고 배변훈련도 완",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148962",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울세륜초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 양재대로 1264",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-08e2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c1a6daa6604f6bb4",
+        "kindergartenId": "1ecec08d-08e2-b044-e053-0a32095ab044",
+        "title": "선생님들이 최고의 장점인 유치원입니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148984",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2024년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "은선유치원",
+          "sourceAddress": "서울특별시 송파구 동남로11길 27",
+          "attendanceYear": 2024
         }
       }
     ],
@@ -1486,6 +1777,66 @@
         "date": "2024-11-13",
         "collectedAt": "2026-07-26T10:05:59.472624",
         "kindergartenId": "1ecec08d-09f2-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0a0f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a3ffd202fc381c01",
+        "kindergartenId": "1ecec08d-0a0f-b044-e053-0a32095ab044",
+        "title": "상담이나 스승의 날에도 선",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148967",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울잠신초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 잠실로 32",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0ba4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-cc0be49d9d5513b4",
+        "kindergartenId": "1ecec08d-0ba4-b044-e053-0a32095ab044",
+        "title": "사진이 자주 올라왔음 좋겠",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148969",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울평화초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 송파대로26길 22",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0c16-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-53f6c92d88ab83a3",
+        "kindergartenId": "1ecec08d-0c16-b044-e053-0a32095ab044",
+        "title": "추천하지 않아요 빠른 탈출이 답 ...",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148975",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2026년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아주유치원",
+          "sourceAddress": "서울특별시 송파구 양산로2길 38",
+          "attendanceYear": 2026
+        }
       }
     ],
     "1ecec08d-0d56-b044-e053-0a32095ab044": [
@@ -1551,6 +1902,80 @@
         "kindergartenId": "1fd6777e-14fd-e0b0-e053-0a32095ae0b0"
       }
     ],
+    "4954e1f2-8d93-4db0-a8de-fcabfa4d6a0c": [
+      {
+        "id": "rev-f9dcba8d6b9c8ebf",
+        "kindergartenId": "4954e1f2-8d93-4db0-a8de-fcabfa4d6a0c",
+        "title": "저는 각 수업 별 강사들",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158020",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울거원초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 양산로2길 26",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "7f130073-a125-4e1f-ac7a-0d743c58822b": [
+      {
+        "id": "rev-4b5248f5da6e26b9",
+        "kindergartenId": "7f130073-a125-4e1f-ac7a-0d743c58822b",
+        "title": "저는 선생님 말씀처럼 형",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158031",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영풍초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 오금로57길 15",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-4a0bb5e83be9c0c0",
+        "kindergartenId": "7f130073-a125-4e1f-ac7a-0d743c58822b",
+        "title": "학습을 지양하는 공립유치원이예요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3033",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "놀이에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-02-18",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영풍초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 오금로57길 15"
+        }
+      },
+      {
+        "id": "rev-8965fc1303dd3ae4",
+        "kindergartenId": "7f130073-a125-4e1f-ac7a-0d743c58822b",
+        "title": "아이들의 자율성을 존중해주는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2814",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2020-10-15",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울영풍초등학교병설유치원",
+          "sourceAddress": "서울특별시 송파구 오금로57길 15"
+        }
+      }
+    ],
     "d3a54882-16bb-4eae-9dc2-7a63f3a43215": [
       {
         "id": "rev-c9a29000",
@@ -1596,6 +2021,26 @@
         "date": "2025-10-10",
         "collectedAt": "2026-07-26T10:05:59.472668",
         "kindergartenId": "d3a54882-16bb-4eae-9dc2-7a63f3a43215"
+      }
+    ],
+    "e1def744-a9f2-4422-8301-d3548bd6074c": [
+      {
+        "id": "rev-40117c1754bd1327",
+        "kindergartenId": "e1def744-a9f2-4422-8301-d3548bd6074c",
+        "title": "새로운 교사를 급하게 구한",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148966",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울위례별유치원",
+          "sourceAddress": "서울특별시 송파구 위례순환로 371",
+          "attendanceYear": 2017
+        }
       }
     ]
   }

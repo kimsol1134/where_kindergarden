@@ -1,8 +1,45 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 4,
-  "kindergartenCount": 2,
+  "version": "2026-12-01",
+  "totalCount": 17,
+  "kindergartenCount": 13,
   "reviews": {
+    "1ecec08c-ef7c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-de9524a6de4b0b59",
+        "kindergartenId": "1ecec08c-ef7c-b044-e053-0a32095ab044",
+        "title": "저는 아이가 처음엔 힘겨워했는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151965",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "프라임자연유치원",
+          "sourceAddress": "경기도 의왕시 위인로 25",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-e9ec91e90967033a",
+        "kindergartenId": "1ecec08c-ef7c-b044-e053-0a32095ab044",
+        "title": "무난하고 좋은 유치원이라고 생각합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2316",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-06-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "프라임자연유치원",
+          "sourceAddress": "경기도 의왕시 위인로 25"
+        }
+      }
+    ],
     "1ecec08c-f1d5-b044-e053-0a32095ab044": [
       {
         "id": "rev-c8c2c581",
@@ -36,6 +73,183 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EA%BF%88%EC%97%B4%EB%A7%A4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9D%98%EC%99%95+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f1df-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-eb543386d302dff4",
+        "kindergartenId": "1ecec08c-f1df-b044-e053-0a32095ab044",
+        "title": "저는 보육기관 건물에 금",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151962",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "의왕덕성초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 덕영대로 123",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f63a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4e799788f139c98a",
+        "kindergartenId": "1ecec08c-f63a-b044-e053-0a32095ab044",
+        "title": "저는 한글 교육이이나 위",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151949",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "갈뫼유치원",
+          "sourceAddress": "경기도 의왕시 오리나무1길 11",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f6cf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-38469d4f4619377c",
+        "kindergartenId": "1ecec08c-f6cf-b044-e053-0a32095ab044",
+        "title": "저는 점심식사 메뉴와 먹",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151955",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "덕장초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 덕장로 33",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-026f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-74d57cf7d1b98122",
+        "kindergartenId": "1ecec08d-026f-b044-e053-0a32095ab044",
+        "title": "저는 아이들을 위한 행사",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151964",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "의왕초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 모락로 56",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-034d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7f76304c92b7dbbf",
+        "kindergartenId": "1ecec08d-034d-b044-e053-0a32095ab044",
+        "title": "저는 친구들과의 여러놀이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151954",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "내손초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 내손순환로 175",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-045f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f411ec225081fa3a",
+        "kindergartenId": "1ecec08d-045f-b044-e053-0a32095ab044",
+        "title": "저는 선생님들께서 다 밝",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151968",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포일초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 포일세거리로 51",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-450eda9a065325ec",
+        "kindergartenId": "1ecec08d-045f-b044-e053-0a32095ab044",
+        "title": "걱정없이 다녔습니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1505",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-03-06",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "포일초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 포일세거리로 51"
+        }
+      }
+    ],
+    "1ecec08d-07f5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ea5403105c6709ce",
+        "kindergartenId": "1ecec08d-07f5-b044-e053-0a32095ab044",
+        "title": "저는 교육기관에 좋은 부분이 있을거라고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151957",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "백운초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 백운초등길 4",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0aff-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6028a239896bc0b2",
+        "kindergartenId": "1ecec08d-0aff-b044-e053-0a32095ab044",
+        "title": "저는 야간 교육에도 힘써",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151963",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "의왕부곡초등학교병설유치원",
+          "sourceAddress": "경기도 의왕시 철도박물관로 143",
+          "attendanceYear": 2019
         }
       }
     ],
@@ -95,6 +309,46 @@
         "date": "2025-10-17",
         "collectedAt": "2026-01-30T03:02:46.201Z",
         "kindergartenId": "1ecec08d-0b00-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0bf8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1d029d5bf17c92cd",
+        "kindergartenId": "1ecec08d-0bf8-b044-e053-0a32095ab044",
+        "title": "저는 다양한 예체능 활동",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151972",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "현대유치원",
+          "sourceAddress": "경기도 의왕시 원골로 43",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0e0e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-72204af2ebf404fe",
+        "kindergartenId": "1ecec08d-0e0e-b044-e053-0a32095ab044",
+        "title": "저는 편식이 있는 아이였",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151952",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "꿈나무유치원",
+          "sourceAddress": "경기도 의왕시 내손순환로 26",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

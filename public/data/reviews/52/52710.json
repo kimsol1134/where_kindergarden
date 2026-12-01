@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 13,
-  "kindergartenCount": 7,
+  "version": "2026-12-01",
+  "totalCount": 31,
+  "kindergartenCount": 25,
   "reviews": {
     "1ecec08c-ee57-b044-e053-0a32095ab044": [
       {
@@ -54,6 +54,66 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T11:10:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-ee5a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-09d591fe35f34b50",
+        "kindergartenId": "1ecec08c-ee5a-b044-e053-0a32095ab044",
+        "title": "하지만 그 교육기관은 혈당관",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154990",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "용진초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 상삼1길 52",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ef45-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6e00ae6712bf9fae",
+        "kindergartenId": "1ecec08c-ef45-b044-e053-0a32095ab044",
+        "title": "하지만 9월에 복직예정이였",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154992",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이서초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 이서로 76",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f2b4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-336c4a200cbc95ab",
+        "kindergartenId": "1ecec08c-f2b4-b044-e053-0a32095ab044",
+        "title": "학생에게 합습환경을 조성해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154970",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동양초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 전진로 1059",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f37e-b044-e053-0a32095ab044": [
@@ -184,6 +244,306 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:59.999Z",
         "approvedBy": "codex-manual-sns-wave738"
+      }
+    ],
+    "1ecec08c-f9b4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a51bd52eb019fb89",
+        "kindergartenId": "1ecec08c-f9b4-b044-e053-0a32095ab044",
+        "title": "학부모에게 요구하는 준비물",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154972",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명작유치원",
+          "sourceAddress": "전라북도 완주군 낙평남북로 68",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-facd-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-18a608a147226ff7",
+        "kindergartenId": "1ecec08c-facd-b044-e053-0a32095ab044",
+        "title": "한 아이는 조금 느려서 따",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154964",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "간중초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 간중길 39",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fb98-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8fd444a1d084213e",
+        "kindergartenId": "1ecec08c-fb98-b044-e053-0a32095ab044",
+        "title": "하지만 체계적인 교육시스템",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154978",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "봉성초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 신덕성덕길 58-17",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fb99-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-913a1929fe2f1f9d",
+        "kindergartenId": "1ecec08c-fb99-b044-e053-0a32095ab044",
+        "title": "하지만 아침시간에는 여전히",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154984",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "상관초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 신리로 115",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fb9a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b20b2938ac67f2fa",
+        "kindergartenId": "1ecec08c-fb9a-b044-e053-0a32095ab044",
+        "title": "하지만 같은 연령의 다른반",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154991",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "운주초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 운주로 107",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fc74-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9d35afed1d6a33c4",
+        "kindergartenId": "1ecec08c-fc74-b044-e053-0a32095ab044",
+        "title": "하원하고 일주일에 2~3번",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154993",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이성초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 대문안1길 23",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fff8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-fae527199e2f23f3",
+        "kindergartenId": "1ecec08c-fff8-b044-e053-0a32095ab044",
+        "title": "아이들이 좋아하는 부분이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154967",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "남관초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 마자길 7",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fff9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-63e9d99823c7cbe7",
+        "kindergartenId": "1ecec08c-fff9-b044-e053-0a32095ab044",
+        "title": "학습위주의 보육기관에서 아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154969",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동상초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 대아저수로 1525",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fffb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1f51523c8c87e3f1",
+        "kindergartenId": "1ecec08c-fffb-b044-e053-0a32095ab044",
+        "title": "딱히 좋은 점이 없는데용?",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154982",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "삼례초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 후정로 30",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-00cb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-10af0a436f260163",
+        "kindergartenId": "1ecec08d-00cb-b044-e053-0a32095ab044",
+        "title": "프로젝트 결과물을 포트폴리",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154999",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "화산초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 화산로 830",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-077d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c877d74a9a7c59b8",
+        "kindergartenId": "1ecec08d-077d-b044-e053-0a32095ab044",
+        "title": "하지만 보육기관을 옮긴 후",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154983",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "삼우초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 천호로 27-16",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0851-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9af376524f162f37",
+        "kindergartenId": "1ecec08d-0851-b044-e053-0a32095ab044",
+        "title": "한 반에 아이들이 꽤나 있는거",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154966",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "구이초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 구이로 1357",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0852-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-90ea6e636410c71a",
+        "kindergartenId": "1ecec08d-0852-b044-e053-0a32095ab044",
+        "title": "하지만 원장선생님께서 아이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154979",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "비봉초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 비봉소농길 40",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0bf4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7c4923ff8db62cbe",
+        "kindergartenId": "1ecec08d-0bf4-b044-e053-0a32095ab044",
+        "title": "한 번은 아이가 얼굴 표정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154965",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "고산초등학교병설유치원",
+          "sourceAddress": "전라북도 완주군 고산로 153",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "36561a57-bf5b-4569-a606-69855ba21e85": [
+      {
+        "id": "rev-8473902987f35845",
+        "kindergartenId": "36561a57-bf5b-4569-a606-69855ba21e85",
+        "title": "학부모의 의견에 항상 경청",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/154971",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "둔산유치원",
+          "sourceAddress": "전북특별자치도 완주군 봉동읍 서정길 124-23",
+          "attendanceYear": 2019
+        }
       }
     ],
     "6d9c9561-acb0-4917-aea4-cb5fb0697c35": [

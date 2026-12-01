@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 28,
-  "kindergartenCount": 4,
+  "version": "2026-12-01",
+  "totalCount": 33,
+  "kindergartenCount": 9,
   "reviews": {
+    "1ecec08c-ef1a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-10cd0b2e3b471f3c",
+        "kindergartenId": "1ecec08c-ef1a-b044-e053-0a32095ab044",
+        "title": "밥을 잘 먹습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149453",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구동인초등학교병설유치원",
+          "sourceAddress": "대구광역시 중구 국채보상로 728",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-ef1c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bf474e00e236240b",
+        "kindergartenId": "1ecec08c-ef1c-b044-e053-0a32095ab044",
+        "title": "집에서보다 더 잘먹고 다니는 것 같음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149455",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구종로초등학교병설유치원",
+          "sourceAddress": "대구광역시 중구 경상감영길 49",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-f3d9-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave733-43df9ff6",
@@ -216,6 +256,66 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f807-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c7601018387f6c56",
+        "kindergartenId": "1ecec08c-f807-b044-e053-0a32095ab044",
+        "title": "담당선생님이 가장 좋네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149456",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "대구초등학교병설유치원",
+          "sourceAddress": "대구광역시 중구 명륜로23길 80",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fa48-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-aa15e7f1e96f47cb",
+        "kindergartenId": "1ecec08c-fa48-b044-e053-0a32095ab044",
+        "title": "먹거리는 좋습니다만은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149451",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "계성유치원",
+          "sourceAddress": "대구광역시 중구 달성로 15",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-fa97-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-315d1f1232788456",
+        "kindergartenId": "1ecec08c-fa97-b044-e053-0a32095ab044",
+        "title": "상호작용이 많습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149459",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "성모유치원",
+          "sourceAddress": "대구광역시 중구 남산로4길 90",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-fed5-b044-e053-0a32095ab044": [

@@ -1,8 +1,28 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 105,
-  "kindergartenCount": 20,
+  "version": "2026-12-01",
+  "totalCount": 125,
+  "kindergartenCount": 40,
   "reviews": {
+    "0b175151-5db9-4f50-a21e-27ddf70d6876": [
+      {
+        "id": "rev-0371025e0151970b",
+        "kindergartenId": "0b175151-5db9-4f50-a21e-27ddf70d6876",
+        "title": "생각보다 나쁘지는 않는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156809",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아이샘터유치원",
+          "sourceAddress": "경상남도 거제시 양정2길 85",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-ee29-b044-e053-0a32095ab044": [
       {
         "id": "rev-f65a0d2f",
@@ -243,6 +263,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T15:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f00a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d2ad65272de2d29c",
+        "kindergartenId": "1ecec08c-f00a-b044-e053-0a32095ab044",
+        "title": "음식에 대해 식단에 의해주",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156805",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 급식·간식에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수월초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 수양로 420",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f00b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-79d64fd9f74dcb75",
+        "kindergartenId": "1ecec08c-f00b-b044-e053-0a32095ab044",
+        "title": "원장선생님이 제가 초등학생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156824",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장목초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 거제북로 1220",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f034-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e244b5e35074eb87",
+        "kindergartenId": "1ecec08c-f034-b044-e053-0a32095ab044",
+        "title": "원장선생님이 기준을 잘 정",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156827",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장흥사유치원",
+          "sourceAddress": "경상남도 거제시 아주로 77-13",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f0c5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bf3557709137bb42",
+        "kindergartenId": "1ecec08c-f0c5-b044-e053-0a32095ab044",
+        "title": "좋은 하루가 되게 만들어주세요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156807",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "숲에온유치원",
+          "sourceAddress": "경상남도 거제시 거제대로 4957",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08c-f0ca-b044-e053-0a32095ab044": [
@@ -1074,6 +1174,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:45:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f8e9-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7b53a37674114769",
+        "kindergartenId": "1ecec08c-f8e9-b044-e053-0a32095ab044",
+        "title": "원장선생님이 아이들에게 관",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156825",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "장승포초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 신부로1길 19",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f8ea-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-58f79fe9bb3750cc",
+        "kindergartenId": "1ecec08c-f8ea-b044-e053-0a32095ab044",
+        "title": "원장선생님은 늘 아이들에게",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156829",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "창호초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 가조로 1281-16",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-f989-b044-e053-0a32095ab044": [
@@ -1919,6 +2059,26 @@
         "kindergartenName": "성균관유치원"
       }
     ],
+    "1ecec08c-fd46-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-eb1186da5f27e671",
+        "kindergartenId": "1ecec08c-fd46-b044-e053-0a32095ab044",
+        "title": "교육기관 활동을 아이가 좋아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156817",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "외간초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 옥산1길 10-1",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08c-ff89-b044-e053-0a32095ab044": [
       {
         "id": "rev-sns-wave698-96615ba4",
@@ -2476,6 +2636,26 @@
           ]
         },
         "evidenceChecksum": "510641cd"
+      }
+    ],
+    "1ecec08d-0054-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6167b0837467b4ff",
+        "kindergartenId": "1ecec08d-0054-b044-e053-0a32095ab044",
+        "title": "원장선생님을 비롯하여 모든",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156828",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "제산초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 제산로 70",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-01a2-b044-e053-0a32095ab044": [
@@ -3067,6 +3247,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T16:20:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0263-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6a35530b4c9c6a7b",
+        "kindergartenId": "1ecec08d-0263-b044-e053-0a32095ab044",
+        "title": "원장님이 애살있고 노력하시",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156836",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한아름유치원",
+          "sourceAddress": "경상남도 거제시 중곡2로 38",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-034a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c102403b5f181410",
+        "kindergartenId": "1ecec08d-034a-b044-e053-0a32095ab044",
+        "title": "이사온뒤 다니게 된 숙명키",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156794",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명사초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 명사해수욕장길 11",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08d-03dd-b044-e053-0a32095ab044": [
@@ -3996,6 +4216,26 @@
         "evidenceChecksum": "47d5d884"
       }
     ],
+    "1ecec08d-05a8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a9cadfbe253fb15c",
+        "kindergartenId": "1ecec08d-05a8-b044-e053-0a32095ab044",
+        "title": "기침을 할때 대처하는게",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156810",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아주초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 탑곡로4길 24",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-05a9-b044-e053-0a32095ab044": [
       {
         "id": "rev-3049a224",
@@ -4094,6 +4334,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-05aa-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-c30bcf7db1c86e7f",
+        "kindergartenId": "1ecec08d-05aa-b044-e053-0a32095ab044",
+        "title": "교육기관 선생님들이 넘 고생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156818",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "외포초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 외포5길 7",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-05ab-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d78b88b905fdcedf",
+        "kindergartenId": "1ecec08d-05ab-b044-e053-0a32095ab044",
+        "title": "원장의 사고 방식은 아이들",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156823",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "일운초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 지세포로 74",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-075f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-22f7dee0342d6599",
+        "kindergartenId": "1ecec08d-075f-b044-e053-0a32095ab044",
+        "title": "유치원비가 안 들고 다양한 체험학습이 많아서 좋습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156787",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "국산초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 국산1길 2",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0a06-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b885070bb8393dee",
+        "kindergartenId": "1ecec08d-0a06-b044-e053-0a32095ab044",
+        "title": "교육기관과 보육기관을 고민하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156814",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "오비초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 오비5길 21",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0ac2-b044-e053-0a32095ab044": [
@@ -4475,6 +4795,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:59:59.999Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0af5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-61780e40f0435685",
+        "kindergartenId": "1ecec08d-0af5-b044-e053-0a32095ab044",
+        "title": "원장선생님과 더불어 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156833",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하청초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 하청로 22",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0bd4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-e1d51ee6a32e7c5e",
+        "kindergartenId": "1ecec08d-0bd4-b044-e053-0a32095ab044",
+        "title": "일년 넘게 지금까지 보내보",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156783",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "거제초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 읍내로2길 20",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0bd5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b3b3e3ba21a24a9f",
+        "kindergartenId": "1ecec08d-0bd5-b044-e053-0a32095ab044",
+        "title": "인성을 중요시하고 아이들이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156789",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "능포초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 능포로 208",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0bd6-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3ce5d07dc50b875e",
+        "kindergartenId": "1ecec08d-0bd6-b044-e053-0a32095ab044",
+        "title": "이후 담임선생님이 아이들을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/156791",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동부초등학교병설유치원",
+          "sourceAddress": "경상남도 거제시 동부로 27",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0e8a-b044-e053-0a32095ab044": [

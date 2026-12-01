@@ -1,8 +1,45 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 20,
-  "kindergartenCount": 11,
+  "version": "2026-12-01",
+  "totalCount": 37,
+  "kindergartenCount": 20,
   "reviews": {
+    "1ecec08c-eee1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f29106c560a8745f",
+        "kindergartenId": "1ecec08c-eee1-b044-e053-0a32095ab044",
+        "title": "놀이중심이고 아이가 유치원 가는걸 좋아함",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148248",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 후기로, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "선경유치원",
+          "sourceAddress": "서울특별시 광진구 뚝섬로66길 14",
+          "attendanceYear": 2021
+        }
+      },
+      {
+        "id": "rev-ffe6acf33f18558f",
+        "kindergartenId": "1ecec08c-eee1-b044-e053-0a32095ab044",
+        "title": "편안한 교육이 좋아요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=565",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "등원과 적응에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2012-01-24",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "선경유치원",
+          "sourceAddress": "서울특별시 광진구 뚝섬로66길 14"
+        }
+      }
+    ],
     "1ecec08c-eee4-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852674",
@@ -14,6 +51,26 @@
         "date": "2026-07-10",
         "collectedAt": "2026-07-26T10:05:59.472659",
         "kindergartenId": "1ecec08c-eee4-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-f0da-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6bae0d80b7e07a8a",
+        "kindergartenId": "1ecec08c-f0da-b044-e053-0a32095ab044",
+        "title": "첫째가 다녀보니 역시 좋으",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148246",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울자양초등학교병설유치원",
+          "sourceAddress": "서울특별시 광진구 아차산로44길 26",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-f1c6-b044-e053-0a32095ab044": [
@@ -73,6 +130,124 @@
         "date": "2024-11-14",
         "collectedAt": "2026-02-18T06:13:58.259Z",
         "relevanceScore": 10
+      }
+    ],
+    "1ecec08c-f331-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-4ae4c74a6a4979b0",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "아이에게 필요한 것을 채워주시는 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148256",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2025년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이회관유치원",
+          "sourceAddress": "서울특별시 광진구 광나루로 441",
+          "attendanceYear": 2025
+        }
+      },
+      {
+        "id": "rev-96244f689fe0d572",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "2027년 어린이회관유치원 입학설명회｜교육과정, 모집요강 정리",
+        "url": "https://blog.naver.com/PostView.naver?blogId=logby_j&logNo=224449938891",
+        "source": "naver_blog",
+        "sourceName": "네이버 블로그",
+        "snippet": "설명회 참석자가 교육과정반과 방과후과정반의 차이, 입학 신청 안내를 정리했습니다.",
+        "date": "2026-10-22",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "public",
+        "evidenceType": "longform_post"
+      },
+      {
+        "id": "rev-a49f72d7d5f1ab5f",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "어린이회관유치원 정말 추천해요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2112",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-06-12",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이회관유치원",
+          "sourceAddress": "서울특별시 광진구 광나루로 441"
+        }
+      },
+      {
+        "id": "rev-6cdea0d3955a6c2f",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "최고의 자연 환경과 시설",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2104",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동, 놀이, 시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-05-30",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이회관유치원",
+          "sourceAddress": "서울특별시 광진구 광나루로 441"
+        }
+      },
+      {
+        "id": "rev-35a01670966552d8",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "다양한 프로그램이 좋아요.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1767",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-02-13",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이회관유치원",
+          "sourceAddress": "서울특별시 광진구 광나루로 441"
+        }
+      },
+      {
+        "id": "rev-ba029edbbb97a185",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "아이에겐 최고의 환경입니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1670",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2016-10-18",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이회관유치원",
+          "sourceAddress": "서울특별시 광진구 광나루로 441"
+        }
+      },
+      {
+        "id": "rev-a4c289af2ea29c4e",
+        "kindergartenId": "1ecec08c-f331-b044-e053-0a32095ab044",
+        "title": "드넓은 숲에서 신나게 뛰는 아이들",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1073",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동, 시설에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-12-17",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "어린이회관유치원 ",
+          "sourceAddress": "서울특별시 광진구 광나루로 441"
+        }
       }
     ],
     "1ecec08c-f332-b044-e053-0a32095ab044": [
@@ -453,6 +628,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-fe02-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-6d6ba25a517a7f8f",
+        "kindergartenId": "1ecec08c-fe02-b044-e053-0a32095ab044",
+        "title": "첫째에 이어 둘째까지 보내",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148244",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울양남초등학교병설유치원",
+          "sourceAddress": "서울특별시 광진구 뚝섬로64길 71",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0077-b044-e053-0a32095ab044": [
       {
         "id": "rev-59950888",
@@ -593,6 +788,26 @@
         }
       }
     ],
+    "1ecec08d-0248-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8981a75ad288a866",
+        "kindergartenId": "1ecec08d-0248-b044-e053-0a32095ab044",
+        "title": "전체적으로 유치원을 다닐 아이가 마음에 들어했고 놀이터",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148237",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 놀이, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동심유치원",
+          "sourceAddress": "서울특별시 광진구 군자로12길 46",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-04b5-b044-e053-0a32095ab044": [
       {
         "id": "rev-5b766686",
@@ -626,6 +841,83 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%9D%B8%EC%95%A0%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EA%B4%91%EC%A7%84%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-066f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d296d1fa02fd2d97",
+        "kindergartenId": "1ecec08d-066f-b044-e053-0a32095ab044",
+        "title": "체험 활동 위주라 아이들이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148243",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울신자초등학교병설유치원",
+          "sourceAddress": "서울특별시 광진구 뚝섬로46길 64",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0840-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-002fad17027ea7b0",
+        "kindergartenId": "1ecec08d-0840-b044-e053-0a32095ab044",
+        "title": "의욕은 넘쳐보이나 실상은 지친 선생님",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148266",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2022년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한일유치원",
+          "sourceAddress": "서울특별시 광진구 뚝섬로35길 16-20",
+          "attendanceYear": 2022
+        }
+      },
+      {
+        "id": "rev-c5b23f0a084827b0",
+        "kindergartenId": "1ecec08d-0840-b044-e053-0a32095ab044",
+        "title": "남자아이에게 선호되는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2055",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-03-24",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한일유치원",
+          "sourceAddress": "서울특별시 광진구 뚝섬로35길 16-20"
+        }
+      }
+    ],
+    "1ecec08d-0add-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a973406a98f1ce5f",
+        "kindergartenId": "1ecec08d-0add-b044-e053-0a32095ab044",
+        "title": "체험학습도 다양하고, 담임",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148242",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울구의초등학교병설유치원",
+          "sourceAddress": "서울특별시 광진구 광나루로30길 49",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -713,6 +1005,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%84%A0%EC%96%91%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%84%9C%EC%9A%B8+%EA%B4%91%EC%A7%84%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "74e1e803-e7d0-4cb0-a8d9-087fb5e7f80f": [
+      {
+        "id": "rev-e44041e1128e61fc",
+        "kindergartenId": "74e1e803-e7d0-4cb0-a8d9-087fb5e7f80f",
+        "title": "중간입니다 병설초의 장단점을 다 갖고있었습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/148247",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서울중광초등학교병설유치원",
+          "sourceAddress": "서울특별시 광진구 긴고랑로13길 59",
+          "attendanceYear": 2019
         }
       }
     ]

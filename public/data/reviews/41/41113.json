@@ -1,8 +1,48 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 42,
-  "kindergartenCount": 18,
+  "version": "2026-12-01",
+  "totalCount": 72,
+  "kindergartenCount": 45,
   "reviews": {
+    "1ecec08c-ed38-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-67339e6418016602",
+        "kindergartenId": "1ecec08c-ed38-b044-e053-0a32095ab044",
+        "title": "유아수가 적어 코로나 시기에 안심하고 보냈습니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151116",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "당수초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 당진로 6",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08c-ed4a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b3533ad9f702efd9",
+        "kindergartenId": "1ecec08c-ed4a-b044-e053-0a32095ab044",
+        "title": "생각보다 나쁘지는 않는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151177",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수원가온초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 금곡로73번길 36",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-ed4e-b044-e053-0a32095ab044": [
       {
         "id": "rev-b6fb3875",
@@ -59,6 +99,66 @@
         "date": "2023-10-29",
         "collectedAt": "2026-01-30T02:59:29.694Z",
         "kindergartenId": "1ecec08c-ed4e-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-ee8c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b7fd0e1977f16494",
+        "kindergartenId": "1ecec08c-ee8c-b044-e053-0a32095ab044",
+        "title": "원장님께서 긍정적이라 맘에",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151213",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예원유치원",
+          "sourceAddress": "경기도 수원시 권선구 오목천로57번길 52-1",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-eef3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-73f17cd44a6c97aa",
+        "kindergartenId": "1ecec08c-eef3-b044-e053-0a32095ab044",
+        "title": "이사로 인해 교육기관이 거리",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151163",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세곡초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 세권로207번길 32",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f11f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bf46ff24745cb047",
+        "kindergartenId": "1ecec08c-f11f-b044-e053-0a32095ab044",
+        "title": "우리큰딸은 다른 곳에 다녔는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151246",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "초록별유치원",
+          "sourceAddress": "경기도 수원시 권선구 권중로 136",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-f342-b044-e053-0a32095ab044": [
@@ -368,6 +468,26 @@
         "relevanceScore": 6
       }
     ],
+    "1ecec08c-f8ce-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7bb56608da8cbdc7",
+        "kindergartenId": "1ecec08c-f8ce-b044-e053-0a32095ab044",
+        "title": "열심히 하는 선생님들과 원",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151281",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "효탑초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 효탑로16번길 17",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-f9f3-b044-e053-0a32095ab044": [
       {
         "id": "rev-325e0f8a",
@@ -419,6 +539,66 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T11:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-f9f4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-778e05885ae3ae68",
+        "kindergartenId": "1ecec08c-f9f4-b044-e053-0a32095ab044",
+        "title": "아이가 마음에 들어해서 좋아하고 매달 색다른 데이들이있어 큰아이가 항상기대를하고있어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151151",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새롬유치원",
+          "sourceAddress": "경기도 수원시 권선구 덕영대로1217번길 24",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fa95-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-12ec6138092f5483",
+        "kindergartenId": "1ecec08c-fa95-b044-e053-0a32095ab044",
+        "title": "전반적으로 아이들에 안전이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151105",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "남수원초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 경수대로235번길 24",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-fab0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-56ebc37504201ced",
+        "kindergartenId": "1ecec08c-fab0-b044-e053-0a32095ab044",
+        "title": "영아 전담 보육기관이 없는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151279",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "효정초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 동수원로285번길 5",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-fb4a-b044-e053-0a32095ab044": [
@@ -567,6 +747,26 @@
         }
       }
     ],
+    "1ecec08c-fbb8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f22a664bd2b9bbdf",
+        "kindergartenId": "1ecec08c-fbb8-b044-e053-0a32095ab044",
+        "title": "교육기관 활동을 아이가 좋아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151185",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수원중촌초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 금곡로140번길 30",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-fbcb-b044-e053-0a32095ab044": [
       {
         "id": "rev-86109b24",
@@ -654,6 +854,26 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-02T17:40:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-fe40-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-a2d5cbadbabb99db",
+        "kindergartenId": "1ecec08c-fe40-b044-e053-0a32095ab044",
+        "title": "우리아이도 적응응 금방했고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151247",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "칠보초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 금호로37번길 15",
+          "attendanceYear": 2018
+        }
       }
     ],
     "1ecec08c-fed1-b044-e053-0a32095ab044": [
@@ -820,6 +1040,102 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-ff96-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-89c70cc105b11e3c",
+        "kindergartenId": "1ecec08c-ff96-b044-e053-0a32095ab044",
+        "title": "선생님이 아주 좋으셔요.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2213",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2018-11-15",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "오목초병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 오목천로 24"
+        }
+      }
+    ],
+    "1ecec08d-0285-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-12b7d8f37c1b6c47",
+        "kindergartenId": "1ecec08d-0285-b044-e053-0a32095ab044",
+        "title": "제 생각엔 여기는 담임선생",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151087",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "강남유치원",
+          "sourceAddress": "경기도 수원시 권선구 수성로 18",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-259b9d8ed680249f",
+        "kindergartenId": "1ecec08d-0285-b044-e053-0a32095ab044",
+        "title": "사랑과 따뜻함이 넘치는 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2314",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 원 운영, 급식·간식에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-06-13",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "강남유치원",
+          "sourceAddress": "경기도 수원시 권선구 수성로 18"
+        }
+      }
+    ],
+    "1ecec08d-028b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b7591157469b521c",
+        "kindergartenId": "1ecec08d-028b-b044-e053-0a32095ab044",
+        "title": "요즘 아이들이 흙,꽃,나무",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151251",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "탑동초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 탑동로 55",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-04bf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8a4a0dac894b2173",
+        "kindergartenId": "1ecec08d-04bf-b044-e053-0a32095ab044",
+        "title": "이후 담임선생님이 아이들을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151157",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "서호초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 서호동로14번길 47",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0519-b044-e053-0a32095ab044": [
       {
         "id": "rev-63f4b371",
@@ -958,6 +1274,143 @@
         }
       }
     ],
+    "1ecec08d-0528-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-915c1f6c4c336ed8",
+        "kindergartenId": "1ecec08d-0528-b044-e053-0a32095ab044",
+        "title": "원장선생님을 비롯하여 모든",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151195",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아이사랑유치원",
+          "sourceAddress": "경기도 수원시 권선구 경수대로302번길 22",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-05c8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bc4934a9d9c27c2b",
+        "kindergartenId": "1ecec08d-05c8-b044-e053-0a32095ab044",
+        "title": "믿고보낼수있어서좋아요아이더좋아하네요~",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151257",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "푸른하늘유치원",
+          "sourceAddress": "경기도 수원시 권선구 노림로6번길 15-10",
+          "attendanceYear": 2021
+        }
+      },
+      {
+        "id": "rev-d82715f863b9832e",
+        "kindergartenId": "1ecec08d-05c8-b044-e053-0a32095ab044",
+        "title": "프로그램이 다채롭다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3326",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교육과정에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2022-06-28",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "푸른하늘유치원",
+          "sourceAddress": "경기도 수원시 권선구 노림로6번길 15-10"
+        }
+      }
+    ],
+    "1ecec08d-06ad-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-12cab378a35474f9",
+        "kindergartenId": "1ecec08d-06ad-b044-e053-0a32095ab044",
+        "title": "예민한 아이들도 어렵지 않",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151268",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "햇님유치원",
+          "sourceAddress": "경기도 수원시 권선구 세지로27번길 24-18",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-074f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9ee31488cbc79086",
+        "kindergartenId": "1ecec08d-074f-b044-e053-0a32095ab044",
+        "title": "체계적인 프로그램으로 진행",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151095",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "구운초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 여기산로 29",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0761-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b009f7a0f1336d83",
+        "kindergartenId": "1ecec08d-0761-b044-e053-0a32095ab044",
+        "title": "3년째 늘 믿고 보내고 있습니다 올해 졸업하는데 아쉬운 마음이네요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151250",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "큰솔유치원",
+          "sourceAddress": "경기도 수원시 권선구 서둔로 191",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08d-0884-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-98607246e186a74b",
+        "kindergartenId": "1ecec08d-0884-b044-e053-0a32095ab044",
+        "title": "이번 학기에 선생님들이 대",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151164",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세류유치원",
+          "sourceAddress": "경기도 수원시 권선구 세류로 78",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-09da-b044-e053-0a32095ab044": [
       {
         "id": "rev-f433c57c",
@@ -991,6 +1444,83 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%9E%85%EB%B6%81%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90%EB%B3%91%EC%84%A4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%88%98%EC%9B%90+%EB%A7%98%EC%B9%B4%ED%8E%98+%ED%9B%84%EA%B8%B0&where=article",
             "accessMode": "login"
           }
+        }
+      }
+    ],
+    "1ecec08d-0b86-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3fa1bd137bf3e2e0",
+        "kindergartenId": "1ecec08d-0b86-b044-e053-0a32095ab044",
+        "title": "선생님들께서 아이들을 잘 케어해주시는 것 같다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151253",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "파라다이스유치원",
+          "sourceAddress": "경기도 수원시 권선구 삼천병마로1597번길 26",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0ce7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2d3c3576b4ac7814",
+        "kindergartenId": "1ecec08d-0ce7-b044-e053-0a32095ab044",
+        "title": "점심시간 낮잠시간에도 지속",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151093",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "곡정초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 곡선로 7",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-ae1df8073c36d085",
+        "kindergartenId": "1ecec08d-0ce7-b044-e053-0a32095ab044",
+        "title": "아이의 자율성을 키워줍니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=903",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2013-05-15",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "곡정초병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 곡선로 7"
+        }
+      }
+    ],
+    "1ecec08d-0d04-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-048e53d748db9bc3",
+        "kindergartenId": "1ecec08d-0d04-b044-e053-0a32095ab044",
+        "title": "예전 보육기관에 비해 안가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151266",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해담유치원",
+          "sourceAddress": "경기도 수원시 권선구 당진로 11",
+          "attendanceYear": 2019
         }
       }
     ],
@@ -1173,6 +1703,26 @@
         "date": "2025-03-21",
         "collectedAt": "2026-01-30T02:59:25.699Z",
         "kindergartenId": "1ecec08d-0dc7-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08d-0dd3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-899490117ef84848",
+        "kindergartenId": "1ecec08d-0dd3-b044-e053-0a32095ab044",
+        "title": "교육기관과 보육기관을 고민하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151183",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수원신곡초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 권선구 정조로544번길 13-7",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-0de2-b044-e053-0a32095ab044": [
@@ -1480,6 +2030,46 @@
         "date": "2025-09-30",
         "collectedAt": "2026-01-30T02:59:29.694Z",
         "kindergartenId": "6e9537b7-a67b-46e7-83f9-a66ecfb72cf4"
+      }
+    ],
+    "7e8776e6-9000-4779-a1b3-d902ec102c28": [
+      {
+        "id": "rev-c7f4f94bcb95adc1",
+        "kindergartenId": "7e8776e6-9000-4779-a1b3-d902ec102c28",
+        "title": "놀이중심교육 아이가 유치원 다니고 많이 밝아졌어요^^",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151110",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 후기로, 놀이에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "능실유치원",
+          "sourceAddress": "경기도 수원시 권선구 호매실로165번길 29",
+          "attendanceYear": 2021
+        }
+      }
+    ],
+    "e56c9598-9331-4190-975b-357c1716d9fb": [
+      {
+        "id": "rev-4947371e9b6eccb6",
+        "kindergartenId": "e56c9598-9331-4190-975b-357c1716d9fb",
+        "title": "오후 늦은 시간에 갔는데도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151260",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하늘유치원",
+          "sourceAddress": "경기도 수원시 권선구 금곡로102번길 56",
+          "attendanceYear": 2018
+        }
       }
     ]
   }

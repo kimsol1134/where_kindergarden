@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 34,
-  "kindergartenCount": 18,
+  "version": "2026-12-01",
+  "totalCount": 51,
+  "kindergartenCount": 34,
   "reviews": {
     "1ecec08c-ed37-b044-e053-0a32095ab044": [
       {
@@ -208,6 +208,66 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "1ecec08c-ed3b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-536c0f222b536f9b",
+        "kindergartenId": "1ecec08c-ed3b-b044-e053-0a32095ab044",
+        "title": "아이들이 너무 즐거워해요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151180",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수원동신초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 만석로68번길 46",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-ed4b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bead0e4a205edec2",
+        "kindergartenId": "1ecec08c-ed4b-b044-e053-0a32095ab044",
+        "title": "저희 아이 성향에 대해서도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151113",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다솔초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 이목로 24-35",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-ef6c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-d29aa9846c2592f3",
+        "kindergartenId": "1ecec08c-ef6c-b044-e053-0a32095ab044",
+        "title": "자리 남아있다며 입학원서부",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151137",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명인초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 대평로52번길 21",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-eff9-b044-e053-0a32095ab044": [
       {
         "id": "rev-99852534",
@@ -219,6 +279,46 @@
         "date": null,
         "collectedAt": "2026-07-26T08:29:21.020288",
         "kindergartenId": "1ecec08c-eff9-b044-e053-0a32095ab044"
+      }
+    ],
+    "1ecec08c-f007-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5130e8472353d581",
+        "kindergartenId": "1ecec08c-f007-b044-e053-0a32095ab044",
+        "title": "열정도 있고, 애들을 좋아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151280",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "효천초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 천천로21번길 11",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f343-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ac980a85b5c0be0a",
+        "kindergartenId": "1ecec08c-f343-b044-e053-0a32095ab044",
+        "title": "좋지 않은 기억입니다 위치도 별로, 크기도 별로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151249",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2023년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "큰별유치원",
+          "sourceAddress": "경기도 수원시 장안구 금당로38번길 52",
+          "attendanceYear": 2023
+        }
       }
     ],
     "1ecec08c-f344-b044-e053-0a32095ab044": [
@@ -794,6 +894,26 @@
         "relevanceScore": 4
       }
     ],
+    "1ecec08c-f54a-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-00b56a1611b94e75",
+        "kindergartenId": "1ecec08c-f54a-b044-e053-0a32095ab044",
+        "title": "오래되어서 안정감이 있는게",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151265",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "한일초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 수일로 150",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f5b5-b044-e053-0a32095ab044": [
       {
         "id": "rev-9461-xhqw",
@@ -806,6 +926,46 @@
         "date": "2025-11-18",
         "collectedAt": "2026-02-18T06:13:58.301Z",
         "relevanceScore": 2
+      }
+    ],
+    "1ecec08c-f8b7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-2ee0f05f4b736ebe",
+        "kindergartenId": "1ecec08c-f8b7-b044-e053-0a32095ab044",
+        "title": "원 안에 놀이터가 있어 아",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151235",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 놀이, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "정천초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 화산로 83",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f8c7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-95050338bdf22189",
+        "kindergartenId": "1ecec08c-f8c7-b044-e053-0a32095ab044",
+        "title": "아이들이 선생님이 너무 좋데요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151187",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수일초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 수일로 85",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08c-fa96-b044-e053-0a32095ab044": [
@@ -841,6 +1001,46 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EB%8C%80%EC%97%B0%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%88%98%EC%9B%90+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-fca4-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-b1d28771249b3ab6",
+        "kindergartenId": "1ecec08c-fca4-b044-e053-0a32095ab044",
+        "title": "그렇게 좋은지는 모르겠어요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151176",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "수성초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 금당로 19",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fca7-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7fb2bc2f524bb14b",
+        "kindergartenId": "1ecec08c-fca7-b044-e053-0a32095ab044",
+        "title": "원장 선생님이 상주해 계셔",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151223",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "율전초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 율전로 113",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -916,6 +1116,26 @@
         }
       }
     ],
+    "1ecec08d-0082-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-0d9b5f6fdac995b0",
+        "kindergartenId": "1ecec08d-0082-b044-e053-0a32095ab044",
+        "title": "하루에 어떤 활동을 하는지",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151174",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송죽초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 송원로41번길 34",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "1ecec08d-00ff-b044-e053-0a32095ab044": [
       {
         "id": "rev-8856-ak8g",
@@ -928,6 +1148,43 @@
         "date": "2025-04-16",
         "collectedAt": "2026-02-18T06:13:58.298Z",
         "relevanceScore": 3
+      }
+    ],
+    "1ecec08d-01bb-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1ca289bd984b5417",
+        "kindergartenId": "1ecec08d-01bb-b044-e053-0a32095ab044",
+        "title": "옷도 스스로 입고 벗고 하",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151254",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "파란꿈아트팜숲유치원",
+          "sourceAddress": "경기도 수원시 장안구 수일로233번길 72",
+          "attendanceYear": 2018
+        }
+      },
+      {
+        "id": "rev-94349f112d3a8ee1",
+        "kindergartenId": "1ecec08d-01bb-b044-e053-0a32095ab044",
+        "title": "숲 활동이 아이들에게 유익합니다.",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=1898",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "야외 활동에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2017-07-15",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "파란꿈아트팜숲유치원",
+          "sourceAddress": "경기도 수원시 장안구 수일로233번길 72"
+        }
       }
     ],
     "1ecec08d-03e7-b044-e053-0a32095ab044": [
@@ -1040,6 +1297,26 @@
         "relevanceScore": 6
       }
     ],
+    "1ecec08d-052b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3dca3495844abb92",
+        "kindergartenId": "1ecec08d-052b-b044-e053-0a32095ab044",
+        "title": "담임 선생님이나 돌봄 선생님께서 너무 자상하게 조카.식",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151255",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 방과후 돌봄에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "파장유치원",
+          "sourceAddress": "경기도 수원시 장안구 경수대로1081번길 32-9",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08d-0593-b044-e053-0a32095ab044": [
       {
         "id": "rev-0327-v7v9",
@@ -1103,6 +1380,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-08ec-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3cedbc635d0fb258",
+        "kindergartenId": "1ecec08d-08ec-b044-e053-0a32095ab044",
+        "title": "기본적으로 잘하는거같애요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151171",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송림초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 대평로51번길 65",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0c7d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-daa99d48cd21ca4d",
+        "kindergartenId": "1ecec08d-0c7d-b044-e053-0a32095ab044",
+        "title": "원장님이 선생님들을 대하는",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151208",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교사, 원 운영에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영화초등학교병설유치원",
+          "sourceAddress": "경기도 수원시 장안구 경수대로 838",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-0d5c-b044-e053-0a32095ab044": [
@@ -1187,6 +1504,26 @@
         "date": null,
         "collectedAt": "2026-02-18T06:13:58.298Z",
         "relevanceScore": 3
+      }
+    ],
+    "37e07042-082a-4379-9aa3-140ebdc92fd7": [
+      {
+        "id": "rev-4c6c043b8b930821",
+        "kindergartenId": "37e07042-082a-4379-9aa3-140ebdc92fd7",
+        "title": "아이가 유치원 가는걸 좋아하고 선생님들도 좋아합니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/151115",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "다현유치원",
+          "sourceAddress": "경기도 수원시 장안구 영화로 34",
+          "attendanceYear": 2019
+        }
       }
     ],
     "f74e468d-2371-47b1-9d6a-a777a0844f13": [

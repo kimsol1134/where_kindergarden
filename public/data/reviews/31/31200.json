@@ -1,7 +1,7 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 25,
-  "kindergartenCount": 14,
+  "version": "2026-12-01",
+  "totalCount": 41,
+  "kindergartenCount": 29,
   "reviews": {
     "1e984b83-973a-40a7-8859-f281c40d307e": [
       {
@@ -257,6 +257,103 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T15:45:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08c-ef98-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bff192c427a9373f",
+        "kindergartenId": "1ecec08c-ef98-b044-e053-0a32095ab044",
+        "title": "이것저것 중요한 요소들이",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150980",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "호계비둘기유치원",
+          "sourceAddress": "울산광역시 북구 당수골길 12",
+          "attendanceYear": 2017
+        }
+      },
+      {
+        "id": "rev-d20347e180981cdb",
+        "kindergartenId": "1ecec08c-ef98-b044-e053-0a32095ab044",
+        "title": "신천어린이집 좋습니다",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2301",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "학부모가 유치원에서의 경험을 평가한 글입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-04-13",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "호계비둘기유치원",
+          "sourceAddress": "울산광역시 북구 당수골길 12"
+        }
+      }
+    ],
+    "1ecec08c-f225-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-491eca10aa8ef2fc",
+        "kindergartenId": "1ecec08c-f225-b044-e053-0a32095ab044",
+        "title": "아이들이 좋은 환경에서 지낼 수 있도록 원 환경에도 신",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150970",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "예지원유치원",
+          "sourceAddress": "울산광역시 북구 상방로 160",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f227-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3ab78975595fcfad",
+        "kindergartenId": "1ecec08c-f227-b044-e053-0a32095ab044",
+        "title": "주변에서 형제 둘다 같은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150952",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아이잼유치원",
+          "sourceAddress": "울산광역시 북구 동대17길 11",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08c-f3d2-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9d6affc2182d2fce",
+        "kindergartenId": "1ecec08c-f3d2-b044-e053-0a32095ab044",
+        "title": "음악이 메인인 활동적이고 즐거운 유치원입니다~~~~",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150961",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2021년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "새싹유치원",
+          "sourceAddress": "울산광역시 북구 제내2길 24",
+          "attendanceYear": 2021
+        }
       }
     ],
     "1ecec08c-f4a1-b044-e053-0a32095ab044": [
@@ -555,6 +652,26 @@
         "kindergartenId": "1ecec08c-f672-b044-e053-0a32095ab044"
       }
     ],
+    "1ecec08c-f674-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7bb50416b8851380",
+        "kindergartenId": "1ecec08c-f674-b044-e053-0a32095ab044",
+        "title": "잠이 많은 아이기도 하고",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150962",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "송정유치원",
+          "sourceAddress": "울산광역시 북구 상방로 81",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08c-fdc9-b044-e053-0a32095ab044": [
       {
         "id": "rev-2c94817c",
@@ -641,6 +758,46 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0112-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-8ce47e213ac863b2",
+        "kindergartenId": "1ecec08d-0112-b044-e053-0a32095ab044",
+        "title": "중간 입학이었지만 다행히",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150951",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동해유치원",
+          "sourceAddress": "울산광역시 북구 오치골4길 9",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-011e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-01b8749878435bb6",
+        "kindergartenId": "1ecec08d-011e-b044-e053-0a32095ab044",
+        "title": "이곳을 다니기 시작했는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150979",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "현대유리유치원",
+          "sourceAddress": "울산광역시 북구 매곡1로 13",
+          "attendanceYear": 2019
+        }
       }
     ],
     "1ecec08d-02ec-b044-e053-0a32095ab044": [
@@ -832,6 +989,46 @@
         }
       }
     ],
+    "1ecec08d-070b-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3288689ef1b3424b",
+        "kindergartenId": "1ecec08d-070b-b044-e053-0a32095ab044",
+        "title": "일단 선생님들이 사랑으로",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150973",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "은빛유치원",
+          "sourceAddress": "울산광역시 북구 명촌로 91",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0984-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ae425eff9d94c4c2",
+        "kindergartenId": "1ecec08d-0984-b044-e053-0a32095ab044",
+        "title": "제가 여러 교육기관을 상담",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150955",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 보호자와의 소통에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "명신유치원",
+          "sourceAddress": "울산광역시 북구 호계로 309-19",
+          "attendanceYear": 2019
+        }
+      }
+    ],
     "1ecec08d-0d4c-b044-e053-0a32095ab044": [
       {
         "id": "rev-c56ea228",
@@ -881,6 +1078,86 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-01T00:00:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "1ecec08d-0d4d-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f75bc7abbce27045",
+        "kindergartenId": "1ecec08d-0d4d-b044-e053-0a32095ab044",
+        "title": "작은 보육기관이지만 자녀",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150967",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "염포초등학교병설유치원",
+          "sourceAddress": "울산광역시 북구 염포로 667",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-0de8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-15e1f37072d1c39f",
+        "kindergartenId": "1ecec08d-0de8-b044-e053-0a32095ab044",
+        "title": "적응이 쉬웠고 아쉬운점은",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150959",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "보람유치원",
+          "sourceAddress": "울산광역시 북구 새장터6길 14",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0df3-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-aa1e505426575a19",
+        "kindergartenId": "1ecec08d-0df3-b044-e053-0a32095ab044",
+        "title": "최고의 유치원, 아이를 아이답게 데리고 있을 수 있음에 감사합니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150977",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2026년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "하늘땅유치원",
+          "sourceAddress": "울산광역시 북구 관문길 240",
+          "attendanceYear": 2026
+        }
+      }
+    ],
+    "1ecec08d-0ece-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-02f744a8522b1de7",
+        "kindergartenId": "1ecec08d-0ece-b044-e053-0a32095ab044",
+        "title": "제일 좋았던 점은 위치가",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150954",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "매산초등학교병설유치원",
+          "sourceAddress": "울산광역시 북구 매산로 53",
+          "attendanceYear": 2017
+        }
       }
     ],
     "39519266-aeae-4f84-b2b5-a42038a61cae": [
@@ -1048,6 +1325,26 @@
         "approvedBy": "manual-sns-web-search"
       }
     ],
+    "cdc728f6-4fd8-405a-af7a-b5d67e9286c9": [
+      {
+        "id": "rev-ed644465286d9d4b",
+        "kindergartenId": "cdc728f6-4fd8-405a-af7a-b5d67e9286c9",
+        "title": "중간에 아이가 보육기관을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/150949",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "동그라미유치원",
+          "sourceAddress": "울산광역시 북구 아랫마을길 12",
+          "attendanceYear": 2017
+        }
+      }
+    ],
     "d312ae0b-7529-47a9-9e73-d1f40db1e2bf": [
       {
         "id": "rev-b0fd30c6",
@@ -1101,6 +1398,25 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-06-30T23:55:00.000Z",
         "approvedBy": "manual-sns-web-search"
+      }
+    ],
+    "f42d7ad5-96f0-4e2b-8f78-a45de4c29926": [
+      {
+        "id": "rev-de8cfb6f2ea502a0",
+        "kindergartenId": "f42d7ad5-96f0-4e2b-8f78-a45de4c29926",
+        "title": "학생 한 명당 피드백 잘해주심",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3866",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "보호자와의 소통에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2026-09-15",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "은월초등학교병설유치원",
+          "sourceAddress": "울산광역시 북구 당수골23길 7"
+        }
       }
     ],
     "f633c6e2-7d47-47a3-bc93-09247649c623": [

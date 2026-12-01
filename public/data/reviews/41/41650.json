@@ -1,8 +1,85 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 4,
-  "kindergartenCount": 3,
+  "version": "2026-12-01",
+  "totalCount": 18,
+  "kindergartenCount": 14,
   "reviews": {
+    "1ecec08c-f2e5-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-424f87ec42bf4bbc",
+        "kindergartenId": "1ecec08c-f2e5-b044-e053-0a32095ab044",
+        "title": "솔직히 지역 최고. 아쉬운 부분이 있지만 아이가 행복해 한 유치원입니다.  어느곳이던 아숴운 부분은 있죠.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153300",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "일동유치원",
+          "sourceAddress": "경기도 포천시 화동로 1019",
+          "attendanceYear": 2020
+        }
+      }
+    ],
+    "1ecec08c-f44c-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-11893f055f18554c",
+        "kindergartenId": "1ecec08c-f44c-b044-e053-0a32095ab044",
+        "title": "선생님들 모두 친절하고 상냥해요. 아이가 좋아합니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153284",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 후기로, 교사에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세화유치원",
+          "sourceAddress": "경기도 포천시 솔모루로3번길 52-36",
+          "attendanceYear": 2020
+        }
+      },
+      {
+        "id": "rev-38c96295cc3ec538",
+        "kindergartenId": "1ecec08c-f44c-b044-e053-0a32095ab044",
+        "title": "따뜻하고 소박한 자연 유치원",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=3100",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "교사, 야외 활동, 등원과 적응에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2021-05-09",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "세화유치원",
+          "sourceAddress": "경기도 포천시 솔모루로3번길 52-36"
+        }
+      }
+    ],
+    "1ecec08c-f581-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-23478496878f5791",
+        "kindergartenId": "1ecec08c-f581-b044-e053-0a32095ab044",
+        "title": "정서적으로 아이들이 안정을 느낄 수 있도록 챙겨주셨으면....",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153283",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "선단초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 삼육사로2111번길 29",
+          "attendanceYear": 2018
+        }
+      }
+    ],
     "1ecec08c-f588-b044-e053-0a32095ab044": [
       {
         "id": "rev-b3bc3dc7",
@@ -36,6 +113,46 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%B0%BD%EC%88%98%EC%B4%88%EB%93%B1%ED%95%99%EA%B5%90%EB%B3%91%EC%84%A4%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EB%8B%A4%EB%85%80%EB%B3%B4%EB%8B%88&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08c-f589-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-1407146e33ecf6e9",
+        "kindergartenId": "1ecec08c-f589-b044-e053-0a32095ab044",
+        "title": "시설이 조금 낡은 것 같은 느낌도 들었는데...",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153307",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 시설에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "청성초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 솔밭길 12-1",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-f8f8-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-9d2076ebe3e8918b",
+        "kindergartenId": "1ecec08c-f8f8-b044-e053-0a32095ab044",
+        "title": "워킹맘을 좀 더 배려해주셨으면 좋겠어요.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153289",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "아람유치원",
+          "sourceAddress": "경기도 포천시 신읍4길 5",
+          "attendanceYear": 2018
         }
       }
     ],
@@ -76,6 +193,79 @@
         "approvalStatus": "approved",
         "approvedAt": "2026-07-03T23:59:59.999Z",
         "approvedBy": "codex-manual-sns-wave751"
+      }
+    ],
+    "1ecec08c-f8fa-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-34f7b1624a945d13",
+        "kindergartenId": "1ecec08c-f8fa-b044-e053-0a32095ab044",
+        "title": "집이랑 가까워서 보내고는 있지만 아쉬운 게 많아요",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153294",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "외북초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 포천로 2199",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08c-fb9e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-db786d5a3183cb1a",
+        "kindergartenId": "1ecec08c-fb9e-b044-e053-0a32095ab044",
+        "title": "큰데는 이유가 있어요 체계적이고 안정적입니다",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153286",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2020년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "숲속유정유치원",
+          "sourceAddress": "경기도 포천시 광릉수목원로779번길 82",
+          "attendanceYear": 2020
+        }
+      },
+      {
+        "id": "rev-74beaf09b4231df4",
+        "kindergartenId": "1ecec08c-fb9e-b044-e053-0a32095ab044",
+        "title": "포천 숲속유정유치원 입학설명회 후기 및 우선모집 선발결과 공유",
+        "url": "https://blog.naver.com/PostView.naver?blogId=qhfka4785&logNo=224471481963",
+        "source": "naver_blog",
+        "sourceName": "네이버 블로그",
+        "snippet": "설명회 방문자가 야외 공간을 둘러본 인상과 우선모집 신청 경험을 적었습니다.",
+        "date": "2026-11-10",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "public",
+        "evidenceType": "longform_post"
+      }
+    ],
+    "1ecec08c-fd50-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7d9c09b6f25f0926",
+        "kindergartenId": "1ecec08c-fd50-b044-e053-0a32095ab044",
+        "title": "아이 보내는 데 크게 불만은 없지만 그럭저럭 무난합니다.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153295",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "운담초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 화동로 1239",
+          "attendanceYear": 2017
+        }
       }
     ],
     "1ecec08d-02be-b044-e053-0a32095ab044": [
@@ -124,6 +314,83 @@
         "date": "2024-11-07",
         "collectedAt": "2026-02-18T06:13:58.352Z",
         "relevanceScore": 2
+      }
+    ],
+    "1ecec08d-05ba-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5a3311e45da0421f",
+        "kindergartenId": "1ecec08d-05ba-b044-e053-0a32095ab044",
+        "title": "특별활동이나 체험활동이 지금보다 좀 더 많아졌으면...",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153298",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 후기로, 체험 활동에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이곡초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 이곡길 5",
+          "attendanceYear": 2019
+        }
+      },
+      {
+        "id": "rev-77ae65edb58ce054",
+        "kindergartenId": "1ecec08d-05ba-b044-e053-0a32095ab044",
+        "title": "아이를 보내고 싶은 유치원. 인성중요",
+        "url": "https://www.studyholic.com/m/review/value_Kinder/KinderView.asp?idx=2311",
+        "source": "studyholic",
+        "sourceName": "스터디홀릭",
+        "snippet": "급식·간식에 관한 후기입니다. 전문 열람에는 스터디홀릭 로그인이 필요합니다.",
+        "date": "2019-05-26",
+        "collectedAt": "2026-12-01T07:31:33Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "이곡초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 이곡길 5"
+        }
+      }
+    ],
+    "1ecec08d-0be0-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-ac49e4a93eed6f49",
+        "kindergartenId": "1ecec08d-0be0-b044-e053-0a32095ab044",
+        "title": "부모가 참여할 수 있는 프로그램이 더 많았으면 좋겠어요.",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/153293",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "왕방초등학교병설유치원",
+          "sourceAddress": "경기도 포천시 학동로 52",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "efedd879-e0d1-48d5-8f71-9b43893939c4": [
+      {
+        "id": "rev-e80c7e94260bdde0",
+        "kindergartenId": "efedd879-e0d1-48d5-8f71-9b43893939c4",
+        "title": "아이에게 잘하는 점을 칭찬해",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/158589",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "추산유치원",
+          "sourceAddress": "경기도 포천시 소흘읍 솔모루로3번길 52-4",
+          "attendanceYear": 2017
+        }
       }
     ]
   }

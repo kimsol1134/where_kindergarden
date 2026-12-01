@@ -1,8 +1,128 @@
 {
-  "version": "2026-10-25",
-  "totalCount": 8,
-  "kindergartenCount": 4,
+  "version": "2026-12-01",
+  "totalCount": 15,
+  "kindergartenCount": 11,
   "reviews": {
+    "1ecec08c-f5cf-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-802ad5c7ebeaa677",
+        "kindergartenId": "1ecec08c-f5cf-b044-e053-0a32095ab044",
+        "title": "선생님들의 수준이 높고 커리큘럼이 컬리티 높았음",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149830",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 후기로, 교사, 교육과정에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천영종초등학교병설유치원",
+          "sourceAddress": "인천광역시 영종구 하늘달빛로 133",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08c-f6ea-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-f503a80b8ba62e3f",
+        "kindergartenId": "1ecec08c-f6ea-b044-e053-0a32095ab044",
+        "title": "아이가 첫 사회생활하는데",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149832",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2019년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천하늘초등학교병설유치원",
+          "sourceAddress": "인천광역시 영종구 은하수로 294",
+          "attendanceYear": 2019
+        }
+      }
+    ],
+    "1ecec08d-03f1-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-bb005f1ad3d81c54",
+        "kindergartenId": "1ecec08d-03f1-b044-e053-0a32095ab044",
+        "title": "우선 단설유치원이다보니 현장학습비와 특성화활동비를 제외",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149827",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천공항유치원",
+          "sourceAddress": "인천광역시 영종구 신도시남로 43",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0960-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-3162982a5278ddd8",
+        "kindergartenId": "1ecec08d-0960-b044-e053-0a32095ab044",
+        "title": "아이들에게도 학부모에게도",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149824",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "영종유치원",
+          "sourceAddress": "인천광역시 영종구 백운로 57-25",
+          "attendanceYear": 2017
+        }
+      }
+    ],
+    "1ecec08d-0a1f-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-7ef2344bbb8e0e1b",
+        "kindergartenId": "1ecec08d-0a1f-b044-e053-0a32095ab044",
+        "title": "아이가 아프면 바로 전화",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149836",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2018년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "해님나라유치원",
+          "sourceAddress": "인천광역시 영종구 은골로 42",
+          "attendanceYear": 2018
+        }
+      }
+    ],
+    "1ecec08d-0a2e-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-5b21f78745c7ade9",
+        "kindergartenId": "1ecec08d-0a2e-b044-e053-0a32095ab044",
+        "title": "이것저것 교육을많이 시키는거같지만 학교에들어가기전 5,",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149821",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2015년 등원 경험을 담은 학부모 후기입니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "무지개유치원",
+          "sourceAddress": "인천광역시 영종구 눈돌로 35",
+          "attendanceYear": 2015
+        }
+      }
+    ],
     "1ecec08d-0aa2-b044-e053-0a32095ab044": [
       {
         "id": "rev-4ca8fdea",
@@ -36,6 +156,26 @@
             "searchUrl": "https://search.naver.com/search.naver?query=%22%EC%B4%88%EB%A1%B1%EC%9C%A0%EC%B9%98%EC%9B%90%22+%EC%9D%B8%EC%B2%9C+%EC%A4%91%EA%B5%AC+%ED%9B%84%EA%B8%B0&where=post",
             "accessMode": "public"
           }
+        }
+      }
+    ],
+    "1ecec08d-0b97-b044-e053-0a32095ab044": [
+      {
+        "id": "rev-081acd4de9f54681",
+        "kindergartenId": "1ecec08d-0b97-b044-e053-0a32095ab044",
+        "title": "아이는 어디든 잘 적응을",
+        "url": "https://www.starteacher.co.kr/kindergarten/institutes/149831",
+        "source": "starteacher",
+        "sourceName": "별별유치원",
+        "snippet": "2017년 등원 후기로, 등원과 적응에 대한 경험을 담았습니다. 전문 열람에는 별별유치원 로그인이 필요합니다.",
+        "date": null,
+        "collectedAt": "2026-12-01T07:57:20Z",
+        "accessMode": "login",
+        "evidenceType": "native_review_page",
+        "structuredFields": {
+          "institutionName": "인천용유초등학교병설유치원",
+          "sourceAddress": "인천광역시 영종구 남북로87번길 4",
+          "attendanceYear": 2017
         }
       }
     ],
