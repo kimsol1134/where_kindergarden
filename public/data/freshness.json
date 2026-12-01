@@ -1,10 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T07:58:40.082Z",
+  "generatedAt": "2026-12-01T08:24:26.026Z",
   "overallStatus": "stale",
   "staleSources": [
     "kindergartens",
-    "vacancy",
     "regionCodes"
   ],
   "attentionSources": [],
@@ -25,7 +24,7 @@
       "catalogMaxAgeHours": 336,
       "contentLatestCollectedAt": "2026-12-01T07:57:20Z",
       "contentTargetAgeHours": 720,
-      "contentAgeHours": 0.022245,
+      "contentAgeHours": 0.4516738888888889,
       "contentStatus": "within_target",
       "totalCount": 10891,
       "kindergartenCount": 6293,
@@ -38,15 +37,16 @@
       "restoredReviewCount": 0
     },
     "vacancy": {
-      "status": "complete",
+      "status": "outside_publication_period",
       "sourceVersion": "2026-10-08T02:43:54.814Z",
-      "checkedAt": "2026-10-08T02:43:54.814Z",
-      "maxAgeHours": 72,
-      "totalCount": 3046,
-      "positiveCount": 2362,
-      "regionCoverage": 1,
-      "detailCoverage": 0.9949195596951735,
-      "catalogMatchRate": 0.9963887065003283
+      "lastCollectedAt": "2026-10-08T02:43:54.814Z",
+      "closedAfter": "2026-10-08",
+      "nextOpensOn": "2027-03-02",
+      "scheduleSource": "https://www.gbe.kr/dep_con/na/ntt/selectNttInfo.do?mi=8599&nttSn=1655945",
+      "archivePath": "/data/archive/vacancy-2026.json",
+      "archiveSha256": "d960f3bbcb4309342f826b82c5966f0e97554fb03172075e43432025f9813eb8",
+      "totalCount": null,
+      "positiveCount": null
     },
     "regionCodes": {
       "status": "complete",

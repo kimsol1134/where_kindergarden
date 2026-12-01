@@ -3,8 +3,9 @@ name: Daily Vacancy Refresh
 on:
   workflow_dispatch:
   schedule:
-    # 07:40 KST daily (GitHub Actions cron uses UTC)
-    - cron: '40 22 * * *'
+    # 10:40 KST, with a same-day recovery run at 16:40 KST.
+    - cron: '40 1 * * *'
+    - cron: '40 7 * * *'
 
 permissions:
   contents: write
@@ -38,11 +39,26 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Test publication calendar and vacancy parsing
+        run: pnpm exec vitest run scripts/__tests__/vacancy-publication-periods.test.ts src/lib/vacancy/__tests__/parser.test.ts
+
       - name: Collect live vacancy data
-        run: pnpm sync:vacancy
+        env:
+          BACKUP_RUN: ${{ github.event.schedule == '40 7 * * *' }}
+        run: |
+          if [[ "$BACKUP_RUN" == "true" ]]; then
+            pnpm sync:vacancy --if-needed
+          else
+            pnpm sync:vacancy
+          fi
 
       - name: Validate all public data and refresh manifest
-        run: pnpm validate:data -- --write-manifest --freshness vacancy
+        run: |
+          if git diff --quiet -- public/data/vacancy.json; then
+            pnpm validate:data -- --freshness vacancy
+          else
+            pnpm validate:data -- --write-manifest --freshness vacancy
+          fi
 
       - name: Type-check data consumers
         run: pnpm type-check
@@ -52,6 +68,10 @@ jobs:
         shell: bash
         run: |
           git add -- public/data/vacancy.json public/data/freshness.json
+          git add -- scripts/data/vacancy-periods.json
+          if [[ -d public/data/archive ]]; then
+            git add -- ':(glob)public/data/archive/vacancy-*.json'
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -66,8 +86,7 @@ jobs:
 
       - name: Verify production data publication
         id: publication
-        if: steps.commit.outputs.changed == 'true'
-        run: pnpm verify:data:production
+        run: pnpm verify:data:production -- --vacancy-only
 
       - name: Write refresh summary
         if: always()
@@ -80,11 +99,15 @@ jobs:
           const fs = require('fs');
           const data = JSON.parse(fs.readFileSync('public/data/vacancy.json', 'utf8'));
           const quality = data.quality ?? {};
-          console.log(`- version: ${data.version}`);
-          console.log(`- institutions: ${data.totalCount}`);
-          console.log(`- positive vacancy: ${data.positiveCount}`);
-          console.log(`- regions: ${quality.regionsSucceeded}/${quality.regionsRequested}`);
-          console.log(`- detail coverage: ${((quality.detailCoverage ?? 0) * 100).toFixed(2)}%`);
+          console.log(`- last collected: ${data.version}`);
+          if (data.availability) {
+            console.log(`- outside official publication period, next opening: ${data.availability.nextOpensOn ?? 'unannounced'}`);
+          } else {
+            console.log(`- institutions: ${data.totalCount}`);
+            console.log(`- positive vacancy: ${data.positiveCount}`);
+            console.log(`- regions: ${quality.regionsSucceeded}/${quality.regionsRequested}`);
+            console.log(`- detail coverage: ${((quality.detailCoverage ?? 0) * 100).toFixed(2)}%`);
+          }
           NODE
           fi
           echo "- committed: ${{ steps.commit.outputs.changed || 'false' }}" >> "$GITHUB_STEP_SUMMARY"

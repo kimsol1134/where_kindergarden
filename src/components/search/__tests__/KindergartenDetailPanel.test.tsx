@@ -164,6 +164,24 @@ describe('KindergartenDetailPanel', () => {
     expect(screen.getByText('최종 변경일 2026.03.17')).toBeInTheDocument();
   });
 
+  it('shows the official reopening date during a scheduled closure', () => {
+    seedVacancyStore(null);
+    useVacancyStore.setState({ data: {
+      version: '2026-10-08T02:43:54Z',
+      source: 'https://www.go-firstschool.go.kr/PAMS_SS',
+      aidYear: '2026', totalCount: 0, positiveCount: 0, items: {},
+      availability: {
+        status: 'outside_publication_period', closedAfter: '2026-10-08', nextOpensOn: '2027-03-02',
+        scheduleSource: 'https://www.gbe.kr/', archivePath: '/data/archive/vacancy-2026.json', archiveSha256: 'test',
+      },
+    } });
+    render(<KindergartenDetailPanel kindergarten={mockKindergarten} onClose={() => undefined}
+      onCompareToggle={() => undefined} isInCompare={false} canAddToCompare />);
+    expect(screen.getByText(/2027-03-02/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /유보통합포털/ })).toHaveAttribute('href', 'https://enter.childinfo.go.kr/');
+    expect(screen.queryByText('현재 빈 자리가 없어요')).not.toBeInTheDocument();
+  });
+
   it('should render unregistered state', () => {
     seedVacancyStore(null);
 

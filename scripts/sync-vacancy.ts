@@ -13,9 +13,12 @@ import * as fs from 'node:fs';
 import * as http from 'node:http';
 import * as https from 'node:https';
 import * as path from 'node:path';
-import { X509Certificate } from 'node:crypto';
+import { createHash, X509Certificate } from 'node:crypto';
 import { rootCertificates } from 'node:tls';
 import { SIGUNGU_CODES, type SigunguCode } from './data/sigungu-codes';
+import {
+  koreanDate, parseOfficialVacancyPeriod, publicationPeriods, scheduleUrl, vacancyClosure,
+} from './data/vacancy-publication-periods';
 import { parseVacancyDetailPage, parseVacancyListPage } from '../src/lib/vacancy/parser';
 import type { VacancyDataset, VacancySummary } from '../src/types/vacancy';
 
@@ -185,7 +188,7 @@ function parseArgs(argv: string[]): SyncOptions {
   const aidYear =
     yearIndex >= 0 && argv[yearIndex + 1]
       ? argv[yearIndex + 1]
-      : String(new Date().getFullYear());
+      : koreanDate(new Date()).slice(0, 4);
 
   const isTestMode = argv.includes('--test');
   const outputPath =
@@ -325,20 +328,24 @@ function mergeSummary(existing: VacancySummary | undefined, incoming: VacancySum
   };
 }
 
+function parseListResponse(html: string, aidYear: string) {
+  if (!/id=["']dsMainTbody["']/i.test(html) || !/유치원 조회결과 - 총\s*[\d,]+건/u.test(html)) {
+    throw new Error('Expected vacancy list and result count were not found');
+  }
+  const page = parseVacancyListPage(html, aidYear);
+  if (page.totalCount > 0 && page.items.length === 0) {
+    throw new Error(`Parser returned 0 rows for a ${page.totalCount}-row response`);
+  }
+  return page;
+}
+
 async function collectSigunguSummaries(
   sigungu: SigunguCode,
   aidYear: string,
   itemsMap: Map<string, VacancySummary>
 ): Promise<void> {
   const firstPageHtml = await fetchListPage(sigungu, aidYear, 1);
-  const firstPage = parseVacancyListPage(firstPageHtml, aidYear);
-
-  if (!/id=["']dsMainTbody["']/i.test(firstPageHtml) || !/유치원 조회결과 - 총/u.test(firstPageHtml)) {
-    throw new Error('Expected vacancy list markup was not found');
-  }
-  if (firstPage.totalCount > 0 && firstPage.items.length === 0) {
-    throw new Error(`Parser returned 0 rows for a ${firstPage.totalCount}-row response`);
-  }
+  const firstPage = parseListResponse(firstPageHtml, aidYear);
 
   for (const item of firstPage.items) {
     itemsMap.set(item.kindercode, mergeSummary(itemsMap.get(item.kindercode), item));
@@ -347,7 +354,8 @@ async function collectSigunguSummaries(
   for (let pageIndex = 2; pageIndex <= firstPage.totalPages; pageIndex += 1) {
     await sleep(REQUEST_DELAY_MS);
     const pageHtml = await fetchListPage(sigungu, aidYear, pageIndex);
-    const page = parseVacancyListPage(pageHtml, aidYear);
+    const page = parseListResponse(pageHtml, aidYear);
+    if (page.items.length === 0) throw new Error(`Expected rows on list page ${pageIndex}`);
 
     for (const item of page.items) {
       itemsMap.set(item.kindercode, mergeSummary(itemsMap.get(item.kindercode), item));
@@ -470,6 +478,53 @@ function writeJsonFiles(dataset: VacancyDataset, options: SyncOptions): void {
   }
 }
 
+function publishClosedPeriod(closure: NonNullable<ReturnType<typeof vacancyClosure>>, options: SyncOptions): void {
+  const dataDir = path.join(process.cwd(), 'public', 'data');
+  const previousBytes = fs.readFileSync(path.join(dataDir, 'vacancy.json'), 'utf8');
+  const previous: VacancyDataset = JSON.parse(previousBytes);
+  if (!/^\d{4}$/.test(previous.aidYear)) throw new Error('Invalid previous vacancy school year');
+  const archiveName = `vacancy-${previous.aidYear}.json`;
+  const archivePath = path.join(dataDir, 'archive', archiveName);
+  const availability = {
+    status: 'outside_publication_period' as const,
+    ...closure,
+    archivePath: `/data/archive/${archiveName}`,
+    archiveSha256: previous.availability?.archiveSha256 ?? createHash('sha256').update(previousBytes).digest('hex'),
+  };
+  if (previous.availability) {
+    if (!fs.existsSync(archivePath)) throw new Error('Previous vacancy archive is missing');
+  } else {
+    if (previous.quality?.status !== 'complete' || previous.totalCount === 0 ||
+        previous.totalCount !== Object.keys(previous.items).length ||
+        previous.version !== previous.quality.completedAt) {
+      throw new Error('Cannot archive an incomplete vacancy snapshot');
+    }
+    if (options.publishPublic && !options.isDryRun) {
+      if (fs.existsSync(archivePath) && fs.readFileSync(archivePath, 'utf8') !== previousBytes) {
+        throw new Error(`Conflicting archived vacancy snapshot: ${archivePath}`);
+      }
+      atomicWriteJson(archivePath, previousBytes);
+    }
+  }
+  // Keep the observation timestamp. Empty items mean no current records and
+  // prevent already-shipped iOS clients from displaying archived counts.
+  const dataset: VacancyDataset = {
+    version: previous.version,
+    source: previous.source,
+    aidYear: previous.aidYear,
+    totalCount: 0,
+    positiveCount: 0,
+    availability,
+    items: {},
+  };
+  if (!options.isDryRun) {
+    const payload = JSON.stringify(dataset, null, 2);
+    if (options.outputPath) atomicWriteJson(options.outputPath, payload);
+    if (options.publishPublic && payload !== previousBytes) atomicWriteJson(path.join(dataDir, 'vacancy.json'), payload);
+  }
+  log(`Official publication is closed after ${closure.closedAfter}. Next opening: ${closure.nextOpensOn ?? 'unannounced'}. Last observation: ${dataset.version}`);
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
@@ -499,6 +554,37 @@ async function withRetry<T>(label: string, operation: () => Promise<T>): Promise
 
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
+  const now = new Date();
+  const calendarYear = koreanDate(now).slice(0, 4);
+  let periods = publicationPeriods;
+  if (!periods.some((period) => period.opensOn.startsWith(calendarYear + '-'))) {
+    try {
+      const response = await requestTrusted(scheduleUrl, { headers: { 'User-Agent': BROWSER_USER_AGENT } });
+      const announced = response.status === 200 ? parseOfficialVacancyPeriod(response.body, calendarYear) : null;
+      if (announced) {
+        periods = [...periods, announced].sort((a, b) => a.opensOn.localeCompare(b.opensOn));
+        if (options.publishPublic) atomicWriteJson(path.join(process.cwd(), 'scripts/data/vacancy-periods.json'), JSON.stringify(periods, null, 2) + '\n');
+        log(`Official vacancy publication dates: ${announced.opensOn} to ${announced.closesOn}`);
+      } else {
+        warn('No confirmed dates on the official calendar; attempting live vacancy collection');
+      }
+    } catch (error) {
+      warn(`Official calendar check failed; attempting live vacancy collection: ${error}`);
+    }
+  }
+  const closure = vacancyClosure(now, periods);
+  if (closure) {
+    publishClosedPeriod(closure, options);
+    return;
+  }
+  if (process.argv.includes('--if-needed')) {
+    const current: VacancyDataset = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/vacancy.json'), 'utf8'));
+    if (!current.availability && current.quality?.status === 'complete' && current.aidYear === options.aidYear &&
+        koreanDate(new Date(current.quality.completedAt)) === koreanDate(new Date())) {
+      log('A complete snapshot was already collected today in Korea.');
+      return;
+    }
+  }
   const targetSigungu = options.isTestMode
     ? SIGUNGU_CODES.filter((sigungu) => sigungu.sggCode === TEST_SIGUNGU_CODE)
     : SIGUNGU_CODES;
@@ -544,15 +630,14 @@ async function main(): Promise<void> {
   await enrichDetails(itemsMap, stats);
 
   const dataset = buildDataset(itemsMap, options.aidYear, stats);
-  if (dataset.totalCount === 0) {
-    throw new Error('No vacancy data collected. Aborting without writing vacancy.json');
-  }
-
   const quality = dataset.quality!;
   if (!options.allowPartial && quality.regionsFailed > 0) {
     throw new Error(
       `${quality.regionsFailed}/${quality.regionsRequested} regions failed; refusing partial publication`
     );
+  }
+  if (dataset.totalCount === 0) {
+    throw new Error(`Official vacancy list returned no records for ${options.aidYear}; no snapshot published`);
   }
   if (!options.allowPartial && quality.detailCoverage < MIN_DETAIL_COVERAGE) {
     throw new Error(

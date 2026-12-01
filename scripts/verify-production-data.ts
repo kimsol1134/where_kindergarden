@@ -11,6 +11,7 @@
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { createHash } from 'node:crypto';
 
 interface FreshnessManifest {
   schemaVersion: number;
@@ -69,6 +70,10 @@ async function main(): Promise<void> {
   );
   const manifestPath = path.join(process.cwd(), 'public', 'data', 'freshness.json');
   const expected = JSON.parse(fs.readFileSync(manifestPath, 'utf8')) as FreshnessManifest;
+  const vacancyOnly = args.includes('--vacancy-only');
+  const vacancyHash = vacancyOnly
+    ? createHash('sha256').update(fs.readFileSync(path.join(process.cwd(), 'public/data/vacancy.json'))).digest('hex')
+    : null;
   const deadline = Date.now() + timeoutMs;
   let attempt = 0;
   let lastObservation = 'no response';
@@ -91,7 +96,19 @@ async function main(): Promise<void> {
         const actual = (await response.json()) as FreshnessManifest;
         lastObservation =
           `generatedAt=${actual.generatedAt ?? 'missing'}, status=${actual.overallStatus ?? 'missing'}`;
-        if (manifestsMatch(expected, actual)) {
+        const matches = vacancyOnly
+          ? expected.sources.vacancy != null &&
+            JSON.stringify(expected.sources.vacancy) === JSON.stringify(actual.sources?.vacancy)
+          : manifestsMatch(expected, actual);
+        if (matches && vacancyOnly) {
+          const dataUrl = new URL('/data/vacancy.json', baseURL);
+          dataUrl.search = url.search;
+          const data = await fetch(dataUrl, { cache: 'no-store', signal: AbortSignal.timeout(30_000) });
+          if (!data.ok || createHash('sha256').update(Buffer.from(await data.arrayBuffer())).digest('hex') !== vacancyHash) {
+            throw new Error(`Production vacancy.json has not matched the validated snapshot (HTTP ${data.status})`);
+          }
+        }
+        if (matches) {
           process.stdout.write(
             `Production data publication verified after ${attempt} attempt(s): ${expected.generatedAt}\n`
           );

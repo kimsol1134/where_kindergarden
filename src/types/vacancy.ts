@@ -26,6 +26,14 @@ export interface VacancyDataset {
   aidYear: string;
   totalCount: number;
   positiveCount: number;
+  availability?: {
+    status: 'outside_publication_period';
+    closedAfter: string;
+    nextOpensOn: string | null;
+    scheduleSource: string;
+    archivePath: string;
+    archiveSha256: string;
+  };
   quality?: {
     status: 'complete' | 'partial';
     startedAt: string;

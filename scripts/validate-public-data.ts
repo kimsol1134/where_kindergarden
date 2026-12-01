@@ -13,6 +13,7 @@ import * as path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { SIGUNGU_CODES } from './data/sigungu-codes';
+import { koreanDate, vacancyClosure } from './data/vacancy-publication-periods';
 import type { ReviewLink, ReviewsData } from '../src/types/review';
 import type { VacancyDataset } from '../src/types/vacancy';
 
@@ -93,29 +94,6 @@ interface RegionMetadata {
   totalCount: number;
   sidoCount: number;
   checksumSha256: string;
-}
-
-interface VacancyQuality {
-  status: string;
-  startedAt: string;
-  completedAt: string;
-  regionsRequested: number;
-  regionsSucceeded: number;
-  regionsFailed: number;
-  listCompleteness: number;
-  detailRequested: number;
-  detailSucceeded: number;
-  detailFailed: number;
-  detailCoverage: number;
-  failures: Array<{
-    stage: 'list' | 'detail';
-    key: string;
-    message: string;
-  }>;
-}
-
-interface VacancyDatasetWithQuality extends VacancyDataset {
-  quality?: VacancyQuality;
 }
 
 const ROOT = process.cwd();
@@ -242,6 +220,110 @@ function validWebURL(review: ReviewLink): boolean {
   }
 }
 
+function validateVacancy(vacancy: VacancyDataset, kindergartenIDs: Set<string>, now: Date) {
+  if (vacancy.availability) {
+    const info = vacancy.availability;
+    assert(info.status === 'outside_publication_period', 'Unknown vacancy availability');
+    assert(!vacancy.quality && vacancy.totalCount === 0 && vacancy.positiveCount === 0 &&
+      Object.keys(vacancy.items).length === 0, 'Closed period exposes live vacancy records');
+    assert(/^\d{4}$/.test(vacancy.aidYear), 'Invalid archived vacancy year');
+    const expectedPath = `/data/archive/vacancy-${vacancy.aidYear}.json`;
+    assert(info.archivePath === expectedPath, 'Invalid vacancy archive path');
+    const archiveBytes = fs.readFileSync(path.join(DATA_DIR, 'archive', path.basename(expectedPath)), 'utf8');
+    assert(sha256(archiveBytes) === info.archiveSha256, 'Vacancy archive checksum mismatch');
+    const archive: VacancyDataset = JSON.parse(archiveBytes);
+    assert(!archive.availability && archive.quality?.status === 'complete' &&
+      archive.version === vacancy.version && archive.quality.completedAt === vacancy.version &&
+      archive.aidYear === vacancy.aidYear && archive.totalCount > 0 &&
+      archive.totalCount === Object.keys(archive.items).length, 'Invalid archived vacancy snapshot');
+    ageHours(vacancy.version, now);
+    assert(koreanDate(new Date(vacancy.version)) <= info.closedAfter, 'Archived observation after closure');
+    const dayAfterClose = new Date(Date.parse(info.closedAfter + 'T00:00:00+09:00') + 86_400_000);
+    const published = vacancyClosure(dayAfterClose);
+    assert(published && published.closedAfter === info.closedAfter &&
+      published.nextOpensOn === info.nextOpensOn && published.scheduleSource === info.scheduleSource,
+      'Vacancy closure differs from the announced dates');
+    return {
+      status: info.status,
+      sourceVersion: vacancy.version,
+      lastCollectedAt: vacancy.version,
+      closedAfter: info.closedAfter,
+      nextOpensOn: info.nextOpensOn,
+      scheduleSource: info.scheduleSource,
+      archivePath: info.archivePath,
+      archiveSha256: info.archiveSha256,
+      totalCount: null,
+      positiveCount: null,
+    };
+  }
+
+  const quality = vacancy.quality;
+  assert(quality, 'Vacancy quality metadata is missing');
+  assert(quality.status === 'complete', 'Vacancy collection is partial');
+  assert(quality.regionsRequested === SIGUNGU_CODES.length, 'Vacancy requested-region count mismatch');
+  assert(quality.regionsSucceeded === quality.regionsRequested, 'Vacancy succeeded-region count mismatch');
+  assert(quality.regionsFailed === 0, 'Vacancy collection has failed regions');
+  assert(quality.listCompleteness === 1, 'Vacancy region coverage is incomplete');
+  assert(
+    quality.detailSucceeded + quality.detailFailed === quality.detailRequested,
+    'Vacancy detail accounting mismatch'
+  );
+  assert(
+    Math.abs(
+      quality.detailCoverage -
+        (quality.detailRequested === 0 ? 1 : quality.detailSucceeded / quality.detailRequested)
+    ) < 1e-12,
+    'Vacancy detail coverage calculation mismatch'
+  );
+  assert(quality.detailCoverage >= 0.98, 'Vacancy detail coverage is below 98%');
+  assert(vacancy.totalCount === Object.keys(vacancy.items).length, 'Vacancy item count mismatch');
+  assert(vacancy.version === quality.completedAt, 'Vacancy version differs from the observation time');
+  const vacancyIDs = Object.keys(vacancy.items);
+  const calculatedPositiveCount = Object.values(vacancy.items).filter(
+    (item) => item.vacancyCount > 0
+  ).length;
+  assert(vacancy.positiveCount === calculatedPositiveCount, 'Vacancy positiveCount mismatch');
+  assert(quality.detailRequested === vacancy.positiveCount, 'Vacancy positive/detail request count mismatch');
+  for (const [kindercode, item] of Object.entries(vacancy.items)) {
+    assert(item.kindercode === kindercode, `Vacancy item key mismatch: ${kindercode}`);
+    assert(item.aidYear === vacancy.aidYear, `Vacancy item school-year mismatch: ${kindercode}`);
+    assert(item.name.trim().length > 0 && item.address.trim().length > 0, `Vacancy item missing name/address: ${kindercode}`);
+    assert(
+      Number.isInteger(item.vacancyCount) && item.vacancyCount >= 0,
+      `Invalid vacancy count: ${kindercode}`
+    );
+    assert(Array.isArray(item.detail), `Invalid vacancy detail rows: ${kindercode}`);
+    const detailTotal = item.detail.reduce((sum, row) => {
+      assert(
+        Number.isInteger(row.vacancyCount) && row.vacancyCount >= 0,
+        `Invalid vacancy detail count: ${kindercode}`
+      );
+      return sum + row.vacancyCount;
+    }, 0);
+    if (item.detail.length > 0) {
+      assert(detailTotal === item.vacancyCount, `Vacancy detail total mismatch: ${kindercode}`);
+    }
+    if (item.updatedAt) {
+      assert(ageHours(item.updatedAt, now) >= 0, `Vacancy updatedAt is in the future: ${kindercode}`);
+    }
+  }
+  const matchedVacancyCount = vacancyIDs.filter((kindercode) => kindergartenIDs.has(kindercode)).length;
+  const vacancyCatalogMatchRate = vacancyIDs.length === 0 ? 0 : matchedVacancyCount / vacancyIDs.length;
+  assert(vacancyCatalogMatchRate >= 0.95, 'Vacancy/catalog ID match is below 95%');
+
+  return {
+    status: quality.status,
+    sourceVersion: vacancy.version,
+    checkedAt: quality.completedAt,
+    maxAgeHours: MAX_AGE_HOURS.vacancy,
+    totalCount: vacancy.totalCount,
+    positiveCount: vacancy.positiveCount,
+    regionCoverage: quality.listCompleteness,
+    detailCoverage: quality.detailCoverage,
+    catalogMatchRate: vacancyCatalogMatchRate,
+  };
+}
+
 function main(): void {
   const now = new Date();
   const allowStale = process.argv.includes('--allow-stale');
@@ -257,7 +339,7 @@ function main(): void {
     fs.readFileSync(RETIRED_REVIEWS_PATH, 'utf8')
   ) as RetiredReviewsData;
   const regionMeta = readJson<RegionMetadata>('region-codes.meta.json');
-  const vacancy = readJson<VacancyDatasetWithQuality>('vacancy.json');
+  const vacancy = readJson<VacancyDataset>('vacancy.json');
 
   const forbiddenPublicArtifacts = [
     'reviews.backup.json',
@@ -503,60 +585,7 @@ function main(): void {
     'Region-code module checksum mismatch'
   );
 
-  const quality = vacancy.quality;
-  assert(quality, 'Vacancy quality metadata is missing');
-  assert(quality.status === 'complete', 'Vacancy collection is partial');
-  assert(quality.regionsRequested === SIGUNGU_CODES.length, 'Vacancy requested-region count mismatch');
-  assert(quality.regionsSucceeded === quality.regionsRequested, 'Vacancy succeeded-region count mismatch');
-  assert(quality.regionsFailed === 0, 'Vacancy collection has failed regions');
-  assert(quality.listCompleteness === 1, 'Vacancy region coverage is incomplete');
-  assert(
-    quality.detailSucceeded + quality.detailFailed === quality.detailRequested,
-    'Vacancy detail accounting mismatch'
-  );
-  assert(
-    Math.abs(
-      quality.detailCoverage -
-        (quality.detailRequested === 0 ? 1 : quality.detailSucceeded / quality.detailRequested)
-    ) < 1e-12,
-    'Vacancy detail coverage calculation mismatch'
-  );
-  assert(quality.detailCoverage >= 0.98, 'Vacancy detail coverage is below 98%');
-  assert(vacancy.totalCount === Object.keys(vacancy.items).length, 'Vacancy item count mismatch');
-  assert(vacancy.aidYear === String(now.getFullYear()), 'Vacancy school year is not current');
-  const vacancyIDs = Object.keys(vacancy.items);
-  const calculatedPositiveCount = Object.values(vacancy.items).filter(
-    (item) => item.vacancyCount > 0
-  ).length;
-  assert(vacancy.positiveCount === calculatedPositiveCount, 'Vacancy positiveCount mismatch');
-  assert(quality.detailRequested === vacancy.positiveCount, 'Vacancy positive/detail request count mismatch');
-  for (const [kindercode, item] of Object.entries(vacancy.items)) {
-    assert(item.kindercode === kindercode, `Vacancy item key mismatch: ${kindercode}`);
-    assert(item.aidYear === vacancy.aidYear, `Vacancy item school-year mismatch: ${kindercode}`);
-    assert(item.name.trim().length > 0 && item.address.trim().length > 0, `Vacancy item missing name/address: ${kindercode}`);
-    assert(
-      Number.isInteger(item.vacancyCount) && item.vacancyCount >= 0,
-      `Invalid vacancy count: ${kindercode}`
-    );
-    assert(Array.isArray(item.detail), `Invalid vacancy detail rows: ${kindercode}`);
-    const detailTotal = item.detail.reduce((sum, row) => {
-      assert(
-        Number.isInteger(row.vacancyCount) && row.vacancyCount >= 0,
-        `Invalid vacancy detail count: ${kindercode}`
-      );
-      return sum + row.vacancyCount;
-    }, 0);
-    if (item.detail.length > 0) {
-      assert(detailTotal === item.vacancyCount, `Vacancy detail total mismatch: ${kindercode}`);
-    }
-    if (item.updatedAt) {
-      assert(ageHours(item.updatedAt, now) >= 0, `Vacancy updatedAt is in the future: ${kindercode}`);
-    }
-  }
-  const matchedVacancyCount = vacancyIDs.filter((kindercode) => kindergartenIDs.has(kindercode)).length;
-  const vacancyCatalogMatchRate = vacancyIDs.length === 0 ? 0 : matchedVacancyCount / vacancyIDs.length;
-  assert(vacancyCatalogMatchRate >= 0.95, 'Vacancy/catalog ID match is below 95%');
-
+  const vacancySource = validateVacancy(vacancy, kindergartenIDs, now);
   const reviewCollectedDates = reviewEntries.flatMap(([, items]) =>
     items.map((review) => review.collectedAt).filter(Boolean)
   );
@@ -567,12 +596,17 @@ function main(): void {
   const ages = {
     kindergartens: ageHours(kindergartenMeta.collectedAt, now),
     reviews: ageHours(reviewMeta.generatedAt, now),
-    vacancy: ageHours(quality.completedAt, now),
     regionCodes: ageHours(regionMeta.checkedAt, now),
   };
   const staleSources = Object.entries(ages)
     .filter(([source, age]) => age > MAX_AGE_HOURS[source as keyof typeof MAX_AGE_HOURS])
     .map(([source]) => source);
+  const closureToday = vacancyClosure(now);
+  const vacancyCurrent = vacancy.availability
+    ? closureToday?.closedAfter === vacancy.availability.closedAfter
+    : !closureToday && vacancy.aidYear === koreanDate(now).slice(0, 4) &&
+      ageHours(vacancy.version, now) <= MAX_AGE_HOURS.vacancy;
+  if (!vacancyCurrent) staleSources.push('vacancy');
   const blockingStale = blockingStaleSources(staleSources, freshnessFilter);
   if (!allowStale) {
     assert(blockingStale.length === 0, `Stale public data sources: ${blockingStale.join(', ')}`);
@@ -617,17 +651,7 @@ function main(): void {
         newlyRetiredReviewCount: reviewMeta.newlyRetiredReviewCount,
         restoredReviewCount: reviewMeta.restoredReviewCount,
       },
-      vacancy: {
-        status: quality.status,
-        sourceVersion: vacancy.version,
-        checkedAt: quality.completedAt,
-        maxAgeHours: MAX_AGE_HOURS.vacancy,
-        totalCount: vacancy.totalCount,
-        positiveCount: vacancy.positiveCount,
-        regionCoverage: quality.listCompleteness,
-        detailCoverage: quality.detailCoverage,
-        catalogMatchRate: vacancyCatalogMatchRate,
-      },
+      vacancy: vacancySource,
       regionCodes: {
         status: regionMeta.status,
         checkedAt: regionMeta.checkedAt,

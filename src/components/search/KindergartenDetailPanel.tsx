@@ -145,6 +145,7 @@ export function KindergartenDetailPanel({
   // 후기 수
   const reviewCount = useReviewStore((state) => state.getCountByKindergartenId(kindergarten.kindercode));
   const {
+    data: vacancyData,
     isLoaded: isVacancyLoaded,
     isLoading: isVacancyLoading,
     error: vacancyError,
@@ -624,6 +625,17 @@ export function KindergartenDetailPanel({
             ) : vacancyError ? (
               <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-5 text-sm text-red-600">
                 {vacancyError}
+              </div>
+            ) : vacancyData?.availability?.status === 'outside_publication_period' ? (
+              <div className="rounded-xl border border-[rgba(203,188,174,0.18)] bg-[var(--brand-mist)] px-4 py-5">
+                <div className="text-sm font-semibold text-gray-700">지금은 공식 결원정보 공개 기간이 아닙니다.</div>
+                <p className="mt-1 text-xs text-[var(--brand-ink-soft)]">
+                  {vacancyData.availability.nextOpensOn &&
+                    `다음 공개 예정일은 ${vacancyData.availability.nextOpensOn}입니다. `}
+                  현재 입학 가능 여부는 유치원에 문의해 주세요.
+                </p>
+                <a className="mt-2 inline-block text-sm underline" href="https://enter.childinfo.go.kr/"
+                  target="_blank" rel="noopener noreferrer">유보통합포털에서 모집 일정 확인</a>
               </div>
             ) : vacancySummary && vacancySummary.vacancyCount > 0 ? (
               <div className="space-y-4">
