@@ -1,10 +1,10 @@
 'use client';
 
-import { getReviewAccessLabel, isSafeReviewUrl, reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
+import { getReviewAccessLabel, isSafeReviewUrl, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote } from '@/lib/review-presentation';
 
 import ExternalLink from 'lucide-react/dist/esm/icons/external-link';
 import Trash2 from 'lucide-react/dist/esm/icons/trash-2';
-import { getReviewInsights, type ReviewInsightTone } from '@/lib/utils/review-insights';
+import { getReviewInsights } from '@/lib/utils/review-insights';
 import type { ReviewLink, ReviewSource } from '@/types';
 
 const SOURCE_STYLES: Record<ReviewSource, { label: string; className: string }> = {
@@ -22,23 +22,17 @@ const SOURCE_STYLES: Record<ReviewSource, { label: string; className: string }> 
   other: { label: '기타', className: 'text-gray-700 bg-gray-100' },
 };
 
-const INSIGHT_STYLES: Record<ReviewInsightTone, string> = {
-  positive: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-  caution: 'bg-rose-50 text-rose-700 border-rose-100',
-  check: 'bg-amber-50 text-amber-700 border-amber-100',
-  recent: 'bg-sky-50 text-sky-700 border-sky-100',
-  trust: 'bg-slate-50 text-slate-700 border-slate-100',
-};
-
 interface ReviewLinkCardProps {
   review: ReviewLink;
+  schoolName?: string;
   onDeleteSuggestion?: (reviewId: string, reviewTitle: string) => void;
 }
 
-export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardProps) {
+export function ReviewLinkCard({ review, schoolName, onDeleteSuggestion }: ReviewLinkCardProps) {
   if (!isSafeReviewUrl(review.url)) return null;
   const sourceStyle = SOURCE_STYLES[review.source] ?? SOURCE_STYLES.other;
-  const insights = getReviewInsights(review);
+  const note = reviewIdentityNote(review, schoolName);
+  const insights = note ? [] : getReviewInsights(review);
 
   const handleDeleteClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -64,23 +58,14 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
                 {getReviewAccessLabel(review)}
               </span>
               <span className="text-xs text-gray-600">{reviewEvidenceLabel(review)}</span>
-              {review.tags && review.tags.length > 0 && (
-                <div className="flex gap-1">
-                  {review.tags.map((tag, i) => (
-                    <span key={i} className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 font-medium">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              )}
             </div>
-
+            {note && <p className="my-2 text-xs font-semibold leading-5 text-amber-900">{note}</p>}
             {insights.length > 0 && (
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {insights.map((insight) => (
                   <span
                     key={insight.label}
-                    className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${INSIGHT_STYLES[insight.tone]}`}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700"
                   >
                     {insight.label}
                   </span>
@@ -92,16 +77,10 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
               {review.title}
             </h5>
             
-            {review.summary ? (
-              <p className="text-sm text-gray-600 font-medium mt-1 line-clamp-2 bg-emerald-50/50 p-2 rounded-md border border-emerald-100/50">
-                요약  {review.summary}
-              </p>
-            ) : (
-              review.snippet && (
-                <p className="text-xs text-gray-600 line-clamp-2"><span>발췌·요약  </span><span>{review.snippet}</span></p>
-              )
+            {!note && review.snippet && (
+              <p className="text-xs text-gray-600 line-clamp-2"><span>출처 설명  </span><span>{review.snippet}</span></p>
             )}
-            
+
             <div className="mt-2 space-y-1 pr-11 text-xs text-gray-600">
               {review.sourceName && <p className="truncate">{review.sourceName}</p>}
               <p>{reviewDateLabel(review)}</p>

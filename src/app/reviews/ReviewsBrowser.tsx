@@ -12,7 +12,7 @@ import Search from 'lucide-react/dist/esm/icons/search';
 import Download from 'lucide-react/dist/esm/icons/download';
 import type { ReviewLink, ReviewsData } from '@/types/review';
 import { getReviewAccessLabel as getAccessLabel, isSafeReviewUrl as isWebUrl, presentReviews,
-  reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
+  reviewDates, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote } from '@/lib/review-presentation';
 
 interface KindergartenLookupItem {
   kindercode: string;
@@ -121,7 +121,7 @@ function detectPlatform(review: ReviewLink): Exclude<PlatformKey, 'all'> {
 }
 
 function getTimeValue(review: ReviewLink): number {
-  const value = review.date ?? '';
+  const value = reviewDates(review).written ?? '';
   const timestamp = Date.parse(value);
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }
@@ -167,7 +167,8 @@ function getEvidenceUrl(review: ReviewLink): string | null {
 }
 
 function escapeCsvCell(value: string | number | null | undefined): string {
-  const text = String(value ?? '');
+  const raw = String(value ?? '');
+  const text = /^[\s\uFEFF]*[=+\-@]/u.test(raw) ? "'" + raw : raw;
   if (!/[",\n\r]/.test(text)) {
     return text;
   }
@@ -176,7 +177,7 @@ function escapeCsvCell(value: string | number | null | undefined): string {
 
 function buildReviewLinksCsv(items: FlatReview[]): string {
   const rows = [
-    ['번호', '유치원', '주소', '출처', '제목', '원문 URL', '근거 URL', '접근', '날짜'],
+    ['번호', '유치원', '주소', '출처', '제목', '원문 URL', '근거 URL', '접근', '표시 시점', '기관 확인'],
     ...items.map((item, index) => [
       String(index + 1),
       item.kindergarten?.name ?? item.review.kindergartenId,
@@ -186,7 +187,8 @@ function buildReviewLinksCsv(items: FlatReview[]): string {
       item.review.url,
       getEvidenceUrl(item.review) ?? '',
       getAccessLabel(item.review),
-      item.review.date ?? '',
+      reviewDateLabel(item.review),
+      reviewIdentityNote(item.review, item.kindergarten?.name) ?? '',
     ]),
   ];
 
@@ -590,6 +592,7 @@ function ReviewLinksTable({ items, startIndex }: { items: FlatReview[]; startInd
 
 function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: number }) {
   const { review, kindergarten, platform } = item;
+  const note = reviewIdentityNote(review, kindergarten?.name);
   const evidenceUrl = getEvidenceUrl(review);
   const hasWebUrl = isWebUrl(review.url);
   const regionLabel = kindergarten?.sido_code ? SIDO_LABELS[kindergarten.sido_code] ?? kindergarten.sido_code : '지역 미상';
@@ -638,6 +641,7 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: numbe
         </div>
         <div className="text-xs font-medium text-gray-700">{getAccessLabel(review)} · {reviewEvidenceLabel(review)}</div>
         <div className="text-xs text-gray-600">{reviewDateLabel(review)}</div>
+        {note && <p className="mt-1 text-xs font-semibold text-amber-900">{note}</p>}
       </div>
 
       <div className="flex flex-wrap justify-start gap-2 md:justify-end">
@@ -676,6 +680,7 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: numbe
 
 function ReviewResultRow({ item }: { item: FlatReview }) {
   const { review, kindergarten, platform } = item;
+  const note = reviewIdentityNote(review, kindergarten?.name);
   const regionLabel = kindergarten?.sido_code ? SIDO_LABELS[kindergarten.sido_code] ?? kindergarten.sido_code : '지역 미상';
   const evidenceUrl = getEvidenceUrl(review);
   const hasWebUrl = isWebUrl(review.url);
@@ -710,7 +715,8 @@ function ReviewResultRow({ item }: { item: FlatReview }) {
             <div className="line-clamp-2 text-base font-bold text-gray-950">{review.title}</div>
           )}
 
-          {review.snippet && (
+          {note && <p className="mt-2 text-sm font-semibold text-amber-900">{note}</p>}
+          {!note && review.snippet && (
             <p className="mt-2 line-clamp-2 text-sm leading-6 text-gray-600">{review.snippet}</p>
           )}
 

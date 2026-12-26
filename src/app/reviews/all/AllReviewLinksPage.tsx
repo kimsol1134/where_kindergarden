@@ -1,4 +1,4 @@
-import { reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
+import { reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote } from '@/lib/review-presentation';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ExternalLink from 'lucide-react/dist/esm/icons/external-link';
@@ -206,6 +206,7 @@ export function AllReviewLinksPage({ pageNumber = 1 }: { pageNumber?: number }) 
 
 function ReviewLinkRow({ item, rowNumber }: { item: FlatReviewLinkItem; rowNumber: number }) {
   const { review, kindergarten, platform } = item;
+  const note = reviewIdentityNote(review, kindergarten?.name);
   const evidenceUrl = getEvidenceUrl(item);
   const hasWebUrl = isWebReviewUrl(review.url);
   const regionLabel = kindergarten?.sido_code ? SIDO_LABELS[kindergarten.sido_code] ?? kindergarten.sido_code : '지역 미상';
@@ -254,6 +255,7 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReviewLinkItem; rowNumbe
         </div>
         <div className="text-xs font-medium text-gray-700">{getReviewAccessLabel(review)} · {reviewEvidenceLabel(review)}</div>
         <div className="text-xs text-gray-600">{reviewDateLabel(review)}</div>
+        {note && <p className="mt-1 text-xs font-semibold text-amber-900">{note}</p>}
       </div>
 
       <div className="flex flex-wrap justify-start gap-2 md:justify-end">

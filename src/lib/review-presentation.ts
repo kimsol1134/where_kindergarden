@@ -22,6 +22,7 @@ export function getReviewAccessLabel(review: ReviewLink): string {
 function day(value: string | null | undefined): string | null {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}(T|$)/.test(value)) return null;
   const text = value.slice(0, 10);
+  if (text < '1900-01-01') return null;
   const time = Date.parse(text);
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === text ? text : null;
 }
@@ -29,10 +30,14 @@ function day(value: string | null | undefined): string | null {
 export function reviewDates(review: ReviewLink) {
   const raw = review.structuredFields?.attendanceYear;
   const year = typeof raw === 'number' || (typeof raw === 'string' && /^\d{4}$/.test(raw)) ? Number(raw) : NaN;
+  const collected = day(review.collectedAt);
+  const written = day(review.date);
+  const conflict = !!(collected && written && written > collected);
+  const latestYear = Math.min(new Date().getFullYear(), collected ? Number(collected.slice(0, 4)) : Infinity);
   return {
-    attended: Number.isInteger(year) && year >= 1900 && year <= new Date().getFullYear() ? year : null,
-    written: day(review.date),
-    collected: day(review.collectedAt),
+    attended: Number.isInteger(year) && year >= 1900 && year <= latestYear ? year : null,
+    written: conflict ? null : written,
+    collected, conflict,
   };
 }
 
@@ -51,17 +56,36 @@ export function reviewEvidenceLabel(review: ReviewLink): string {
 }
 
 export function reviewDateLabel(review: ReviewLink): string {
-  const { attended, written, collected } = reviewDates(review);
-  const experience = [attended && '재원 ' + attended + '년', written && '작성 ' + written]
+  const { attended, written, collected, conflict } = reviewDates(review);
+  const experience = [attended && '재원 ' + attended + '년', written && '작성 ' + written, conflict && '작성일 확인 필요']
     .filter(Boolean).join(' · ') || '시점 미상';
   return experience + ' · ' + (collected ? '수집 ' + collected : '수집일 미상');
+}
+
+function matchingName(value: string) {
+  return value.normalize('NFC').replace(/\s+/gu, '').replaceAll('초등학교병설', '초병설');
+}
+
+/** An older institution name may reflect a rename. Do not assert a match or a mistake. */
+export function referenceNameDiffers(review: ReviewLink, name?: string | null) {
+  if (!name) return false;
+  return [review.structuredFields?.institutionName, review.structuredFields?.kindergartenName].some(raw =>
+    typeof raw === 'string' && !!raw.trim() && matchingName(raw) !== matchingName(name));
+}
+
+export function reviewIdentityNote(review: ReviewLink, name?: string | null) {
+  const reasons = [
+    review.sharedDestination && '여러 원에 연결된 링크예요.',
+    referenceNameDiffers(review, name) && '출처의 원 이름이 현재 공시명과 달라요.',
+  ].filter(Boolean);
+  return reasons.length ? reasons.join(' ') + ' 원문에서 기관명과 주소를 확인하세요.' : null;
 }
 
 const rank = { public: 0, login: 1, partner: 2 } as const;
 export function compareReviewLinks(a: ReviewLink, b: ReviewLink): number {
   const aRank = a.accessMode ? rank[a.accessMode] ?? 3 : 3;
   const bRank = b.accessMode ? rank[b.accessMode] ?? 3 : 3;
-  return aRank - bRank || (b.date ?? '').localeCompare(a.date ?? '');
+  return aRank - bRank || (reviewDates(b).written ?? '').localeCompare(reviewDates(a).written ?? '');
 }
 
 export function visibleReviewLinks(links: ReviewLink[], school: string): ReviewLink[] {
@@ -88,6 +112,7 @@ export function presentReviews(raw: ReviewsData): ReviewsData {
   }
   let sourceTotal = 0;
   let totalCount = 0;
+  const owner = new Map<string, ReviewLink>();
   const reviews: ReviewsData['reviews'] = Object.create(null);
   for (const [school, rows] of Object.entries(raw.reviews)) {
     if (!Array.isArray(rows) || rows.some(row => row?.kindergartenId !== school)) {
@@ -95,7 +120,18 @@ export function presentReviews(raw: ReviewsData): ReviewsData {
     }
     sourceTotal += rows.length;
     const visible = visibleReviewLinks(rows, school);
-    if (visible.length) reviews[school] = visible;
+    if (visible.length) {
+      reviews[school] = visible.map(row => {
+        const result = { ...row };
+        delete result.sharedDestination;
+        const first = owner.get(row.url);
+        if (first) {
+          first.sharedDestination = true;
+          result.sharedDestination = true;
+        } else owner.set(row.url, result);
+        return result;
+      });
+    }
     totalCount += visible.length;
   }
   if (sourceTotal !== raw.totalCount || (sourceTotal && !totalCount)) {

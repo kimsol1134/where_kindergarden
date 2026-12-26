@@ -1,6 +1,6 @@
 'use client';
 
-import { getReviewAccessLabel, reviewDateLabel, reviewEvidenceLabel, visibleReviewLinks } from '@/lib/review-presentation';
+import { getReviewAccessLabel, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote, visibleReviewLinks } from '@/lib/review-presentation';
 
 import Newspaper from 'lucide-react/dist/esm/icons/newspaper';
 import { useReviewStore } from '@/stores';
@@ -9,11 +9,13 @@ import type { ReviewLink } from '@/types';
 
 interface ReviewPreviewProps {
   kindergartenId: string;
+  schoolName?: string;
   onViewAll: () => void;
 }
 
-function PreviewCard({ review }: { review: ReviewLink }) {
-  const primaryInsight = getReviewInsights(review)[0];
+function PreviewCard({ review, schoolName }: { review: ReviewLink; schoolName?: string }) {
+  const note = reviewIdentityNote(review, schoolName);
+  const primaryInsight = note ? null : getReviewInsights(review)[0];
 
   return (
     <a
@@ -32,14 +34,15 @@ function PreviewCard({ review }: { review: ReviewLink }) {
           {primaryInsight.label}
         </span>
       )}
-      {review.snippet && (
-        <p className="text-xs text-gray-600 line-clamp-1">발췌·요약  {review.snippet}</p>
+      {note && <p className="text-xs leading-5 text-amber-900">{note}</p>}
+      {!note && review.snippet && (
+        <p className="text-xs text-gray-600 line-clamp-1">출처 설명  {review.snippet}</p>
       )}
     </a>
   );
 }
 
-export function ReviewPreview({ kindergartenId, onViewAll }: ReviewPreviewProps) {
+export function ReviewPreview({ kindergartenId, schoolName, onViewAll }: ReviewPreviewProps) {
   const reviews = useReviewStore((state) => state.data?.reviews[kindergartenId] ?? null) ?? [];
 
   if (reviews.length === 0) {
@@ -65,7 +68,7 @@ export function ReviewPreview({ kindergartenId, onViewAll }: ReviewPreviewProps)
 
         <div className="space-y-2">
           {previewReviews.map((review) => (
-            <PreviewCard key={review.id} review={review} />
+            <PreviewCard key={review.id} review={review} schoolName={schoolName} />
           ))}
         </div>
 

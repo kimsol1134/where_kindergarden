@@ -318,7 +318,7 @@ export function KindergartenDetailPanel({
           {activeTab === 'reviews' ? (
             <>
               <div className="px-5 pt-4"><ConsultationButton school={kindergarten} /></div>
-              <ReviewLinkList kindergartenId={kindergarten.kindercode} />
+              <ReviewLinkList kindergartenId={kindergarten.kindercode} schoolName={kindergarten.name} />
             </>
           ) : (
           <>
@@ -767,6 +767,7 @@ export function KindergartenDetailPanel({
 
           {/* 후기 미리보기 */}
           <ReviewPreview
+            schoolName={kindergarten.name}
             kindergartenId={kindergarten.kindercode}
             onViewAll={() => setActiveTab('reviews')}
           />

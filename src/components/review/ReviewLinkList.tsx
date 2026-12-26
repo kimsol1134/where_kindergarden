@@ -12,9 +12,10 @@ import { ReviewSuggestionModal } from './ReviewSuggestionModal';
 
 interface ReviewLinkListProps {
   kindergartenId: string;
+  schoolName?: string;
 }
 
-export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
+export function ReviewLinkList({ kindergartenId, schoolName }: ReviewLinkListProps) {
   const { isLoaded, isLoading, error, loadData, getByKindergartenId } = useReviewStore();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [deleteModal, setDeleteModal] = useState<{
@@ -63,7 +64,8 @@ export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
         {sortedReviews.map((review) => (
           <ReviewLinkCard 
             key={review.id} 
-            review={review} 
+            review={review}
+            schoolName={schoolName}
             onDeleteSuggestion={handleDeleteSuggestion}
           />
         ))}

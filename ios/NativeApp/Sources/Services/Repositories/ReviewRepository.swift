@@ -78,6 +78,8 @@ public final class ReviewRepository: ReviewProviding {
             throw InvalidReviewData.inconsistent
         }
         var visible: [String: [ReviewLink]] = [:]
+        var seen = Set<String>()
+        var shared = Set<String>()
         var total = 0
         for (school, links) in raw.reviews {
             guard links.allSatisfy({ $0.kindergartenId == nil || $0.kindergartenId == school }) else {
@@ -85,8 +87,14 @@ public final class ReviewRepository: ReviewProviding {
             }
             let items = ReviewLink.visible(links, for: school)
             if !items.isEmpty {
+                for item in items where !seen.insert(item.url).inserted { shared.insert(item.url) }
                 visible[school] = items
                 total += items.count
+            }
+        }
+        if !shared.isEmpty {
+            visible = visible.mapValues { rows in
+                rows.map { shared.contains($0.url) ? $0.markingSharedDestination() : $0 }
             }
         }
         return ReviewsData(version: raw.version, totalCount: total, kindergartenCount: visible.count, reviews: visible)

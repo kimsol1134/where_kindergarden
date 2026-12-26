@@ -418,6 +418,8 @@ public struct ReviewLink: Codable, Identifiable, Hashable, Sendable {
     public let evidenceType: String?
     public let structuredFields: ReviewEvidenceFields?
     public let approvalStatus: String?
+    /// Derived only from the validated file. Never accepted from a remote field.
+    public internal(set) var sharedDestination = false
 
     public init(
         id: String,

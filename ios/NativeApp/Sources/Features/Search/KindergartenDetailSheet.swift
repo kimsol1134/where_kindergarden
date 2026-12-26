@@ -398,7 +398,7 @@ struct KindergartenDetailSheet: View {
                                 openURL(url)
                                 #endif
                             } label: {
-                                ReviewCard(review: review)
+                                ReviewCard(review: review, schoolName: kindergarten.name)
                             }
                             .buttonStyle(.plain)
                             .accessibilityHint("외부 원문 열기")
@@ -657,6 +657,7 @@ private struct DetailFactCard: View {
 
 private struct ReviewCard: View {
     let review: ReviewLink
+    let schoolName: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -669,8 +670,10 @@ private struct ReviewCard: View {
             Text(review.evidenceLabel).font(.caption.weight(.semibold)).foregroundStyle(slateBlue)
             Text(review.title).font(.headline).foregroundStyle(inkBlack)
             Text(review.dateLabel).font(.caption).foregroundStyle(slateBlue)
-            if !review.snippet.isEmpty {
-                Text("발췌·요약  " + review.snippet).font(.footnote).foregroundStyle(slateBlue).lineLimit(3)
+            if let note = review.identityNote(schoolName: schoolName) {
+                Text(note).font(.footnote.weight(.semibold)).foregroundStyle(inkBlack)
+            } else if !review.snippet.isEmpty {
+                Text("출처 설명  " + review.snippet).font(.footnote).foregroundStyle(slateBlue).lineLimit(3)
             }
         }
         .padding(14)

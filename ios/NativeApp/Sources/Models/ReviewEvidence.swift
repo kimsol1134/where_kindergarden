@@ -4,6 +4,8 @@ public struct ReviewEvidenceFields: Codable, Hashable, Sendable {
     public let attendanceYear: Int?
     public let snippetOnly: Bool?
     public let verifiedAuthorType: String?
+    public let institutionName: String?
+    public let kindergartenName: String?
 
     public init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
@@ -11,6 +13,8 @@ public struct ReviewEvidenceFields: Codable, Hashable, Sendable {
             ?? (try? values.decode(String.self, forKey: .attendanceYear)).flatMap(Int.init)
         snippetOnly = try? values.decode(Bool.self, forKey: .snippetOnly)
         verifiedAuthorType = try? values.decode(String.self, forKey: .verifiedAuthorType)
+        institutionName = try? values.decode(String.self, forKey: .institutionName)
+        kindergartenName = try? values.decode(String.self, forKey: .kindergartenName)
     }
 }
 
@@ -64,10 +68,32 @@ public extension ReviewLink {
         }
     }
 
+    func markingSharedDestination() -> Self {
+        var row = self
+        row.sharedDestination = true
+        return row
+    }
+
+    func identityNote(schoolName: String) -> String? {
+        func normalized(_ raw: String) -> String {
+            raw.precomposedStringWithCanonicalMapping.filter { !$0.isWhitespace }
+                .replacingOccurrences(of: "초등학교병설", with: "초병설")
+        }
+        var notes: [String] = []
+        if sharedDestination { notes.append("여러 원에 연결된 링크예요.") }
+        let names = [structuredFields?.institutionName, structuredFields?.kindergartenName].compactMap { $0 }
+        if !schoolName.isEmpty && names.contains(where: { !normalized($0).isEmpty && normalized($0) != normalized(schoolName) }) {
+            notes.append("출처의 원 이름이 현재 공시명과 달라요.")
+        }
+        if notes.isEmpty { return nil }
+        return notes.joined(separator: " ") + " 원문에서 기관명과 주소를 확인하세요."
+    }
+
     var attendanceYear: Int? {
         guard let year = structuredFields?.attendanceYear,
               (1900...Calendar(identifier: .gregorian).component(.year, from: Date())).contains(year)
         else { return nil }
+        if let collected = Self.day(collectedAt), let lastYear = Int(collected.prefix(4)), year > lastYear { return nil }
         return year
     }
 
@@ -83,10 +109,17 @@ public extension ReviewLink {
         return day
     }
 
+    var writtenDay: String? {
+        guard let written = Self.day(date) else { return nil }
+        if let collected = Self.day(collectedAt), written > collected { return nil }
+        return written
+    }
+
     var dateLabel: String {
         var parts: [String] = []
         if let year = attendanceYear { parts.append("재원 \(year)년") }
-        if let day = Self.day(date) { parts.append("작성 \(day)") }
+        if let day = writtenDay { parts.append("작성 \(day)") }
+        else if Self.day(date) != nil { parts.append("작성일 확인 필요") }
         if parts.isEmpty { parts.append("시점 미상") }
         parts.append(Self.day(collectedAt).map { "수집 \($0)" } ?? "수집일 미상")
         return parts.joined(separator: " · ")
@@ -105,7 +138,7 @@ public extension ReviewLink {
                 && ($0.approvalStatus == nil || $0.approvalStatus == "approved")
         }.sorted {
             if $0.access.order != $1.access.order { return $0.access.order < $1.access.order }
-            return ($0.date ?? "") > ($1.date ?? "")
+            return ($0.writtenDay ?? "") > ($1.writtenDay ?? "")
         }
         var urls = Set<String>()
         var ids = Set<String>()

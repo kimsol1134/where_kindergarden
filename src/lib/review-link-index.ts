@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { getReviewAccessLabel, isSafeReviewUrl, presentReviews } from './review-presentation';
+import { getReviewAccessLabel, isSafeReviewUrl, presentReviews, reviewDates } from './review-presentation';
 
 export { getReviewAccessLabel };
 import path from 'node:path';
@@ -108,7 +108,7 @@ export function getReviewDisplayUrl(url: string): string {
 }
 
 function getTimeValue(review: ReviewLink): number {
-  const value = review.date ?? '';
+  const value = reviewDates(review).written ?? '';
   const timestamp = Date.parse(value);
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }

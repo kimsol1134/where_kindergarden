@@ -27,6 +27,17 @@ describe('ReviewLinkCard', () => {
     expect(screen.getByText('좋은 유치원이었습니다. 선생님이 친절합니다.')).toBeInTheDocument();
   });
 
+  it.each([{ sharedDestination: true }, { structuredFields: { kindergartenName: '옛 원' } }])(
+    'shows uncertainty in place of a potentially misattributed excerpt', overrides => {
+      const review = createMockReview({ ...overrides, snippet: '버스가 다녀요', summary: '아주 좋아요' });
+      render(<ReviewLinkCard review={review} schoolName="현재 원" />);
+      expect(screen.getByText(/원문에서 기관명과 주소/)).toBeInTheDocument();
+      expect(screen.queryByText('버스가 다녀요')).not.toBeInTheDocument();
+      expect(screen.queryByText('아주 좋아요')).not.toBeInTheDocument();
+      expect(screen.getByText('원문 확인')).toBeInTheDocument();
+    },
+  );
+
   it('should render date', () => {
     render(<ReviewLinkCard review={createMockReview()} />);
     expect(screen.getByText('작성 2025-09-15 · 수집 2026-01-24')).toBeInTheDocument();

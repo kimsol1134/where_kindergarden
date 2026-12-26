@@ -12,6 +12,18 @@ final class ReviewEvidenceTests: XCTestCase {
         return try JSONDecoder().decode(ReviewLink.self, from: data)
     }
 
+    func testIdentityUncertaintyAndConflictingDates() throws {
+        let renamed = try review(extra: #", "date":"2026-12-03", "structuredFields":{"institutionName":"종전유치원"}"#)
+        XCTAssertEqual(renamed.dateLabel, "작성일 확인 필요 · 수집 2026-12-01")
+        XCTAssertNil(renamed.writtenDay)
+        XCTAssertTrue(renamed.identityNote(schoolName: "현재유치원")?.contains("공시명") == true)
+        let abbreviated = try review(extra: #", "structuredFields":{"kindergartenName":"가람초 병설유치원 "}"#)
+        XCTAssertNil(abbreviated.identityNote(schoolName: "가람초등학교병설유치원"))
+        let derived = abbreviated.markingSharedDestination()
+        XCTAssertTrue(derived.identityNote(schoolName: "가람초등학교병설유치원")?.contains("여러 원") == true)
+        XCTAssertFalse(try JSONDecoder().decode(ReviewLink.self, from: JSONEncoder().encode(derived)).sharedDestination)
+    }
+
     func testLegacyLinksAccessAndExperienceDates() throws {
         let old = try review()
         XCTAssertEqual(old.access, .unknown)
@@ -74,6 +86,8 @@ final class ReviewEvidenceTests: XCTestCase {
         let rows = data.reviews.values.flatMap { $0 }
         XCTAssertEqual(rows.count, data.totalCount)
         XCTAssertGreaterThan(rows.count, 100)
+        let uses = Dictionary(grouping: rows, by: \.url)
+        XCTAssertTrue(rows.allSatisfy { $0.sharedDestination == ((uses[$0.url]?.count ?? 0) > 1) })
         XCTAssertTrue(data.reviews.values.allSatisfy { Set($0.map(\.url)).count == $0.count })
         XCTAssertTrue(rows.filter { $0.date == nil && $0.attendanceYear == nil }.allSatisfy { $0.dateLabel.hasPrefix("시점 미상") })
         XCTAssertTrue(rows.filter { $0.accessMode == nil }.allSatisfy { $0.access == .unknown })

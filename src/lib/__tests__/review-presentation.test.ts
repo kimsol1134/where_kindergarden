@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { getReviewAccessLabel, isSafeReviewUrl, presentReviews, reviewDateLabel, reviewEvidenceLabel,
-  visibleReviewLinks } from '../review-presentation';
+  referenceNameDiffers, reviewDates, reviewIdentityNote, visibleReviewLinks } from '../review-presentation';
 import type { ReviewLink, ReviewsData } from '../../types/review';
 
 const base: ReviewLink = {
@@ -26,6 +26,35 @@ describe('review access, time and evidence', () => {
     expect(reviewEvidenceLabel({ ...base, evidenceType: 'longform_post' })).not.toContain('보호자 경험');
   });
 
+  it('does not treat the collection day or conflicting dates as recent experience', () => {
+    const conflict = { ...base, date: '2026-12-02', structuredFields: { attendanceYear: 2027 } };
+    const valid = { ...base, date: '2024-02-29', id: 'new', url: base.url + '/2024' };
+    expect(reviewDates(conflict)).toEqual({ written: null, attended: null, collected: '2026-12-01', conflict: true });
+    expect(reviewDateLabel(conflict)).toBe('작성일 확인 필요 · 수집 2026-12-01');
+    expect(visibleReviewLinks([conflict, valid], 'K1')).toEqual([valid, conflict]);
+    expect(reviewDates({ ...base, date: '0001-01-01' }).written).toBeNull();
+  });
+
+  it('derives multi-school warnings after moderation without mutating the source', () => {
+    const next = { ...base, kindergartenId: 'K2', id: 'R2' };
+    const raw = { version: '2026-11-01', totalCount: 3, kindergartenCount: 2, reviews: { K1: [base, base], K2: [next] } };
+    const data = presentReviews(raw);
+    expect(data.totalCount).toBe(2);
+    for (const row of Object.values(data.reviews).flat()) expect(reviewIdentityNote(row)).toContain('여러 원');
+    expect(base.sharedDestination).toBeUndefined();
+    const single = presentReviews({ ...raw, reviews: { K1: [{ ...base, sharedDestination: true }, base],
+      K2: [{ ...next, approvalStatus: 'rejected' }] } });
+    expect(reviewIdentityNote(single.reviews.K1[0])).toBeNull();
+  });
+
+  it('accounts for abbreviation, whitespace and a potential change of name', () => {
+    const item = { ...base, structuredFields: { kindergartenName: '솔 초등학교 병설 유치원' } };
+    expect(reviewIdentityNote(item, '솔초병설유치원')).toBeNull();
+    expect(referenceNameDiffers(item, '솔초병설유치원'.normalize('NFD'))).toBe(false);
+    expect(reviewIdentityNote(item, '다른유치원')).toContain('공시명');
+    expect(reviewIdentityNote({ ...item, structuredFields: { institutionName: '  ' } }, '원')).toBeNull();
+  });
+
   it('filters unsafe, duplicate, rejected and mismatched links before rendering', () => {
     const open: ReviewLink = { ...base, id: 'R2', accessMode: 'public' };
     const login: ReviewLink = { ...base, id: 'R3', accessMode: 'login', url: 'https://example.org/login' };
@@ -43,6 +72,9 @@ describe('review access, time and evidence', () => {
     const result = presentReviews(raw);
     const links = Object.values(result.reviews).flat();
     expect(links).toHaveLength(result.totalCount);
+    const uses = new Map<string, number>();
+    for (const link of links) uses.set(link.url, (uses.get(link.url) ?? 0) + 1);
+    expect(links.every(link => !!link.sharedDestination === ((uses.get(link.url) ?? 0) > 1))).toBe(true);
     expect(links.length).toBeGreaterThan(100);
     expect(links.filter(link => !link.date && !link.structuredFields?.attendanceYear)
       .every(link => reviewDateLabel(link).startsWith('시점 미상'))).toBe(true);

@@ -63,6 +63,8 @@ export interface ReviewLink {
   structuredFields?: ReviewStructuredFields;
   evidence?: ReviewEvidenceBundle;
   approvalStatus?: ReviewApprovalStatus;
+  /** Derived from the validated catalog. A URL may be listed under multiple schools. */
+  sharedDestination?: boolean;
   approvedAt?: string;
   approvedBy?: string;
 }
