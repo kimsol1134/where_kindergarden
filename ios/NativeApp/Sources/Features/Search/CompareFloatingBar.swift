@@ -5,7 +5,7 @@ import SwiftUI
 /// One row on the result sheet. No extra copy of the user's saved state.
 struct CompareFloatingBar: View {
     let viewModel: SearchViewModel
-    @Environment(ConsultationStore.self) private var consultations
+    let consultations: ConsultationStore
     @AppStorage("native.showResume") private var showResume = true
 
     var body: some View {

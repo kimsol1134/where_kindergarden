@@ -7,6 +7,7 @@ import SafariServices
 #endif
 
 struct KindergartenDetailSheet: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.dismiss) private var dismiss
     private enum Tab { case information, reviews }
     @State private var tab = Tab.information
@@ -164,6 +165,7 @@ struct KindergartenDetailSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 sectionHeader
+                if typeSize.isAccessibilitySize { decisionActions }
                 Picker("유치원 상세", selection: $tab) {
                     Text("기본 정보").tag(Tab.information)
                     Text(reviews.isEmpty ? "후기" : "후기 \(reviews.count)").tag(Tab.reviews)
@@ -205,7 +207,9 @@ struct KindergartenDetailSheet: View {
         .background {
             NativeScreenBackground(topTintOpacity: 0.14)
         }
-        .safeAreaInset(edge: .bottom) { decisionActions }
+        .safeAreaInset(edge: .bottom) {
+            if !typeSize.isAccessibilitySize { decisionActions }
+        }
         #if canImport(SafariServices) && canImport(UIKit)
         .sheet(item: $activeReview, onDismiss: onReviewViewerClosed) { review in
             if let url = review.originalURL {
@@ -227,7 +231,7 @@ struct KindergartenDetailSheet: View {
             HStack {
                 Button { dismiss() } label: {
                     Image(systemName: "xmark").frame(width: 44, height: 44)
-                }.accessibilityLabel("닫기")
+                }.accessibilityLabel("닫기").accessibilityIdentifier("detail.close")
                 Spacer()
                 Button(action: onToggleFavorite) {
                     Label(isFavorite ? "찜했어요" : "나중에 볼 원으로 찜", systemImage: isFavorite ? "heart.fill" : "heart")
@@ -262,11 +266,17 @@ struct KindergartenDetailSheet: View {
     }
 
     private var decisionActions: some View {
-        HStack(spacing: 10) {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 10))
+        return layout {
             if let phoneURL {
                 Link(destination: phoneURL) {
-                    Image(systemName: "phone").frame(width: 48, height: 48)
-                        .background(mistWhite, in: RoundedRectangle(cornerRadius: 14))
+                    if typeSize.isAccessibilitySize {
+                        Label("유치원에 전화하기", systemImage: "phone").frame(minHeight: 48)
+                    } else {
+                        Image(systemName: "phone").frame(width: 48, height: 48)
+                            .background(mistWhite, in: RoundedRectangle(cornerRadius: 14))
+                    }
                 }.accessibilityLabel("유치원에 전화하기")
             }
             Button(action: onToggleCompare) {
@@ -274,6 +284,8 @@ struct KindergartenDetailSheet: View {
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .foregroundStyle(.white).background(jadeDeep, in: RoundedRectangle(cornerRadius: 14))
             }
+            .accessibilityIdentifier("detail.toggleCompare")
+            .accessibilityValue(isCompared ? "비교에 담김" : "비교에 없음")
             if compareCount >= 1 {
                 Button(compareCount == 1 ? "둘째 원 찾기" : "비교표 보기") { dismiss(); onNavigateToCompare() }.frame(minHeight: 44)
             }

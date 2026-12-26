@@ -19,6 +19,7 @@ public struct OnboardingOverlay: View {
                     Text("우리동네 유치원").font(.subheadline.bold())
                     Spacer()
                     Button("건너뛰기", action: onSkip).frame(minHeight: 44)
+                        .accessibilityIdentifier("onboarding.skip")
                 }
                 Image("WelcomeNeighborhood", bundle: .main)
                     .resizable().scaledToFit()

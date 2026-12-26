@@ -9,6 +9,15 @@ import UIKit
 
 public struct SearchHomeView: View {
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(ConsultationStore.self) private var consultations
+    @State private var listOverride: Bool?
+
+    private var listOnly: Bool {
+        listOverride ?? (typeSize.isAccessibilitySize || voiceOver)
+    }
     var viewModel: SearchViewModel
     @State private var mapRuntimeMessage: String?
     @State private var isSearchPanelPresented = false
@@ -140,8 +149,47 @@ public struct SearchHomeView: View {
         Task { await primeCurrentDeviceLocationIfNeeded() }
     }
 
-    public var body: some View {
-        NavigationStack {
+    private var searchChrome: some View {
+        SearchChrome(
+            viewModel: viewModel,
+            isSuggestionPanelPresented: $isSearchPanelPresented,
+            listOnly: listOnly,
+            switchLayout: { listOverride = !listOnly }
+        )
+    }
+
+    // A UIHostingController created by NativeBottomSheet has a separate
+    // environment. Pass the existing store explicitly across that boundary.
+    private var resultsContent: some View {
+        SearchResultsSheetContainer(
+            viewModel: viewModel, consultations: consultations, inline: listOnly,
+            summaryText: resultSummaryText, degradedMessage: resultDegradedMessage,
+            trimmedSearchQuery: trimmedSearchQuery
+        )
+    }
+
+    @ViewBuilder private var searchSurface: some View {
+        if listOnly {
+            // One continuous scroll surface. Nothing requires dragging the map sheet.
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    searchChrome
+                    if isResultsSheetPresented {
+                        Button {
+                            Task { await viewModel.recenterMapToCurrentLocation() }
+                        } label: {
+                            Label(viewModel.isLocatingCurrentPosition ? "위치 확인 중" : "현재 위치로 찾기",
+                                  systemImage: "location.fill").frame(minHeight: 44)
+                        }
+                        .disabled(viewModel.isLocatingCurrentPosition)
+                        .accessibilityIdentifier("search.locateInList")
+                        .padding(.horizontal, 20)
+                        resultsContent
+                    }
+                }
+            }
+            .background(mistWhite)
+        } else {
             ZStack(alignment: .top) {
                 KakaoSearchMapSurface(
                     appKey: viewModel.configuration.kakaoAppKey,
@@ -170,13 +218,16 @@ public struct SearchHomeView: View {
             }
             .overlay(alignment: .top) {
                 VStack(spacing: 16) {
-                    SearchChrome(
-                        viewModel: viewModel,
-                        isSuggestionPanelPresented: $isSearchPanelPresented
-                    )
+                    searchChrome
                     Spacer()
                 }
             }
+        }
+    }
+
+    public var body: some View {
+        NavigationStack {
+            searchSurface
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(
                 GeometryReader { proxy in
@@ -187,13 +238,19 @@ public struct SearchHomeView: View {
                         }
                 }
             )
-            .animation(.spring(duration: 0.3, bounce: 0.12), value: isSearchPanelPresented)
+            .animation(reduceMotion ? nil : .spring(duration: 0.3, bounce: 0.12), value: isSearchPanelPresented)
             .task {
                 viewModel.refreshLocationPermissionState()
                 async let bootstrap: Void = viewModel.bootstrapIfNeeded()
                 await primeCurrentDeviceLocationIfNeeded()
                 updateResultsDetent(preferredResultsDetentAfterSuggestionDismiss())
                 await bootstrap
+            }
+            .onChange(of: voiceOver) { _, enabled in
+                if enabled { listOverride = nil }
+            }
+            .onChange(of: typeSize.isAccessibilitySize) { _, enabled in
+                if enabled { listOverride = nil }
             }
             .onChange(of: scenePhase) { _, nextPhase in
                 guard nextPhase == .active else { return }
@@ -209,25 +266,20 @@ public struct SearchHomeView: View {
                 updateResultsDetent(preferredResultsDetentAfterSuggestionDismiss())
             }
             .overlay(alignment: .bottom) {
-                if isResultsSheetPresented {
+                if !listOnly && isResultsSheetPresented {
                     NativeBottomSheet(
                         detents: detentHeights,
                         selectedDetent: $selectedResultsDetent,
                         currentHeight: $liveSheetHeight,
                         cornerRadius: SearchResultsSheetPolicy.cornerRadius
                     ) {
-                        SearchResultsSheetContainer(
-                            viewModel: viewModel,
-                            summaryText: resultSummaryText,
-                            degradedMessage: resultDegradedMessage,
-                            trimmedSearchQuery: trimmedSearchQuery
-                        )
+                        resultsContent
                     }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
             .overlay(alignment: .bottom) {
-                if !isSearchPanelPresented && viewModel.pendingMapCenter != nil && selectedResultsDetent != .expanded {
+                if !listOnly && !isSearchPanelPresented && viewModel.pendingMapCenter != nil && selectedResultsDetent != .expanded {
                     Button {
                         viewModel.searchThisArea()
                         updateResultsDetent(.mid)
@@ -242,7 +294,7 @@ public struct SearchHomeView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if !isSearchPanelPresented {
+                if !listOnly && !isSearchPanelPresented {
                     SearchCurrentLocationFAB(isLoading: viewModel.isLocatingCurrentPosition && viewModel.currentDeviceLocation == nil) {
                         Task { await viewModel.recenterMapToCurrentLocation() }
                     }
@@ -356,9 +408,21 @@ private struct BottomFadeMask: View {
     }
 }
 
+/// Only the map sheet owns a vertical scroll view. List mode uses the parent scroll view.
+private struct SearchContentScroll<Content: View>: View {
+    let inline: Bool
+    @ViewBuilder let content: () -> Content
+    @ViewBuilder var body: some View {
+        if inline { content() }
+        else { ScrollView { content() } }
+    }
+}
+
 private struct SearchChrome: View {
     var viewModel: SearchViewModel
     @Binding var isSuggestionPanelPresented: Bool
+    let listOnly: Bool
+    let switchLayout: () -> Void
     @FocusState private var isSearchFieldFocused: Bool
     @State private var isAdvancedFilterPresented = false
 
@@ -428,6 +492,15 @@ private struct SearchChrome: View {
                         viewModel.submitSearch()
                     }
 
+                    if !isSearchFieldFocused {
+                        Button(action: switchLayout) {
+                            Image(systemName: listOnly ? "map" : "list.bullet").frame(width: 44, height: 44)
+                        }
+                        .accessibilityIdentifier("search.switchLayout")
+                        .accessibilityLabel(listOnly ? "지도와 목록 함께 보기" : "목록만 보기")
+                    } else if listOnly {
+                        Button("닫기") { isSearchFieldFocused = false }.frame(minWidth: 44, minHeight: 44)
+                    }
                     if !viewModel.searchText.isEmpty {
                         Button {
                             viewModel.clearSearchText()
@@ -451,7 +524,7 @@ private struct SearchChrome: View {
                         .padding(.horizontal, 18)
                         .padding(.top, 14)
 
-                    ScrollView(showsIndicators: false) {
+                    SearchContentScroll(inline: listOnly) {
                         SearchSuggestionPanel(
                             searchText: trimmedSearchText,
                             recentSuggestions: viewModel.recentSearchSuggestions,
@@ -467,7 +540,7 @@ private struct SearchChrome: View {
                         .padding(.horizontal, 18)
                         .padding(.vertical, 18)
                     }
-                    .mask(BottomFadeMask())
+                    .mask { if listOnly { Color.black } else { BottomFadeMask() } }
                     .frame(maxHeight: .infinity)
                 }
             }
@@ -492,9 +565,11 @@ private struct SearchChrome: View {
             }
 
             if !shouldShowSuggestionPanel {
-                HStack(spacing: 8) {
+                let areaLayout = listOnly ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(spacing: 8))
+                areaLayout {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(viewModel.displayArea).font(.subheadline.bold()).lineLimit(1)
+                        Text(viewModel.displayArea).font(.subheadline.bold()).lineLimit(listOnly ? nil : 1)
                         let count = viewModel.isCatalogLoading ? "확인 중" : "\(viewModel.results.count)곳"
                         let expansion = viewModel.areaWasExpanded ? " · 자동 확대" : ""
                         Text("반경 \(Int(viewModel.filters.radiusKM))km · \(count)\(expansion)")
@@ -502,7 +577,7 @@ private struct SearchChrome: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("search.areaSummary")
-                    Spacer(minLength: 0)
+                    if !listOnly { Spacer(minLength: 0) }
                     Button(action: viewModel.chooseDifferentArea) {
                         Label("다른 동네 찾기", systemImage: "location.magnifyingglass")
                             .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
@@ -571,7 +646,7 @@ private struct SearchChrome: View {
         }
         .sheet(isPresented: $isAdvancedFilterPresented) {
             AdvancedFilterSheet(viewModel: viewModel)
-                .presentationDetents([.medium])
+                .presentationDetents([.medium, .large])
         }
     }
 }
@@ -766,6 +841,8 @@ private struct SearchHintRow: View {
 
 private struct SearchResultsSheetContainer: View {
     var viewModel: SearchViewModel
+    let consultations: ConsultationStore
+    let inline: Bool
     let summaryText: String
     let degradedMessage: String?
     let trimmedSearchQuery: String
@@ -776,10 +853,10 @@ private struct SearchResultsSheetContainer: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            CompareFloatingBar(viewModel: viewModel)
+            CompareFloatingBar(viewModel: viewModel, consultations: consultations)
 
             ResultSheet(
-                viewModel: viewModel,
+                viewModel: viewModel, inline: inline,
                 summaryText: summaryText,
                 degradedMessage: degradedMessage,
                 trimmedSearchQuery: trimmedSearchQuery
@@ -790,7 +867,9 @@ private struct SearchResultsSheetContainer: View {
 }
 
 private struct ResultSheet: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var viewModel: SearchViewModel
+    let inline: Bool
     let summaryText: String
     let degradedMessage: String?
     let trimmedSearchQuery: String
@@ -948,7 +1027,8 @@ private struct ResultSheet: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(sectionTitle)
-                        .font(.title3.weight(.bold)).lineLimit(2)
+                        .font(.title3.weight(.bold)).lineLimit(inline ? nil : 2)
+                        .accessibilityAddTraits(.isHeader)
                         .foregroundStyle(inkBlack)
                     Text(summaryText)
                         .font(.footnote)
@@ -973,14 +1053,14 @@ private struct ResultSheet: View {
             }
 
             if results.isEmpty {
-                ScrollView {
+                SearchContentScroll(inline: inline) {
                     if trimmedSearchQuery.isEmpty && !viewModel.hasActiveAdvancedFilters { filterRecovery }
                     emptyContent
                 }
                 .frame(maxHeight: .infinity, alignment: .top)
             } else {
                 ScrollViewReader { proxy in
-                    ScrollView {
+                    SearchContentScroll(inline: inline) {
                         VStack(alignment: .leading, spacing: 12) {
                             filterRecovery
                             if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {
@@ -1020,8 +1100,8 @@ private struct ResultSheet: View {
                         .padding(.bottom, 8)
                     }
                     .onChange(of: viewModel.highlightedMarkerID, initial: true) { _, id in
-                        guard let id else { return }
-                        withAnimation { proxy.scrollTo(id, anchor: .top) }
+                        guard !inline, let id else { return }
+                        withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(id, anchor: .top) }
                     }
                 }
                 .frame(maxHeight: .infinity, alignment: .top)
@@ -1033,6 +1113,7 @@ private struct ResultSheet: View {
 }
 
 private struct SearchResultCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let kindergarten: Kindergarten
     let isHighlighted: Bool
     let isCompared: Bool
@@ -1060,7 +1141,9 @@ private struct SearchResultCard: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 8) {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+        layout {
             Button(action: onTap) {
                 VStack(alignment: .leading, spacing: 7) {
                     if isHighlighted {
@@ -1085,21 +1168,25 @@ private struct SearchResultCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(kindergarten.name), \(kindergarten.type.label), 직선거리 \(distanceText), \(closeTimeText), \(busText). 상세 보기")
+            .accessibilityIdentifier("search.school.\(kindergarten.kindercode)")
             VStack(alignment: .trailing, spacing: 2) {
                 Button(action: onToggleFavorite) {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
                         .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel(isFavorite ? "찜 취소" : "찜하기")
+                .accessibilityLabel("\(kindergarten.name) \(isFavorite ? "찜 취소" : "찜하기")")
+                .accessibilityValue(isFavorite ? "찜한 원" : "찜하지 않은 원")
                 Button(action: onToggleCompare) {
                     Label(isCompared ? "담김" : "비교 담기", systemImage: isCompared ? "checkmark" : "plus")
                         .font(.caption.bold()).padding(.horizontal, 9).padding(.vertical, 6)
                         .background(mistWhite, in: Capsule()).frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("search.compareToggle.\(kindergarten.kindercode)")
-                .accessibilityLabel(isCompared ? "비교에서 빼기" : "비교에 담기")
+                .accessibilityLabel("\(kindergarten.name) \(isCompared ? "비교에서 빼기" : "비교에 담기")")
+                .accessibilityValue(isCompared ? "비교에 담김" : "비교에 없음")
             }.buttonStyle(.plain).foregroundStyle(jadeDeep)
-        }.padding(cardPadding).solidPanel()
+        }.padding(min(cardPadding, 24)).solidPanel()
+        .accessibilityElement(children: .contain)
         .overlay {
             if isHighlighted {
                 RoundedRectangle(cornerRadius: CornerRadius.large).stroke(jadeDeep, lineWidth: 2)
@@ -1193,6 +1280,9 @@ private struct SearchLensChip: View {
             )
         }
         .buttonStyle(.plain)
+        .frame(minHeight: 44)
+        .accessibilityValue(isActive ? "적용됨" : "해제됨")
+        .accessibilityAddTraits(isActive ? .isSelected : [])
     }
 }
 

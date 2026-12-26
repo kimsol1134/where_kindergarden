@@ -4,6 +4,22 @@ enum SearchResultsSheetDetentKind: CaseIterable {
     case peek
     case mid
     case expanded
+
+    var spokenSize: String {
+        switch self {
+        case .peek: "접힘"
+        case .mid: "중간"
+        case .expanded: "펼침"
+        }
+    }
+
+    func step(larger: Bool) -> Self {
+        switch (self, larger) {
+        case (.peek, true), (.expanded, false): .mid
+        case (.mid, true), (.expanded, true): .expanded
+        case (.peek, false), (.mid, false): .peek
+        }
+    }
 }
 
 enum SearchResultsSheetPolicy {
@@ -14,7 +30,7 @@ enum SearchResultsSheetPolicy {
     static func height(for kind: SearchResultsSheetDetentKind, maximumDetentValue: CGFloat) -> CGFloat {
         switch kind {
         case .peek:
-            return max(maximumDetentValue * 0.32, minimumVisibleHeight)
+            return min(maximumDetentValue * 0.48, max(maximumDetentValue * 0.32, minimumVisibleHeight))
         case .mid:
             return maximumDetentValue * 0.55
         case .expanded:

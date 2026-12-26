@@ -5,6 +5,18 @@ import XCTest
 @testable import Services
 
 final class NativeSearchTests: XCTestCase {
+    func testResultsDetentsAreOrderedAndAdjustableWithoutDragging() {
+        let steps = SearchResultsSheetDetentKind.allCases
+        XCTAssertEqual(steps.map { $0.step(larger: true) }, [.mid, .expanded, .expanded])
+        XCTAssertEqual(steps.map { $0.step(larger: false) }, [.peek, .peek, .mid])
+        XCTAssertEqual(Set(steps.map(\.spokenSize)).count, steps.count)
+        for height in [240, 320, 375, 500, 800, 1200] {
+            let values = steps.map { SearchResultsSheetPolicy.height(for: $0, maximumDetentValue: CGFloat(height)) }
+            XCTAssertLessThan(values[0], values[1])
+            XCTAssertLessThan(values[1], values[2])
+        }
+    }
+
     func testSearchResultsSheetPolicyClampsPeekHeight() {
         let compactHeight = SearchResultsSheetPolicy.height(
             for: .peek,

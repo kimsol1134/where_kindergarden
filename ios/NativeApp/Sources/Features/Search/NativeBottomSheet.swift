@@ -49,6 +49,12 @@ struct NativeBottomSheet<Content: View>: UIViewControllerRepresentable {
     }
 }
 
+private final class ResultsGrabber: UIView {
+    var adjust: ((Bool) -> Void)?
+    override func accessibilityIncrement() { adjust?(true) }
+    override func accessibilityDecrement() { adjust?(false) }
+}
+
 private final class PassthroughContainerView: UIView {
     override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
         subviews.contains { subview in
@@ -73,7 +79,7 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
 
     private let shadowHost = UIView()
     private let containerView = UIView()
-    private let grabberView = UIView()
+    private let grabberView = ResultsGrabber()
     private var hostingController: UIHostingController<Content>?
     private var heightConstraint: NSLayoutConstraint!
 
@@ -111,6 +117,7 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        grabberView.accessibilityFrameInContainerSpace = CGRect(x: 0, y: 0, width: containerView.bounds.width, height: 24)
         discoverScrollView()
     }
 
@@ -164,7 +171,15 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
 
         grabberView.isAccessibilityElement = true
         grabberView.accessibilityTraits = .adjustable
-        grabberView.accessibilityLabel = "시트 크기 조절"
+        grabberView.accessibilityLabel = "검색 결과 높이 조절"
+        grabberView.accessibilityIdentifier = "search.resultsGrabber"
+        grabberView.adjust = { [weak self] larger in
+            guard let self else { return }
+            let next = self.currentDetent.step(larger: larger)
+            guard next != self.currentDetent else { return }
+            self.coordinator?.selectedDetent.wrappedValue = next
+            self.snapToDetent(next, animated: false)
+        }
     }
 
     private func setupPanGesture() {
@@ -201,7 +216,11 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
     // MARK: Detents
 
     func updateDetents(_ detents: [SearchResultsSheetDetentKind: CGFloat], animated: Bool) {
-        self.detentHeights = detents
+        let previousHeight = detentHeights[currentDetent]
+        detentHeights = detents
+        if let previousHeight, !isDragging, previousHeight != detents[currentDetent] {
+            snapToDetent(currentDetent, animated: animated)
+        }
     }
 
     func snapToDetent(_ detent: SearchResultsSheetDetentKind, animated: Bool) {
@@ -211,14 +230,19 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
         runningAnimator = nil
 
         currentDetent = detent
+        grabberView.accessibilityValue = detent.spokenSize
         updateScrollEnabled()
-        coordinator?.currentHeight?.wrappedValue = targetHeight
+        // SwiftUI can change detents during updateUIViewController. Publish height after that pass.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, !self.isDragging, self.currentDetent == detent,
+                  self.detentHeights[detent] == targetHeight else { return }
+            self.coordinator?.currentHeight?.wrappedValue = targetHeight
+        }
 
-        if animated {
-            let reduceMotion = UIAccessibility.isReduceMotionEnabled
+        if animated && !UIAccessibility.isReduceMotionEnabled {
             let animator = UIViewPropertyAnimator(
-                duration: reduceMotion ? 0.2 : 0.45,
-                dampingRatio: reduceMotion ? 1.0 : 0.82
+                duration: 0.45,
+                dampingRatio: 0.82
             ) { [self] in
                 heightConstraint.constant = targetHeight
                 view.superview?.layoutIfNeeded()
@@ -243,18 +267,24 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
     // MARK: Scroll View Discovery
 
     private func discoverScrollView() {
-        guard trackedScrollView == nil, let hostingView = hostingController?.view else { return }
-
-        if let scrollView = findScrollView(in: hostingView) {
-            trackedScrollView = scrollView
-            updateScrollEnabled()
-        }
+        guard let hostingView = hostingController?.view else { return }
+        if let trackedScrollView, trackedScrollView.isDescendant(of: hostingView),
+           !trackedScrollView.alwaysBounceHorizontal,
+           trackedScrollView.contentSize.width <= trackedScrollView.bounds.width + 1 { return }
+        trackedScrollView?.isScrollEnabled = true
+        trackedScrollView = findScrollView(in: hostingView)
+        updateScrollEnabled()
     }
 
     private func findScrollView(in view: UIView) -> UIScrollView? {
         for subview in view.subviews {
+            // The resume strip is horizontal. Its gestures must never be disabled with the list.
             if let scrollView = subview as? UIScrollView {
-                return scrollView
+                if !scrollView.alwaysBounceHorizontal && scrollView.bounds.width > 0 &&
+                    scrollView.contentSize.width <= scrollView.bounds.width + 1 {
+                    return scrollView
+                }
+                continue
             }
             if let found = findScrollView(in: subview) {
                 return found
@@ -268,6 +298,12 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
     }
 
     // MARK: Pan Gesture
+
+    func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        guard gestureRecognizer === panGesture else { return true }
+        let velocity = panGesture.velocity(in: containerView)
+        return abs(velocity.y) > abs(velocity.x)
+    }
 
     func gestureRecognizer(
         _ gestureRecognizer: UIGestureRecognizer,

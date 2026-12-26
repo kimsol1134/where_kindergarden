@@ -1,0 +1,93 @@
+import XCTest
+
+/// One journey per new QA installation. The runner uses two device widths and
+/// two text sizes. Screenshots in xcresult are for local human review only.
+final class ParentJourneyTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func move(_ direction: CGFloat) {
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.48, dy: direction > 0 ? 0.69 : 0.36))
+        let end = start.withOffset(CGVector(dx: 0, dy: direction * -0.31 * app.frame.height))
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.12)
+    }
+
+    private func visible(_ element: XCUIElement) -> Bool {
+        guard element.exists, element.isHittable else { return false }
+        return app.frame.insetBy(dx: 0, dy: 55).contains(CGPoint(x: element.frame.midX, y: element.frame.midY))
+    }
+
+    private func tap(_ element: XCUIElement, scroll: Bool = true,
+                     file: StaticString = #filePath, line: UInt = #line) {
+        if scroll {
+            _ = element.waitForExistence(timeout: 2)
+            for direction in [CGFloat(1), -1] {
+                for _ in 0..<16 {
+                    if visible(element) { element.tap(); return }
+                    move(direction)
+                }
+            }
+        }
+        guard element.waitForExistence(timeout: 6), element.isHittable else {
+            XCTFail("Unavailable element \(element)", file: file, line: line)
+            return
+        }
+        element.tap()
+    }
+
+    private func button(_ prefix: String, excluding id: String = "") -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND identifier != %@", prefix, id)).firstMatch
+    }
+
+    private func snapshot(_ name: String) {
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+
+    func testFindCompareConsultAndPreviewFamilyLink() {
+        continueAfterFailure = false
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launch()
+        tap(app.buttons["onboarding.skip"], scroll: false)
+        let mode = app.buttons["search.switchLayout"]
+        XCTAssertTrue(mode.waitForExistence(timeout: 10))
+        if mode.label.contains("목록만") { tap(mode, scroll: false) }
+        // This step also exercises the separately hosted results sheet on standard type.
+        tap(button("search.school."))
+        XCTAssertTrue(app.buttons["detail.close"].waitForExistence(timeout: 4))
+        snapshot("01-school-detail")
+        tap(app.buttons["detail.close"], scroll: false)
+
+        let first = button("search.compareToggle.")
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        let code = first.identifier
+        tap(first)
+        tap(button("search.compareToggle.", excluding: code))
+        tap(app.tabBars.buttons["비교"], scroll: false)
+        let differences = app.descendants(matching: .any)["compare.differences"]
+        tap(differences)
+        snapshot("02-compare")
+
+        tap(app.buttons["questions.pick.compare"])
+        tap(button("questions.choice."))
+        tap(app.buttons["questions.save"], scroll: false)
+        tap(app.buttons["questions.open.compare"])
+        let question = button("questions.toggle.")
+        tap(question)
+        XCTAssertTrue(app.buttons["questions.undo"].waitForExistence(timeout: 4))
+        snapshot("03-consultation")
+        tap(app.buttons["questions.undo"], scroll: false)
+        XCTAssertEqual(question.value as? String, "미확인")
+
+        tap(app.tabBars.buttons["비교"], scroll: false)
+        tap(app.buttons["compare.shareButton"], scroll: false)
+        XCTAssertTrue(app.buttons["compare.dismissPreview"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["compare.systemShareButton"].exists)
+        XCTAssertTrue(app.buttons["compare.copyLink"].exists)
+        snapshot("04-share-preview")
+        tap(app.buttons["compare.dismissPreview"], scroll: false)
+        XCTAssertTrue(app.buttons["compare.shareButton"].waitForExistence(timeout: 5))
+        // Do not open a third-party app, modify the clipboard or send a message.
+    }
+}

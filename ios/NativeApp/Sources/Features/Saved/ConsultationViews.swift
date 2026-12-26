@@ -28,6 +28,7 @@ struct ScheduleQuestionCard: View {
                     }.frame(minHeight: 44).contentShape(Rectangle())
                 }
                 .disabled(saved)
+                .accessibilityIdentifier("questions.choice." + question.id)
                 .accessibilityValue(saved ? "이미 저장됨" : selected.contains(question.id) ? "선택됨" : "선택 안 됨")
             }
             Button(expanded ? "다른 질문 접기" : "다른 질문 보기") { expanded.toggle() }
@@ -60,6 +61,7 @@ struct ConsultationPickerButton: View {
             }
             if store.questions.contains(where: { question in schools.contains { $0.kindercode == question.schoolID } }) {
                 Button("저장한 상담 질문 열기", action: onOpen)
+                    .accessibilityIdentifier("questions.open." + source.rawValue)
                     .font(.subheadline.bold()).frame(minHeight: 44)
             }
         }
@@ -113,6 +115,7 @@ private struct ConsultationPicker: View {
 }
 
 struct SavedConsultationsView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(ConsultationStore.self) private var store
     private enum Filter: String, CaseIterable {
         case all = "전체", pending = "미확인", completed = "확인 완료"
@@ -169,15 +172,21 @@ struct SavedConsultationsView: View {
                                 Spacer()
                             }.frame(minHeight: 44).contentShape(Rectangle())
                         }
+                        .accessibilityLabel("\(question.schoolName), \(question.text)")
                         .accessibilityValue(question.isDone ? "확인 완료" : "미확인")
+                        .accessibilityHint(question.isDone ? "미확인으로 되돌리기" : "확인 완료로 표시하기")
+                        .accessibilityIdentifier("questions.toggle." + question.id)
                         .swipeActions {
                             Button("삭제", role: .destructive) { store.delete(id: question.id) }
                         }
                     }
                 } header: {
-                    HStack {
+                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                        : AnyLayout(HStackLayout())
+                    layout {
                         Text(questions.first?.schoolName ?? "").font(.headline).foregroundStyle(inkBlack)
-                        Spacer()
+                            .accessibilityAddTraits(.isHeader)
+                        if !typeSize.isAccessibilitySize { Spacer() }
                         if let url = viewModel.phoneURL(for: id), let number = viewModel.phone(for: id) {
                             Link(destination: url) {
                                 Label(number, systemImage: "phone").font(.footnote.bold()).frame(minHeight: 44)
@@ -196,6 +205,7 @@ struct SavedConsultationsView: View {
                         store.toggleDone(id: lastChangedID)
                         self.lastChangedID = nil
                     }.frame(minHeight: 44)
+                    .accessibilityIdentifier("questions.undo")
                     Button { self.lastChangedID = nil } label: {
                         Image(systemName: "xmark").frame(width: 44, height: 44)
                     }.accessibilityLabel("안내 닫기")

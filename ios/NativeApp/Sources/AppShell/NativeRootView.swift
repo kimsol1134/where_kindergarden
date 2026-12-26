@@ -15,12 +15,12 @@ public struct NativeRootView: View {
 
     private let configuration: NativeAppConfiguration
 
-    public init() {
-        // --- DI Assembly ---
-        let config = NativeAppConfiguration.live(bundle: .main)
+    public init(configuration config: NativeAppConfiguration = .live(bundle: .main),
+                remoteSession: URLSession = .shared) {
+        // The simulator harness can use the shipping view hierarchy and bundled data without network requests.
         let persistence = NativeAppPersistence(store: UserDefaults.standard)
         let bundledLoader = BundledJSONResourceLoader(bundle: .main)
-        let remoteLoader = RemoteJSONLoader(session: .shared)
+        let remoteLoader = RemoteJSONLoader(session: remoteSession)
 
         // Repositories (shared instances)
         let kindergartenRepo = KindergartenRepository(
@@ -58,7 +58,7 @@ public struct NativeRootView: View {
         // Services
         let locationProvider = CurrentLocationService()
         let remoteSearch = KakaoLocalSuggestionService(
-            client: KakaoLocalAPIClient(apiKey: config.kakaoRESTAPIKey, session: .shared)
+            client: KakaoLocalAPIClient(apiKey: config.kakaoRESTAPIKey, session: remoteSession)
         )
         let analytics: any AnalyticsTracking = config.mixpanelToken != nil
             ? MixpanelAnalytics.shared

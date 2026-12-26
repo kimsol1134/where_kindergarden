@@ -2,6 +2,12 @@ import Models
 import SwiftUI
 
 struct ScheduleComparisonChart: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    private var row: AnyLayout {
+        typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+    }
     let candidates: [ScheduleCandidate]
     let requested: SchoolHours
     let canReplace: Bool
@@ -15,17 +21,18 @@ struct ScheduleComparisonChart: View {
             ForEach(candidates) { candidate in
                 if candidate.id != candidates.first?.id { Divider() }
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack(alignment: .firstTextBaseline) {
+                    row {
                         Text(candidate.school.name).font(.title3.bold()).foregroundStyle(inkBlack)
                             .accessibilityAddTraits(.isHeader)
-                        Spacer()
+                        if !typeSize.isAccessibilitySize { Spacer() }
                         Text("\(candidate.school.distance, specifier: "%.1f")km")
                             .font(.caption).foregroundStyle(slateSoft)
                     }
-                    HStack {
+                    row {
                         Text("공시 운영시간 \(SchoolHours.clock(candidate.hours.start)) – \(SchoolHours.clock(candidate.hours.end))")
                             .font(.subheadline.weight(.medium)).monospacedDigit()
-                        Spacer()
+                            .accessibilityLabel("\(candidate.school.name) 공시 시작 \(SchoolHours.clock(candidate.hours.start)), 종료 \(SchoolHours.clock(candidate.hours.end)). 희망 등원 \(SchoolHours.clock(requested.start)), 하원 \(SchoolHours.clock(requested.end))")
+                        if !typeSize.isAccessibilitySize { Spacer() }
                         if canReplace {
                             Button("원 교체") { onReplace(candidate.id) }
                                 .font(.caption.weight(.semibold)).frame(minHeight: 44)

@@ -55,6 +55,7 @@ struct CompareMatrixView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Toggle("차이점만 보기", isOn: $differencesOnly).font(.subheadline.bold())
+                .accessibilityIdentifier("compare.differences")
             if differencesOnly {
                 Label("시간·거리·차량·결원은 같은 값도 표시해요.", systemImage: "pin")
                     .font(.footnote).foregroundStyle(slateBlue)
@@ -82,13 +83,13 @@ struct CompareMatrixView: View {
                             ForEach(items.indices, id: \.self) { index in
                                 VStack(alignment: .leading, spacing: 3) {
                                     if typeSize.isAccessibilitySize {
-                                        Text(items[index].name).font(.caption).foregroundStyle(slateSoft)
+                                        Text("\(index + 1). \(items[index].name)").font(.caption).foregroundStyle(slateBlue)
                                     }
                                     value(for: row, index: index)
                                 }
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .accessibilityElement(children: .combine)
-                                .accessibilityLabel("\(items[index].name), \(row.title), \(row.values[index])")
+                                .accessibilityLabel("\(index + 1)번 \(items[index].name), \(row.title), \(row.values[index])")
                             }
                         }
                     }.padding(.vertical, 12)

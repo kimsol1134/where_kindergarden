@@ -7,6 +7,7 @@ import UIKit
 #endif
 
 public struct CompareView: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     var viewModel: CompareViewModel
     @State private var confirmImport = false
     @State private var showsSharePreview = false
@@ -26,18 +27,19 @@ public struct CompareView: View {
         viewModel.comparedKindergartens
     }
 
+    private var nameBar: some View {
+        CompareNameBar(items: items, readOnly: viewModel.isShared,
+                       onRemove: { viewModel.removeKindergarten($0) })
+    }
+
     public var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                if items.count >= 2 {
-                    CompareNameBar(
-                        items: items, readOnly: viewModel.isShared,
-                        onRemove: { item in viewModel.removeKindergarten(item) }
-                    )
-                }
+                if items.count >= 2 && !typeSize.isAccessibilitySize { nameBar }
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
+                        if items.count >= 2 && typeSize.isAccessibilitySize { nameBar }
                         if viewModel.isShared { sharedPreview }
                         if !viewModel.unresolvableIDs.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
@@ -69,7 +71,10 @@ public struct CompareView: View {
                             Text(items[0].name).font(.headline)
                             Text(items[0].address).font(.subheadline)
                         } else if items.count == 1 {
-                            HStack(spacing: 8) {
+                            let headerLayout = typeSize.isAccessibilitySize
+                                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                                : AnyLayout(HStackLayout(spacing: 8))
+                            headerLayout {
                                 CompareHeaderCard(item: items[0]) {
                                     viewModel.removeKindergarten(items[0])
                                 }
@@ -189,9 +194,9 @@ public struct CompareView: View {
                     }
                     .background { NativeScreenBackground() }
                     .navigationTitle("비교표 보내기").navigationBarTitleDisplayMode(.inline)
-                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { showsSharePreview = false } } }
+                    .toolbar { ToolbarItem(placement: .cancellationAction) { Button("닫기") { showsSharePreview = false }.accessibilityIdentifier("compare.dismissPreview") } }
                 }
-                .presentationDetents([.medium, .large])
+                .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
                 .sheet(item: $systemShareItem) { item in
                     SystemShareSheet(activityItems: [item.url, NativeAppConfiguration.shareDescription]) { result in
                         guard viewModel.finishShare(item, result) else { return }
@@ -330,17 +335,18 @@ private struct SystemShareSheet: View {
 #endif
 
 private struct CompareHeaderCard: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let item: Kindergarten
     let onRemove: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .top) {
-                Text(shortenKindergartenName(item.name))
+                Text(typeSize.isAccessibilitySize ? item.name : shortenKindergartenName(item.name))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(inkBlack)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(item.name)
                 Spacer(minLength: 4)
                 Button(action: onRemove) {
                     Image(systemName: "minus.circle.fill")
@@ -361,7 +367,7 @@ private struct CompareHeaderCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .solidPanel(cornerRadius: CornerRadius.medium, tint: paperWhite.opacity(0.94))
         .accessibilityIdentifier("compare.card.\(item.kindercode)")
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 
 }
@@ -371,6 +377,7 @@ private struct CompareHeaderCard: View {
 private let nameBarDotColors: [Color] = [jadeDeep, amberOrange, slateBlue]
 
 private struct CompareNameBar: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let items: [Kindergarten]
     let readOnly: Bool
     let onRemove: (Kindergarten) -> Void
@@ -388,19 +395,29 @@ private struct CompareNameBar: View {
                     }.frame(minHeight: 44)
                 }
             }
-            HStack(alignment: .top, spacing: 8) {
+            let layout = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+            layout {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     VStack(alignment: .leading, spacing: 4) {
                         Capsule().fill(nameBarDotColors[index % nameBarDotColors.count]).frame(width: 18, height: 3)
-                        Text(shortenKindergartenName(item.name)).font(.subheadline.bold())
+                            .accessibilityHidden(true)
+                        let name = typeSize.isAccessibilitySize ? item.name : shortenKindergartenName(item.name)
+                        Text("\(index + 1). \(name)").font(.subheadline.bold())
                             .fixedSize(horizontal: false, vertical: true)
+                        if items.filter({ $0.name == item.name }).count > 1 {
+                            Text(item.address).font(.caption)
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityLabel(item.name)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(index + 1)번 \(item.name), \(item.address)")
+                    .accessibilityAddTraits(.isHeader)
                 }
             }
         }
-        .padding(.horizontal, 32).padding(.bottom, 8)
+        .padding(.horizontal, typeSize.isAccessibilitySize ? 0 : 32).padding(.bottom, 8)
         .background { NativeScreenBackground() }
     }
 }
