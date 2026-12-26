@@ -1,5 +1,6 @@
 'use client';
 
+import { capacityRule } from '@/lib/capacity-disclosure';
 import { useRef, useCallback, useState, useEffect } from 'react';
 import Link from 'next/link';
 import Search from 'lucide-react/dist/esm/icons/search';
@@ -464,7 +465,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
 
       <p id="disclosed-capacity-note" className={filters.hasVacancy
         ? 'bg-amber-50 px-4 py-2 text-sm leading-relaxed text-amber-950' : 'sr-only'}>
-        공시 당시 현원이 정원보다 적었던 곳이에요. 지금 모집하는지는 원에 확인하세요.
+        공시 당시 현원이 정원보다 적었던 곳이에요. {capacityRule} 지금 모집하는지는 원에 확인하세요.
       </p>
       <ResumeRow />
       <AreaPicker onPick={() => { if (!keyword) clearSelection(); else setOpen(false); }} />

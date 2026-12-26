@@ -333,7 +333,7 @@ struct KindergartenDetailSheet: View {
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(slateSoft)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                        DetailFactCard(title: "현원 / 정원", value: "\(kindergarten.currentCount) / \(kindergarten.capacity)명")
+                        DetailFactCard(title: "현원 / 비교 기준 정원", value: "\(kindergarten.currentCount) / \(kindergarten.capacity)명")
                         DetailFactCard(title: "교사 대 원아", value: teacherRatioLabel)
                         DetailFactCard(title: "정원 1인당 교실 면적", value: kindergarten.areaPerChild > 0 ? String(format: "%.1fm²", kindergarten.areaPerChild) : "확인 필요")
                         DetailFactCard(title: "직위별 교사 수 합계", value: kindergarten.teacherCountLabel)
@@ -341,6 +341,9 @@ struct KindergartenDetailSheet: View {
                         DetailFactCard(title: "급식", value: mealTypeLabel)
                         DetailFactCard(title: "설립", value: formattedEstablishDate ?? kindergarten.establishDate)
                     }
+                    Text(kindergarten.capacityBreakdown).font(.footnote)
+                    Text(Kindergarten.capacityRule + " 현재 모집 여부는 원에 확인하세요.")
+                        .font(.caption).foregroundStyle(slateSoft)
                     Text("직위와 근속연수는 공시 집계 기준이 달라요. 두 수치를 합산하거나 비율로 계산할 수 없어요.")
                         .font(.caption)
                         .foregroundStyle(slateSoft)

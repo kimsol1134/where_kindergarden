@@ -83,6 +83,7 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
     public let sidoCode: String
     public let sigunguCode: String
     public let capacity: Int
+    public let authorizedCapacity: Int?
     public let currentCount: Int
     public let classCountAge3: Int
     public let classCountAge4: Int
@@ -160,7 +161,8 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         teacherCount: Int,
         seniorTeacherCount: Int,
         cctvCount: Int,
-        busStatus: BusDisclosure? = nil
+        busStatus: BusDisclosure? = nil,
+        authorizedCapacity: Int? = nil
     ) {
         self.kindercode = kindercode
         self.name = name
@@ -174,6 +176,7 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         self.sidoCode = sidoCode
         self.sigunguCode = sigunguCode
         self.capacity = capacity
+        self.authorizedCapacity = authorizedCapacity
         self.currentCount = currentCount
         self.classCountAge3 = classCountAge3
         self.classCountAge4 = classCountAge4
@@ -220,6 +223,7 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         case sidoCode = "sido_code"
         case sigunguCode = "sigungu_code"
         case capacity
+        case authorizedCapacity = "authorized_capacity"
         case currentCount = "current_count"
         case classCountAge3 = "class_count_age3"
         case classCountAge4 = "class_count_age4"
@@ -272,6 +276,7 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         sidoCode = try decode(String.self, for: .sidoCode)
         sigunguCode = try decode(String.self, for: .sigunguCode)
         capacity = try decode(Int.self, for: .capacity)
+        authorizedCapacity = try container.decodeIfPresent(Int.self, forKey: .authorizedCapacity)
         currentCount = try decode(Int.self, for: .currentCount)
         classCountAge3 = try decode(Int.self, for: .classCountAge3)
         classCountAge4 = try decode(Int.self, for: .classCountAge4)
@@ -309,6 +314,23 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         teacherCount = try decode(Int.self, for: .teacherCount)
         seniorTeacherCount = try decode(Int.self, for: .seniorTeacherCount)
         cctvCount = try decode(Int.self, for: .cctvCount)
+        // Old snapshots only stored the maximum. Do not infer an authorized value.
+        if container.contains(.authorizedCapacity) {
+            guard let classes = classCapacity, (authorizedCapacity ?? 1) > 0,
+                  max(authorizedCapacity ?? 0, classes) == capacity else {
+                throw DecodingError.dataCorruptedError(forKey: .capacity, in: container,
+                                                        debugDescription: "Inconsistent capacity disclosure")
+            }
+        }
+    }
+
+    public var classCapacity: Int? {
+        var sum = 0
+        for value in [capacityAge3, capacityAge4, capacityAge5, capacityMix, capacitySpecial] {
+            guard value >= 0, value <= Int.max - sum else { return nil }
+            sum += value
+        }
+        return sum
     }
 }
 
@@ -319,9 +341,11 @@ public struct Kindergarten: Identifiable, Hashable, Sendable {
     public let address: String
     public let location: Coordinates
     public let distance: Double
+    public let classCapacity: Int?
     public let sidoCode: String
     public let sigunguCode: String
     public let capacity: Int
+    public let authorizedCapacity: Int?
     public let currentCount: Int
     public let hasBus: Bool
     public let busStatus: BusDisclosure?
@@ -345,6 +369,16 @@ public struct Kindergarten: Identifiable, Hashable, Sendable {
 
     public var id: String { kindercode }
 
+    public static let capacityRule = "정원은 인가 총정원과 학급별 정원 합계 중 큰 값으로 비교해요."
+
+    public var capacityBreakdown: String {
+        func label(_ value: Int?) -> String {
+            guard let value, value > 0 else { return "확인 필요" }
+            return "\(value)명"
+        }
+        return "인가 총정원 \(label(authorizedCapacity)) · 학급별 정원 합계 \(label(classCapacity))"
+    }
+
     public init(raw: KindergartenRaw, distance: Double) {
         self.kindercode = raw.kindercode
         self.name = raw.name
@@ -355,6 +389,8 @@ public struct Kindergarten: Identifiable, Hashable, Sendable {
         self.sidoCode = raw.sidoCode
         self.sigunguCode = raw.sigunguCode
         self.capacity = raw.capacity
+        self.authorizedCapacity = raw.authorizedCapacity
+        self.classCapacity = raw.classCapacity
         self.currentCount = raw.currentCount
         self.hasBus = raw.hasBus
         self.busStatus = raw.busStatus

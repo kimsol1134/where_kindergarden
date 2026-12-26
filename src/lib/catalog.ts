@@ -1,4 +1,5 @@
 import type { KindergartenRaw } from '@/stores/kindergartenStore';
+import { validCapacity } from './capacity-disclosure';
 import manifest from '../../public/data/freshness.json';
 
 const resource = '/data/kindergartens.json';
@@ -24,6 +25,7 @@ export async function verifiedCatalog(bytes: ArrayBuffer, expected = source): Pr
         !Number.isFinite(row.lat) || !Number.isFinite(row.lng) || Math.abs(row.lat) > 90 || Math.abs(row.lng) > 180) {
       throw new Error('기관 식별 정보 또는 위치를 확인할 수 없어요.');
     }
+    if ('authorized_capacity' in row && !validCapacity(row)) throw new Error('기관 정원 기준을 확인할 수 없어요.');
     ids.add(row.kindercode);
   }
   return data;

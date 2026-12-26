@@ -1,3 +1,4 @@
+import { capacityBreakdown, capacityRule } from '@/lib/capacity-disclosure';
 import { busLabel } from '@/lib/bus-disclosure';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -57,7 +58,7 @@ export default async function SchoolPage({ params }: Props) {
               ['운영시간', time],
               ['통학차량', busLabel({ hasBus: row.has_bus, busStatus: row.bus_status, busCount: row.bus_count })],
               ['방과후 과정', row.has_after_school ? '운영' : '운영 표기 없음'],
-              ['공시 정원', row.capacity > 0 ? row.capacity + '명' : '확인 필요'],
+              ['비교 기준 정원', row.capacity > 0 ? row.capacity + '명' : '확인 필요'],
               ['공시 현원', row.current_count >= 0 ? row.current_count + '명' : '확인 필요'],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 py-3">
@@ -66,8 +67,9 @@ export default async function SchoolPage({ params }: Props) {
               </div>
             ))}
           </dl>
+          <p className="mt-2 text-sm leading-relaxed text-stone-600">{capacityBreakdown(row)}</p>
           <p className="mt-2 text-sm leading-relaxed text-stone-600">
-            등원 가능한 시각과 마지막 하원 시각, 통학 노선은 유치원에 문의해 주세요.
+            {capacityRule} 등원 가능한 시각과 마지막 하원 시각, 통학 노선은 유치원에 문의해 주세요.
             공시 정원과 현원의 차이만으로 현재 입학 가능 여부를 알 수 없어요.
           </p>
         </section>

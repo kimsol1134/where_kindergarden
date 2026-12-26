@@ -41,7 +41,7 @@ struct CompareMatrixView: View {
         ]
         if expanded {
             list += [
-                Row("현원 / 정원", items.map { "\($0.currentCount) / \($0.capacity)명" }),
+                Row("현원 / 비교 기준 정원", items.map { "\($0.currentCount) / \($0.capacity)명" }),
                 Row("교사 대 원아", items.map { $0.teacherCount > 0 ? String(format: "1:%.1f", Double($0.currentCount) / Double($0.teacherCount)) : "확인 필요" }),
                 Row("직위별 교사 수 합계", items.map(\.teacherCountLabel)),
                 Row("이 원에서 4년 이상 근무한 교사", items.map(\.tenureCountLabel)),
@@ -106,6 +106,9 @@ struct CompareMatrixView: View {
                     Divider()
                 }
             }.padding(.horizontal, 12).solidPanel(cornerRadius: 16)
+            if expanded {
+                Text(Kindergarten.capacityRule).font(.footnote).foregroundStyle(slateBlue)
+            }
             Button(expanded ? "상세 항목 접기" : "교사·시설 등 상세 항목 보기") { expanded.toggle() }
                 .font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 44)
         }

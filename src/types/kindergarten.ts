@@ -29,7 +29,8 @@ export interface Kindergarten {
   sigunguCode: string; // 시군구 코드
 
   // 정원/현원
-  capacity: number; // 정원
+  capacity: number; // 비교 기준 정원
+  authorizedCapacity?: number | null;
   currentCount: number; // 현원
 
   // 연령별 학급 수

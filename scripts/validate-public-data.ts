@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { SIGUNGU_CODES } from './data/sigungu-codes';
 import { assertPublishableVacancy } from './data/vacancy-safety';
 import { koreanDate, vacancyClosure, verifiedPublication } from './data/vacancy-publication-periods';
+import { validCapacity } from '../src/lib/capacity-disclosure';
 import { assertPublicLink } from './lib/review-publication';
 import type { ReviewLink, ReviewsData } from '../src/types/review';
 import type { VacancyDataset } from '../src/types/vacancy';
@@ -29,6 +30,12 @@ interface KindergartenEntry {
   sido_code: string;
   sigungu_code: string;
   capacity: number;
+  authorized_capacity?: number | null;
+  capacity_age3: number;
+  capacity_age4: number;
+  capacity_age5: number;
+  capacity_mix: number;
+  capacity_special: number;
   current_count: number;
   has_bus: boolean;
   bus_status?: string;
@@ -372,6 +379,7 @@ export function validatePublicData({
         `Invalid non-negative kindergarten field: ${kindergarten.kindercode}/${field}`
       );
     }
+    assert(validCapacity(kindergarten), 'Invalid capacity disclosure: ' + kindergarten.kindercode);
     if (kindergarten.bus_status !== undefined) {
       assert(['operating', 'not_operating', 'unknown'].includes(kindergarten.bus_status) &&
         kindergarten.has_bus === (kindergarten.bus_status === 'operating') &&

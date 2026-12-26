@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { comparisonCapacity, validCapacity } from '../src/lib/capacity-disclosure';
 import { config as loadEnvironment } from 'dotenv';
 import { SIGUNGU_CODES, type SigunguCode } from './data/sigungu-codes';
 
@@ -78,6 +79,7 @@ interface KindergartenRecord {
   sido_code: string;
   sigungu_code: string;
   capacity: number;
+  authorized_capacity: number | null;
   current_count: number;
   class_count_age3: number;
   class_count_age4: number;
@@ -794,8 +796,8 @@ async function main(): Promise<void> {
     const capacityAge5 = parseNumber(general.get(generalRow, '5세정원수'));
     const capacityMix = parseNumber(general.get(generalRow, '혼합정원수'));
     const capacitySpecial = parseNumber(general.get(generalRow, '특수학급정원수'));
-    const authorizedCapacity = parseNumber(general.get(generalRow, '인가총정원수'));
-    const capacity = Math.max(
+    const authorizedCapacity = parseNumber(general.get(generalRow, '인가총정원수')) || null;
+    const capacity = comparisonCapacity(
       authorizedCapacity,
       capacityAge3 + capacityAge4 + capacityAge5 + capacityMix + capacitySpecial
     );
@@ -832,6 +834,7 @@ async function main(): Promise<void> {
       sido_code: resolvedRegion.region.adminSidoCode,
       sigungu_code: resolvedRegion.region.sggCode,
       capacity,
+      authorized_capacity: authorizedCapacity,
       current_count: currentAge3 + currentAge4 + currentAge5 + currentMix + currentSpecial,
       class_count_age3: parseNumber(general.get(generalRow, '만3세학급수')),
       class_count_age4: parseNumber(general.get(generalRow, '만4세학급수')),
@@ -886,6 +889,9 @@ async function main(): Promise<void> {
     };
   });
 
+  if (!records.every(validCapacity)) {
+    throw new Error('인가 총정원, 학급별 정원과 비교 기준 정원이 일치하지 않습니다.');
+  }
   records.sort((left, right) => left.name.localeCompare(right.name, 'ko'));
   const recordIDs = new Set(records.map((record) => record.kindercode));
   if (recordIDs.size !== records.length || records.length !== joined.length) {

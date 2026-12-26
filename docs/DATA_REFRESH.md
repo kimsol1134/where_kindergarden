@@ -22,6 +22,12 @@ reviews leave the active public shards but are not deleted. They move to
 validates that it does not overlap the active catalog, and automatically restores
 the reviews if the same official institution ID reappears later.
 
+## 정원과 현원
+
+- `capacity`는 이전 버전과 같은 비교 기준 정원이다. 인가 총정원과 만 3·4·5세, 혼합, 특수학급 정원 합계 중 큰 값이다. 정원 정렬, 공시 현원 조건과 1인당 교실 면적에 같은 분모를 쓴다. 학급 편성, 실제 돌봄 가능 여부나 현재 모집 인원은 알 수 없다.
+- 다음 수집부터 `authorized_capacity`에 인가 총정원 양수 원값을 보관한다. 미제공·0은 `null`로 두고 학급 합계만 비교 기준으로 사용한다. 이 필드가 없는 기존 자료에서 인가 총정원을 추정해 채우지 않는다. 음수나 분수, 새 필드와 비교 기준의 모순은 수집·검증 단계에서 중단한다.
+- `pnpm exec tsx scripts/audit-disclosures.ts`로 비교 기준 정원과 학급별 정원 합계 차이, 현원 세부 값의 합계, 연락처·차량·시설 등 확인이 필요한 항목 수를 본다. 항목별 중복이 있다. 공식 결원은 별도 자료와 공개 기간을 확인한다.
+
 ## Commands
 
 ```bash

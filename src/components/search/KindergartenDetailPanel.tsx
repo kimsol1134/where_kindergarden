@@ -1,5 +1,6 @@
 'use client';
 
+import { capacityBreakdown, capacityRule } from '@/lib/capacity-disclosure';
 import { schoolDial, schoolHomepage } from '@/lib/school-contact';
 import { busLabel } from '@/lib/bus-disclosure';
 import { ConsultationButton } from './Consultation';
@@ -438,7 +439,7 @@ export function KindergartenDetailPanel({
             <div className="mt-6 p-4 bg-[var(--brand-mist)] rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
                <div className="flex items-center gap-8">
                  <div className="text-center">
-                   <div className="text-sm text-[var(--brand-ink-soft)] mb-1">공시 정원</div>
+                   <div className="text-sm text-[var(--brand-ink-soft)] mb-1">비교 기준 정원</div>
                    <div className="text-xl font-bold text-[var(--brand-ink)]">{kindergarten.capacity}명</div>
                  </div>
                  <div className="w-px h-8 bg-[rgba(203,188,174,0.24)]"></div>
@@ -450,7 +451,7 @@ export function KindergartenDetailPanel({
 
                <div className="flex-1 w-full md:w-auto max-w-xs">
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="text-[var(--brand-ink-soft)]">공시 정원 대비 현원</span>
+                    <span className="text-[var(--brand-ink-soft)]">기준 정원 대비 현원</span>
                     <span className="font-bold text-[var(--brand-leaf-deep)]">
                       {Math.round(enrollmentPercent)}%
                     </span>
@@ -474,6 +475,11 @@ export function KindergartenDetailPanel({
             </div>
               );
             })()}
+
+            <div className="mt-3 space-y-1 text-sm leading-relaxed text-[var(--brand-ink-soft)]">
+              <p>{capacityBreakdown(kindergarten)}</p>
+              <p>{capacityRule} 실제 입학 가능한 인원은 원에 확인하세요.</p>
+            </div>
 
             {/* 특수/혼합 학급 세부 정보 */}
             {(kindergarten.classCountMix > 0 || kindergarten.currentSpecial > 0) && (

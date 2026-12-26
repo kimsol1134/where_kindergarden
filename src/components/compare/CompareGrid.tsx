@@ -1,5 +1,6 @@
 'use client';
 
+import { capacityRule } from '@/lib/capacity-disclosure';
 import { busLabel } from '@/lib/bus-disclosure';
 import XCircle from 'lucide-react/dist/esm/icons/x-circle';
 import { measureWeb } from '@/lib/web-milestones';
@@ -61,7 +62,7 @@ export function CompareGrid({ items, readOnly = false, example = false }: Compar
       : error ? '확인 필요' : publicationLabel(vacancy, row.kindercode)) },
     { label: '방과후 과정', values: items.map(row => row.hasAfterSchool ? '운영' : '운영 표기 없음') },
     { label: '주소', values: items.map(row => row.address || '확인 필요') },
-    { label: '정원 / 현원', values: items.map(row => row.capacity > 0
+    { label: '비교 기준 정원 / 현원', values: items.map(row => row.capacity > 0
       ? row.capacity + ' / ' + row.currentCount + '명 (' + Math.round(row.currentCount / row.capacity * 100) + '%)' : '확인 필요') },
     { label: '직위별 교사 수 합계', values: items.map(row => row.teacherCount > 0 ? row.teacherCount + '명' : '확인 필요') },
     { label: '이 원에서 4년 이상 근무한 교사', values: items.map(row => row.seniorTeacherCount > 0 ? row.seniorTeacherCount + '명' : '확인 필요') },
@@ -91,7 +92,7 @@ export function CompareGrid({ items, readOnly = false, example = false }: Compar
         </div>
         {summary && <p className="font-semibold text-emerald-800">{summary}</p>}
         <p className="leading-relaxed text-slate-700">
-          공시 시간과 실제 돌봄 자격, 차량 시간은 다를 수 있어요. 실제 모집 여부는 원에 확인하세요.
+          공시 시간과 실제 돌봄 자격, 차량 시간은 다를 수 있어요. {capacityRule} 실제 모집 여부는 원에 확인하세요.
         </p>
         {showDifferences && <p role="status" className="text-emerald-900">거리·시간·통학차량·결원은 계속 표시해요. 같은 항목 {rows.length - visible.length}개를 숨겼어요.</p>}
         {error && <button type="button" onClick={() => void loadData(true)}

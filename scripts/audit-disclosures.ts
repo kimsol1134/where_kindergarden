@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import type { KindergartenRaw } from '../src/stores/kindergartenStore';
 import { schoolDial, schoolHomepage } from '../src/lib/school-contact';
+import { classCapacity } from '../src/lib/capacity-disclosure';
 import { busAvailability } from '../src/lib/bus-disclosure';
 
 const data: KindergartenRaw[] = JSON.parse(readFileSync('public/data/kindergartens.json', 'utf8'));
@@ -26,6 +27,10 @@ const fields: Record<string, (row: KindergartenRaw) => boolean> = {
   '정원 1인당 교실 면적 0': row => !row.area_per_child,
   'CCTV 대수 0': row => !row.cctv_count,
   '정원 0': row => !row.capacity,
+  '인가 총정원 별도 값 없음': row => row.authorized_capacity == null,
+  '비교 기준 정원이 학급별 합계 초과': row => row.capacity > (classCapacity(row) ?? Infinity),
+  '현원과 연령별·혼합·특수 합계 불일치': row => row.current_count !==
+    row.current_age3 + row.current_age4 + row.current_age5 + row.current_mix + row.current_special,
   '현원 0': row => !row.current_count,
   '현원이 정원 초과': row => row.current_count > row.capacity,
   '운영시간 미제공': row => !row.operation_hours,

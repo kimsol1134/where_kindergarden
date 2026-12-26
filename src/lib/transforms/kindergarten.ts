@@ -40,6 +40,7 @@ export function transformToKindergartenWithDistance(
 
     // 정원/현원
     capacity: raw.capacity,
+    authorizedCapacity: raw.authorized_capacity,
     currentCount: raw.current_count,
 
     // 연령별 학급 수

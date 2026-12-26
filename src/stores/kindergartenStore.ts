@@ -19,6 +19,7 @@ export interface KindergartenRaw {
   sido_code: string;
   sigungu_code: string;
   capacity: number;
+  authorized_capacity?: number | null;
   current_count: number;
   class_count_age3: number;
   class_count_age4: number;

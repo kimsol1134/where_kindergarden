@@ -1317,7 +1317,7 @@ private struct AdvancedFilterSheet: View {
                     option("방과후 운영", \.hasAfterSchool)
                     option("통학차량 운영", \.hasBus)
                     option("공시 현원이 정원보다 적은 원", \.hasVacancy)
-                    Text("공시 당시의 인원 기준입니다. 현재 모집 여부는 각 원에 확인하세요.")
+                    Text(Kindergarten.capacityRule + " 현재 모집 여부는 각 원에 확인하세요.")
                         .font(.footnote).foregroundStyle(slateBlue)
                     option("정원 1인당 교실 5㎡ 이상", \.hasLargeSpace)
                     option("실내체육장", \.hasIndoorPlayground)
