@@ -313,6 +313,7 @@ public final class SearchViewModel {
     }
 
     func clearSavedChoices() {
+        router.comparisonHistory.clear()
         comparisonActions.discardUndo()
         compareRepo.replace(with: CompareSelection())
         _ = favoriteRepo.delete(atOffsets: IndexSet(integersIn: favoriteRepo.favorites.indices))
@@ -844,7 +845,8 @@ public final class SearchViewModel {
         if wasFavorite {
             analytics?.track(event: .favoriteRemoved, properties: properties)
         } else {
-            analytics?.track(event: .favoriteAdded, properties: properties)
+            let match = router.comparisonHistory.match([kindergarten.kindercode])
+            analytics?.track(event: .favoriteAdded, properties: properties.merging(match) { _, new in new })
             // 후보를 2곳 이상 모은 시점 = 앱이 실제로 쓸모 있었던 순간. 비교까지 가지 않는
             // 사용자를 담기 위한 보조 경로다.
             reviewPrompt?.requestReviewIfEligible(

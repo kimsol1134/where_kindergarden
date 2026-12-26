@@ -202,7 +202,7 @@ struct SavedConsultationsView: View {
                     Text(changed.isDone ? "확인 완료로 표시했어요." : "미확인으로 되돌렸어요.")
                     Spacer()
                     Button("실행 취소") {
-                        store.toggleDone(id: lastChangedID)
+                        store.toggleDone(id: lastChangedID, undo: true)
                         self.lastChangedID = nil
                     }.frame(minHeight: 44)
                     .accessibilityIdentifier("questions.undo")

@@ -48,3 +48,7 @@ load_state,공시 상태,string,event,미공개와 결측을 구분한 표시 �
 is_replacement,비교 교체,boolean,event,가득 찬 비교 목록에서 다른 후보를 교체해 추가했는지 표시.,false
 detail_seen_in_run,같은 원 상세 확인,boolean,event,같은 프로세스의 지난 24시간에 해당 원의 상세 노출이 있었는지 표시.,true
 access_mode,원문 접근 표시,string,event,수집 당시 후기 접근 상태. public login partner unknown 중 하나.,login
+comparison_id,비교 화면 식별자,string,event,두 곳 이상이 표시될 때 새로 만드는 무작위 값. 찜과 새 질문은 같은 원을 최근 7일 내 비교한 경우에만 연결한다.,UUID
+matched_comparison,비교한 원과 일치,boolean,event,기기에서 새로 추가한 원이 비교표에 실제로 표시됐는지 대조한 결과.,true
+change_id,질문 상태 변경 식별자,string,event,질문을 확인하거나 해제한 동작의 무작위 값. 실행 취소에 같은 값을 사용한다.,UUID
+is_undo,실행 취소,boolean,event,직전 상태 변경에 대한 실행 취소인지 표시.,false

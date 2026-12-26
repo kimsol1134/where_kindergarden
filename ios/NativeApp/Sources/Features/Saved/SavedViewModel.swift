@@ -229,7 +229,8 @@ public final class SavedViewModel {
         if wasFavorite {
             analytics?.track(event: .favoriteRemoved, properties: properties)
         } else {
-            analytics?.track(event: .favoriteAdded, properties: properties)
+            let match = router.comparisonHistory.match([kindergarten.kindercode])
+            analytics?.track(event: .favoriteAdded, properties: properties.merging(match) { _, new in new })
         }
     }
 

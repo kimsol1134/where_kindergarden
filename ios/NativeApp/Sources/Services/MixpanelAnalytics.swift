@@ -7,7 +7,7 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     public static let shared = MixpanelAnalytics()
 
     private let lock = NSLock()
-    public static let enabledKey = "analytics.collectionEnabled"
+    public static let enabledKey = ComparisonAttribution.preference
     private var isConfigured = false
     private var enabled = true
     @MainActor private var tracker: SessionTracker?
@@ -40,6 +40,7 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     @MainActor
     public func setTrackingEnabled(_ value: Bool) {
         UserDefaults.standard.set(value, forKey: Self.enabledKey)
+        if !value { ComparisonAttribution.eraseSavedReceipts(in: .standard) }
         lock.lock()
         let changed = isConfigured && enabled != value
         enabled = value

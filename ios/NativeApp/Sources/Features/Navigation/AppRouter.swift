@@ -67,7 +67,11 @@ public final class AppRouter {
     public var pendingDeepLink: DeepLinkDestination?
     public var toast: CompareToast?
 
-    public init() {}
+    public let comparisonHistory: ComparisonAttribution
+
+    public init(comparisonHistory: ComparisonAttribution? = nil) {
+        self.comparisonHistory = comparisonHistory ?? ComparisonAttribution()
+    }
 
     public func showToast(_ toast: CompareToast) {
         self.toast = toast

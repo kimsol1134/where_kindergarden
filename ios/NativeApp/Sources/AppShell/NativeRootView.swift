@@ -63,7 +63,8 @@ public struct NativeRootView: View {
         let analytics: any AnalyticsTracking = config.mixpanelToken != nil
             ? MixpanelAnalytics.shared
             : OSLogAnalytics()
-        let router = AppRouter()
+        let history = ComparisonAttribution(defaults: config.mixpanelToken == nil ? nil : .standard)
+        let router = AppRouter(comparisonHistory: history)
         // 검색·비교 두 경로가 같은 이력을 공유해야 세션당 한 번만 요청된다.
         let reviewPrompt = ReviewPromptCoordinator(
             prompter: StoreKitReviewPrompter(),
@@ -75,7 +76,7 @@ public struct NativeRootView: View {
         self.configuration = config
 
         // ViewModels
-        _consultations = State(initialValue: ConsultationStore(analytics: analytics))
+        _consultations = State(initialValue: ConsultationStore(analytics: analytics, comparisonHistory: history))
         _router = State(initialValue: router)
         _searchVM = State(initialValue: SearchViewModel(
             kindergartenRepo: kindergartenRepo,
@@ -160,6 +161,9 @@ public struct NativeRootView: View {
             if let url = userActivity.webpageURL, searchVM.applyDeepLink(url) { hasSeenOnboarding = true }
         }
         .environment(consultations)
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+            router.comparisonHistory.prune()
+        }
         .tint(jadeDeep)
         .preferredColorScheme(.light)
         .toast(

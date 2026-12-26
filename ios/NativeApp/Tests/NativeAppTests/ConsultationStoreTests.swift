@@ -21,7 +21,10 @@ final class ConsultationStoreTests: XCTestCase {
         store.save([first], flowID: "flow")
         XCTAssertEqual(store.questions.count, 3)
         XCTAssertEqual(tracking.events.count, 1)
-        XCTAssertEqual(tracking.events.first?.properties, ["flow_id": .string("flow"), "question_count": .int(3), "source": .string("schedule")])
+        XCTAssertEqual(tracking.events.first?.properties, [
+            "flow_id": .string("flow"), "question_count": .int(3), "source": .string("schedule"),
+            "matched_comparison": .bool(false),
+        ])
         store.toggleDone(id: first.id)
         let restored = ConsultationStore(store: defaults)
         XCTAssertEqual(restored.questions.first?.isDone, true)

@@ -143,12 +143,12 @@ public final class CompareViewModel {
     }
 
     public func trackCompareViewed() {
-        let count = comparedKindergartens.count
-        guard count >= 2 else { return }
-        analytics?.track(event: .compareViewed, properties: [
-            "compare_count": .int(count),
-            "source": .string(isShared ? "shared" : "personal"),
-        ])
+        let ids = comparedKindergartens.map(\.kindercode)
+        guard ids.count >= 2 else { return }
+        var properties = router.comparisonHistory.viewed(ids)
+        properties["compare_count"] = .int(ids.count)
+        properties["source"] = .string(isShared ? "shared" : "personal")
+        analytics?.track(event: .compareViewed, properties: properties)
     }
 
     func beginShare(_ method: ShareTracker.Method) -> ShareRequest? {
