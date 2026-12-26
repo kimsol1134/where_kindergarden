@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import type { KindergartenRaw } from '../src/stores/kindergartenStore';
 import { test, expect, type Locator } from '@playwright/test';
 
 for (const viewport of [{ width: 320, height: 568 }, { width: 414, height: 896 }]) {
@@ -105,4 +107,35 @@ test('large text keeps search, time, radius and district controls usable without
   await page.getByRole('button', { name: '검색 제안 닫기' }).click();
   await page.getByTitle('지우기').click();
   await expect(page.getByRole('searchbox')).toHaveValue('');
+});
+
+test('large type keeps chart explanations, enrollment and mixed classes in the detail flow', async ({ page }) => {
+  const catalog: KindergartenRaw[] = JSON.parse(readFileSync('public/data/kindergartens.json', 'utf8'));
+  const school = catalog.find(row => row.class_count_mix > 0 && row.current_special > 0 && row.teacher_count > 0);
+  if (!school) throw new Error('No school with mixed and special classes in the current data');
+  await page.route('https://**', route => route.abort());
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/search/?school=' + school.kindercode);
+  await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+  const detail = page.getByRole('dialog', { name: school.name + ' 상세 정보' });
+  await expect(detail).toBeVisible({ timeout: 15_000 });
+  await expect(detail.getByText('학급 합계', { exact: true })).toBeVisible();
+  await expect(detail.getByText('총 원아', { exact: true })).toBeVisible();
+  const note = detail.getByText(/학급 수와 학급당 원아 수에는 특수학급/);
+  const total = detail.getByText('공시 현원', { exact: true });
+  const mixed = detail.getByText('혼합 ' + school.class_count_mix + '학급', { exact: true });
+  const special = detail.getByText('특수교육 대상자', { exact: true });
+  for (const control of [note, total, mixed, special]) {
+    await expect(control).toBeVisible();
+    expect(await control.evaluate(element => {
+      for (let node: HTMLElement | null = element as HTMLElement; node && node.getAttribute('role') !== 'dialog'; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        if (/^(hidden|clip)$/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 2) return true;
+      }
+      return false;
+    })).toBe(false);
+  }
+  const bottom = await note.evaluate(el => el.getBoundingClientRect().bottom);
+  expect(await total.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThan(bottom);
+  expect(await detail.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
 });

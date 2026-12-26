@@ -1,103 +1,28 @@
-'use client';
-
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-
-interface RatioData {
-  name: string;
-  value: number;
-  unit: string;
-  color: string;
-  description?: string;
-  subValue?: string;
-}
-
 interface RatioBarChartProps {
-  data: RatioData[];
+  data: { name: string; value: number; unit: string; color: string; description: string }[];
   title: string;
 }
 
-interface CustomTooltipProps {
-  active?: boolean;
-  payload?: Array<{ payload: RatioData }>;
-}
-
-function CustomTooltip({ active, payload }: CustomTooltipProps) {
-  if (active && payload && payload.length) {
-    const item = payload[0].payload;
-    return (
-      <div className="bg-white p-2 rounded-lg shadow-lg border border-gray-100 text-xs">
-        <div className="font-bold text-gray-900 mb-1">{item.name}</div>
-        <div className="text-emerald-800 font-medium">
-          {item.description}: {item.value}{item.unit}
-        </div>
-      </div>
-    );
-  }
-  return null;
-}
-
 export function RatioBarChart({ data, title }: RatioBarChartProps) {
+  const rows = data.filter(row => Number.isFinite(row.value) && row.value > 0);
+  if (!rows.length) return null;
+  const max = Math.max(...rows.map(row => row.value));
   return (
-    <div className="flex flex-col h-full">
-      <h4 className="text-sm font-bold text-gray-900 mb-4 text-center">{title}</h4>
-
-      <div className="h-[250px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart
-            data={data}
-            margin={{
-              top: 20,
-              right: 30,
-              left: 20,
-              bottom: 5,
-            }}
-            barSize={60}
-          >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-            <XAxis
-              dataKey="name"
-              axisLine={false}
-              tickLine={false}
-              tick={{ fill: '#4B5563', fontSize: 12 }}
-              dy={10}
-            />
-            <YAxis
-              hide={true}
-            />
-            <Tooltip
-              cursor={{ fill: 'transparent' }}
-              content={<CustomTooltip />}
-            />
-            <Bar 
-              dataKey="value" 
-              radius={[4, 4, 0, 0]}
-            >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-
-      {/* Legend / Info */}
-      <div className="mt-4 space-y-3 px-4">
-        {data.map((item, index) => (
-          <div key={index} className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0">
-            <div className="flex items-center gap-2">
-              <div 
-                className="w-2.5 h-2.5 rounded-full" 
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="text-sm text-gray-600">{item.name}</span>
-            </div>
-            <div className="text-sm font-bold text-gray-900">
-              {item.value}
-              <span className="font-normal text-gray-600 ml-0.5">{item.unit}</span>
-            </div>
+    <figure className="min-w-0 space-y-3">
+      <figcaption className="text-sm font-bold text-gray-900">{title}</figcaption>
+      <dl className="space-y-4">
+        {rows.map(row => (
+          <div key={row.name} className="space-y-1.5">
+            <dt className="text-sm font-medium text-gray-700">{row.description}</dt>
+            <dd className="flex flex-wrap items-center gap-x-3 gap-y-1 font-bold tabular-nums text-gray-900">
+              {rows.length > 1 && <span aria-hidden="true" className="h-2 flex-[1_1_5em] rounded-full bg-stone-100">
+                <span className="block h-full rounded-full" style={{ width: (100 * row.value / max) + '%', background: row.color }} />
+              </span>}
+              <span>{row.value}{row.unit}</span>
+            </dd>
           </div>
         ))}
-      </div>
-    </div>
+      </dl>
+    </figure>
   );
 }

@@ -1,100 +1,52 @@
-'use client';
-
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
-
-interface DonutChartData {
-  name: string;
-  value: number;
-  color: string;
-}
-
 interface DonutChartProps {
-  data: DonutChartData[];
+  data: { name: string; value: number; color: string }[];
   title: string;
   totalLabel: string;
   totalValue: number;
-  totalUnit?: string;
-  valueUnit?: string;
+  unit: '명' | '학급';
 }
 
-export function DonutChart({
-  data,
-  title,
-  totalLabel,
-  totalValue,
-  totalUnit = '개',
-  valueUnit = '개',
-}: DonutChartProps) {
-  // 데이터가 없는 경우 처리
-  if (totalValue === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center h-full min-h-[200px] text-gray-600">
-        <div className="text-sm">데이터가 없습니다</div>
-      </div>
-    );
-  }
+export function DonutChart({ data, title, totalLabel, totalValue, unit }: DonutChartProps) {
+  // The chart is decorative. The label, denominator and every segment are visible text.
+  const valid = Number.isSafeInteger(totalValue) && totalValue > 0 &&
+    data.every(row => Number.isSafeInteger(row.value) && row.value >= 0) &&
+    data.reduce((sum, row) => sum + row.value, 0) === totalValue;
+  let count = 0;
+  const sectors = valid ? data.filter(row => row.value > 0).map(row => {
+    const from = 100 * count / totalValue;
+    count += row.value;
+    return row.color + ' ' + from + '% ' + (100 * count / totalValue) + '%';
+  }) : [];
 
   return (
-    <div className="flex flex-col h-full">
-      <h4 className="text-sm font-bold text-gray-900 mb-4 text-center">{title}</h4>
-      
-      <div className="relative h-[180px]">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={data}
-              cx="50%"
-              cy="50%"
-              innerRadius={55}
-              outerRadius={75}
-              paddingAngle={2}
-              dataKey="value"
-              startAngle={90}
-              endAngle={-270}
-            >
-              {data.map((entry, index) => (
-                <Cell key={`cell-${index}`} fill={entry.color} strokeWidth={0} />
-              ))}
-            </Pie>
-            <Tooltip 
-              formatter={(value: number | undefined) => [value !== undefined ? `${value}${valueUnit}` : '', '']}
-              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-            />
-          </PieChart>
-        </ResponsiveContainer>
-        
-        {/* Center Text */}
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
-          <div className="text-xs text-gray-600 font-medium">{totalLabel}</div>
-          <div className="text-lg font-bold text-gray-900">
-            {totalValue}
-            <span className="text-sm font-normal text-gray-600 ml-0.5">{totalUnit}</span>
-          </div>
+    <figure className="min-w-0">
+      <figcaption className="mb-3 text-sm font-bold text-gray-900">{title}</figcaption>
+      {valid ? <>
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-stone-50 p-3">
+          <span aria-hidden="true" className="grid size-[72px] shrink-0 place-content-center rounded-full"
+            style={{ background: 'conic-gradient(' + sectors.join(',') + ')' }}>
+            <span className="size-[46px] rounded-full bg-stone-50" />
+          </span>
+          <p className="min-w-0">
+            <span className="block text-xs font-medium text-gray-600">{totalLabel}</span>
+            <strong className="text-lg tabular-nums text-gray-900">{totalValue}{unit}</strong>
+          </p>
         </div>
-      </div>
-
-      {/* Legend */}
-      <div className="mt-4 space-y-2">
-        {data.map((item, index) => (
-          <div key={index} className="flex flex-wrap items-center justify-between gap-1 text-sm">
-            <div className="flex items-center gap-2">
-              <div 
-                className="w-2.5 h-2.5 rounded-full" 
-                style={{ backgroundColor: item.color }}
-              />
-              <span className="text-gray-600">{item.name}</span>
+        <dl className="mt-2 divide-y divide-stone-100">
+          {data.map(item => (
+            <div key={item.name} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 text-sm">
+              <dt className="flex items-center gap-2 text-gray-700">
+                <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+                {item.name}
+              </dt>
+              <dd className="flex flex-wrap gap-x-3 font-semibold tabular-nums text-gray-900">
+                <span>{item.value}{unit}</span>
+                <span className="text-gray-600">{((item.value / totalValue) * 100).toFixed(1)}%</span>
+              </dd>
             </div>
-            <div className="flex items-center gap-3">
-              <span className="font-medium text-gray-900">
-                {item.value}{valueUnit}
-              </span>
-              <span className="text-gray-600 w-12 text-right">
-                {((item.value / totalValue) * 100).toFixed(1)}%
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+          ))}
+        </dl>
+      </> : <p className="text-sm text-gray-600">세부 수치와 합계를 확인해야 해요.</p>}
+    </figure>
   );
 }

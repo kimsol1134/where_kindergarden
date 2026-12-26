@@ -12,7 +12,8 @@ import Link from 'next/link';
 import { measureWeb } from '@/lib/web-milestones';
 import { useSearchStore } from '@/stores/searchStore';
 import { useEffect, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
+import { DonutChart } from './charts/DonutChart';
+import { RatioBarChart } from './charts/RatioBarChart';
 import X from 'lucide-react/dist/esm/icons/x';
 import Phone from 'lucide-react/dist/esm/icons/phone';
 import MapPin from 'lucide-react/dist/esm/icons/map-pin';
@@ -28,7 +29,6 @@ import Home from 'lucide-react/dist/esm/icons/home';
 import SquareStack from 'lucide-react/dist/esm/icons/square-stack';
 import ExternalLink from 'lucide-react/dist/esm/icons/external-link';
 import Coins from 'lucide-react/dist/esm/icons/coins';
-import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
 import Heart from 'lucide-react/dist/esm/icons/heart';
 import Newspaper from 'lucide-react/dist/esm/icons/newspaper';
 import UserCheck from 'lucide-react/dist/esm/icons/user-check';
@@ -40,25 +40,6 @@ import { ReviewLinkList } from '@/components/review/ReviewLinkList';
 import { ReviewPreview } from '@/components/review/ReviewPreview';
 import { BodyPortal } from '@/components/common/BodyPortal';
 import { useOverlayFocus } from '@/hooks/useOverlayFocus';
-
-function ChartSkeleton() {
-  return (
-    <div className="flex flex-col items-center justify-center h-[200px]">
-      <Loader2 className="w-6 h-6 animate-spin text-[var(--brand-ink-soft)]" />
-      <span className="text-xs text-[var(--brand-ink-soft)] mt-2">정보를 불러오는 중...</span>
-    </div>
-  );
-}
-
-const DonutChart = dynamic(
-  () => import('./charts/DonutChart').then((mod) => ({ default: mod.DonutChart })),
-  { ssr: false, loading: () => <ChartSkeleton /> }
-);
-
-const RatioBarChart = dynamic(
-  () => import('./charts/RatioBarChart').then((mod) => ({ default: mod.RatioBarChart })),
-  { ssr: false, loading: () => <ChartSkeleton /> }
-);
 
 const TYPE_STYLES = {
   public: { label: '국공립', className: 'text-[var(--brand-leaf)] bg-[rgba(78,169,109,0.06)]' },
@@ -105,7 +86,7 @@ function InfoRow({
   valueClassName?: string;
 }) {
   return (
-    <div className="flex items-center justify-between py-2.5 border-b border-[rgba(203,188,174,0.12)] last:border-b-0">
+    <div className="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-[rgba(203,188,174,0.12)] last:border-b-0">
       <span className="text-sm text-[var(--brand-ink-soft)] flex items-center gap-2">
         {icon}
         {label}
@@ -188,26 +169,26 @@ export function KindergartenDetailPanel({
     kindergarten.classCountAge3 + kindergarten.classCountAge4 + kindergarten.classCountAge5 + kindergarten.classCountMix;
 
   const classData = [
-    { name: '만 3세반', value: kindergarten.classCountAge3, color: '#86efac' }, // green-300
-    { name: '만 4세반', value: kindergarten.classCountAge4, color: '#fcd34d' }, // amber-300
-    { name: '만 5세반', value: kindergarten.classCountAge5, color: '#93c5fd' }, // blue-300
+    { name: '만 3세반', value: kindergarten.classCountAge3, color: '#22805a' },
+    { name: '만 4세반', value: kindergarten.classCountAge4, color: '#d19426' },
+    { name: '만 5세반', value: kindergarten.classCountAge5, color: '#377bb0' },
   ];
   if (kindergarten.classCountMix > 0) {
-    classData.push({ name: '혼합반', value: kindergarten.classCountMix, color: '#c4b5fd' }); // violet-300
+    classData.push({ name: '혼합반', value: kindergarten.classCountMix, color: '#8359bc' });
   }
 
   // 원아 수 데이터 (특수학급 포함)
   const totalChildren = kindergarten.currentCount;
   const childData = [
-    { name: '만 3세반', value: kindergarten.currentAge3, color: '#86efac' },
-    { name: '만 4세반', value: kindergarten.currentAge4, color: '#fcd34d' },
-    { name: '만 5세반', value: kindergarten.currentAge5, color: '#93c5fd' },
+    { name: '만 3세반', value: kindergarten.currentAge3, color: '#22805a' },
+    { name: '만 4세반', value: kindergarten.currentAge4, color: '#d19426' },
+    { name: '만 5세반', value: kindergarten.currentAge5, color: '#377bb0' },
   ];
   if (kindergarten.currentMix > 0) {
-    childData.push({ name: '혼합반', value: kindergarten.currentMix, color: '#c4b5fd' });
+    childData.push({ name: '혼합반', value: kindergarten.currentMix, color: '#8359bc' });
   }
   if (kindergarten.currentSpecial > 0) {
-    childData.push({ name: '특수학급', value: kindergarten.currentSpecial, color: '#f9a8d4' }); // pink-300
+    childData.push({ name: '특수학급', value: kindergarten.currentSpecial, color: '#c95f90' });
   }
 
   // 비율 데이터
@@ -227,14 +208,14 @@ export function KindergartenDetailPanel({
       value: teacherChildRatio, 
       unit: '명', 
       color: '#10b981', // emerald-500
-      description: '교사 1인당 원아 수'
+      description: '직위별 교사 1인당 원아 수'
     },
     { 
       name: '학급당 원아수', 
       value: classChildRatio, 
       unit: '명', 
       color: '#6366f1', // indigo-500
-      description: '연령별·혼합 학급 기준 평균 원아 수'
+      description: '연령별·혼합 학급당 원아 수'
     },
   ].filter(row => row.value > 0);
 
@@ -329,7 +310,7 @@ export function KindergartenDetailPanel({
           <>
           <div className="px-5 pt-3"><DataSourceNote /></div>
           {/* 기관 기본 정보 */}
-          <div className="p-6 bg-white border-b border-[rgba(203,188,174,0.12)] mb-2">
+          <div className="border-b border-[rgba(203,188,174,0.12)] bg-white px-[18px] py-5">
             <div className="flex items-center gap-2 mb-2">
               <span className={`text-xs font-bold px-2 py-1 rounded ${typeStyle.className}`}>
                 {typeStyle.label}
@@ -388,13 +369,13 @@ export function KindergartenDetailPanel({
           </div>
 
           {/* 학급/아동 시각화 */}
-          <div className="p-6 bg-white border-b border-[rgba(203,188,174,0.12)] mb-2">
+          <div className="border-b border-[rgba(203,188,174,0.12)] bg-white px-[18px] py-5">
             <h4 className="text-lg font-bold text-[var(--brand-ink)] mb-6 flex items-center gap-2">
               <span className="w-1 h-6 bg-[var(--brand-leaf)] rounded-full"></span>
               학급/아동
             </h4>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-7">
               {/* 학급수 차트 */}
               <div className="bg-white rounded-xl">
                 <ChartErrorBoundary>
@@ -402,6 +383,7 @@ export function KindergartenDetailPanel({
                     data={classData}
                     title="연령별·혼합 학급 수"
                     totalLabel="학급 합계"
+                    unit="학급"
                     totalValue={totalClassCount}
                   />
                 </ChartErrorBoundary>
@@ -412,21 +394,20 @@ export function KindergartenDetailPanel({
                 <ChartErrorBoundary>
                   <DonutChart
                     data={childData}
-                    title="원아수"
+                    title="연령별 원아 수"
                     totalLabel="총 원아"
                     totalValue={totalChildren}
-                    totalUnit="명"
-                    valueUnit="명"
+                    unit="명"
                   />
                 </ChartErrorBoundary>
               </div>
 
               {/* 비율 차트 */}
-              <div className="bg-white rounded-xl md:col-span-2">
+              <div className="min-w-0 rounded-xl bg-white">
                 <ChartErrorBoundary>
-                  {ratioData.length > 0 && <RatioBarChart data={ratioData} title="교사당/학급당 원아수" />}
+                  {ratioData.length > 0 && <RatioBarChart data={ratioData} title="공시 인원으로 계산한 평균" />}
                   {kindergarten.teacherCount <= 0 && <p className="p-3 text-sm">교사 수와 교사당 원아 수 확인 필요</p>}
-                  {kindergarten.currentSpecial > 0 && <p className="p-3 text-sm text-[var(--brand-ink-soft)]">학급 수와 학급당 원아 수에는 특수학급을 포함하지 않았어요.</p>}
+                  {kindergarten.currentSpecial > 0 && <p className="mt-3 text-sm text-[var(--brand-ink-soft)]">학급 수와 학급당 원아 수에는 특수학급을 포함하지 않았어요.</p>}
                   {totalClassCount <= 0 && <p className="p-3 text-sm">학급 수와 학급당 원아 수 확인 필요</p>}
                 </ChartErrorBoundary>
               </div>
@@ -436,21 +417,20 @@ export function KindergartenDetailPanel({
             {(() => {
               const enrollmentPercent = (kindergarten.currentCount / Math.max(1, kindergarten.capacity)) * 100;
               return (
-            <div className="mt-6 p-4 bg-[var(--brand-mist)] rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
-               <div className="flex items-center gap-8">
+            <div className="mt-6 p-4 bg-[var(--brand-mist)] rounded-xl flex flex-col items-center gap-4">
+               <div className="flex w-full flex-wrap justify-around gap-3">
                  <div className="text-center">
                    <div className="text-sm text-[var(--brand-ink-soft)] mb-1">비교 기준 정원</div>
-                   <div className="text-xl font-bold text-[var(--brand-ink)]">{kindergarten.capacity}명</div>
+                   <div className="text-xl font-bold text-[var(--brand-ink)]">{kindergarten.capacity > 0 ? kindergarten.capacity + '명' : '확인 필요'}</div>
                  </div>
-                 <div className="w-px h-8 bg-[rgba(203,188,174,0.24)]"></div>
                  <div className="text-center">
                    <div className="text-sm text-[var(--brand-ink-soft)] mb-1">공시 현원</div>
                    <div className="text-xl font-bold text-[var(--brand-leaf)]">{kindergarten.currentCount}명</div>
                  </div>
                </div>
 
-               <div className="flex-1 w-full md:w-auto max-w-xs">
-                  <div className="flex justify-between text-xs mb-1.5">
+               {kindergarten.capacity > 0 && <div className="w-full">
+                  <div className="flex flex-wrap justify-between gap-1 text-xs mb-1.5">
                     <span className="text-[var(--brand-ink-soft)]">기준 정원 대비 현원</span>
                     <span className="font-bold text-[var(--brand-leaf-deep)]">
                       {Math.round(enrollmentPercent)}%
@@ -469,49 +449,48 @@ export function KindergartenDetailPanel({
                       : kindergarten.currentCount > kindergarten.capacity
                         ? '공시 현원이 정원보다 ' + (kindergarten.currentCount - kindergarten.capacity) + '명 많아요.'
                         : '공시 현원이 정원보다 ' + (kindergarten.capacity - kindergarten.currentCount) + '명 적어요.'}
-                    <p className="mt-1">현재 모집 여부는 원에 확인하세요.</p>
                   </div>
-               </div>
+               </div>}
             </div>
               );
             })()}
 
             <div className="mt-3 space-y-1 text-sm leading-relaxed text-[var(--brand-ink-soft)]">
               <p>{capacityBreakdown(kindergarten)}</p>
-              <p>{capacityRule} 실제 입학 가능한 인원은 원에 확인하세요.</p>
+              <p>{capacityRule} <span>현재 모집 여부는 원에 확인하세요.</span></p>
             </div>
 
             {/* 특수/혼합 학급 세부 정보 */}
             {(kindergarten.classCountMix > 0 || kindergarten.currentSpecial > 0) && (
               <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {kindergarten.classCountMix > 0 && (
-                  <div className="bg-violet-50 rounded-xl p-5 border border-violet-100 flex flex-col justify-between h-28 relative overflow-hidden">
+                  <div className="bg-violet-50 rounded-xl p-[16px] border border-violet-100 flex flex-col items-start gap-2">
                     <div className="relative z-10">
                       <div className="text-sm font-bold text-violet-900 mb-1 flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
                         혼합반
                       </div>
-                      <div className="flex items-end gap-1.5">
+                      <div className="flex flex-wrap items-end gap-1.5">
                         <span className="text-2xl font-bold text-violet-700">{kindergarten.currentMix}명</span>
-                        <span className="text-xs text-violet-800 mb-1.5">/ 정원 {kindergarten.capacityMix}명</span>
+                        <span className="text-xs text-violet-800 mb-1.5">/ 정원 {kindergarten.capacityMix > 0 ? kindergarten.capacityMix + '명' : '확인 필요'}</span>
                       </div>
                     </div>
                     <div className="relative z-10 text-xs text-violet-800 font-medium bg-white/60 w-fit px-2 py-1 rounded">
-                      총 {kindergarten.classCountMix}학급
+                      혼합 {kindergarten.classCountMix}학급
                     </div>
                   </div>
                 )}
                 
                 {kindergarten.currentSpecial > 0 && (
-                  <div className="bg-pink-50 rounded-xl p-5 border border-pink-100 flex flex-col justify-between h-28 relative overflow-hidden">
+                  <div className="bg-pink-50 rounded-xl p-[16px] border border-pink-100 flex flex-col items-start gap-2">
                     <div className="relative z-10">
                       <div className="text-sm font-bold text-pink-900 mb-1 flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-pink-500"></span>
                         특수학급
                       </div>
-                      <div className="flex items-end gap-1.5">
+                      <div className="flex flex-wrap items-end gap-1.5">
                         <span className="text-2xl font-bold text-pink-700">{kindergarten.currentSpecial}명</span>
-                        <span className="text-xs text-pink-800 mb-1.5">/ 정원 {kindergarten.capacitySpecial}명</span>
+                        <span className="text-xs text-pink-800 mb-1.5">/ 정원 {kindergarten.capacitySpecial > 0 ? kindergarten.capacitySpecial + '명' : '확인 필요'}</span>
                       </div>
                     </div>
                     <div className="relative z-10 text-xs text-pink-800 font-medium bg-white/60 w-fit px-2 py-1 rounded">

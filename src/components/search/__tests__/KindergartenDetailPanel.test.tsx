@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { KindergartenDetailPanel } from '../KindergartenDetailPanel';
 import {
@@ -9,14 +8,6 @@ import {
   useVacancyStore,
 } from '@/stores';
 import type { Kindergarten, VacancySummary } from '@/types';
-
-vi.mock('next/dynamic', () => ({
-  default: () => () => <div data-testid="mock-chart" />,
-}));
-
-vi.mock('../ChartErrorBoundary', () => ({
-  ChartErrorBoundary: ({ children }: { children: ReactNode }) => <>{children}</>,
-}));
 
 vi.mock('@/components/review/ReviewLinkList', () => ({
   ReviewLinkList: () => <div>review list</div>,
@@ -166,6 +157,33 @@ describe('KindergartenDetailPanel', () => {
     expect(screen.getByText('공시 현원이 정원보다 4명 많아요.')).toBeInTheDocument();
     expect(screen.getByText('현재 모집 여부는 원에 확인하세요.')).toBeInTheDocument();
     expect(screen.queryByText('모집 현황')).not.toBeInTheDocument();
+  });
+
+  it('renders mixed and special groups as text with explicit class and staffing denominators', () => {
+    seedVacancyStore(null);
+    render(<KindergartenDetailPanel
+      kindergarten={{ ...mockKindergarten, currentCount: 60, currentMix: 6, currentSpecial: 3,
+        classCountMix: 1, capacityMix: 10, capacitySpecial: 5, authorizedCapacity: 120 }}
+      onClose={() => undefined} onCompareToggle={() => undefined} isInCompare={false} canAddToCompare
+    />);
+    expect(screen.getByText('인가 총정원 120명 · 학급별 정원 합계 75명')).toBeVisible();
+    expect(screen.getByText('학급 합계').parentElement).toHaveTextContent('4학급');
+    expect(screen.getByText('총 원아').parentElement).toHaveTextContent('60명');
+    expect(screen.getByText('연령별·혼합 학급당 원아 수').parentElement).toHaveTextContent('14.3명');
+    expect(screen.getByText('직위별 교사 1인당 원아 수').parentElement).toHaveTextContent('6명');
+    expect(screen.getByText(/학급 수와 학급당 원아 수에는 특수학급/)).toBeVisible();
+    expect(screen.getByText('5.0%')).toBeVisible();
+  });
+
+  it('withholds inconsistent percentages and handles missing capacity without making up a denominator', () => {
+    seedVacancyStore(null);
+    render(<KindergartenDetailPanel
+      kindergarten={{ ...mockKindergarten, capacity: 0, teacherCount: 0 }}
+      onClose={() => undefined} onCompareToggle={() => undefined} isInCompare={false} canAddToCompare
+    />);
+    expect(screen.getByText('세부 수치와 합계를 확인해야 해요.')).toBeVisible();
+    expect(screen.queryByText('기준 정원 대비 현원')).not.toBeInTheDocument();
+    expect(screen.getByText('교사 수와 교사당 원아 수 확인 필요')).toBeVisible();
   });
 
   it('should render registered zero state', () => {
