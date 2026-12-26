@@ -101,7 +101,8 @@ export function createJourneyReport(options: Options) {
       assignment: { enrolled: 0, exposed: 0, mixed: 0, missing: 0, tagGaps: 0 },
       direct10m: { eligible: 0, pending: 0, opened: 0 },
       emptyKeyword10m: { eligible: 0, pending: 0, recovered: 0 },
-      submittedKeywords: { total: 0, empty: 0 },
+      submittedKeywords: { devices: 0, total: 0, empty: 0 },
+      launchFirstAdd1d: { eligible: 0, reachedTwo: 0 },
       add1d: { eligible: 0, pending: 0, reachedTwo: 0 },
       quickRemoval60s: { eligible: 0, pending: 0, removed: 0 },
       reviewReturn1d: { eligible: 0, pending: 0, sameSchool: 0 },
@@ -151,12 +152,15 @@ export function createJourneyReport(options: Options) {
         return sorted.filter(row => row.at >= anchor.at && row.at < anchor.at + width);
       };
       const added = (e: Entry) => e.name === 'Comparison Added' && e.source !== 'replace_undo' && !!e.school;
+      let submittedKeyword = false;
       for (const event of cohort) {
         if (direct(event) && event.query === 'keyword' && event.source === 'submit' && event.results !== undefined) {
+          submittedKeyword = true;
           metrics.submittedKeywords.total++;
           if (event.results === 0) metrics.submittedKeywords.empty++;
         }
       }
+      if (submittedKeyword) metrics.submittedKeywords.devices++;
       const firstAdd = (e: Entry) => added(e) && e.count === 1;
       const adding = window(firstAdd, day, metrics.add1d);
       const addedSchool = adding?.find(firstAdd)?.school;
@@ -204,6 +208,15 @@ export function createJourneyReport(options: Options) {
       }
       const launch = window(e => e.name === 'App Launched', day, metrics.launch1d);
       if (launch?.some(seen)) metrics.launch1d.compared++;
+      // Restrict this funnel to empty lists at the first addition after a cold start.
+      // A device starting with a previous selection cannot complete both steps.
+      const first = launch?.find(added);
+      if (first && first.count === 1) {
+        metrics.launchFirstAdd1d.eligible++;
+        if (launch?.some(e => added(e) && e.at >= first.at && e.school !== first.school && (e.count ?? 0) >= 2)) {
+          metrics.launchFirstAdd1d.reachedTwo++;
+        }
+      }
       if (launch?.some(e => e.name === 'Schedule Search Submitted')) metrics.launch1d.scheduled++;
       const positive = (e: Entry) => e.name === 'Schedule Results Viewed' && (e.results ?? 0) > 0 && !!e.flow;
       const schedule = window(positive, day, metrics.schedule1d);
@@ -243,6 +256,7 @@ export function createJourneyReport(options: Options) {
       recovered10m: ratio(emptyKeyword10m.recovered, emptyKeyword10m.eligible),
       submittedKeywordZeroRate: ratio(metrics.submittedKeywords.empty, metrics.submittedKeywords.total),
       secondSchool1d: ratio(metrics.add1d.reachedTwo, metrics.add1d.eligible),
+      launchSecondSchool1d: ratio(metrics.launchFirstAdd1d.reachedTwo, metrics.launchFirstAdd1d.eligible),
       firstAddRemoved60s: ratio(metrics.quickRemoval60s.removed, metrics.quickRemoval60s.eligible),
       reviewSameSchoolAction1d: ratio(metrics.reviewReturn1d.sameSchool, metrics.reviewReturn1d.eligible),
       firstDetailSameSchoolAdded1d: ratio(detail1d.sameSchool, detail1d.eligible),

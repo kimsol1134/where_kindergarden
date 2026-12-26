@@ -150,3 +150,26 @@ it('filters the cohort by build and still follows the same device across upgrade
   expect(ratio(50, 100).interval95?.[0]).toBeCloseTo(.404, 3);
   expect(ratio(50, 100).belowMinimum).toBe(false);
 });
+
+it('separates a launch with a first candidate from a resume, saved lists, undo or a late second addition', () => {
+  const f = fixture();
+  for (const who of ['new', 'resume', 'already', 'undo', 'late']) {
+    if (who !== 'resume') f.accept(f.event('App Launched', 1, {}, who));
+    f.accept(f.event('Comparison Added', 2, { kindercode: 'A', compare_count: who === 'already' ? 2 : 1 }, who));
+    f.accept(f.event('Comparison Added', who === 'late' ? 1 + day : 3, {
+      kindercode: 'B', compare_count: 2, source: who === 'undo' ? 'replace_undo' : 'recommended',
+    }, who));
+  }
+  expect(f.report().rates.launchSecondSchool1d).toMatchObject({ numerator: 1, denominator: 3 });
+  expect(f.report().rates.secondSchool1d).toMatchObject({ numerator: 3, denominator: 4 });
+});
+
+it('reports device coverage separately from keyword submissions by repeat users', () => {
+  const f = fixture();
+  for (let i = 0; i < 100; i++) {
+    f.accept(f.event('Search Executed', i, {
+      search_id: String(i), query_type: 'keyword', trigger: 'submit', is_direct: true, result_count: i < 3 ? 0 : 2,
+    }, i === 99 ? 'occasional' : 'frequent'));
+  }
+  expect(f.report().counts.submittedKeywords).toEqual({ devices: 2, total: 100, empty: 3 });
+});
