@@ -30,7 +30,7 @@ export default async function SchoolPage({ params }: Props) {
   const { id } = await params;
   const row = schoolPages().get(id);
   if (!row) notFound();
-  const { type, time, checked, telephone, structuredData } = schoolInfo(row);
+  const { type, time, checked, telephone, dial, structuredData } = schoolInfo(row);
   const official = getKindergartenInfoUrl({ name: row.name, sidoCode: row.sido_code, sigunguCode: row.sigungu_code });
   return (
     <main className="mx-auto max-w-2xl break-keep px-5 pb-14 [overflow-wrap:anywhere]">
@@ -44,8 +44,10 @@ export default async function SchoolPage({ params }: Props) {
           <p className="text-sm font-semibold text-emerald-800">{type} 유치원 · {source.sourceLabel} 공시</p>
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight">{row.name}</h1>
           <p className="text-[var(--brand-ink-soft)]">{row.address}</p>
-          {telephone && <a href={'tel:' + telephone.replace(/[ -]/g, '')} className="inline-block py-3 font-semibold text-emerald-900 underline">
+          {dial ? <a href={'tel:' + dial} className="inline-block py-3 font-semibold text-emerald-900 underline">
             전화 문의 {telephone}
+          </a> : <a href={official} target="_blank" rel="noopener noreferrer" className="inline-block py-3 font-semibold text-emerald-900 underline">
+            유치원알리미에서 전화번호 확인
           </a>}
         </header>
         <section className="rounded-3xl border border-stone-200 bg-white p-5 shadow-sm">
@@ -54,7 +56,7 @@ export default async function SchoolPage({ params }: Props) {
             {[
               ['운영시간', time],
               ['통학차량', busLabel({ hasBus: row.has_bus, busStatus: row.bus_status, busCount: row.bus_count })],
-              ['방과후 과정', row.has_after_school ? '운영' : '미운영'],
+              ['방과후 과정', row.has_after_school ? '운영' : '운영 표기 없음'],
               ['공시 정원', row.capacity > 0 ? row.capacity + '명' : '확인 필요'],
               ['공시 현원', row.current_count >= 0 ? row.current_count + '명' : '확인 필요'],
             ].map(([label, value]) => (

@@ -191,6 +191,10 @@ struct SavedConsultationsView: View {
                             Link(destination: url) {
                                 Label(number, systemImage: "phone").font(.footnote.bold()).frame(minHeight: 44)
                             }.accessibilityLabel("\(questions.first?.schoolName ?? ""), \(number) 전화 앱 열기")
+                        } else if let registry = viewModel.registryURL(for: id) {
+                            Link("알리미에서 전화번호 확인", destination: registry).frame(minHeight: 44)
+                        } else {
+                            Text("현재 공시에서 전화번호를 확인할 수 없어요.").font(.footnote)
                         }
                     }
                 }

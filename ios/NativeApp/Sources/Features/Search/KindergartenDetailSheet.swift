@@ -50,29 +50,14 @@ struct KindergartenDetailSheet: View {
 
     // MARK: - Computed Properties
 
-    private var homepageURL: URL? {
-        guard let homepage = kindergarten.homepage?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !homepage.isEmpty else {
-            return nil
-        }
-
-        if let url = URL(string: homepage), url.scheme != nil {
-            return url
-        }
-
-        return URL(string: "https://\(homepage)")
-    }
-
-    private var phoneURL: URL? {
-        guard let phone = kindergarten.phone?.filter(\.isNumber), !phone.isEmpty else {
-            return nil
-        }
-
-        return URL(string: "tel://\(phone)")
+    private var homepageURL: URL? { SchoolContact.homepage(kindergarten.homepage) }
+    private var phoneURL: URL? { SchoolContact.phone(kindergarten.phone) }
+    private var registryURL: URL? {
+        SchoolContact.registry(name: kindergarten.name, province: kindergarten.sidoCode, district: kindergarten.sigunguCode)
     }
 
     private var mapURL: URL? {
-        var components = URLComponents(string: "http://maps.apple.com/")
+        var components = URLComponents(string: "https://maps.apple.com/")
         components?.queryItems = [
             URLQueryItem(name: "ll", value: "\(kindergarten.location.lat),\(kindergarten.location.lng)"),
             URLQueryItem(name: "q", value: kindergarten.name),
@@ -121,7 +106,7 @@ struct KindergartenDetailSheet: View {
     }
 
     private var hasContactInfo: Bool {
-        mapURL != nil || homepageURL != nil || phoneURL != nil
+        registryURL != nil || mapURL != nil || homepageURL != nil || phoneURL != nil
     }
 
     private var distanceLabel: String {
@@ -322,6 +307,8 @@ struct KindergartenDetailSheet: View {
                     Link(destination: phoneURL) {
                         Label("모집 여부 전화 확인", systemImage: "phone").frame(minHeight: 44)
                     }.accessibilityIdentifier("detail.verifyAdmission")
+                } else if let registryURL {
+                    Link("유치원알리미에서 전화번호 확인", destination: registryURL).frame(minHeight: 44)
                 }
             }
         }
@@ -496,6 +483,17 @@ struct KindergartenDetailSheet: View {
     private var sectionLinks: some View {
         DetailSectionCard(title: "바로가기") {
             VStack(spacing: 10) {
+                if let registryURL {
+                    Link(destination: registryURL) {
+                        DetailLinkRow(
+                            title: phoneURL == nil ? "유치원알리미에서 전화번호 확인" : "유치원알리미에서 공시 확인",
+                            subtitle: "검색 결과의 유치원 이름과 주소를 확인하세요.",
+                            systemImage: "doc.text.magnifyingglass"
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+
                 if let mapURL {
                     Link(destination: mapURL) {
                         DetailLinkRow(

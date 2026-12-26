@@ -36,10 +36,18 @@ for (const icon of manifest.icons) assert(existsSync(join(out, icon.src)));
 const rows = Array.from(schoolPages().values());
 const sample = new Set<string>();
 const regions = new Set<string>();
+let directNumbers = 0;
 for (const row of rows) {
   const path = '/kindergarten/' + row.kindercode + '/';
   assert(indexed.has(SITE_URL + path), path + ' missing from sitemap');
   assert(existsSync(join(out, path, 'index.html')), 'missing HTML ' + path);
+  const html = read('kindergarten/' + row.kindercode + '/index.html');
+  const { dial } = schoolInfo(row);
+  const calls = Array.from(html.matchAll(/href="tel:([^"]+)"/g), match => match[1]);
+  assert.deepEqual(calls, dial ? [dial] : [], 'unexpected phone target ' + path);
+  if (dial) ++directNumbers;
+  else assert(html.includes('유치원알리미에서 전화번호 확인'), 'missing registry fallback ' + path);
+  if (!row.has_after_school) assert(html.includes('운영 표기 없음'), path);
   if (!regions.has(row.sido_code)) sample.add(row.kindercode);
   regions.add(row.sido_code);
 }
@@ -75,9 +83,10 @@ for (const id of sample) {
   const schema = JSON.parse(doc.querySelector('main script[type="application/ld+json"]')!.textContent!);
   assert.equal(schema.url, canonical);
   assert.equal(schema.name, row.name);
+  assert.equal(schema.telephone, schoolInfo(row).telephone);
   assert.equal(schema.address.streetAddress, row.address);
   dom.window.close();
 }
 assert.equal(types.size, 2);
 console.log(JSON.stringify({ paths: rows.length, sitemap: indexed.size, verified: sample.size,
-  regions: regions.size, types: types.size, association: appID, start: manifest.start_url }));
+  directNumbers, registryFallbacks: rows.length - directNumbers, regions: regions.size, types: types.size, association: appID, start: manifest.start_url }));

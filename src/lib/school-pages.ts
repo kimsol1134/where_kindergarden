@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import manifest from '../../public/data/freshness.json';
 import type { KindergartenRaw } from '@/stores/kindergartenStore';
+import { schoolDial } from './school-contact';
 import { validSchoolId } from './share/comparisonLink';
 import { SITE_URL, TYPE_STYLES } from './constants';
 import { koreanDay } from './vacancy/presentation';
@@ -39,12 +40,12 @@ export function schoolInfo(row: KindergartenRaw) {
     (hours ? time + '입니다.' : '확인이 필요합니다.') + ' ' + source.sourceLabel +
     ' 자료로 주소, 통학차량, 정원과 현원을 살펴보고 근처 유치원과 비교하세요.';
   const phone = row.phone?.trim();
-  const dial = phone?.replace(/[ -]/g, '');
-  const telephone = dial && /^0[0-9]{8,10}$/.test(dial) ? phone : undefined;
+  const dial = schoolDial(phone);
+  const telephone = dial ? phone : undefined;
   const structuredData = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Preschool', name: row.name, url: canonical,
     address: { '@type': 'PostalAddress', streetAddress: row.address, addressCountry: 'KR' },
     telephone, description,
   }).replace(/</g, '\\u003c');
-  return { title, region, type, canonical, time, checked, description, telephone, structuredData };
+  return { title, region, type, canonical, time, checked, description, telephone, dial, structuredData };
 }

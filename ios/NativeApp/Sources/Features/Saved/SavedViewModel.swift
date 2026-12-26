@@ -71,9 +71,12 @@ public final class SavedViewModel {
     }
 
     func phoneURL(for schoolID: String) -> URL? {
-        guard let phone = kindergartenRepo.lookup[schoolID]?.phone,
-              !phone.filter(\.isNumber).isEmpty else { return nil }
-        return URL(string: "tel:\(phone.filter(\.isNumber))")
+        SchoolContact.phone(kindergartenRepo.lookup[schoolID]?.phone)
+    }
+
+    func registryURL(for schoolID: String) -> URL? {
+        guard let school = kindergartenRepo.lookup[schoolID] else { return nil }
+        return SchoolContact.registry(name: school.name, province: school.sidoCode, district: school.sigunguCode)
     }
 
     public func navigateToSearch() { router.activeTab = .search }

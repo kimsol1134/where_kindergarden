@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { schoolDial } from '@/lib/school-contact';
+import { getKindergartenInfoUrl } from '@/lib/utils/kindergarten-url';
 import { measureWeb } from '@/lib/web-milestones';
 import { ActionDialog } from '@/components/common/ActionDialog';
 import { questionsFor, useConsultationStore, bySchool } from '@/stores/consultationStore';
@@ -85,14 +87,19 @@ export function Checklist({ onClose, notice }: { onClose: () => void; notice?: s
       {groups.map(group => {
         const school = getByKindercode(group.id);
         const name = school?.name ?? group.rows[0].school;
-        const number = school?.phone?.replace(/\D/g, '');
+        const number = schoolDial(school?.phone);
         return (
           <section key={group.id} className="rounded-2xl border border-slate-200 p-4">
             <h3 className="font-bold">{name} · 미확인 {group.pending}개</h3>
-            {number && number.length >= 7 && number.length <= 12
+            {number
               ? <a className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline" href={'tel:' + number}>
                   {school?.phone} 전화 앱 열기
-                </a> : <p className="my-3 text-slate-600">전화번호 확인 필요</p>}
+                </a> : school ? (
+                  <a className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline"
+                    href={getKindergartenInfoUrl({ name: school.name, sidoCode: school.sido_code, sigunguCode: school.sigungu_code })} target="_blank" rel="noopener noreferrer">
+                    유치원알리미에서 전화번호 확인
+                  </a>
+                ) : <p className="my-3 text-slate-600">전화번호 확인 필요</p>}
             <ul className="divide-y divide-slate-100">
               {group.rows.map(row => (
                 <li key={row.id} className="py-3">

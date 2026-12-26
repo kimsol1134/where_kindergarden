@@ -1,5 +1,6 @@
 'use client';
 
+import { schoolDial, schoolHomepage } from '@/lib/school-contact';
 import { busLabel } from '@/lib/bus-disclosure';
 import { ConsultationButton } from './Consultation';
 import { SchedulePicker } from './SchedulePicker';
@@ -129,6 +130,9 @@ export function KindergartenDetailPanel({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const typeStyle = TYPE_STYLES[kindergarten.type];
+  const dial = schoolDial(kindergarten.phone);
+  const homepage = schoolHomepage(kindergarten.homepage);
+  const official = getKindergartenInfoUrl(kindergarten);
 
   useEffect(() => {
     const source = useSearchStore.getState().detailSource;
@@ -343,32 +347,30 @@ export function KindergartenDetailPanel({
                 <span>{kindergarten.address}</span>
               </div>
 
-              {kindergarten.phone && (
-                <div className="flex items-center gap-3 text-sm">
-                  <Phone className="w-4 h-4 text-[var(--brand-ink-soft)]" />
-                  <a
-                    href={`tel:${kindergarten.phone}`}
-                    className="text-[var(--brand-ink)] hover:text-[var(--brand-leaf)] font-medium transition-colors"
-                  >
+              <div className="flex items-center gap-3 text-sm">
+                <Phone className="h-4 w-4 shrink-0 text-[var(--brand-ink-soft)]" />
+                {dial ? (
+                  <a href={'tel:' + dial} className="inline-flex min-h-11 items-center font-medium text-emerald-800 underline">
                     {kindergarten.phone}
                   </a>
-                </div>
-              )}
+                ) : (
+                  <a href={official} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center font-semibold text-emerald-800 underline">
+                    유치원알리미에서 전화번호 확인
+                  </a>
+                )}
+              </div>
 
-              {kindergarten.homepage && (
+              {homepage && (
                 <div className="flex items-center gap-3 text-sm">
-                  <Globe className="w-4 h-4 text-[var(--brand-ink-soft)]" />
-                  <a
-                    href={kindergarten.homepage.startsWith('http') ? kindergarten.homepage : `http://${kindergarten.homepage}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[var(--brand-leaf)] hover:underline font-medium"
-                  >
+                  <Globe className="h-4 w-4 text-[var(--brand-ink-soft)]" />
+                  <a href={homepage} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center font-medium text-emerald-800 underline">
                     유치원 홈페이지
                   </a>
                 </div>
               )}
-              
+
               <div className="flex flex-wrap gap-2 pt-1">
                 <div className="flex items-center gap-2 text-xs text-[var(--brand-ink-soft)] bg-[var(--brand-mist)] px-2 py-1 rounded">
                   <Calendar className="w-3.5 h-3.5" />
@@ -702,8 +704,8 @@ export function KindergartenDetailPanel({
             )}
             <div className="mt-3 text-sm text-[var(--brand-ink-soft)]">
               공시 인원과 실제 모집 여부는 다를 수 있어요.
-              {kindergarten.phone && kindergarten.phone.replace(/\D/g, '') && (
-                <a className="ml-2 inline-block underline" href={'tel:' + kindergarten.phone.replace(/\D/g, '')}>
+              {dial && (
+                <a className="ml-2 inline-block underline" href={'tel:' + dial}>
                   모집 여부 전화 확인
                 </a>
               )}
@@ -737,11 +739,7 @@ export function KindergartenDetailPanel({
               교육비용 정보
             </h4>
             <a
-              href={getKindergartenInfoUrl({
-                name: kindergarten.name,
-                sidoCode: kindergarten.sidoCode,
-                sigunguCode: kindergarten.sigunguCode,
-              })}
+              href={official}
               target="_blank"
               rel="noopener noreferrer"
               className="block bg-white border border-[rgba(203,188,174,0.18)] hover:border-emerald-200 hover:shadow-md rounded-xl p-4 transition-all group"

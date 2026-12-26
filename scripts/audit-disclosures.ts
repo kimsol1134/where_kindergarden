@@ -5,6 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import type { KindergartenRaw } from '../src/stores/kindergartenStore';
+import { schoolDial, schoolHomepage } from '../src/lib/school-contact';
 import { busAvailability } from '../src/lib/bus-disclosure';
 
 const data: KindergartenRaw[] = JSON.parse(readFileSync('public/data/kindergartens.json', 'utf8'));
@@ -29,6 +30,8 @@ const fields: Record<string, (row: KindergartenRaw) => boolean> = {
   '현원이 정원 초과': row => row.current_count > row.capacity,
   '운영시간 미제공': row => !row.operation_hours,
   '연락처 미제공': row => !row.phone,
+  '연락처 표기 있으나 단일 전화번호 확인 필요': row => !!row.phone && !schoolDial(row.phone),
+  '홈페이지 표기 있으나 주소 형식 확인 필요': row => !!row.homepage && !schoolHomepage(row.homepage),
 };
 
 console.log(JSON.stringify({
