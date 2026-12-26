@@ -1,6 +1,45 @@
 # HANDOFF.md
 
-## 마지막 작업 일시
+## 2026-12-26 · 보호자의 탐색부터 상담까지
+
+개발 브랜치에서 iOS 네이티브와 정적 웹을 수정했다. 스토어 제출, 운영 데이터 교체, 키 교체, 데이터베이스 변경은 실행하지 않았다. 실제 출시 여부와 App Store Connect의 빌드 번호를 다시 확인해야 한다. 이 문서 아래쪽의 4월 기록은 당시 설정과 이력이다.
+
+### 이번 변경
+
+- iOS에서 앱 실행, 세션, 검색과 결과 선택, 비교표 열람, 질문 저장·완료, 공유 요청과 결과를 구분한다. [계측 안내](docs/ANALYTICS.md)와 [스토어 일별 보고서](docs/ASC_ANALYTICS_CRON.md)에 운영 집계 방법을 정리했다.
+- 위치 권한이 없어도 동네를 선택할 수 있다. 한글 검색, 반경 밖 결과 선택, 조건별 예상 건수, 둘째 원 찾기와 비교 교체 취소를 지원한다. 공시 운영시간과 실제 돌봄 조건을 구분한다.
+- 기관별 질문과 확인 상태를 기기에 저장한다. iOS 캘린더는 편집기를 통해 본인이 저장한다. 가족 비교 링크에는 기관 코드만 넣고, 기존 목록을 바꾸기 전에 받은 원을 확인한다.
+- 공식 결원은 중앙 공지, 공개 기간과 모든 지역의 수집 결과가 맞아야 표시한다. 정원 계산, 후기 접근 조건, 출처와 시점은 [공시 자료 관리](docs/DATA_REFRESH.md)에서 확인한다. [제보 저장](docs/REVIEW_INTAKE.md)은 별도 설정이 필요하다.
+- Android는 현재 브라우저 및 홈 화면 설치 경로로 검증한다. `ios/App`은 레거시 앱이며 네이티브 iOS 변경은 `ios/NativeApp`과 `ios/WhereKindergartenNative`에 있다.
+
+### 재현과 다음 검증
+
+Node.js 22 이상과 pnpm 10을 사용한 예시다. 기존 잠금 파일을 유지한다.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm type-check
+pnpm type-check:tools
+pnpm lint
+pnpm build
+pnpm verify:school-pages
+pnpm exec tsx scripts/verify-review-export.ts
+PLAYWRIGHT_STATIC_EXPORT=1 pnpm exec playwright test
+python3 scripts/check-ios-privacy.py
+bash scripts/check-ios-domain.sh
+```
+
+Playwright의 Chromium과 WebKit이 설치돼 있어야 전체 브라우저 조합을 실행할 수 있다. 마지막 명령은 Swift 6 환경에서 실제 앱의 Models·Domain과 해당 테스트를 독립 실행한다. Linux의 로컬 결과에는 Chromium과 Swift 도메인 시험이 포함된다. WebKit·Xcode와 실기기는 별도 검증한다.
+
+1. [공시 자료 관리](docs/DATA_REFRESH.md)에 따라 기관·지역 코드와 후기 목록의 기준일을 갱신하고 `pnpm validate:data`를 통과시킨다. 실제 재수집 없이 날짜를 바꾸지 않는다. 자료와 검증 파일, 웹 빌드를 함께 확인한다.
+2. 공개 이력이 있는 기존 Android 서명 파일의 용도와 교체 필요성을 서명 담당자와 확인한다. 로컬의 추적 제외만으로 과거 공개본이 무효화되지는 않는다. 키를 추가하거나 로그에 출력하지 않는다.
+3. macOS에서 `bash scripts/verify-native-ios.sh`를 실행한 뒤 [플랫폼별 확인](docs/PLATFORM_CHECKS.md)과 [배포 검증](docs/RELEASE_CHECKS.md)을 따른다. 새 빌드와 리비전을 기준으로 서명, 링크 연결, 실기기 사용성, 실제 수신과 복구를 검수한다. 개인정보·결원·저장 장애의 미확인 상태를 0으로 기록하지 않는다.
+4. `pnpm exec tsx scripts/assess-release.ts preflight`로 근거를 확인한다. 관찰 자료와 동의 기록은 공개 저장소 밖에 둔다. 제품 실험은 [실험 설계](docs/PARENT_EXPERIMENTS.md)에 따라 한 번에 하나씩 검토한다.
+
+---
+
+## 2026-04-22 · 이전 작업 기록
 2026-04-22 (ASC Sales Reports API 완전 동작 — Vendor Number 재확인 + App ID 수정)
 
 ## 🎉 이번 세션 최종 결과
