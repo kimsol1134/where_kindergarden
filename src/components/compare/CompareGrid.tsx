@@ -1,5 +1,6 @@
 'use client';
 
+import { busLabel } from '@/lib/bus-disclosure';
 import XCircle from 'lucide-react/dist/esm/icons/x-circle';
 import { measureWeb } from '@/lib/web-milestones';
 import { useEffect, useState } from 'react';
@@ -55,16 +56,18 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
   const rows: { label: string; values: string[]; pinned?: boolean }[] = [
     { label: '공시 운영시간', pinned: true, values: hours.map(value =>
       value ? timeLabel(value.start) + ' ~ ' + timeLabel(value.end) : '확인 필요') },
-    { label: '통학차량', pinned: true, values: items.map(row => row.hasBus === true
-      ? (row.busCount > 0 ? '운영 ' + row.busCount + '대' : '운영 · 대수 확인 필요') : row.hasBus === false ? '미운영' : '확인 필요') },
+    { label: '통학차량', pinned: true, values: items.map(busLabel) },
     { label: '공식 결원', pinned: true, values: items.map(row => isLoading ? '확인 중'
       : error ? '확인 필요' : publicationLabel(vacancy, row.kindercode)) },
-    { label: '방과후 과정', values: items.map(row => row.hasAfterSchool ? '운영' : '미운영') },
+    { label: '방과후 과정', values: items.map(row => row.hasAfterSchool ? '운영' : '운영 표기 없음') },
     { label: '주소', values: items.map(row => row.address || '확인 필요') },
     { label: '정원 / 현원', values: items.map(row => row.capacity > 0
       ? row.capacity + ' / ' + row.currentCount + '명 (' + Math.round(row.currentCount / row.capacity * 100) + '%)' : '확인 필요') },
-    { label: '1인당 면적', values: items.map(row => row.areaPerChild > 0 ? row.areaPerChild.toFixed(1) + '㎡' : '확인 필요') },
-    { label: '실외놀이터', values: items.map(row => row.outdoorPlaygroundArea > 0 ? row.outdoorPlaygroundArea + '㎡' : '확인 필요') },
+    { label: '직위별 교사 수 합계', values: items.map(row => row.teacherCount > 0 ? row.teacherCount + '명' : '확인 필요') },
+    { label: '이 원에서 4년 이상 근무한 교사', values: items.map(row => row.seniorTeacherCount > 0 ? row.seniorTeacherCount + '명' : '확인 필요') },
+    { label: '정원 1인당 교실 면적', values: items.map(row => row.areaPerChild > 0 ? row.areaPerChild.toFixed(1) + '㎡' : '확인 필요') },
+    { label: '실내체육장', values: items.map(row => row.indoorPlaygroundArea > 0 ? row.indoorPlaygroundArea + '㎡' : '확인 필요') },
+    { label: '실외놀이터 면적', values: items.map(row => row.outdoorPlaygroundArea > 0 ? row.outdoorPlaygroundArea + '㎡' : '확인 필요') },
     { label: '급식 정보', values: items.map(row => MEAL_TYPE_LABELS[row.mealType] ?? '확인 필요') },
     { label: '전화번호', values: items.map(row => row.phone || '확인 필요') },
   ];

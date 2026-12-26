@@ -56,7 +56,7 @@ public struct KindergartenSearchEngine: Sendable {
             if filters.type != .all && kindergarten.type.rawValue != filters.type.rawValue {
                 return false
             }
-            if let hasBus = filters.hasBus, kindergarten.hasBus != hasBus {
+            if let hasBus = filters.hasBus, kindergarten.busAvailability != hasBus {
                 return false
             }
             if let hasVacancy = filters.hasVacancy,

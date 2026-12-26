@@ -36,10 +36,12 @@ describe('기기에 저장하는 상담 질문', () => {
 
   it('deduplicates by institution, question and relevant times, preserving done status and pending-first order', () => {
     const a = questionsFor(school, desired);
-    const b = questionsFor({ ...school, name: '다른 원', kindercode: 'B', hasBus: false }, desired);
+    const b = questionsFor({ ...school, name: '다른 원', kindercode: 'B', hasBus: false, busCount: 0, busStatus: 'not_operating' }, desired);
     expect(a).toHaveLength(6);
     expect(a[0].text).toContain('18:30 하원');
     expect(b).toHaveLength(5);
+    const unsure = questionsFor({ ...school, hasBus: false, busCount: 0, mealType: 'none' });
+    expect(unsure.map(question => question.id)).toEqual(expect.arrayContaining(['A/meal', 'A/transport']));
     expect(state().save([a[0], a[0], b[0]])).toBe(2);
     state().toggle(a[0].id);
     expect(state().save([a[0]])).toBe(0);

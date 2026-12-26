@@ -30,8 +30,8 @@ struct CompareMatrixView: View {
             Row("공시 운영시간", items.map { $0.operationHours ?? "확인 필요" }, pinned: true),
             Row("직선거리", distanceLabels, pinned: true),
             Row("기관 유형", items.map { $0.type.label }),
-            Row("통학차량", items.map { $0.hasBus ? "운영 · \($0.busCount)대" : "미운영" }, pinned: true),
-            Row("방과후", items.map { $0.hasAfterSchool ? "운영" : "미운영" }),
+            Row("통학차량", items.map(\.busLabel), pinned: true),
+            Row("방과후", items.map { $0.hasAfterSchool ? "운영" : "운영 표기 없음" }),
             Row("공식 결원", vacancyLabels, pinned: true),
             Row("후기 원문", reviewLabels)
         ]
@@ -39,12 +39,15 @@ struct CompareMatrixView: View {
             list += [
                 Row("현원 / 정원", items.map { "\($0.currentCount) / \($0.capacity)명" }),
                 Row("교사 대 원아", items.map { $0.teacherCount > 0 ? String(format: "1:%.1f", Double($0.currentCount) / Double($0.teacherCount)) : "확인 필요" }),
-                Row("1인당 면적", items.map { String(format: "%.1f㎡", $0.areaPerChild) }),
+                Row("직위별 교사 수 합계", items.map(\.teacherCountLabel)),
+                Row("이 원에서 4년 이상 근무한 교사", items.map(\.tenureCountLabel)),
+                Row("정원 1인당 교실 면적", items.map { $0.areaPerChild > 0 ? String(format: "%.1f㎡", $0.areaPerChild) : "확인 필요" }),
                 Row("급식", items.map {
                     switch $0.mealType { case .direct: "직영"; case .outsourced: "위탁"; case .none: "확인 필요" }
                 }),
-                Row("놀이터", items.map { $0.hasPlayground ? "있음 · 실외 \(Int($0.outdoorPlaygroundArea))㎡" : "없음" }),
-                Row("CCTV", items.map { "\($0.cctvCount)대" }),
+                Row("실내체육장", items.map(\.gymLabel)),
+                Row("실외놀이터 면적", items.map(\.outdoorAreaLabel)),
+                Row("CCTV", items.map(\.cameraCountLabel)),
                 Row("설립 연도", items.map { $0.establishDate.count >= 4 ? String($0.establishDate.prefix(4)) + "년" : "확인 필요" }),
                 Row("전화", items.map { $0.phone ?? "확인 필요" })
             ]

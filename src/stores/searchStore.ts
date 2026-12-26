@@ -24,7 +24,7 @@ export interface SearchFilters {
   hours?: SchoolHours;
   hasBus: boolean | null;
   hasVacancy: boolean | null; // 공시 현원 < 정원 있음
-  hasIndoorPlayground: boolean | null; // 실내놀이터
+  hasIndoorPlayground: boolean | null; // 실내체육장
   hasLargeSpace: boolean | null; // 넓은 공간 (1인당 5㎡ 이상)
   hasModernBuilding: boolean | null; // 최신 건물 (2010년 이후)
 }

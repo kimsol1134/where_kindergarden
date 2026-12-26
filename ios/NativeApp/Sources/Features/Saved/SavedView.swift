@@ -400,7 +400,7 @@ private struct FavoriteSavedCard: View {
                     NativeBadge(String(format: "%.1fkm", kindergarten.distance), tone: .slate)
                 }
                 if kindergarten.hasBus {
-                    NativeBadge("셔틀 \(kindergarten.busCount)대")
+                    NativeBadge("통학차량 " + kindergarten.busLabel)
                 }
                 if kindergarten.hasAfterSchool {
                     NativeBadge("방과후", tone: .slate)

@@ -1,5 +1,6 @@
 'use client';
 
+import { busLabel } from '@/lib/bus-disclosure';
 import { ConsultationButton } from './Consultation';
 import { SchedulePicker } from './SchedulePicker';
 import { UndoComparison } from '@/components/compare/ReplacementDialog';
@@ -66,7 +67,7 @@ const TYPE_STYLES = {
 const MEAL_LABELS = {
   direct: '직영',
   outsourced: '위탁',
-  none: '미운영',
+  none: '방식 확인 필요',
 } as const;
 
 interface KindergartenDetailPanelProps {
@@ -152,7 +153,6 @@ export function KindergartenDetailPanel({
     trapFocus: isMobilePresentation,
   });
 
-  // CompareFloatingBar가 표시되는지 확인 (비교함에 아이템이 있을 때)
 
   // 후기 수
   const reviewCount = useReviewStore((state) => state.getCountByKindergartenId(kindergarten.kindercode));
@@ -210,8 +210,10 @@ export function KindergartenDetailPanel({
     ? parseFloat((kindergarten.currentCount / kindergarten.teacherCount).toFixed(1)) 
     : 0;
   
-  const classChildRatio = totalClassCount > 0 
-    ? parseFloat((kindergarten.currentCount / totalClassCount).toFixed(1)) 
+  // The feed supplies only the age-specific and mixed class counts.
+  const regularChildren = kindergarten.currentAge3 + kindergarten.currentAge4 + kindergarten.currentAge5 + kindergarten.currentMix;
+  const classChildRatio = totalClassCount > 0
+    ? parseFloat((regularChildren / totalClassCount).toFixed(1))
     : 0;
 
   const ratioData = [
@@ -227,25 +229,9 @@ export function KindergartenDetailPanel({
       value: classChildRatio, 
       unit: '명', 
       color: '#6366f1', // indigo-500
-      description: '학급 1개당 평균 원아 수'
+      description: '연령별·혼합 학급 기준 평균 원아 수'
     },
-  ];
-
-  // 교사 자격 데이터
-  const teacherData = [
-    { 
-      name: '1/2급 정교사', 
-      value: Math.max(0, kindergarten.teacherCount - kindergarten.seniorTeacherCount), 
-      color: '#fbbf24' // amber-400
-    },
-  ];
-  if (kindergarten.seniorTeacherCount > 0) {
-    teacherData.unshift({ 
-      name: '수석/부장교사', 
-      value: kindergarten.seniorTeacherCount, 
-      color: '#9ca3af' // gray-400
-    });
-  }
+  ].filter(row => row.value > 0);
 
   return (
     <BodyPortal>
@@ -411,8 +397,8 @@ export function KindergartenDetailPanel({
                 <ChartErrorBoundary>
                   <DonutChart
                     data={classData}
-                    title="학급수"
-                    totalLabel="총 학급"
+                    title="연령별·혼합 학급 수"
+                    totalLabel="학급 합계"
                     totalValue={totalClassCount}
                   />
                 </ChartErrorBoundary>
@@ -435,10 +421,10 @@ export function KindergartenDetailPanel({
               {/* 비율 차트 */}
               <div className="bg-white rounded-xl md:col-span-2">
                 <ChartErrorBoundary>
-                  <RatioBarChart
-                    data={ratioData}
-                    title="교사당/학급당 원아수"
-                  />
+                  {ratioData.length > 0 && <RatioBarChart data={ratioData} title="교사당/학급당 원아수" />}
+                  {kindergarten.teacherCount <= 0 && <p className="p-3 text-sm">교사 수와 교사당 원아 수 확인 필요</p>}
+                  {kindergarten.currentSpecial > 0 && <p className="p-3 text-sm text-[var(--brand-ink-soft)]">학급 수와 학급당 원아 수에는 특수학급을 포함하지 않았어요.</p>}
+                  {totalClassCount <= 0 && <p className="p-3 text-sm">학급 수와 학급당 원아 수 확인 필요</p>}
                 </ChartErrorBoundary>
               </div>
             </div>
@@ -450,19 +436,19 @@ export function KindergartenDetailPanel({
             <div className="mt-6 p-4 bg-[var(--brand-mist)] rounded-xl flex flex-col md:flex-row items-center justify-between gap-4">
                <div className="flex items-center gap-8">
                  <div className="text-center">
-                   <div className="text-sm text-[var(--brand-ink-soft)] mb-1">전체 정원</div>
+                   <div className="text-sm text-[var(--brand-ink-soft)] mb-1">공시 정원</div>
                    <div className="text-xl font-bold text-[var(--brand-ink)]">{kindergarten.capacity}명</div>
                  </div>
                  <div className="w-px h-8 bg-[rgba(203,188,174,0.24)]"></div>
                  <div className="text-center">
-                   <div className="text-sm text-[var(--brand-ink-soft)] mb-1">현재 원아수</div>
+                   <div className="text-sm text-[var(--brand-ink-soft)] mb-1">공시 현원</div>
                    <div className="text-xl font-bold text-[var(--brand-leaf)]">{kindergarten.currentCount}명</div>
                  </div>
                </div>
 
                <div className="flex-1 w-full md:w-auto max-w-xs">
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="text-[var(--brand-ink-soft)]">모집 현황</span>
+                    <span className="text-[var(--brand-ink-soft)]">공시 정원 대비 현원</span>
                     <span className="font-bold text-[var(--brand-leaf-deep)]">
                       {Math.round(enrollmentPercent)}%
                     </span>
@@ -476,7 +462,11 @@ export function KindergartenDetailPanel({
                     />
                   </div>
                   <div className="text-right text-xs text-[var(--brand-ink-soft)] mt-1">
-                    공시 정원과 현원의 차이 {Math.abs(kindergarten.capacity - kindergarten.currentCount)}명
+                    {kindergarten.currentCount === kindergarten.capacity ? '공시 정원과 현원이 같아요.'
+                      : kindergarten.currentCount > kindergarten.capacity
+                        ? '공시 현원이 정원보다 ' + (kindergarten.currentCount - kindergarten.capacity) + '명 많아요.'
+                        : '공시 현원이 정원보다 ' + (kindergarten.capacity - kindergarten.currentCount) + '명 적어요.'}
+                    <p className="mt-1">현재 모집 여부는 원에 확인하세요.</p>
                   </div>
                </div>
             </div>
@@ -525,28 +515,13 @@ export function KindergartenDetailPanel({
             )}
           </div>
 
-          {/* 교사 현황 시각화 */}
-          <div className="p-6 bg-white border-b border-[rgba(203,188,174,0.12)] mb-2">
-            <h4 className="text-lg font-bold text-[var(--brand-ink)] mb-6 flex items-center gap-2">
-              <span className="w-1 h-6 bg-[var(--brand-leaf)] rounded-full"></span>
-              교사현황
-            </h4>
-            
-            <div className="max-w-xs mx-auto">
-              {/* 교사 자격 차트 */}
-              <div className="bg-white rounded-xl">
-                <ChartErrorBoundary>
-                  <DonutChart
-                    data={teacherData}
-                    title="교사 자격"
-                    totalLabel="총 교사"
-                    totalValue={kindergarten.teacherCount}
-                    totalUnit="명"
-                    valueUnit="명"
-                  />
-                </ChartErrorBoundary>
-              </div>
-            </div>
+          <div className="p-5 border-b border-[rgba(203,188,174,0.12)]">
+            <h4 className="text-sm font-bold text-[var(--brand-ink)] mb-3">교사 현황</h4>
+            <InfoRow label="직위별 교사 수 합계" value={kindergarten.teacherCount > 0 ? kindergarten.teacherCount + '명' : '확인 필요'} />
+            <InfoRow label="이 원에서 4년 이상 근무한 교사" value={kindergarten.seniorTeacherCount > 0 ? kindergarten.seniorTeacherCount + '명' : '확인 필요'} />
+            <p className="mt-2 text-xs leading-relaxed text-[var(--brand-ink-soft)]">
+              직위와 근속연수는 공시 기준이 달라 두 수치를 합산하거나 비율로 계산할 수 없어요.
+            </p>
           </div>
 
           {/* 시설 정보 */}
@@ -558,34 +533,34 @@ export function KindergartenDetailPanel({
 
             <div>
               <InfoRow
-                label="총 학급 수"
-                value={`${totalClassCount}학급`}
+                label="연령별·혼합 학급 수"
+                value={totalClassCount > 0 ? totalClassCount + '학급' : '확인 필요'}
                 icon={<SquareStack className="w-4 h-4 text-[var(--brand-ink-soft)]" />}
               />
               <InfoRow
-                label="1인당 면적"
-                value={`${kindergarten.areaPerChild.toFixed(1)} ㎡`}
+                label="정원 1인당 교실 면적"
+                value={kindergarten.areaPerChild > 0 ? kindergarten.areaPerChild.toFixed(1) + ' ㎡' : '확인 필요'}
                 icon={<Home className="w-4 h-4 text-[var(--brand-ink-soft)]" />}
               />
               <InfoRow
                 label="교실 면적"
-                value={`${kindergarten.classroomArea.toFixed(1)} ㎡`}
+                value={kindergarten.classroomArea > 0 ? kindergarten.classroomArea.toFixed(1) + ' ㎡' : '확인 필요'}
               />
               <InfoRow
-                label="실내놀이터"
-                value={kindergarten.indoorPlaygroundArea > 0 ? `${kindergarten.indoorPlaygroundArea.toFixed(1)} ㎡` : '없음'}
+                label="실내체육장"
+                value={kindergarten.indoorPlaygroundArea > 0 ? `${kindergarten.indoorPlaygroundArea.toFixed(1)} ㎡` : '확인 필요'}
                 valueClassName={kindergarten.indoorPlaygroundArea > 0 ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
               <InfoRow
-                label="실외놀이터"
+                label="실외놀이터 면적"
                 value={
-                  kindergarten.hasPlayground && kindergarten.outdoorPlaygroundArea > 0
+                  kindergarten.outdoorPlaygroundArea > 0
                     ? `${kindergarten.outdoorPlaygroundArea.toFixed(1)} ㎡`
-                    : '없음'
+                    : '확인 필요'
                 }
                 icon={<Leaf className="w-4 h-4 text-green-800" />}
                 valueClassName={
-                  kindergarten.hasPlayground && kindergarten.outdoorPlaygroundArea > 0
+                  kindergarten.outdoorPlaygroundArea > 0
                     ? 'text-[var(--brand-leaf)]'
                     : 'text-[var(--brand-ink-soft)]'
                 }
@@ -614,13 +589,13 @@ export function KindergartenDetailPanel({
             <div>
               <InfoRow
                 label="셔틀버스"
-                value={kindergarten.hasBus ? `운행 (${kindergarten.busCount}대)` : '미운행'}
+                value={busLabel(kindergarten)}
                 icon={<Bus className="w-4 h-4 text-blue-800" />}
                 valueClassName={kindergarten.hasBus ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
               <InfoRow
                 label="방과후 과정"
-                value={kindergarten.hasAfterSchool ? '운영' : '미운영'}
+                value={kindergarten.hasAfterSchool ? '운영' : '운영 표기 없음'}
                 valueClassName={kindergarten.hasAfterSchool ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
               <InfoRow
@@ -751,7 +726,7 @@ export function KindergartenDetailPanel({
                   <div className="text-xs text-[var(--brand-ink-soft)]">원내 안전 관리</div>
                 </div>
               </div>
-              <div className="text-2xl font-bold text-[var(--brand-leaf)]">{kindergarten.cctvCount}대</div>
+              <div className="text-2xl font-bold text-[var(--brand-leaf)]">{kindergarten.cctvCount > 0 ? kindergarten.cctvCount + '대' : '확인 필요'}</div>
             </div>
           </div>
 

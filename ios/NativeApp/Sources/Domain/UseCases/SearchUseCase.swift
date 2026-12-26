@@ -113,7 +113,7 @@ public extension SearchUseCase {
         let options: [(String, String, WritableKeyPath<SearchFilters, Bool?>)] = [
             ("bus", "통학차량", \.hasBus), ("after_school", "방과후", \.hasAfterSchool),
             ("capacity", "공시 현원 조건", \.hasVacancy), ("space", "넓은 공간", \.hasLargeSpace),
-            ("playground", "실내 놀이터", \.hasIndoorPlayground), ("building", "건축 연도", \.hasModernBuilding)
+            ("playground", "실내체육장", \.hasIndoorPlayground), ("building", "건축 연도", \.hasModernBuilding)
         ]
         var changes: [(String, String, SearchFilters)] = []
         for (id, label, key) in options where filters[keyPath: key] != nil {

@@ -60,6 +60,8 @@ describe('compare insights', () => {
         name: '봄빛유치원',
         distance: 2.5,
         hasBus: false,
+        busCount: 0,
+        busStatus: 'not_operating',
         hasAfterSchool: false,
         mealType: 'outsourced',
         areaPerChild: 6,
@@ -67,8 +69,27 @@ describe('compare insights', () => {
     ]);
 
     expect(insights[0].reasons).toContain('직선거리 1km 이내');
-    expect(insights[1].reasons).toContain('1인당 면적 가장 넓음');
+    expect(insights[1].reasons).toContain('정원 1인당 교실 면적 가장 넓음');
     expect(insights[1].cautions).toContain('통학차량 미운영');
+  });
+
+  it('does not make a comparison claim against an unknown value or call missing transport unavailable', () => {
+    const [known, unknown] = getCompareCandidateInsights([
+      makeKindergarten({ distance: 3, hasAfterSchool: false, mealType: 'outsourced' }),
+      makeKindergarten({ kindercode: 'U', hasBus: false, busCount: 0, areaPerChild: 0, mealType: 'none' }),
+    ]);
+    expect(known.reasons).not.toContain('공시 통학차량 수 최다');
+    expect(known.reasons).not.toContain('정원 1인당 교실 면적 가장 넓음');
+    expect(unknown.cautions).toContain('통학차량 운영 여부 확인 필요');
+    expect(unknown.cautions).toContain('급식 방식 확인 필요');
+  });
+
+  it('avoids a claim of superiority for tied amenities or a larger enrollment gap', () => {
+    const shared = { distance: 3, mealType: 'outsourced' as const, hasAfterSchool: false };
+    const rows = getCompareCandidateInsights([
+      makeKindergarten({ ...shared, capacity: 300 }), makeKindergarten({ ...shared, kindercode: 'U', capacity: 125 }),
+    ]);
+    for (const row of rows) expect(row.reasons).toEqual(['통학차량 운영']);
   });
 
   it('creates consultation questions from compared items', () => {

@@ -29,6 +29,7 @@ interface KindergartenEntry {
   capacity: number;
   current_count: number;
   has_bus: boolean;
+  bus_status?: string;
   bus_count: number;
   has_after_school: boolean;
   area_per_child: number;
@@ -410,6 +411,11 @@ export function validatePublicData({
         typeof value === 'number' && Number.isFinite(value) && value >= 0,
         `Invalid non-negative kindergarten field: ${kindergarten.kindercode}/${field}`
       );
+    }
+    if (kindergarten.bus_status !== undefined) {
+      assert(['operating', 'not_operating', 'unknown'].includes(kindergarten.bus_status) &&
+        kindergarten.has_bus === (kindergarten.bus_status === 'operating') &&
+        (kindergarten.has_bus || kindergarten.bus_count === 0), 'Invalid bus disclosure: ' + kindergarten.kindercode);
     }
     assert(typeof kindergarten.has_bus === 'boolean', `Invalid has_bus: ${kindergarten.kindercode}`);
     assert(typeof kindergarten.has_after_school === 'boolean', `Invalid has_after_school: ${kindergarten.kindercode}`);

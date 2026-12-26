@@ -1,3 +1,4 @@
+import { busAvailability } from '../bus-disclosure';
 import type { Kindergarten } from '@/types';
 
 export interface CompareCandidateInsight {
@@ -7,19 +8,16 @@ export interface CompareCandidateInsight {
   cautions: string[];
 }
 
-function vacancyCount(item: Kindergarten): number {
-  return Math.max(0, item.capacity - item.currentCount);
-}
-
 export function getCompareCandidateInsights(items: Kindergarten[]): CompareCandidateInsight[] {
-  const maxArea = Math.max(...items.map((item) => item.areaPerChild));
-  const maxVacancy = Math.max(...items.map(vacancyCount));
-  const maxBusCount = Math.max(...items.map((item) => (item.hasBus ? item.busCount : 0)));
+  const maxArea = new Set(items.map(item => item.areaPerChild)).size > 1 && items.every(item => item.areaPerChild > 0)
+    ? Math.max(...items.map(item => item.areaPerChild)) : 0;
+
+  const maxBusCount = new Set(items.map(item => item.busCount)).size > 1 && items.every(item => busAvailability(item) !== null && (!item.hasBus || item.busCount > 0))
+    ? Math.max(...items.map(item => item.busCount)) : 0;
 
   return items.map((item) => {
     const reasons: string[] = [];
     const cautions: string[] = [];
-    const vacancies = vacancyCount(item);
 
     if (item.distance >= 0 && item.distance <= 1) {
       reasons.push('직선거리 1km 이내');
@@ -27,16 +25,16 @@ export function getCompareCandidateInsights(items: Kindergarten[]): CompareCandi
       reasons.push('직선거리 2km 이내');
     }
 
-    if (item.hasBus) {
+    if (busAvailability(item)) {
       reasons.push(maxBusCount > 0 && item.busCount === maxBusCount ? '공시 통학차량 수 최다' : '통학차량 운영');
     } else {
-      cautions.push('통학차량 미운영');
+      cautions.push(busAvailability(item) === false ? '통학차량 미운영' : '통학차량 운영 여부 확인 필요');
     }
 
     if (item.hasAfterSchool) {
       reasons.push('방과후 과정 운영');
     } else {
-      cautions.push('방과후 미운영');
+      cautions.push('방과후 운영 여부 확인 필요');
     }
 
     if (item.mealType === 'direct') {
@@ -46,13 +44,7 @@ export function getCompareCandidateInsights(items: Kindergarten[]): CompareCandi
     }
 
     if (item.areaPerChild > 0 && item.areaPerChild === maxArea) {
-      reasons.push('1인당 면적 가장 넓음');
-    }
-
-    if (vacancies > 0 && vacancies === maxVacancy) {
-      reasons.push('공시 정원과 현원 차이 최다');
-    } else if (item.capacity > 0 && vacancies <= 0) {
-      cautions.push('추가 모집 여부 확인 필요');
+      reasons.push('정원 1인당 교실 면적 가장 넓음');
     }
 
     return {
@@ -67,7 +59,7 @@ export function getCompareCandidateInsights(items: Kindergarten[]): CompareCandi
 export function getConsultationQuestions(items: Kindergarten[]): string[] {
   const questions = new Set<string>();
 
-  if (items.some((item) => item.hasBus)) {
+  if (items.some(item => busAvailability(item) !== false)) {
     questions.add('우리 주소 기준 통학차량 노선과 승하차 시간을 확인하세요.');
   }
 

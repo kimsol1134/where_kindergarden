@@ -68,6 +68,7 @@ export function transformToKindergartenWithDistance(
 
     // 운영 정보
     hasBus: raw.has_bus,
+    busStatus: raw.bus_status,
     busCount: raw.bus_count,
     mealType: (raw.meal_type ?? 'none') as MealType,
     hasAfterSchool: raw.has_after_school,

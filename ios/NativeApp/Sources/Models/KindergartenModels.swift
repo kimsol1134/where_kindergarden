@@ -63,6 +63,13 @@ public enum MealType: String, Codable, Hashable, Sendable {
     case none
 }
 
+/// Old catalogs collapsed a missing vehicle record into has_bus=false and count=0.
+public enum BusDisclosure: String, Codable, Hashable, Sendable {
+    case operating
+    case notOperating = "not_operating"
+    case unknown
+}
+
 public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
     public let kindercode: String
     public let name: String
@@ -93,6 +100,7 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
     public let currentSpecial: Int
     public let establishDate: String
     public let hasBus: Bool
+    public let busStatus: BusDisclosure?
     public let busCount: Int
     public let mealType: MealType?
     public let hasAfterSchool: Bool
@@ -151,7 +159,8 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         outdoorPlaygroundArea: Double,
         teacherCount: Int,
         seniorTeacherCount: Int,
-        cctvCount: Int
+        cctvCount: Int,
+        busStatus: BusDisclosure? = nil
     ) {
         self.kindercode = kindercode
         self.name = name
@@ -181,7 +190,8 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         self.capacitySpecial = capacitySpecial
         self.currentSpecial = currentSpecial
         self.establishDate = establishDate
-        self.hasBus = hasBus
+        self.hasBus = busStatus.map { $0 == .operating } ?? hasBus
+        self.busStatus = busStatus
         self.busCount = busCount
         self.mealType = mealType
         self.hasAfterSchool = hasAfterSchool
@@ -227,6 +237,7 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         case currentSpecial = "current_special"
         case establishDate = "establish_date"
         case hasBus = "has_bus"
+        case busStatus = "bus_status"
         case busCount = "bus_count"
         case mealType = "meal_type"
         case hasAfterSchool = "has_after_school"
@@ -279,6 +290,10 @@ public struct KindergartenRaw: Codable, Identifiable, Hashable, Sendable {
         establishDate = try decode(String.self, for: .establishDate)
         hasBus = try decode(Bool.self, for: .hasBus)
         busCount = try decode(Int.self, for: .busCount)
+        busStatus = try container.decodeIfPresent(BusDisclosure.self, forKey: .busStatus)
+        if let busStatus, (busStatus == .operating) != hasBus || (busStatus != .operating && busCount > 0) {
+            throw DecodingError.dataCorruptedError(forKey: .busStatus, in: container, debugDescription: "Inconsistent bus disclosure")
+        }
         mealType = try container.decodeIfPresent(MealType.self, forKey: .mealType)
         hasAfterSchool = try decode(Bool.self, for: .hasAfterSchool)
         areaPerChild = try decode(Double.self, for: .areaPerChild)
@@ -309,6 +324,7 @@ public struct Kindergarten: Identifiable, Hashable, Sendable {
     public let capacity: Int
     public let currentCount: Int
     public let hasBus: Bool
+    public let busStatus: BusDisclosure?
     public let busCount: Int
     public let mealType: MealType
     public let hasAfterSchool: Bool
@@ -341,6 +357,7 @@ public struct Kindergarten: Identifiable, Hashable, Sendable {
         self.capacity = raw.capacity
         self.currentCount = raw.currentCount
         self.hasBus = raw.hasBus
+        self.busStatus = raw.busStatus
         self.busCount = raw.busCount
         self.mealType = raw.mealType ?? .none
         self.hasAfterSchool = raw.hasAfterSchool
@@ -358,6 +375,28 @@ public struct Kindergarten: Identifiable, Hashable, Sendable {
         self.operationHours = raw.operationHours
         self.establishDate = raw.establishDate
         self.floorInfo = raw.floorInfo
+    }
+}
+
+public extension Kindergarten {
+    // The public feed also uses zero for unavailable or unjoined fields.
+    var teacherCountLabel: String { teacherCount > 0 ? "\(teacherCount)명" : "확인 필요" }
+    var tenureCountLabel: String { seniorTeacherCount > 0 ? "\(seniorTeacherCount)명" : "확인 필요" }
+    var cameraCountLabel: String { cctvCount > 0 ? "\(cctvCount)대" : "확인 필요" }
+    var gymLabel: String { indoorPlaygroundArea > 0 ? String(format: "%.1f㎡", indoorPlaygroundArea) : "확인 필요" }
+    var outdoorAreaLabel: String { outdoorPlaygroundArea > 0 ? String(format: "%.1f㎡", outdoorPlaygroundArea) : "확인 필요" }
+
+    var busAvailability: Bool? {
+        if hasBus { return true }
+        return busStatus == .notOperating && busCount == 0 ? false : nil
+    }
+
+    var busLabel: String {
+        switch busAvailability {
+        case true?: return busCount > 0 ? "운영 · \(busCount)대" : "운영 · 대수 확인 필요"
+        case false?: return "미운영"
+        case nil: return busStatus == nil && busCount == 0 ? "운영 표기 없음" : "확인 필요"
+        }
     }
 }
 

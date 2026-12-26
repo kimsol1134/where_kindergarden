@@ -111,6 +111,27 @@ final class NativeAppTests: XCTestCase {
         XCTAssertEqual(raw.classroomArea, 0)
         XCTAssertEqual(raw.indoorPlaygroundArea, 0)
         XCTAssertEqual(raw.outdoorPlaygroundArea, 0)
+        let old = Kindergarten(raw: raw, distance: 1)
+        XCTAssertNil(old.busAvailability)
+        XCTAssertEqual(old.busLabel, "운영 표기 없음")
+        XCTAssertEqual(old.outdoorAreaLabel, "확인 필요")
+        XCTAssertEqual(old.gymLabel, "확인 필요")
+        XCTAssertEqual(old.teacherCountLabel, "4명")
+        XCTAssertEqual(old.tenureCountLabel, "1명")
+        XCTAssertTrue(ConsultationQuestion.choices(for: old).contains { $0.kind == .meal })
+        XCTAssertTrue(ConsultationQuestion.choices(for: old).contains { $0.kind == .transport })
+        func school(_ status: String, operating: Bool = false) throws -> Kindergarten {
+            let row = json.replacingOccurrences(of: #""has_bus": false"#,
+                with: #""has_bus": \#(operating), "bus_status": "\#(status)""#)
+            return Kindergarten(raw: try JSONDecoder().decode(KindergartenRaw.self, from: Data(row.utf8)), distance: 1)
+        }
+        let noBus = try school("not_operating")
+        XCTAssertFalse(ConsultationQuestion.choices(for: noBus).contains { $0.kind == .transport })
+        XCTAssertEqual(noBus.busAvailability, false)
+        XCTAssertEqual(try school("not_operating").busLabel, "미운영")
+        XCTAssertEqual(try school("unknown").busLabel, "확인 필요")
+        XCTAssertEqual(try school("operating", operating: true).busLabel, "운영 · 대수 확인 필요")
+        XCTAssertThrowsError(try school("operating"))
     }
 
     func testHaversineDistanceMatchesExistingWebExpectation() {

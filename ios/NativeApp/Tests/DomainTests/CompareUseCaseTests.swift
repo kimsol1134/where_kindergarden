@@ -35,13 +35,13 @@ struct CompareUseCaseTests {
         #expect(scores[1] > scores[0])
     }
 
-    @Test func calculateScores_booleanMetric_trueWinsWhenDifferent() {
+    @Test func calculateScores_missingAfterSchoolActivity_doesNotRank() {
         let a = makeTestKindergarten(kindercode: "A", hasAfterSchool: true)
         let b = makeTestKindergarten(kindercode: "B", hasAfterSchool: false)
 
         let scores = sut.calculateScores(for: [a, b])
 
-        #expect(scores[0] > scores[1])
+        #expect(scores == [0, 0])
     }
 
     @Test func calculateScores_booleanMetric_allSame_noPoints() {

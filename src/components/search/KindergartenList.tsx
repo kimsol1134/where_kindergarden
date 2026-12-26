@@ -1,6 +1,7 @@
 'use client';
 
 /* eslint-disable react-hooks/incompatible-library -- TanStack Virtual은 React Compiler와 호환되지 않음 */
+import { busLabel } from '@/lib/bus-disclosure';
 import { useCallback, useMemo, useRef, useEffect } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import Heart from 'lucide-react/dist/esm/icons/heart';
@@ -452,7 +453,7 @@ function KindergartenCard({
           <div className="w-0.5 h-3 bg-[rgba(203,188,174,0.18)]" />
           <span>{closingTime(kindergarten.operationHours)}</span>
           <div className="w-0.5 h-3 bg-[rgba(203,188,174,0.18)]" />
-          <span>통학차량 {kindergarten.hasBus === true ? '운영' : kindergarten.hasBus === false ? '미운영' : '확인 필요'}</span>
+          <span>통학차량 {busLabel(kindergarten)}</span>
         </div>
 
         {hours && <p className="rounded-xl bg-emerald-50 p-2 text-xs leading-relaxed text-emerald-950">{fitNote(parseHours(kindergarten.operationHours), hours)}</p>}

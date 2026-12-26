@@ -102,6 +102,26 @@ describe('KindergartenDetailPanel', () => {
     });
   });
 
+  it('separates tenure from rank and treats missing facilities and operating data as uncertain', () => {
+    seedVacancyStore(null);
+    render(
+      <KindergartenDetailPanel
+        kindergarten={{ ...mockKindergarten, teacherCount: 4, seniorTeacherCount: 6, hasBus: false, busCount: 0,
+          mealType: 'none', indoorPlaygroundArea: 21, outdoorPlaygroundArea: 0, hasPlayground: false }}
+        onClose={() => undefined}
+        onCompareToggle={() => undefined}
+        isInCompare={false}
+        canAddToCompare
+      />
+    );
+    expect(screen.getByText('직위별 교사 수 합계').parentElement).toHaveTextContent('4명');
+    expect(screen.getByText('이 원에서 4년 이상 근무한 교사').parentElement).toHaveTextContent('6명');
+    expect(screen.getByText('실내체육장').parentElement).toHaveTextContent('21.0 ㎡');
+    expect(screen.getByText('실외놀이터 면적').parentElement).toHaveTextContent('확인 필요');
+    expect(screen.getAllByText(/운영 표기 없음/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/부장교사|정교사|교사 자격|미운영/)).not.toBeInTheDocument();
+  });
+
   it('should render positive official vacancy details', () => {
     seedVacancyStore({
       kindercode: 'K001',
@@ -132,6 +152,20 @@ describe('KindergartenDetailPanel', () => {
     expect(screen.getByText('총 결원 4명')).toBeInTheDocument();
     expect(screen.getByText('3세')).toBeInTheDocument();
     expect(screen.getByText('교육과정+방과후과정')).toBeInTheDocument();
+  });
+
+  it('does not describe enrollment as availability when enrollment exceeds the disclosed capacity', () => {
+    seedVacancyStore(null);
+    render(<KindergartenDetailPanel
+      kindergarten={{ ...mockKindergarten, currentCount: 124 }}
+      onClose={() => undefined}
+      onCompareToggle={() => undefined}
+      isInCompare={false}
+      canAddToCompare
+    />);
+    expect(screen.getByText('공시 현원이 정원보다 4명 많아요.')).toBeInTheDocument();
+    expect(screen.getByText('현재 모집 여부는 원에 확인하세요.')).toBeInTheDocument();
+    expect(screen.queryByText('모집 현황')).not.toBeInTheDocument();
   });
 
   it('should render registered zero state', () => {

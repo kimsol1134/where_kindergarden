@@ -34,8 +34,8 @@ const CHIP_INACTIVE = 'brand-chip text-[var(--brand-ink-soft)] hover:border-[rgb
 const TOGGLE_FILTERS = [
   { key: 'hasBus', label: '셔틀버스', icon: Bus },
   { key: 'hasVacancy', label: '공시 현원 < 정원', icon: UserCheck },
-  { key: 'hasIndoorPlayground', label: '실내놀이터', icon: Home },
-  { key: 'hasLargeSpace', label: '넓은 공간', icon: Maximize },
+  { key: 'hasIndoorPlayground', label: '실내체육장', icon: Home },
+  { key: 'hasLargeSpace', label: '정원 1인당 교실 5㎡ 이상', icon: Maximize },
   { key: 'hasModernBuilding', label: '최신건물', icon: Building2 },
 ] as const;
 

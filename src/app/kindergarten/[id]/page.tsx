@@ -1,3 +1,4 @@
+import { busLabel } from '@/lib/bus-disclosure';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -52,7 +53,7 @@ export default async function SchoolPage({ params }: Props) {
           <dl className="mt-3 divide-y divide-stone-100">
             {[
               ['운영시간', time],
-              ['통학차량', row.has_bus ? '운영' : '미운영'],
+              ['통학차량', busLabel({ hasBus: row.has_bus, busStatus: row.bus_status, busCount: row.bus_count })],
               ['방과후 과정', row.has_after_school ? '운영' : '미운영'],
               ['공시 정원', row.capacity > 0 ? row.capacity + '명' : '확인 필요'],
               ['공시 현원', row.current_count >= 0 ? row.current_count + '명' : '확인 필요'],

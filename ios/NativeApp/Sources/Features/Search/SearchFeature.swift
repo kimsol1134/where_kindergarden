@@ -1132,8 +1132,7 @@ private struct SearchResultCard: View {
     }
 
     private var busText: String {
-        if kindergarten.hasBus { return kindergarten.busCount > 0 ? "통학차량 \(kindergarten.busCount)대" : "통학차량 운영" }
-        return kindergarten.busCount == 0 ? "통학차량 미운영" : "통학차량 확인 필요"
+        "통학차량 " + kindergarten.busLabel
     }
 
     private var distanceText: String {
@@ -1317,8 +1316,8 @@ private struct AdvancedFilterSheet: View {
                     option("공시 현원이 정원보다 적은 원", \.hasVacancy)
                     Text("공시 당시의 인원 기준입니다. 현재 모집 여부는 각 원에 확인하세요.")
                         .font(.footnote).foregroundStyle(slateBlue)
-                    option("1인당 면적 5㎡ 이상", \.hasLargeSpace)
-                    option("실내 놀이터", \.hasIndoorPlayground)
+                    option("정원 1인당 교실 5㎡ 이상", \.hasLargeSpace)
+                    option("실내체육장", \.hasIndoorPlayground)
                     option("2010년 이후 지어진 건물", \.hasModernBuilding)
                 }
                 Button("필터 초기화") { draft = SearchFilters() }

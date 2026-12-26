@@ -1,3 +1,5 @@
+export type BusDisclosure = 'operating' | 'not_operating' | 'unknown';
+
 /**
  * 유치원/어린이집 관련 타입 정의
  */
@@ -56,23 +58,24 @@ export interface Kindergarten {
 
   // 운영 정보
   hasBus: boolean;
+  busStatus?: BusDisclosure;
   busCount: number;
   mealType: MealType;
   hasAfterSchool: boolean;
   establishDate: string; // 설립일
 
   // 시설 정보
-  areaPerChild: number; // 1인당 면적 (㎡)
+  areaPerChild: number; // 정원 1인당 교실 면적 (㎡)
   hasPlayground: boolean;
   buildingYear: number | null; // 건축년도
   floorInfo: string | null; // 층 정보
   classroomArea: number; // 교실 면적
-  indoorPlaygroundArea: number; // 실내놀이터 면적
+  indoorPlaygroundArea: number; // 실내체육장 면적
   outdoorPlaygroundArea: number; // 실외놀이터 면적
 
   // 교직원 정보
   teacherCount: number;
-  seniorTeacherCount: number;
+  seniorTeacherCount: number; // 이 기관에서 4년 이상 근무한 교사 수
 
   // 안전 정보
   cctvCount: number;

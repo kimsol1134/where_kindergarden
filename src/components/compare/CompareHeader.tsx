@@ -1,5 +1,6 @@
 'use client';
 
+import { busLabel } from '@/lib/bus-disclosure';
 import { useRef, useState } from 'react';
 import type { Kindergarten } from '@/types';
 import ArrowLeft from 'lucide-react/dist/esm/icons/arrow-left';
@@ -107,7 +108,7 @@ export function CompareHeader({ items, readOnly, canShare }: CompareHeaderProps)
             {items.map(school => (
               <li key={school.kindercode}>
                 <p className="font-semibold">{school.name}</p>
-                <p className="text-sm text-slate-600">{school.operationHours || '시간 확인 필요'} · 통학차량 {school.hasBus ? '운영' : '미운영'}</p>
+                <p className="text-sm text-slate-600">{school.operationHours || '시간 확인 필요'} · 통학차량 {busLabel(school)}</p>
               </li>
             ))}
           </ol>

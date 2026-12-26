@@ -95,6 +95,7 @@ interface KindergartenRecord {
   current_special: number;
   establish_date: string;
   has_bus: boolean;
+  bus_status: 'operating' | 'not_operating' | 'unknown';
   bus_count: number;
   meal_type: 'direct' | 'outsourced' | null;
   has_after_school: boolean;
@@ -278,6 +279,15 @@ function parseNumber(value: Cell | undefined): number {
   }
   const match = cleanText(value).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
   return match ? Number(match[0]) : 0;
+}
+
+export function discloseBus(flag: Cell | undefined, value: Cell | undefined) {
+  const reported = cleanText(flag);
+  const number = parseNumber(value);
+  const count = Number.isSafeInteger(number) && number > 0 ? number : 0;
+  const status: KindergartenRecord['bus_status'] = reported === '운영' ? 'operating'
+    : reported === '미운영' && count === 0 ? 'not_operating' : 'unknown';
+  return { has_bus: status === 'operating', bus_status: status, bus_count: status === 'operating' ? count : 0 };
 }
 
 function nullableText(value: Cell | undefined): string | null {
@@ -838,8 +848,7 @@ async function main(): Promise<void> {
       capacity_special: capacitySpecial,
       current_special: currentSpecial,
       establish_date: cleanText(general.get(generalRow, '설립일')),
-      has_bus: cleanText(tables.bus.get(busRow, '차량운영여부')) === '운영',
-      bus_count: parseNumber(tables.bus.get(busRow, '운행차량수')),
+      ...discloseBus(tables.bus.get(busRow, '차량운영여부'), tables.bus.get(busRow, '운행차량수')),
       meal_type: parseMealType(tables.meal.get(mealRow, '급식운영방식구분')),
       has_after_school:
         parseNumber(tables.afterSchool.get(afterSchoolRow, '학급 계')) > 0 ||
@@ -927,6 +936,11 @@ async function main(): Promise<void> {
     removedSincePrevious: previousRecords.filter((record) => !currentIDs.has(record.kindercode)).length,
     checksumSha256: createHash('sha256').update(payload).digest('hex'),
     fieldNotes: {
+      bus_status: '운영·미운영·미확인을 구분. 기존 has_bus=false만으로 미운영을 단정하지 않음',
+      teacher_count: '직위별 교사 수 8개 항목의 합계',
+      senior_teacher_count: '현 기관에서 4년 이상 근무한 교사 수. 교사 자격 또는 직위와 별개로 집계',
+      area_per_child: '교실면적을 정원으로 나눈 값. 미제공·범위 이상은 0으로 기록',
+      indoor_playground_area: '교실면적 현황의 실내체육장 면적',
       outdoor_playground_area:
         '공개 교실면적 자료에서 제공되지 않아 0으로 설정. 조리실 면적은 사용하지 않음',
       has_playground: '실내체육장 또는 놀이시설 안전검사 대상 여부로 계산',

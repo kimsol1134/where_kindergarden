@@ -178,7 +178,7 @@ public struct CompareView: View {
                                 ForEach(items) { school in
                                     VStack(alignment: .leading, spacing: 4) {
                                         Label(school.name, systemImage: "building.2").font(.headline)
-                                        Text("공시 \(school.operationHours ?? "시간 확인 필요") · \(school.hasBus ? "통학차량 운영" : "통학차량 미운영")")
+                                        Text("공시 \(school.operationHours ?? "시간 확인 필요") · 통학차량 \(school.busLabel)")
                                             .font(.footnote).foregroundStyle(slateBlue)
                                     }
                                 }

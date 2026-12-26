@@ -1,3 +1,4 @@
+import { busAvailability } from '@/lib/bus-disclosure';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { collectionStorage } from '@/lib/local-collections';
@@ -27,7 +28,8 @@ export function questionsFor(school: Kindergarten, hours?: SchoolHours): Questio
   const disclosed = parseHours(school.operationHours);
   if (hours && hours.end === disclosed?.end && hours.start !== disclosed.start) result.reverse();
   result.push(make('care', '방과후·연장 돌봄 대상, 신청 방법과 추가 비용은 어떻게 되나요?'));
-  if (school.hasBus) result.push(make('transport', '우리 동네에 오는 통학차량의 정류장과 승하차 시각을 알려주세요.'));
+  if (busAvailability(school) !== false) result.push(make('transport', '우리 동네에 통학차량이 오나요? 등원·하원 정류장과 시각을 알려주세요.'));
+  if (school.mealType === 'none') result.push(make('meal', '급식과 간식은 어떻게 제공하나요? 식품 알레르기 대응 방법도 알려주세요.'));
   result.push(hours
     ? make('vacation', '방학에도 ' + timeLabel(hours.start) + ' 등원과 ' + timeLabel(hours.end) + ' 하원이 가능한가요?', hours.start, hours.end)
     : make('vacation', '방학 중에도 돌봄을 운영하나요? 쉬는 기간이 있나요?'));

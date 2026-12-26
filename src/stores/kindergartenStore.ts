@@ -1,3 +1,4 @@
+import type { BusDisclosure } from '@/types/kindergarten';
 import { create } from 'zustand';
 import { readCatalog } from '@/lib/catalog';
 
@@ -35,6 +36,7 @@ export interface KindergartenRaw {
   current_special: number;
   establish_date: string;
   has_bus: boolean;
+  bus_status?: BusDisclosure;
   bus_count: number;
   meal_type: 'direct' | 'outsourced' | null;
   has_after_school: boolean;

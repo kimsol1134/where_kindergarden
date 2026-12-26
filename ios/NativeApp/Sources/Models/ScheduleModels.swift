@@ -60,7 +60,7 @@ public struct ScheduleCandidate: Identifiable, Sendable {
 }
 
 public struct ConsultationQuestion: Identifiable, Codable, Hashable, Sendable {
-    public enum Kind: String, Codable, CaseIterable, Sendable { case arrival, departure, vacation, care, transport, admission }
+    public enum Kind: String, Codable, CaseIterable, Sendable { case arrival, departure, vacation, care, transport, admission, meal }
     public let schoolID: String
     public let schoolName: String
     public let kind: Kind
@@ -101,6 +101,9 @@ public struct ConsultationQuestion: Identifiable, Codable, Hashable, Sendable {
         case .transport:
             minute = nil
             text = "우리 동네에 통학차량이 오나요? 등원·하원 정류장과 시각을 알려주세요."
+        case .meal:
+            minute = nil
+            text = "급식과 간식은 어떻게 제공하나요? 식품 알레르기 대응 방법도 알려주세요."
         case .admission:
             minute = nil
             text = "우리 아이 연령에 지금 지원할 수 있나요? 대기 절차와 필요 서류가 궁금해요."
@@ -114,7 +117,8 @@ public struct ConsultationQuestion: Identifiable, Codable, Hashable, Sendable {
             kinds.reverse()
         }
         kinds.append(.care)
-        if school.hasBus { kinds.append(.transport) }
+        if school.busAvailability != false { kinds.append(.transport) }
+        if school.mealType == .none { kinds.append(.meal) }
         kinds += [.vacation, .admission]
         return kinds.map { Self(schoolID: school.kindercode, schoolName: school.name, kind: $0, hours: requested) }
     }

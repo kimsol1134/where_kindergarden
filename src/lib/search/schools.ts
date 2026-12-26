@@ -1,3 +1,4 @@
+import { busAvailability } from '../bus-disclosure';
 import type { Coordinates, Kindergarten } from '@/types';
 import type { KindergartenRaw } from '@/stores/kindergartenStore';
 import type { SearchFilters, SortOption } from '@/stores/searchStore';
@@ -83,7 +84,7 @@ export function filterSchools(rows: Kindergarten[], filters: SearchFilters, keyw
     (!match || match(k) !== null) &&
     (!filters.hours || covers(parseHours(k.operationHours), filters.hours)) &&
     (filters.type === 'all' || k.type === filters.type) &&
-    (filters.hasBus === null || k.hasBus === filters.hasBus) &&
+    (filters.hasBus === null || busAvailability(k) === filters.hasBus) &&
     (!filters.hasVacancy || k.capacity > k.currentCount) &&
     (!filters.hasIndoorPlayground || k.indoorPlaygroundArea > 0) &&
     (!filters.hasLargeSpace || k.areaPerChild >= 5) &&
@@ -94,7 +95,7 @@ export function filterSchools(rows: Kindergarten[], filters: SearchFilters, keyw
 export function previewRelaxations(rows: Kindergarten[], filters: SearchFilters, keyword: string) {
   const fields = {
     type: filters.type === 'public' ? '국공립' : '사립', hasBus: '통학차량', hasVacancy: '공시 현원 조건',
-    hasIndoorPlayground: '실내놀이터', hasLargeSpace: '넓은 공간', hasModernBuilding: '건축 연도',
+    hasIndoorPlayground: '실내체육장', hasLargeSpace: '정원 1인당 교실 5㎡ 이상', hasModernBuilding: '건축 연도',
   };
   return (Object.keys(fields) as (keyof typeof fields)[]).flatMap(key => {
     if (filters[key] === null || filters[key] === 'all') return [];

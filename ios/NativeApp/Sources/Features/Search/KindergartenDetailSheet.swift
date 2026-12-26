@@ -112,17 +112,6 @@ struct KindergartenDetailSheet: View {
         return year
     }
 
-    private var playgroundSummary: String {
-        guard kindergarten.hasPlayground else {
-            return "없음"
-        }
-
-        let indoor = kindergarten.indoorPlaygroundArea > 0 ? "실내 \(Int(kindergarten.indoorPlaygroundArea))m²" : nil
-        let outdoor = kindergarten.outdoorPlaygroundArea > 0 ? "실외 \(Int(kindergarten.outdoorPlaygroundArea))m²" : nil
-        let details = [indoor, outdoor].compactMap { $0 }
-        return details.isEmpty ? "있음" : details.joined(separator: " · ")
-    }
-
     private var homepageSubtitle: String {
         guard let homepageURL else {
             return kindergarten.homepage ?? ""
@@ -174,8 +163,8 @@ struct KindergartenDetailSheet: View {
                 case .information:
                     DetailSectionCard(title: "운영 정보") {
                         VStack(alignment: .leading, spacing: 12) {
-                            Label(kindergarten.hasAfterSchool ? "방과후 운영" : "방과후 미운영", systemImage: "sun.max")
-                            Label(kindergarten.hasBus ? "통학차량 운영 · \(kindergarten.busCount)대" : "통학차량 미운영", systemImage: "bus")
+                            Label(kindergarten.hasAfterSchool ? "방과후 운영" : "방과후 운영 표기 없음", systemImage: "sun.max")
+                            Label("통학차량 " + kindergarten.busLabel, systemImage: "bus")
                             Text("공시 운영시간은 실제 돌봄 자격과 차량 운행 시각을 보장하지 않아요.")
                                 .font(.footnote).foregroundStyle(slateBlue)
                             if catalogIsStale {
@@ -355,11 +344,15 @@ struct KindergartenDetailSheet: View {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         DetailFactCard(title: "현원 / 정원", value: "\(kindergarten.currentCount) / \(kindergarten.capacity)명")
                         DetailFactCard(title: "교사 대 원아", value: teacherRatioLabel)
-                        DetailFactCard(title: "1인당 면적", value: String(format: "%.1fm²", kindergarten.areaPerChild))
-                        DetailFactCard(title: "교사", value: "\(kindergarten.teacherCount)명 (경력 \(kindergarten.seniorTeacherCount)명)")
+                        DetailFactCard(title: "정원 1인당 교실 면적", value: kindergarten.areaPerChild > 0 ? String(format: "%.1fm²", kindergarten.areaPerChild) : "확인 필요")
+                        DetailFactCard(title: "직위별 교사 수 합계", value: kindergarten.teacherCountLabel)
+                        DetailFactCard(title: "이 원에서 4년 이상 근무한 교사", value: kindergarten.tenureCountLabel)
                         DetailFactCard(title: "급식", value: mealTypeLabel)
                         DetailFactCard(title: "설립", value: formattedEstablishDate ?? kindergarten.establishDate)
                     }
+                    Text("직위와 근속연수는 공시 집계 기준이 달라요. 두 수치를 합산하거나 비율로 계산할 수 없어요.")
+                        .font(.caption)
+                        .foregroundStyle(slateSoft)
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
@@ -368,8 +361,9 @@ struct KindergartenDetailSheet: View {
                         .foregroundStyle(slateSoft)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         DetailFactCard(title: "건물", value: buildingSummary)
-                        DetailFactCard(title: "놀이공간", value: playgroundSummary)
-                        DetailFactCard(title: "CCTV", value: "\(kindergarten.cctvCount)대")
+                        DetailFactCard(title: "실내체육장", value: kindergarten.gymLabel)
+                        DetailFactCard(title: "실외놀이터 면적", value: kindergarten.outdoorAreaLabel)
+                        DetailFactCard(title: "CCTV", value: kindergarten.cameraCountLabel)
                     }
                 }
             }
