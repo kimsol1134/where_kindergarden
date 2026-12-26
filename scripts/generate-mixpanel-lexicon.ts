@@ -49,6 +49,10 @@ const SUPER_PROPS = [
 ] as const;
 
 const EVENT_PROPERTIES: Record<string, readonly string[]> = {
+  "Schedule Search Submitted": ["flow_id"],
+  "Schedule Results Viewed": ["flow_id", "result_count"],
+  "Consultation Questions Saved": ["flow_id", "question_count"],
+  "Consultation Questions Opened": ["question_count"],
   "App Launched": [],
   "Search Executed": [
     "radius",

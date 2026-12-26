@@ -1,0 +1,29 @@
+import Domain
+import Models
+import Services
+
+@MainActor
+extension VacancyProviding {
+    func publicationLabel(for id: String) -> String {
+        if vacancyData?.availability?.isOutsidePublicationPeriod == true { return "공개 기간 종료" }
+        if let record = vacancy(for: id) { return "\(record.vacancyCount)명" }
+        if isLoading { return "확인 중" }
+        return error == nil ? "정보 없음" : "확인 필요"
+    }
+
+    func observationProperties(for id: String) -> AnalyticsProperties {
+        var fields: AnalyticsProperties = ["data_version": .string(vacancyData?.version ?? "unknown")]
+        if isLoading { fields["load_state"] = .string("loading") }
+        else if error != nil { fields["load_state"] = .string("error") }
+        else if vacancyData?.availability?.isOutsidePublicationPeriod == true {
+            fields["load_state"] = .string("outside_publication_period")
+        } else if let record = vacancy(for: id) {
+            fields["load_state"] = .string("loaded")
+            fields["vacancy_count"] = .int(record.vacancyCount)
+            fields["has_vacancy"] = .bool(record.vacancyCount > 0)
+        } else {
+            fields["load_state"] = .string("unavailable")
+        }
+        return fields
+    }
+}

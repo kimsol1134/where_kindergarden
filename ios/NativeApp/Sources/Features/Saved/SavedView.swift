@@ -1,10 +1,12 @@
 import Models
+import Services
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
 #endif
 
 public struct SavedView: View {
+    @Environment(ConsultationStore.self) private var consultations
     var viewModel: SavedViewModel
     @Environment(\.openURL) private var openURL
     @State private var pendingUndo: SavedUndoState?
@@ -19,6 +21,18 @@ public struct SavedView: View {
     public var body: some View {
         NavigationStack {
             List {
+                Button { viewModel.showsConsultations = true } label: {
+                    HStack {
+                        Label("저장한 상담 질문", systemImage: "checklist").font(.headline)
+                        Spacer()
+                        Text("\(consultations.questions.count)개").font(.subheadline.monospacedDigit())
+                            .foregroundStyle(jadeDeep)
+                        Image(systemName: "chevron.right").font(.caption)
+                    }.frame(minHeight: 44)
+                }
+                .listRowBackground(mistWhite)
+                .accessibilityIdentifier("consultations.open")
+
                     Section {
                         if viewModel.favorites.isEmpty {
                             EmptyStateView(
@@ -134,7 +148,7 @@ public struct SavedView: View {
                             }
                         }
                     } header: {
-                        SavedSectionHeader(title: "\(viewModel.favorites.count)곳 저장됨", subtitle: "")
+                        SavedSectionHeader(title: "찜한 유치원", subtitle: "\(viewModel.favorites.count)곳")
                     }
 
                     Section {
@@ -189,8 +203,10 @@ public struct SavedView: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background { NativeScreenBackground(topTintOpacity: 0.16) }
+            .navigationDestination(isPresented: Binding(get: { viewModel.showsConsultations },
+                                                       set: { viewModel.showsConsultations = $0 })) { SavedConsultationsView(viewModel: viewModel) }
             .navigationTitle("찜한곳")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $selectedKindergarten) { kindergarten in
                 viewModel.makeDetailSheet(for: kindergarten)
                     .presentationDetents([.medium, .large])

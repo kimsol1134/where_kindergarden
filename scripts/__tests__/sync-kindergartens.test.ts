@@ -4,6 +4,7 @@ import {
   joinDisclosureToOperatingRegistry,
   MIN_REGISTRY_JOIN_COVERAGE,
   resolveRegion,
+  normalizeOperationHours,
 } from '../sync-kindergartens';
 
 describe('joinDisclosureToOperatingRegistry', () => {
@@ -109,5 +110,16 @@ describe('resolveRegion', () => {
 
     expect(gangwon.region.sggCode).toBe('51820');
     expect(gyeongnam.region.sggCode).toBe('48820');
+  });
+});
+
+
+describe('official operating hours', () => {
+  it('converts one verified interval and preserves ambiguous disclosures for manual review', () => {
+    expect(normalizeOperationHours('0830시0830분~1830시1830분')).toBe('08:30~18:30');
+    expect(normalizeOperationHours('8시 30분~18시 30분')).toBe('08:30~18:30');
+    for (const raw of ['0800~1200 / 1400~1900', '09시09분~1830시1830분', '평일 08:30~18:30']) {
+      expect(normalizeOperationHours(raw)).toBe(raw);
+    }
   });
 });

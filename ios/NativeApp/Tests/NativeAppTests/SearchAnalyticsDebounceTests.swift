@@ -290,6 +290,41 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertEqual(last.properties["has_results"], .bool(true))
     }
 
+    func testAddressSelectionFindsNearbySchoolsWithoutMatchingTheDistrictName() throws {
+        let viewModel = makeViewModel(
+            kindergartens: [try makeKindergarten(kindercode: "A001", name: "햇살유치원")],
+            analytics: MockAnalytics()
+        )
+        viewModel.updateSearchText("태평로")
+        XCTAssertTrue(viewModel.results.isEmpty)
+        XCTAssertEqual(viewModel.filters.radiusKM, 2)
+
+        viewModel.selectSearchSuggestion(SearchSuggestion(
+            id: "address:city-hall", kind: .address, title: "태평로1가",
+            subtitle: "서울 중구", coordinates: SearchViewModel.defaultCenter
+        ))
+        viewModel.updateSearchText("")
+
+        XCTAssertEqual(viewModel.locationLabel, "태평로1가")
+        XCTAssertEqual(viewModel.resultQuery, "")
+        XCTAssertEqual(viewModel.results.map(\.kindercode), ["A001"])
+        XCTAssertEqual(viewModel.filters.radiusKM, 2)
+    }
+
+    func testExplicitSearchRadiusIsPreservedAfterMovingToAnEmptyArea() throws {
+        let viewModel = makeViewModel(
+            kindergartens: [try makeKindergarten(kindercode: "A001", name: "햇살유치원")],
+            analytics: MockAnalytics()
+        )
+        viewModel.updateRadius(to: 1)
+        viewModel.selectSearchSuggestion(SearchSuggestion(
+            id: "address:far", kind: .address, title: "다른 동네",
+            subtitle: "서울", coordinates: Coordinates(lat: 37.54, lng: 126.978)
+        ))
+        XCTAssertTrue(viewModel.results.isEmpty)
+        XCTAssertEqual(viewModel.filters.radiusKM, 1)
+    }
+
     func testDetailOpenedIsRecordedOnlyAfterSheetPresentation() async throws {
         let analytics = MockAnalytics()
         let viewModel = makeViewModel(

@@ -43,11 +43,28 @@ public final class SavedViewModel {
 
     // MARK: - Exposed Repo/Router State
 
+    var showsConsultations: Bool {
+        get { router.showsConsultations }
+        set { router.showsConsultations = newValue }
+    }
+
     public var favorites: [FavoriteItem] { favoriteRepo.favorites }
     public var recentSearches: [RecentSearch] { recentSearchRepo.recentSearches }
     public var toast: CompareToast? { router.toast }
 
     public func dismissToast() { router.dismissToast() }
+    func startScheduleSearch() {
+        router.showsConsultations = false
+        router.activeTab = .search
+        router.showsSchedulePlanner = true
+    }
+
+    func phoneURL(for schoolID: String) -> URL? {
+        guard let phone = kindergartenRepo.kindergartens.first(where: { $0.kindercode == schoolID })?.phone,
+              !phone.filter(\.isNumber).isEmpty else { return nil }
+        return URL(string: "tel:\(phone.filter(\.isNumber))")
+    }
+
     public func navigateToSearch() { router.activeTab = .search }
 
     public func isCompared(_ kindergarten: Kindergarten) -> Bool {
@@ -64,9 +81,11 @@ public final class SavedViewModel {
         KindergartenDetailSheet(
             kindergarten: kindergarten,
             reviews: reviewRepo.reviews(for: kindergarten.kindercode),
+            isReviewsLoading: reviewRepo.isLoading,
+            reviewError: reviewRepo.error,
             reviewsVersion: reviewRepo.reviewsData?.version,
             vacancySummary: vacancyRepo?.vacancy(for: kindergarten.kindercode),
-            vacancyDatasetVersion: vacancyRepo?.vacancyData?.version,
+            vacancyAvailability: vacancyRepo?.vacancyData?.availability,
             isVacancyLoading: vacancyRepo?.isLoading ?? false,
             vacancyError: vacancyRepo?.error,
             isCompared: compareRepo.contains(kindergarten.kindercode),
@@ -98,28 +117,26 @@ public final class SavedViewModel {
     // MARK: - Review Engagement
 
     private func trackDetailPresented(for kindergarten: Kindergarten) {
-        analytics?.track(event: .detailOpened, properties: [
+        var properties: AnalyticsProperties = [
             "kindergarten_id": .string(kindergarten.kindercode),
             "kindercode": .string(kindergarten.kindercode),
             "kindergarten_type": .string(kindergarten.type.rawValue),
             "source": .string("saved"),
             "has_reviews": .bool(!reviewRepo.reviews(for: kindergarten.kindercode).isEmpty),
             "review_count": .int(reviewRepo.reviews(for: kindergarten.kindercode).count),
-            "has_vacancy": .bool((vacancyRepo?.vacancyCount(for: kindergarten.kindercode) ?? 0) > 0),
-        ])
+        ]
+        if let record = vacancyRepo?.vacancy(for: kindergarten.kindercode) {
+            properties["has_vacancy"] = .bool(record.vacancyCount > 0)
+        }
+        analytics?.track(event: .detailOpened, properties: properties)
     }
 
     private func trackVacancyViewed(for kindergarten: Kindergarten) {
-        let vacancyCount = vacancyRepo?.vacancyCount(for: kindergarten.kindercode) ?? 0
-        analytics?.track(event: .vacancyViewed, properties: [
-            "kindergarten_id": .string(kindergarten.kindercode),
-            "kindercode": .string(kindergarten.kindercode),
-            "source": .string("saved_detail"),
-            "vacancy_count": .int(vacancyCount),
-            "has_vacancy": .bool(vacancyCount > 0),
-            "data_version": .string(vacancyRepo?.vacancyData?.version ?? "unknown"),
-            "load_state": .string(vacancyRepo?.isLoading == true ? "loading" : (vacancyRepo?.error == nil ? "loaded" : "error")),
-        ])
+        var properties = (vacancyRepo?.observationProperties(for: kindergarten.kindercode) ?? ["load_state": .string("unavailable")])
+        properties["kindergarten_id"] = .string(kindergarten.kindercode)
+        properties["kindercode"] = .string(kindergarten.kindercode)
+        properties["source"] = .string("saved_detail")
+        analytics?.track(event: .vacancyViewed, properties: properties)
     }
 
     func trackReviewLinkTapped(_ review: ReviewLink, for kindergarten: Kindergarten) {
@@ -199,11 +216,7 @@ public final class SavedViewModel {
                 "source": .string("saved"),
                 "compare_count": .int(compareCount),
             ])
-            if compareCount == 2 {
-                router.activeTab = .compare
-            } else {
-                router.showToast(.success("비교에 담았어요"))
-            }
+            router.showToast(.success("비교할 원 \(compareCount)곳을 담았어요"))
         case .removed:
             analytics?.track(event: .comparisonRemoved, properties: [
                 "kindergarten_id": .string(kindergarten.kindercode),

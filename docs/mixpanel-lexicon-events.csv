@@ -16,3 +16,7 @@ Review Link Tapped,후기 링크 열람,상세 화면에서 외부 후기 링크
 Review Submit Opened,후기 제보 폼 열람,후기 제보용 Google Form으로 이동한 시점. 유치원명/코드가 미리 채워진 상태로 열린다.,Review
 Review Prompt Triggered,앱스토어 리뷰 요청 발동,앱스토어 리뷰 요청을 시스템에 호출한 시점. iOS가 실제 노출 여부를 결정하므로 표시가 보장되지 않는다. 요청 성공이 아니라 트리거 도달로 해석할 것.,Review
 App Store Review Tapped,앱스토어 리뷰 링크 클릭,더보기 탭의 앱스토어 리뷰 작성 링크를 누른 시점.,Review
+Schedule Search Submitted,등하원 시간 검색 제출,등원과 하원 시각으로 새로운 검색을 실행한 시점.,Search
+Schedule Results Viewed,등하원 시간 결과 노출,해당 검색의 결과 화면이 처음 나타난 시점. 빈 결과도 포함.,Search
+Consultation Questions Saved,상담 질문 저장,새 원별 질문이 기기에 저장된 시점.,Engagement
+Consultation Questions Opened,저장한 상담 질문 열기,저장한 상담 질문 목록에 진입한 시점.,Engagement

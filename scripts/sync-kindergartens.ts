@@ -285,25 +285,30 @@ function nullableText(value: Cell | undefined): string | null {
   return cleaned && cleaned !== '-' ? cleaned : null;
 }
 
-function normalizeOperationHours(value: Cell | undefined): string | null {
+export function normalizeOperationHours(value: Cell | undefined): string | null {
   const raw = cleanText(value);
   if (!raw) return null;
+  const parts = raw.split(/\s*[~～–-]\s*/u);
+  if (parts.length !== 2) return raw;
 
-  const fourDigitTimes = raw.match(/\d{4}/g) ?? [];
-  if (fourDigitTimes.length >= 2) {
-    const start = fourDigitTimes[0];
-    const end = fourDigitTimes[fourDigitTimes.length - 1];
-    return `${start.slice(0, 2)}:${start.slice(2)}~${end.slice(0, 2)}:${end.slice(2)}`;
+  const repeatedClock = /^(\d{4})\s*시\s*\1\s*분$/u;
+  if (parts.some((part) => repeatedClock.test(part)) && !parts.every((part) => repeatedClock.test(part))) {
+    return raw;
   }
 
-  const clockTimes = Array.from(raw.matchAll(/(\d{1,2})\s*시\s*(\d{1,2})\s*분/g));
-  if (clockTimes.length >= 2) {
-    const format = (match: RegExpMatchArray) =>
-      `${match[1].padStart(2, '0')}:${match[2].padStart(2, '0')}`;
-    return `${format(clockTimes[0])}~${format(clockTimes[clockTimes.length - 1])}`;
+  function clock(part: string): string | null {
+    // The official bulk export repeats each HHMM as both its hour and minute.
+    const duplicated = part.match(repeatedClock);
+    const compact = duplicated?.[1] ?? (/^\d{4}$/.test(part) ? part : null);
+    const pair = part.match(/^(\d{1,2})\s*(?::\s*(\d{2})|시\s*(\d{1,2})\s*분)$/u);
+    const hour = compact?.slice(0, 2) ?? pair?.[1];
+    const minute = compact?.slice(2) ?? pair?.[2] ?? pair?.[3];
+    if (!hour || !minute || Number(hour) > 23 || Number(minute) > 59) return null;
+    return `${hour.padStart(2, '0')}:${minute.padStart(2, '0')}`;
   }
 
-  return raw;
+  const [start, end] = parts.map(clock);
+  return start && end ? `${start}~${end}` : raw;
 }
 
 function sleep(ms: number): Promise<void> {

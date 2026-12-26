@@ -25,6 +25,7 @@ public final class InMemoryNativeAppStore: NativeAppDataStoring {
 }
 
 public enum NativeAppStorageKey: String, CaseIterable, Sendable {
+    case consultationQuestions = "native.consultationQuestions"
     case favorites = "native.favorites"
     case recentSearches = "native.recentSearches"
     case compareSelection = "native.compareSelection"

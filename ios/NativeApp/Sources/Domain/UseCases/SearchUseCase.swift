@@ -25,6 +25,12 @@ public struct SearchUseCase: Sendable {
         searchEngine.search(raws: catalog, location: location, filters: filters, query: query)
     }
 
+    public func scheduleCandidates(catalog: [KindergartenRaw], near center: Coordinates,
+                                   radius: Double, hours: SchoolHours) -> [ScheduleCandidate] {
+        search(catalog: catalog, location: center, filters: SearchFilters(radiusKM: radius), query: "")
+            .compactMap { ScheduleCandidate(school: $0, requested: hours) }
+    }
+
     /// 로컬 유치원명/주소 자동완성 제안
     public func localSuggestions(
         query: String,

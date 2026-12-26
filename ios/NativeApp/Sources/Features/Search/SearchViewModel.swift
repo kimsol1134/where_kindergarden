@@ -1,6 +1,7 @@
 import Domain
 import Foundation
 import Models
+import MapKit
 import Observation
 import Services
 import SwiftUI
@@ -10,6 +11,7 @@ import SwiftUI
 public final class SearchViewModel {
     public static let defaultCenter = Coordinates(lat: 37.5665, lng: 126.9780)
     public static let defaultLocationLabel = "서울 시청"
+    static let radiusOptions: [Double] = [1, 2, 3, 5, 10]
     private static let searchSuggestionMinimumLength = 2
     private static let searchLocale = Locale(identifier: "ko_KR")
 
@@ -23,6 +25,7 @@ public final class SearchViewModel {
     public var filters: SearchFilters {
         didSet {
             if !isAutomaticallyExpandingRadius {
+                hasExplicitFilters = true
                 scheduleFilterAppliedTracking()
             }
             refresh()
@@ -86,7 +89,8 @@ public final class SearchViewModel {
     private var lastReportedSearchHadResults = false
     /// 빈 결과를 피하려고 반경을 코드가 넓히는 중이면 필터 적용 이벤트를 남기지 않는다.
     private var isAutomaticallyExpandingRadius = false
-    private var resultQuery: String
+    private var hasExplicitFilters = false
+    private(set) var resultQuery: String
     private var pendingDetailAnalyticsProperties: AnalyticsProperties?
     private var currentDeviceLocationTask: Task<Coordinates, Error>?
     private var currentDeviceLocationTaskID = 0
@@ -178,6 +182,63 @@ public final class SearchViewModel {
     public var isSearchTabActive: Bool { router.activeTab == .search }
     public var toast: CompareToast? { router.toast }
 
+    var showsSchedulePlanner: Bool {
+        get { router.showsSchedulePlanner }
+        set { router.showsSchedulePlanner = newValue }
+    }
+
+    func openSavedConsultations() {
+        router.showsConsultations = true
+        router.activeTab = .saved
+    }
+
+    func nearbySchedules(center: Coordinates, radius: Double, hours: SchoolHours, flowID: String) -> [ScheduleCandidate] {
+        analytics?.track(event: .scheduleSearchSubmitted, properties: ["flow_id": .string(flowID)])
+        return searchUseCase.scheduleCandidates(catalog: kindergartenRepo.kindergartens, near: center, radius: radius, hours: hours)
+    }
+
+    func trackScheduleResults(count: Int, flowID: String) {
+        analytics?.track(event: .scheduleResultsViewed, properties: ["flow_id": .string(flowID), "result_count": .int(count)])
+    }
+
+    func scheduleLocalPlaces(query: String, near center: Coordinates) -> [SearchSuggestion] {
+        searchUseCase.localSuggestions(query: query, catalog: kindergartenRepo.kindergartens, userLocation: center)
+    }
+
+    func placeSuggestions(query: String, near center: Coordinates) async -> RemoteLocationSearchResult {
+        if remoteSearchService.isConfigured {
+            let result = await remoteSearchService.suggestions(for: query, near: center)
+            if !result.suggestions.isEmpty || Task.isCancelled { return result }
+        }
+        // Address search remains available when Kakao is unconfigured. The
+        // catalog suggestions in the picker also work completely offline.
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = query
+        request.resultTypes = [.address, .pointOfInterest]
+        request.region = MKCoordinateRegion(center: .init(latitude: center.lat, longitude: center.lng),
+                                            latitudinalMeters: 60_000, longitudinalMeters: 60_000)
+        let search = MKLocalSearch(request: request)
+        let response = try? await withTaskCancellationHandler {
+            try await search.start()
+        } onCancel: {
+            Task { @MainActor in search.cancel() }
+        }
+        var seen = Set<String>()
+        let places: [SearchSuggestion] = (response?.mapItems ?? []).compactMap { item in
+            let place = item.placemark
+            guard place.isoCountryCode == "KR", let title = item.name ?? place.locality else { return nil }
+            // MapKit can return the whole country as a match for an unknown district.
+            guard title != place.country, place.locality != nil || place.subLocality != nil || place.thoroughfare != nil || item.pointOfInterestCategory != nil else { return nil }
+            let coordinates = Coordinates(lat: place.coordinate.latitude, lng: place.coordinate.longitude)
+            let id = "map:\(coordinates.lat),\(coordinates.lng):\(title)"
+            guard seen.insert(id).inserted else { return nil }
+            return SearchSuggestion(id: id, kind: item.pointOfInterestCategory == nil ? .address : .place,
+                                    title: title, subtitle: place.title, coordinates: coordinates)
+        }
+        return RemoteLocationSearchResult(suggestions: places, message: response == nil ? "동네 검색에 연결할 수 없어요. 유치원 이름으로도 찾을 수 있어요." : nil)
+    }
+
+    var hasScheduleCatalog: Bool { !kindergartenRepo.kindergartens.isEmpty }
     public func dismissToast() { router.dismissToast() }
     public func navigateToSearch() { router.activeTab = .search }
     public func navigateToCompare() {
@@ -260,16 +321,12 @@ public final class SearchViewModel {
     }
 
     public var nextRadius: Double {
-        switch filters.radiusKM {
-        case 1: return 2
-        case 2: return 5
-        default: return 5
-        }
+        Self.radiusOptions.first { $0 > filters.radiusKM } ?? filters.radiusKM
     }
 
     /// 한 단계 넓은 반경에서 나올 결과 수. 빈 결과 CTA에 쓴다.
     public var nextRadiusResultCount: Int {
-        guard filters.radiusKM < 5, !kindergartenRepo.kindergartens.isEmpty else { return 0 }
+        guard nextRadius > filters.radiusKM, !kindergartenRepo.kindergartens.isEmpty else { return 0 }
         return searchUseCase.previewCount(
             catalog: kindergartenRepo.kindergartens,
             location: userLocation,
@@ -368,6 +425,7 @@ public final class SearchViewModel {
     // MARK: - Search Text
 
     public func updateSearchText(_ text: String) {
+        guard text != searchText else { return }
         if !trimmedSearchText(text).isEmpty {
             dismissFirstLaunchIfNeeded()
         }
@@ -388,12 +446,10 @@ public final class SearchViewModel {
             case .recent: return nil
             }
         }()
+        searchText = suggestion.kind == .kindergarten ? suggestion.title : ""
+        resultQuery = SearchQueryPolicy.normalizedQuery(searchText)
+        clearSearchSuggestions()
         setLocation(suggestion.coordinates, label: suggestion.title, searchType: mappedType)
-        setSearchText(
-            suggestion.title,
-            refreshSuggestions: false,
-            applyAsResultQuery: suggestion.kind == .kindergarten
-        )
         router.activeTab = .search
     }
 
@@ -525,9 +581,11 @@ public final class SearchViewModel {
         KindergartenDetailSheet(
             kindergarten: kindergarten,
             reviews: reviews(for: kindergarten.kindercode),
+            isReviewsLoading: isReviewsLoading,
+            reviewError: reviewsError,
             reviewsVersion: reviewRepo.reviewsData?.version,
             vacancySummary: vacancy(for: kindergarten.kindercode),
-            vacancyDatasetVersion: vacancyRepo.vacancyData?.version,
+            vacancyAvailability: vacancyRepo.vacancyData?.availability,
             isVacancyLoading: isVacancyLoading,
             vacancyError: vacancyError,
             isCompared: isCompared(kindergarten),
@@ -573,16 +631,11 @@ public final class SearchViewModel {
     }
 
     private func trackVacancyViewed(for kindergarten: Kindergarten, source: String) {
-        let summary = vacancy(for: kindergarten.kindercode)
-        analytics?.track(event: .vacancyViewed, properties: [
-            "kindergarten_id": .string(kindergarten.kindercode),
-            "kindercode": .string(kindergarten.kindercode),
-            "source": .string(source),
-            "vacancy_count": .int(summary?.vacancyCount ?? 0),
-            "has_vacancy": .bool((summary?.vacancyCount ?? 0) > 0),
-            "data_version": .string(vacancyRepo.vacancyData?.version ?? "unknown"),
-            "load_state": .string(isVacancyLoading ? "loading" : (vacancyError == nil ? "loaded" : "error")),
-        ])
+        var properties = vacancyRepo.observationProperties(for: kindergarten.kindercode)
+        properties["kindergarten_id"] = .string(kindergarten.kindercode)
+        properties["kindercode"] = .string(kindergarten.kindercode)
+        properties["source"] = .string(source)
+        analytics?.track(event: .vacancyViewed, properties: properties)
     }
 
     // MARK: - Compare & Favorite
@@ -599,11 +652,7 @@ public final class SearchViewModel {
                 "compare_count": .int(compareCount),
             ])
             refreshSelectedKindergarten()
-            if compareCount == 2 {
-                navigateFromDetailToCompare()
-            } else {
-                router.showToast(.success("비교에 담았어요"))
-            }
+            router.showToast(.success("비교할 원 \(compareCount)곳을 담았어요"))
         case .removed:
             analytics?.track(event: .comparisonRemoved, properties: [
                 "kindergarten_id": .string(kindergarten.kindercode),
@@ -715,8 +764,9 @@ public final class SearchViewModel {
 
     // MARK: - Deep Link
 
-    public func applyDeepLink(_ url: URL) {
-        guard let destination = deepLinkUseCase.resolve(url) else { return }
+    @discardableResult
+    public func applyDeepLink(_ url: URL) -> Bool {
+        guard let destination = deepLinkUseCase.resolve(url) else { return false }
 
         switch destination {
         case let .compare(ids):
@@ -727,6 +777,7 @@ public final class SearchViewModel {
             router.activeTab = .search
             applySearchDeepLink(query: query)
         }
+        return true
     }
 
     public func applyUniversalLink(_ userActivity: NSUserActivity) {
@@ -739,9 +790,10 @@ public final class SearchViewModel {
     public func restoreRecentSearch(_ search: RecentSearch) {
         dismissFirstLaunchIfNeeded()
         guard let coordinates = search.coordinates else { return }
+        searchText = ""
+        resultQuery = ""
+        clearSearchSuggestions()
         setLocation(coordinates, label: search.label, searchType: search.searchType)
-        let text = search.searchType == .currentLocation ? "" : search.label
-        setSearchText(text, refreshSuggestions: false, applyAsResultQuery: false)
         router.activeTab = .search
     }
 
@@ -832,7 +884,7 @@ public final class SearchViewModel {
             query: resultQuery
         )
 
-        if !isAutomaticallyExpandingRadius {
+        if !isAutomaticallyExpandingRadius && !hasExplicitFilters && resultQuery.isEmpty {
             while let expandedRadius = searchUseCase.expandedRadiusIfNeeded(
                 currentRadius: workingFilters.radiusKM,
                 results: workingResults
@@ -944,9 +996,11 @@ public final class SearchViewModel {
             "has_reviews": .bool(!reviews(for: kindergarten.kindercode).isEmpty),
             // 후기 1건과 10건은 사용자 경험이 전혀 다르다. 유무만으로는 구분되지 않아 건수를 함께 보낸다.
             "review_count": .int(reviews(for: kindergarten.kindercode).count),
-            "has_vacancy": .bool(vacancyCount(for: kindergarten.kindercode) > 0),
         ]
 
+        if let record = vacancy(for: kindergarten.kindercode) {
+            properties["has_vacancy"] = .bool(record.vacancyCount > 0)
+        }
         let resolvedRank = rankPosition
             ?? results.firstIndex(where: { $0.kindercode == kindergarten.kindercode }).map { $0 + 1 }
         if let resolvedRank {
@@ -1004,17 +1058,6 @@ public final class SearchViewModel {
 
         setSearchText("", refreshSuggestions: false, applyAsResultQuery: false)
         setLocation(coordinates, label: "현재 위치", searchType: .currentLocation)
-        expandRadiusForSparseCurrentLocationResultsIfNeeded()
-    }
-
-    private func expandRadiusForSparseCurrentLocationResultsIfNeeded() {
-        guard results.isEmpty, filters.radiusKM < 5 else { return }
-
-        let expandedRadii: [Double] = [2, 5]
-        for radius in expandedRadii where radius > filters.radiusKM {
-            filters.radiusKM = radius
-            if !results.isEmpty { break }
-        }
     }
 
     private func resolveCurrentDeviceLocation() async throws -> Coordinates {
@@ -1069,12 +1112,6 @@ public final class SearchViewModel {
         remoteSearchSuggestions = []
         searchSuggestionMessage = nil
 
-        guard remoteSearchService.isConfigured else {
-            isSearchSuggestionsLoading = false
-            searchSuggestionMessage = remoteSearchService.unavailableMessage
-            return
-        }
-
         isSearchSuggestionsLoading = true
         let origin = userLocation
         let querySnapshot = trimmedQuery
@@ -1088,7 +1125,7 @@ public final class SearchViewModel {
                 return
             }
 
-            let result = await self.remoteSearchService.suggestions(for: querySnapshot, near: origin)
+            let result = await self.placeSuggestions(query: querySnapshot, near: origin)
             guard !Task.isCancelled else { return }
             self.applyRemoteSearchSuggestions(result, for: querySnapshot)
         }

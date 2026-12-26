@@ -127,5 +127,5 @@ if [ -n "$selected_source" ]; then
 elif [ -n "$selected_source_label" ]; then
     echo "Using Kakao keys already present in build settings."
 else
-    echo "warning: Kakao keys not found in worktree-local or shared-global config. Search tab will stay in degraded map fallback mode."
+    echo "warning: Kakao keys not found in worktree-local or shared-global config. Search uses the Apple Maps fallback."
 fi

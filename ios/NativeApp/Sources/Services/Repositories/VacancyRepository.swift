@@ -25,11 +25,12 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
     }
 
     public func vacancy(for kindercode: String) -> VacancySummary? {
-        vacancyData?.items[kindercode]
+        guard vacancyData?.availability?.isOutsidePublicationPeriod != true else { return nil }
+        return vacancyData?.items[kindercode]
     }
 
     public func vacancyCount(for kindercode: String) -> Int {
-        vacancyData?.items[kindercode]?.vacancyCount ?? 0
+        vacancy(for: kindercode)?.vacancyCount ?? 0
     }
 
     public func load() async {

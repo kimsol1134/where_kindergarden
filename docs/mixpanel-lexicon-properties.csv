@@ -8,7 +8,7 @@ is_testflight,TestFlight 여부,boolean,super,sandbox receipt 검출로 TestFlig
 days_since_install,설치 후 경과일,number,super,first_launch_at 기준 정수일. 코호트 분석의 기본 축.,3
 session_id,세션 ID,string,super,UUID. applicationDidBecomeActive 시점에 30분 inactive 만료 시 갱신.,3F613727-D3ED-40C2-9C15-A2E547D7AF12
 radius,검색 반경,number,event,검색 반경 km. Search Executed / Empty State Shown / Filter Applied에서 사용.,2
-result_count,결과 수,number,event,Search Executed 이벤트의 결과 유치원 수.,15
+result_count,결과 수,number,event,해당 검색 조건에 맞는 전체 유치원 수.,15
 has_results,결과 존재 여부,boolean,event,result_count > 0 을 boolean으로 노출. 퍼널에서 빠른 필터용.,true
 query_length,쿼리 길이,number,event,정제 전 검색어 글자 수. 0이면 위치 검색 경로.,2
 search_query,검색어(정제),string,event,Search Executed의 검색어 원문. 숫자 연속 토큰은 ##로 마스킹 후 30자 제한.,강남
@@ -24,3 +24,5 @@ to_tab,이후 탭,string,event,Tab Changed로 새로 활성화된 탭 이름.,co
 review_count,후기 건수,number,event,해당 유치원에 연결된 외부 후기 링크 수. has_reviews만으로는 후기 1건과 10건이 구분되지 않아 함께 수집한다.,5
 trigger,리뷰 요청 경로,string,event,Review Prompt Triggered를 유발한 행동. compare_viewed / favorite_milestone.,compare_viewed
 count,발동 시점 개수,number,event,Review Prompt Triggered 시점의 비교 중 유치원 수 또는 즐겨찾기 총 개수.,2
+flow_id,시간 검색 식별자,string,event,한 번의 시간 검색과 결과 노출 및 질문 저장을 연결하는 임시 식별자.,UUID
+question_count,상담 질문 수,number,event,저장 성공 시 새로 추가한 개수. 목록 진입 시 전체 저장 개수.,2
