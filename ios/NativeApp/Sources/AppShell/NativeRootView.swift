@@ -25,7 +25,14 @@ public struct NativeRootView: View {
         // Repositories (shared instances)
         let kindergartenRepo = KindergartenRepository(
             remoteLoader: { try await remoteLoader.data(from: config.kindergartensRemoteURL) },
-            localLoader: { try bundledLoader.data(named: config.kindergartensResourceName) }
+            localLoader: { try bundledLoader.data(named: config.kindergartensResourceName) },
+            localManifest: { try bundledLoader.data(named: "freshness") },
+            remoteManifest: {
+                let root = config.kindergartensRemoteURL.deletingLastPathComponent()
+                return try await remoteLoader.data(from: root.appendingPathComponent("freshness.json"))
+            },
+            cacheURL: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)
+                .first?.appendingPathComponent("catalog-v1.json")
         )
         let reviewRepo = ReviewRepository(
             remoteLoader: { try await remoteLoader.data(from: config.reviewsRemoteURL) },

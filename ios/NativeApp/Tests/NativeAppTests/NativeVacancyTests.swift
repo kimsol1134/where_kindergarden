@@ -36,6 +36,7 @@ final class NativeVacancyTests: XCTestCase {
             remoteLoader: {
                 throw NativeAppDataError.invalidHTTPStatus(500)
             },
+            now: { Date(timeIntervalSince1970: 1_773_878_400) },
             localLoader: {
                 Data(localJSON.utf8)
             }
@@ -47,6 +48,19 @@ final class NativeVacancyTests: XCTestCase {
         XCTAssertEqual(dataset.version, "2026-03-19")
         XCTAssertEqual(dataset.items["A001"]?.vacancyCount, 2)
         XCTAssertEqual(repository.publicationLabel(for: "A001"), "2명")
+        let stale = VacancyRepository(now: { Date(timeIntervalSince1970: 1_774_500_000) }, localLoader: { Data(localJSON.utf8) })
+        await stale.load()
+        XCTAssertNil(stale.vacancy(for: "A001"))
+        XCTAssertEqual(stale.publicationLabel(for: "A001"), "갱신 필요")
+        let zero = localJSON.replacingOccurrences(of: "\"vacancyCount\": 2", with: "\"vacancyCount\": 0")
+            .replacingOccurrences(of: "\"positiveCount\": 1", with: "\"positiveCount\": 0")
+        let registered = VacancyRepository(now: { Date(timeIntervalSince1970: 1_773_878_400) }, localLoader: { Data(zero.utf8) })
+        await registered.load()
+        XCTAssertEqual(registered.publicationLabel(for: "A001"), "0명")
+        XCTAssertEqual(registered.publicationLabel(for: "none"), "정보 없음")
+        let broken = VacancyRepository(localLoader: { Data("{}".utf8) })
+        await broken.load()
+        XCTAssertEqual(broken.publicationLabel(for: "A001"), "확인 필요")
         XCTAssertNil(repository.observationProperties(for: "missing")["vacancy_count"])
     }
 

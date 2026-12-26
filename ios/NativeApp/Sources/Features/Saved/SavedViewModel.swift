@@ -87,6 +87,9 @@ public final class SavedViewModel {
             isReviewsLoading: reviewRepo.isLoading,
             reviewError: reviewRepo.error,
             reviewsVersion: reviewRepo.reviewsData?.version,
+            catalogCheckedAt: kindergartenRepo.manifest?.catalog?.checkedAt,
+            catalogIsStale: kindergartenRepo.manifest?.catalog?.needsUpdate() != false,
+            vacancyIsExpired: vacancyRepo?.isExpired ?? false,
             vacancySummary: vacancyRepo?.vacancy(for: kindergarten.kindercode),
             vacancyAvailability: vacancyRepo?.vacancyData?.availability,
             isVacancyLoading: vacancyRepo?.isLoading ?? false,
@@ -163,9 +166,7 @@ public final class SavedViewModel {
     // MARK: - Computed Properties
 
     public var favoriteKindergartens: [Kindergarten] {
-        let lookup = Dictionary(
-            uniqueKeysWithValues: kindergartenRepo.kindergartens.map { ($0.kindercode, $0) }
-        )
+        let lookup = kindergartenRepo.lookup
         return favoriteRepo.favorites.compactMap { item in
             lookup[item.kindercode].map { Kindergarten(raw: $0, distance: -1) }
         }

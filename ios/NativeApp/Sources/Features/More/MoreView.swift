@@ -1,4 +1,5 @@
 import Services
+import Models
 import SwiftUI
 #if canImport(UIKit)
 import UIKit
@@ -71,12 +72,34 @@ public struct MoreView: View {
                         )
                     }
                     #endif
-                    DisclosureGroup("데이터 출처") {
-                        StatRow(title: "유치원 정보", value: "유치원알리미 공시")
-                        StatRow(title: "공식 결원", value: "유보통합 입소·입학신청사이트")
-                        StatRow(title: "후기 원문", value: "네이버 블로그·카페")
+                    DisclosureGroup("데이터 출처와 확인일") {
+                        StatRow(title: "표시 중인 기관 자료", value: viewModel.catalogOrigin.label)
+                        StatRow(title: "유치원알리미 공시", value: viewModel.manifest?.catalog?.sourceLabel ?? "확인 필요")
+                        if viewModel.manifest?.catalog?.latestMissingCodes?.isEmpty == false {
+                            Text("최근 공시에 빠진 항목이 있어 이전 회차 전체 자료를 사용합니다.")
+                                .font(.footnote).foregroundStyle(slateBlue)
+                        }
+                        StatRow(title: "기관 확인", value: PublicDataManifest.dateLabel(viewModel.manifest?.catalog?.checkedAt))
+                        StatRow(title: "교육부 지역 코드", value: PublicDataManifest.dateLabel(viewModel.manifest?.regionCodes?.checkedAt))
+                        StatRow(title: "후기 목록 대조", value: PublicDataManifest.dateLabel(viewModel.manifest?.reviews?.catalogReconciledAt))
                         StatRow(title: "후기 목록 버전", value: reviewVersionText)
+                        StatRow(title: "유보통합포털 결원 수집", value: PublicDataManifest.dateLabel(viewModel.vacancyVersion))
+                        if let next = viewModel.vacancyAvailability?.nextOpensOn {
+                            StatRow(title: "공개 예정일", value: next)
+                        }
                         StatRow(title: "지도", value: "카카오맵 · Apple 지도")
+                        if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {
+                            Text("이전 자료가 포함되어 있어요. 실제 운영과 모집 조건은 원에 확인해 주세요.")
+                                .font(.footnote).foregroundStyle(slateBlue)
+                        }
+                        Button("자료 다시 확인") {
+                            Task {
+                                async let catalog: Void = viewModel.loadCatalog()
+                                async let vacancies: Void = viewModel.loadVacancy()
+                                async let reviews: Void = viewModel.loadReviews()
+                                _ = await (catalog, vacancies, reviews)
+                            }
+                        }.disabled(viewModel.isRefreshingCatalog || viewModel.isVacancyLoading || viewModel.isReviewsLoading)
                     }
                 } header: {
                     MoreSectionHeader(title: "권한 및 정보")

@@ -1,3 +1,4 @@
+import { isExpired, validateVacancySnapshot } from '@/lib/vacancy/presentation';
 import { create } from 'zustand';
 import type { VacancyDataset, VacancySummary } from '@/types';
 
@@ -42,7 +43,7 @@ async function fetchVacancyDataset(url: string, useNoStore: boolean): Promise<Va
       throw new Error(`공식 결원 데이터 로드 실패: ${response.status}`);
     }
 
-    return (await response.json()) as VacancyDataset;
+    return validateVacancySnapshot(await response.json() as VacancyDataset);
   } finally {
     clearTimeout(timeoutId);
   }
@@ -103,7 +104,7 @@ export const useVacancyStore = create<VacancyState & VacancyActions>((set, get) 
 
   getByKindergartenId: (kindergartenId) => {
     const { data } = get();
-    if (!data) {
+    if (!data || data.availability || isExpired(data)) {
       return null;
     }
 

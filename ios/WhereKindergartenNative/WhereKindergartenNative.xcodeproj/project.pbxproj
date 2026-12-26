@@ -13,6 +13,7 @@
 		6E9A9CAA3EAE26E600A56F98 /* AppShell in Frameworks */ = {isa = PBXBuildFile; productRef = 41EAF112B635B0F638C82AC1 /* AppShell */; };
 		C21BF0BD13CEF6E1687A5D87 /* kindergartens.json in Resources */ = {isa = PBXBuildFile; fileRef = 35428D688B8EE0590B8914FC /* kindergartens.json */; };
 		EC743E9EFFC6BB7CAD5D32B4 /* WhereKindergartenNativeHostApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C677919E47B35DA97754F1F /* WhereKindergartenNativeHostApp.swift */; };
+		FCACF13AFF4A6AB88A239BE8 /* freshness.json in Resources */ = {isa = PBXBuildFile; fileRef = E775DA12434A053A40CFF84E /* freshness.json */; };
 		F4C2954BA9320C7419680B12 /* vacancy.json in Resources */ = {isa = PBXBuildFile; fileRef = 614B734E74A5B7BDBEA8C104 /* vacancy.json */; };
 /* End PBXBuildFile section */
 
@@ -22,6 +23,7 @@
 		3FCECE0A46E3B97EC9E75983 /* inject_kakao_keys.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = inject_kakao_keys.sh; sourceTree = "<group>"; };
 		43C2215E8F5BD484A2ACBDE8 /* reviews.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = reviews.json; path = ../../../public/data/reviews.json; sourceTree = "<group>"; };
 		5882C84991C544378008A018 /* KakaoKeys.local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = KakaoKeys.local.xcconfig; sourceTree = "<group>"; };
+		E775DA12434A053A40CFF84E /* freshness.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = freshness.json; path = ../../../public/data/freshness.json; sourceTree = "<group>"; };
 		614B734E74A5B7BDBEA8C104 /* vacancy.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = vacancy.json; path = ../../../public/data/vacancy.json; sourceTree = "<group>"; };
 		6C677919E47B35DA97754F1F /* WhereKindergartenNativeHostApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhereKindergartenNativeHostApp.swift; sourceTree = "<group>"; };
 		9C3128356D85B9C9F84A37DA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -124,6 +126,7 @@
 			children = (
 				35428D688B8EE0590B8914FC /* kindergartens.json */,
 				43C2215E8F5BD484A2ACBDE8 /* reviews.json */,
+				E775DA12434A053A40CFF84E /* freshness.json */,
 				614B734E74A5B7BDBEA8C104 /* vacancy.json */,
 			);
 			name = Data;
@@ -212,6 +215,7 @@
 				3B4A40E78AF3CD83AFB8BB53 /* LaunchScreen.storyboard in Resources */,
 				C21BF0BD13CEF6E1687A5D87 /* kindergartens.json in Resources */,
 				2F8EFBCB22FF27C4B61449DB /* reviews.json in Resources */,
+				FCACF13AFF4A6AB88A239BE8 /* freshness.json in Resources */,
 				F4C2954BA9320C7419680B12 /* vacancy.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

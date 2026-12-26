@@ -160,7 +160,7 @@ describe('KindergartenDetailPanel', () => {
       />
     );
 
-    expect(screen.getByText('현재 빈 자리가 없어요')).toBeInTheDocument();
+    expect(screen.getByText('공시 결원 0명')).toBeInTheDocument();
     expect(screen.getByText('최종 변경일 2026.03.17')).toBeInTheDocument();
   });
 
@@ -179,7 +179,7 @@ describe('KindergartenDetailPanel', () => {
       onCompareToggle={() => undefined} isInCompare={false} canAddToCompare />);
     expect(screen.getByText(/2027-03-02/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /유보통합포털/ })).toHaveAttribute('href', 'https://enter.childinfo.go.kr/');
-    expect(screen.queryByText('현재 빈 자리가 없어요')).not.toBeInTheDocument();
+    expect(screen.queryByText('공시 결원 0명')).not.toBeInTheDocument();
   });
 
   it('should render unregistered state', () => {

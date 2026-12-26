@@ -35,8 +35,8 @@ public struct FitReasonBuilder: Sendable {
             reasons.append(
                 KindergartenFitReason(
                     icon: "sun",
-                    text: "정원여유",
-                    priority: boosted(76, when: filters.hasVacancy == true)
+                    text: "공시 결원 \(vacancyCount)명",
+                    priority: 76
                 )
             )
         }

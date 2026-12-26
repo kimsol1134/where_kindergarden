@@ -17,8 +17,9 @@ import { createHash, X509Certificate } from 'node:crypto';
 import { rootCertificates } from 'node:tls';
 import { SIGUNGU_CODES, type SigunguCode } from './data/sigungu-codes';
 import {
-  koreanDate, parseOfficialVacancyPeriod, publicationPeriods, scheduleUrl, vacancyClosure,
+  koreanDate, parseOfficialVacancyPeriod, publicationPeriods, scheduleUrl, vacancyClosure, shouldCheckPublication, verifiedPublication,
 } from './data/vacancy-publication-periods';
+import { assertPublishableVacancy } from './data/vacancy-safety';
 import { parseVacancyDetailPage, parseVacancyListPage } from '../src/lib/vacancy/parser';
 import type { VacancyDataset, VacancySummary } from '../src/types/vacancy';
 
@@ -196,6 +197,12 @@ function parseArgs(argv: string[]): SyncOptions {
       ? path.resolve(argv[outputIndex + 1])
       : null;
 
+  if (outputPath === path.resolve('public/data/vacancy.json')) {
+    throw new Error('Public vacancy data may only be changed by a validated publication');
+  }
+  if (argv.includes('--allow-partial') && !argv.includes('--no-publish') && !argv.includes('--dry-run') && !isTestMode) {
+    throw new Error('Partial diagnostics require --no-publish');
+  }
   if (isTestMode && argv.includes('--publish')) {
     throw new Error('--test 결과는 public/data/vacancy.json에 게시할 수 없습니다');
   }
@@ -347,6 +354,7 @@ async function collectSigunguSummaries(
   const firstPageHtml = await fetchListPage(sigungu, aidYear, 1);
   const firstPage = parseListResponse(firstPageHtml, aidYear);
 
+  const seen = new Set(firstPage.items.map(item => item.kindercode));
   for (const item of firstPage.items) {
     itemsMap.set(item.kindercode, mergeSummary(itemsMap.get(item.kindercode), item));
   }
@@ -355,12 +363,15 @@ async function collectSigunguSummaries(
     await sleep(REQUEST_DELAY_MS);
     const pageHtml = await fetchListPage(sigungu, aidYear, pageIndex);
     const page = parseListResponse(pageHtml, aidYear);
+    if (page.totalCount !== firstPage.totalCount) throw new Error('List count changed during pagination');
     if (page.items.length === 0) throw new Error(`Expected rows on list page ${pageIndex}`);
 
     for (const item of page.items) {
+      seen.add(item.kindercode);
       itemsMap.set(item.kindercode, mergeSummary(itemsMap.get(item.kindercode), item));
     }
   }
+  if (seen.size !== firstPage.totalCount) throw new Error('Incomplete list or duplicate rows across pages');
 }
 
 async function enrichDetails(
@@ -557,26 +568,31 @@ async function main(): Promise<void> {
   const now = new Date();
   const calendarYear = koreanDate(now).slice(0, 4);
   let periods = publicationPeriods;
-  if (!periods.some((period) => period.opensOn.startsWith(calendarYear + '-'))) {
+  if (shouldCheckPublication(now, periods)) {
     try {
       const response = await requestTrusted(scheduleUrl, { headers: { 'User-Agent': BROWSER_USER_AGENT } });
       const announced = response.status === 200 ? parseOfficialVacancyPeriod(response.body, calendarYear) : null;
       if (announced) {
-        periods = [...periods, announced].sort((a, b) => a.opensOn.localeCompare(b.opensOn));
-        if (options.publishPublic) atomicWriteJson(path.join(process.cwd(), 'scripts/data/vacancy-periods.json'), JSON.stringify(periods, null, 2) + '\n');
-        log(`Official vacancy publication dates: ${announced.opensOn} to ${announced.closesOn}`);
-      } else {
-        warn('No confirmed dates on the official calendar; attempting live vacancy collection');
-      }
-    } catch (error) {
-      warn(`Official calendar check failed; attempting live vacancy collection: ${error}`);
+        periods = [...periods.filter(period => !period.opensOn.startsWith(calendarYear + '-')), announced]
+          .sort((a, b) => a.opensOn.localeCompare(b.opensOn));
+        log('Official vacancy publication dates confirmed ' + announced.opensOn + ' to ' + announced.closesOn);
+      } else warn('No verified vacancy dates. Keeping publication closed.');
+    } catch {
+      warn('Official calendar unavailable. Keeping publication closed.');
     }
   }
+  const saveVerifiedCalendar = () => {
+    if (options.publishPublic && periods !== publicationPeriods && !options.isDryRun) {
+      atomicWriteJson(path.join(process.cwd(), 'scripts/data/vacancy-periods.json'), JSON.stringify(periods, null, 2) + '\n');
+    }
+  };
   const closure = vacancyClosure(now, periods);
   if (closure) {
     publishClosedPeriod(closure, options);
+    saveVerifiedCalendar();
     return;
   }
+  if (options.publishPublic) verifiedPublication(now, options.aidYear, periods);
   if (process.argv.includes('--if-needed')) {
     const current: VacancyDataset = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data/vacancy.json'), 'utf8'));
     if (!current.availability && current.quality?.status === 'complete' && current.aidYear === options.aidYear &&
@@ -647,7 +663,13 @@ async function main(): Promise<void> {
   }
 
   if (!options.isDryRun) {
+    if (options.publishPublic) {
+      const completedAt = new Date();
+      verifiedPublication(completedAt, options.aidYear, periods);
+      assertPublishableVacancy(dataset, completedAt, SIGUNGU_CODES.length);
+    }
     writeJsonFiles(dataset, options);
+    saveVerifiedCalendar();
   } else {
     log('Dry-run complete; no files were written');
   }

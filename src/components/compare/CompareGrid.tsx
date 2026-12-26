@@ -1,6 +1,10 @@
 'use client';
 
 import XCircle from 'lucide-react/dist/esm/icons/x-circle';
+import { useEffect } from 'react';
+import { DataSourceNote } from '@/components/DataSourceNote';
+import { publicationLabel } from '@/lib/vacancy/presentation';
+import { useVacancyStore } from '@/stores/vacancyStore';
 import { useCompareStore } from '@/stores';
 import {
   getCompareCandidateInsights,
@@ -26,6 +30,8 @@ interface CompareGridProps {
 
 export function CompareGrid({ items }: CompareGridProps) {
   const { removeItem } = useCompareStore();
+  const { data: vacancy, loadData, isLoading, error } = useVacancyStore();
+  useEffect(() => { void loadData(); }, [loadData]);
 
   // 동적 그리드 컬럼 클래스 (2개 vs 3개) - minmax로 최소 너비 보장
   const gridCols =
@@ -132,6 +138,8 @@ export function CompareGrid({ items }: CompareGridProps) {
 
       {/* 비교 내용 */}
       <div className="bg-white">
+        <div className="p-3"><DataSourceNote /></div>
+        <p className="px-4 pb-3 text-xs">공시 결원과 현원은 등록 기준이며, 실제 모집 여부는 각 원에 확인하세요.</p>
         {/* Section: 기본 정보 */}
         <CompareSection title="기본 정보">
           <CompareRow label="주소" gridCols={gridCols}>
@@ -146,6 +154,16 @@ export function CompareGrid({ items }: CompareGridProps) {
             ))}
           </CompareRow>
 
+          <CompareRow label="공시 운영시간" gridCols={gridCols}>
+            {items.map(item => <div key={item.kindercode} className="p-3 text-sm text-center">{item.operationHours || '확인 필요'}</div>)}
+          </CompareRow>
+          <CompareRow label="공식 결원" gridCols={gridCols}>
+            {items.map(item => (
+              <div key={item.kindercode} className="p-3 text-sm text-center">
+                {isLoading ? '확인 중' : error ? '확인 필요' : publicationLabel(vacancy, item.kindercode)}
+              </div>
+            ))}
+          </CompareRow>
           <CompareRow label="정원 / 현원" gridCols={gridCols}>
             {items.map((item) => {
               const fillRate = item.capacity > 0 ? Math.round((item.currentCount / item.capacity) * 100) : 0;

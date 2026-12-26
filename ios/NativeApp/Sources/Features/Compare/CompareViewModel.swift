@@ -51,9 +51,7 @@ public final class CompareViewModel {
     // MARK: - Computed Properties
 
     public var comparedKindergartens: [Kindergarten] {
-        let lookup = Dictionary(
-            uniqueKeysWithValues: kindergartenRepo.kindergartens.map { ($0.kindercode, $0) }
-        )
+        let lookup = kindergartenRepo.lookup
         return compareRepo.selection.ids.compactMap { id in
             lookup[id].map { Kindergarten(raw: $0, distance: -1) }
         }

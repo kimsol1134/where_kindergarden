@@ -1,5 +1,6 @@
 import Models
 
+@MainActor
 public protocol CompareStoring: AnyObject, Sendable {
     var selection: CompareSelection { get }
     func toggle(id: String) -> CompareToggleResult

@@ -1,6 +1,7 @@
 import Foundation
 import Models
 
+@MainActor
 public protocol FavoriteStoring: AnyObject, Sendable {
     var favorites: [FavoriteItem] { get }
     func toggle(for kindergarten: Kindergarten)

@@ -33,3 +33,21 @@ export function vacancyClosure(date: Date, periods = publicationPeriods) {
     scheduleSource: next?.source ?? previous.source,
   };
 }
+
+/** A regional announcement is provisional until the central portal agrees. */
+export function shouldCheckPublication(now: Date, periods = publicationPeriods): boolean {
+  const today = koreanDate(now);
+  const period = periods.find(item => item.opensOn.startsWith(today.slice(0, 4)));
+  if (!period) return true;
+  const remaining = Date.parse(period.opensOn) - Date.parse(today);
+  return period.source !== scheduleUrl && remaining <= 14 * 86_400_000 && today <= period.closesOn;
+}
+
+export function verifiedPublication(now: Date, year: string, periods = publicationPeriods) {
+  const today = koreanDate(now);
+  const active = periods.find(period => period.opensOn <= today && today <= period.closesOn);
+  if (!active || active.source !== scheduleUrl || !active.opensOn.startsWith(year + '-')) {
+    throw new Error('Unverified vacancy period or school year. Retaining prior publication.');
+  }
+  return active;
+}

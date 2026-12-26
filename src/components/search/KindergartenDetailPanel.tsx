@@ -1,5 +1,7 @@
 'use client';
 
+import { DataSourceNote } from '@/components/DataSourceNote';
+import { isExpired, koreanDay } from '@/lib/vacancy/presentation';
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import X from 'lucide-react/dist/esm/icons/x';
@@ -321,6 +323,7 @@ export function KindergartenDetailPanel({
             <ReviewLinkList kindergartenId={kindergarten.kindercode} />
           ) : (
           <>
+          <div className="px-5 pt-3"><DataSourceNote /></div>
           {/* 기관 기본 정보 */}
           <div className="p-6 bg-white border-b border-[rgba(203,188,174,0.12)] mb-2">
             <div className="flex items-center gap-2 mb-2">
@@ -628,15 +631,20 @@ export function KindergartenDetailPanel({
               </div>
             ) : vacancyData?.availability?.status === 'outside_publication_period' ? (
               <div className="rounded-xl border border-[rgba(203,188,174,0.18)] bg-[var(--brand-mist)] px-4 py-5">
-                <div className="text-sm font-semibold text-gray-700">지금은 공식 결원정보 공개 기간이 아닙니다.</div>
+                <div className="text-sm font-semibold text-gray-700">
+                  {vacancyData.availability.nextOpensOn && vacancyData.availability.nextOpensOn <= koreanDay(new Date())
+                    ? '공개 재개 여부를 확인하고 있습니다.' : '지금은 공식 결원정보 공개 기간이 아닙니다.'}
+                </div>
                 <p className="mt-1 text-xs text-[var(--brand-ink-soft)]">
-                  {vacancyData.availability.nextOpensOn &&
+                  {vacancyData.availability.nextOpensOn && vacancyData.availability.nextOpensOn > koreanDay(new Date()) &&
                     `다음 공개 예정일은 ${vacancyData.availability.nextOpensOn}입니다. `}
                   현재 입학 가능 여부는 유치원에 문의해 주세요.
                 </p>
                 <a className="mt-2 inline-block text-sm underline" href="https://enter.childinfo.go.kr/"
                   target="_blank" rel="noopener noreferrer">유보통합포털에서 모집 일정 확인</a>
               </div>
+            ) : vacancyData && isExpired(vacancyData) ? (
+              <p className="text-sm text-amber-800">결원 자료를 갱신해야 해요. 마지막 수집일 {vacancyData.version.slice(0, 10)}</p>
             ) : vacancySummary && vacancySummary.vacancyCount > 0 ? (
               <div className="space-y-4">
                 <div className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-4">
@@ -682,12 +690,12 @@ export function KindergartenDetailPanel({
             ) : vacancySummary ? (
               <div className="rounded-xl border border-[rgba(78,169,109,0.12)] bg-[rgba(78,169,109,0.06)] px-4 py-5">
                 <div className="text-sm font-semibold text-[var(--brand-leaf-deep)]">
-                  현재 빈 자리가 없어요
+                  공시 결원 0명
                 </div>
                 <div className="text-xs text-[var(--brand-leaf)] mt-1">
                   {formattedVacancyUpdatedAt
                     ? `최종 변경일 ${formattedVacancyUpdatedAt}`
-                    : '이 유치원에 현재 빈 자리가 없어요'}
+                    : '등록 기준일 미상'}
                 </div>
               </div>
             ) : (
@@ -696,10 +704,18 @@ export function KindergartenDetailPanel({
                   공식 결원 등록 정보가 없습니다.
                 </div>
                 <div className="text-xs text-[var(--brand-ink-soft)] mt-1">
-                  빈 자리 정보를 제공하지 않는 유치원이에요. 직접 전화로 확인해보세요.
+                  미등록 상태로는 현재 인원을 확인할 수 없어요.
                 </div>
               </div>
             )}
+            <div className="mt-3 text-sm text-[var(--brand-ink-soft)]">
+              공시 인원과 실제 모집 여부는 다를 수 있어요.
+              {kindergarten.phone && kindergarten.phone.replace(/\D/g, '') && (
+                <a className="ml-2 inline-block underline" href={'tel:' + kindergarten.phone.replace(/\D/g, '')}>
+                  모집 여부 전화 확인
+                </a>
+              )}
+            </div>
           </div>
 
           {/* 안전 정보 */}

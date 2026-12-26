@@ -10,6 +10,15 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
     public private(set) var isLoading = false
     public private(set) var error: String?
 
+    private let now: @Sendable () -> Date
+    private var observationDate: Date?
+    public var isExpired: Bool {
+        guard let data = vacancyData, data.availability == nil, !data.items.isEmpty else { return false }
+        guard let observationDate else { return true }
+        let age = now().timeIntervalSince(observationDate)
+        return age < -300 || age > 72 * 3_600
+    }
+
     private let decoder: JSONDecoder
     private let remoteLoader: (@Sendable () async throws -> Data)?
     private let localLoader: @Sendable () throws -> Data
@@ -17,15 +26,17 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
     public init(
         decoder: JSONDecoder = JSONDecoder(),
         remoteLoader: (@Sendable () async throws -> Data)? = nil,
+        now: @escaping @Sendable () -> Date = { Date() },
         localLoader: @escaping @Sendable () throws -> Data
     ) {
+        self.now = now
         self.decoder = decoder
         self.remoteLoader = remoteLoader
         self.localLoader = localLoader
     }
 
     public func vacancy(for kindercode: String) -> VacancySummary? {
-        guard vacancyData?.availability?.isOutsidePublicationPeriod != true else { return nil }
+        guard !isExpired, vacancyData?.availability?.isOutsidePublicationPeriod != true else { return nil }
         return vacancyData?.items[kindercode]
     }
 
@@ -39,24 +50,36 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
         error = nil
         defer { isLoading = false }
 
-        do {
-            if let remoteLoader {
-                do {
-                    let remoteData = try await remoteLoader()
-                    vacancyData = try decoder.decode(VacancyDataset.self, from: remoteData)
-                    return
-                } catch {
-                    // Remote fetch is best-effort. Local bundled data is the fallback contract.
-                }
+        if let remoteLoader, let data = try? await remoteLoader(), let remote = try? await validated(data) {
+            if remote.availability != nil || observationDate == nil ||
+                (PublicDataManifest.timestamp(remote.version) ?? .distantPast) >= (observationDate ?? .distantPast) {
+                replace(with: remote)
+                return
             }
-
-            let localData = try localLoader()
-            vacancyData = try decoder.decode(VacancyDataset.self, from: localData)
+        }
+        guard vacancyData == nil else { return }
+        do {
+            let data = try await Task.detached { [localLoader] in try localLoader() }.value
+            replace(with: try await validated(data))
         } catch {
-            self.error = error.localizedDescription
-            vacancyData = nil
+            self.error = "공식 결원 자료를 확인할 수 없어요. 원에 문의해 주세요."
         }
     }
+
+    private func validated(_ data: Data) async throws -> VacancyDataset {
+        try await Task.detached { [decoder] in
+            let dataset = try decoder.decode(VacancyDataset.self, from: data)
+            guard dataset == .empty || dataset.isConsistent else { throw ValidationError.inconsistent }
+            return dataset
+        }.value
+    }
+
+    private func replace(with data: VacancyDataset) {
+        observationDate = PublicDataManifest.timestamp(data.version)
+        vacancyData = data
+    }
+
+    private enum ValidationError: Error { case inconsistent }
 }
 
 public extension VacancyRepository {

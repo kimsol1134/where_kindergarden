@@ -59,7 +59,7 @@ public enum KakaoShareService {
 
         ShareApi.shared.shareDefault(templateObject: templateJSON) { sharingResult, error in
             if let error {
-                logger.error("Kakao share failed: \(error.localizedDescription, privacy: .public)")
+                logger.error("Kakao share failed: \(error.localizedDescription, privacy: .private)")
                 completion(false)
                 return
             }

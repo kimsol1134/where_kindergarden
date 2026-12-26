@@ -11,7 +11,7 @@ public enum SearchLens: CaseIterable, Hashable {
     public var label: String {
         switch self {
         case .vacancy:
-            return "현원 < 정원"
+            return "공시 현원 < 정원"
         case .bus:
             return "셔틀"
         case .afterSchool:

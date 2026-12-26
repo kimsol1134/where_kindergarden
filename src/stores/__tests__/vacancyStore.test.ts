@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useVacancyStore } from '../vacancyStore';
 import type { VacancyDataset } from '@/types';
 
@@ -41,7 +41,10 @@ const mockVacancyData: VacancyDataset = {
 };
 
 describe('useVacancyStore', () => {
+  afterEach(() => { vi.useRealTimers(); });
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-03-17T08:00:00Z'));
     useVacancyStore.setState({
       data: null,
       isLoaded: false,
@@ -111,7 +114,10 @@ describe('useVacancyStore', () => {
   });
 
   describe('getters', () => {
-    beforeEach(() => {
+    afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-03-17T08:00:00Z'));
       useVacancyStore.setState({
         data: mockVacancyData,
         isLoaded: true,

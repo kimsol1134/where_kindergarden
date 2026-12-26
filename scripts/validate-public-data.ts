@@ -46,6 +46,8 @@ interface KindergartenMetadata {
   source: string;
   sourceVersion: string;
   sourceLabel: string;
+  latestAvailableVersion?: string;
+  latestMissingCodes?: string[];
   collectedAt: string;
   totalCount: number;
   registryCount: number;
@@ -626,6 +628,8 @@ function main(): void {
         status: kindergartenMeta.status,
         sourceVersion: kindergartenMeta.sourceVersion,
         sourceLabel: kindergartenMeta.sourceLabel,
+        latestAvailableVersion: kindergartenMeta.latestAvailableVersion,
+        latestMissingCodes: kindergartenMeta.latestMissingCodes,
         checkedAt: kindergartenMeta.collectedAt,
         maxAgeHours: MAX_AGE_HOURS.kindergartens,
         totalCount: kindergartens.length,

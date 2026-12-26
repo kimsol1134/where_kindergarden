@@ -1,5 +1,6 @@
 import Models
 
+@MainActor
 public protocol ReviewProviding: AnyObject, Sendable {
     var reviewsData: ReviewsData? { get }
     var isLoading: Bool { get }

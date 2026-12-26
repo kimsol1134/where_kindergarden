@@ -369,7 +369,7 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
         }
 
         func authenticationFailed(_ errorCode: Int, desc: String) {
-            Self.logger.error("Kakao authentication failed code=\(errorCode, privacy: .public) desc=\(desc, privacy: .public)")
+            Self.logger.error("Kakao authentication failed code=\(errorCode, privacy: .public) desc=\(desc, privacy: .private)")
             runtimeMessage.wrappedValue = runtimeFailureMessage(for: errorCode)
         }
 
@@ -503,7 +503,7 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
                 let target = MapPoint(longitude: currentState.center.lng, latitude: currentState.center.lat)
                 let cameraUpdate = CameraUpdate.make(target: target, zoomLevel: defaultSearchZoomLevel, mapView: mapView)
                 mapView.moveCamera(cameraUpdate)
-                Self.logger.debug("Moved Kakao camera to target lat=\(self.currentState.center.lat, privacy: .public) lng=\(self.currentState.center.lng, privacy: .public)")
+                Self.logger.debug("Moved Kakao camera to search center")
             }
         }
 
@@ -530,7 +530,7 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
                 )
             }
             Self.logger.debug(
-                "Centered Kakao camera on current location lat=\(currentLocation.lat, privacy: .public) lng=\(currentLocation.lng, privacy: .public) zoom=\(zoomLevel, privacy: .public)"
+                "Centered Kakao camera on current location zoom=\(zoomLevel, privacy: .public)"
             )
         }
 

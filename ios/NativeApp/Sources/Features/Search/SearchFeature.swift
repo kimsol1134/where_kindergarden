@@ -904,6 +904,11 @@ private struct ResultSheet: View {
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
+                        if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {
+                            let last = PublicDataManifest.dateLabel(viewModel.manifest?.catalog?.checkedAt)
+                            Text("유치원알리미 · \(last) 확인 · 이전 자료 포함. 더보기에서 다시 확인할 수 있어요.")
+                                .font(.footnote).foregroundStyle(slateBlue)
+                        }
                         if !recentSearchPreview.isEmpty {
                             RecentSearchSummaryStrip(searches: recentSearchPreview) { search in
                                 viewModel.restoreRecentSearch(search)
@@ -1111,7 +1116,9 @@ private struct AdvancedFilterSheet: View {
                 Section("원하는 조건") {
                     option("방과후 운영", \.hasAfterSchool)
                     option("통학차량 운영", \.hasBus)
-                    option("현원이 정원보다 적은 원", \.hasVacancy)
+                    option("공시 현원이 정원보다 적은 원", \.hasVacancy)
+                    Text("공시 당시의 인원 기준입니다. 현재 모집 여부는 각 원에 확인하세요.")
+                        .font(.footnote).foregroundStyle(slateBlue)
                     option("1인당 면적 5㎡ 이상", \.hasLargeSpace)
                     option("실내 놀이터", \.hasIndoorPlayground)
                     option("2010년 이후 지어진 건물", \.hasModernBuilding)

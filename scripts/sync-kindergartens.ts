@@ -341,7 +341,9 @@ async function fetchWithRetry(
   throw new Error(`${label} failed: ${lastError instanceof Error ? lastError.message : lastError}`);
 }
 
-async function discoverLatestTiming(): Promise<{ timing: string; label: string }> {
+interface DisclosurePeriod { timing: string; label: string }
+
+async function discoverTimings(): Promise<DisclosurePeriod[]> {
   const response = await fetchWithRetry(OPEN_DATA_PAGE_URL, {}, 'disclosure timing discovery');
   const html = await response.text();
   const options = Array.from(
@@ -351,19 +353,44 @@ async function discoverLatestTiming(): Promise<{ timing: string; label: string }
   if (options.length === 0) {
     throw new Error('No disclosure periods found on the official download page');
   }
-  return options[0];
+  return [...new Map(options.map(period => [period.timing, period])).values()];
 }
 
-async function validateDisclosureCatalog(timing: string): Promise<void> {
+async function availableDisclosureCodes(timing: string): Promise<string[]> {
   const response = await fetchWithRetry(DISCLOSURE_LIST_URL(timing), {}, 'disclosure catalog');
   const catalog = (await response.json()) as Record<string, string>;
-  const availableCodes = new Set(Object.values(catalog));
-  const missing = Object.values(SOURCE_SPECS)
-    .map((spec) => spec.code)
-    .filter((code) => !availableCodes.has(code));
-  if (missing.length > 0) {
-    throw new Error(`Disclosure ${timing} is missing source codes: ${missing.join(', ')}`);
+  if (!catalog || typeof catalog !== 'object' || !Object.values(catalog).includes('05')) {
+    throw new Error('Disclosure catalog missing general information');
   }
+  return Object.values(catalog);
+}
+
+// Some disclosure rounds omit annual components. Re-check a complete round
+// against the live operating registry, never combine records across periods.
+export async function resolveDisclosurePeriod(
+  periods: DisclosurePeriod[],
+  loadCodes: (timing: string) => Promise<string[]>,
+  requested: string | null = null,
+  published?: string
+) {
+  const latest = periods[0];
+  if (!latest) throw new Error('No disclosure periods found');
+  const candidates = requested
+    ? periods.filter(period => period.timing === requested)
+    : periods.slice(0, 2).filter(period => period.timing.slice(0, 4) === latest.timing.slice(0, 4));
+  let missing: string[] = [];
+  for (const period of candidates) {
+    if (published && period.timing < published) throw new Error('Refusing to downgrade public disclosure');
+    const codes = new Set(await loadCodes(period.timing));
+    const absent = Object.values(SOURCE_SPECS).map(spec => spec.code).filter(code => !codes.has(code));
+    if (!absent.length) return { ...period, latestTiming: latest.timing, latestMissingCodes: missing };
+    // Only a known seasonal omission can fall back. A broken response must fail.
+    if (absent.some(code => !['042', '041', '111'].includes(code))) {
+      throw new Error('Unexpected disclosure omissions ' + absent.join(', '));
+    }
+    missing = absent;
+  }
+  throw new Error('No complete disclosure round. Missing source codes ' + missing.join(', '));
 }
 
 async function downloadBulkDataset(timing: string, spec: SourceSpec): Promise<BulkDataset> {
@@ -641,12 +668,15 @@ function atomicWrite(targetPath: string, content: string): void {
 
 async function main(): Promise<void> {
   const options = parseArgs(process.argv.slice(2));
-  const discovered = await discoverLatestTiming();
-  const timing = options.timing ?? discovered.timing;
-  const timingLabel = timing === discovered.timing ? discovered.label : timing;
-  log(`starting kindergarten sync: ${timingLabel} (${timing}), publish=${options.publishPublic}`);
-
-  await validateDisclosureCatalog(timing);
+  const metadataPath = path.join(process.cwd(), 'public/data/kindergartens.meta.json');
+  const published = options.publishPublic && fs.existsSync(metadataPath)
+    ? JSON.parse(fs.readFileSync(metadataPath, 'utf8')).sourceVersion as string : undefined;
+  const { timing, label: timingLabel, latestTiming, latestMissingCodes } = await resolveDisclosurePeriod(
+    await discoverTimings(), availableDisclosureCodes, options.timing, published);
+  if (latestMissingCodes.length) {
+    warn('Latest round ' + latestTiming + ' lacks ' + latestMissingCodes.join(', ') + '. Using full round ' + timing);
+  }
+  log('Starting kindergarten sync ' + timingLabel + ' (' + timing + ')');
   const registry = await downloadRegistry();
   const downloaded: Record<string, BulkDataset> = {};
   for (const [name, spec] of Object.entries(SOURCE_SPECS)) {
@@ -882,6 +912,8 @@ async function main(): Promise<void> {
     identifierSource: REGISTRY_URL,
     sourceVersion: timing,
     sourceLabel: timingLabel,
+    latestAvailableVersion: latestTiming,
+    latestMissingCodes,
     collectedAt: new Date().toISOString(),
     totalCount: records.length,
     registryCount: registry.length,
@@ -896,7 +928,7 @@ async function main(): Promise<void> {
     checksumSha256: createHash('sha256').update(payload).digest('hex'),
     fieldNotes: {
       outdoor_playground_area:
-        '2026 공개 교실면적 자료에서 제공되지 않아 0으로 설정; 과거 조리실 면적 오매핑을 제거함',
+        '공개 교실면적 자료에서 제공되지 않아 0으로 설정. 조리실 면적은 사용하지 않음',
       has_playground: '실내체육장 또는 놀이시설 안전검사 대상 여부로 계산',
       omittedNotInOperatingRegistry:
         '공시자료에 있으나 현재 운영 명부(휴원·폐원 제외)에 없는 기관은 게시하지 않음',

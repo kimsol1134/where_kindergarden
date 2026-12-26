@@ -28,7 +28,7 @@ const CHIP_INACTIVE = 'brand-chip text-[var(--brand-ink-soft)] hover:border-[rgb
 /** 토글형 필터 칩 정의 */
 const TOGGLE_FILTERS = [
   { key: 'hasBus', label: '셔틀버스', icon: Bus },
-  { key: 'hasVacancy', label: '여유정원', icon: UserCheck },
+  { key: 'hasVacancy', label: '공시 현원 < 정원', icon: UserCheck },
   { key: 'hasIndoorPlayground', label: '실내놀이터', icon: Home },
   { key: 'hasLargeSpace', label: '넓은 공간', icon: Maximize },
   { key: 'hasModernBuilding', label: '최신건물', icon: Building2 },
@@ -61,7 +61,6 @@ export function SearchHeader() {
 
   // Hydration mismatch 방지: 클라이언트 마운트 후에만 localStorage 값 사용
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 마운트 상태 추적은 의도적인 패턴
     setHasMounted(true);
   }, []);
 

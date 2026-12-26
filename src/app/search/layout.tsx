@@ -8,14 +8,14 @@ import { OG_IMAGE } from '@/lib/constants';
 export const metadata: Metadata = {
   title: '내 주변 유치원 검색 지도',
   description:
-    '현재 위치나 주소를 입력해 가까운 유치원을 지도에서 찾고 거리순, 국공립·사립, 셔틀버스, 여유정원 조건으로 비교하세요.',
+    '현재 위치나 주소를 입력해 가까운 유치원을 지도에서 찾고 거리순, 국공립·사립, 셔틀버스, 공시 현원 < 정원 조건으로 비교하세요.',
   alternates: {
     canonical: '/search',
   },
   openGraph: {
     title: '내 주변 유치원 검색 지도 | 우리동네 유치원',
     description:
-      '가까운 유치원을 지도에서 찾고 거리순, 국공립·사립, 셔틀버스, 여유정원 조건으로 비교하세요.',
+      '가까운 유치원을 지도에서 찾고 거리순, 국공립·사립, 셔틀버스, 공시 현원 < 정원 조건으로 비교하세요.',
     url: '/search',
     images: [
       {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '내 주변 유치원 검색 지도 | 우리동네 유치원',
     description:
-      '가까운 유치원을 지도에서 찾고 거리순, 국공립·사립, 셔틀버스, 여유정원 조건으로 비교하세요.',
+      '가까운 유치원을 지도에서 찾고 거리순, 국공립·사립, 셔틀버스, 공시 현원 < 정원 조건으로 비교하세요.',
     images: [OG_IMAGE.path],
   },
 };

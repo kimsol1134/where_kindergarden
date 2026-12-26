@@ -78,7 +78,7 @@ public final class SearchViewModel {
     // MARK: - Internal State
 
     private var hasBootstrapped: Bool
-    private var kindergartenLookup: [String: KindergartenRaw]
+    private var kindergartenLookup: [String: KindergartenRaw] { kindergartenRepo.lookup }
     private var pendingSearchDeepLinkQuery: String?
     @ObservationIgnored nonisolated(unsafe) private var searchDeepLinkTask: Task<Void, Never>?
     @ObservationIgnored nonisolated(unsafe) private var searchSuggestionTask: Task<Void, Never>?
@@ -153,7 +153,6 @@ public final class SearchViewModel {
         self.reviewPrompt = reviewPrompt
 
         self.hasBootstrapped = false
-        self.kindergartenLookup = [:]
         self.searchText = searchText
         self.resultQuery = SearchQueryPolicy.normalizedQuery(searchText)
         self.pendingDetailAnalyticsProperties = nil
@@ -189,6 +188,13 @@ public final class SearchViewModel {
 
     // MARK: - Exposed Repo/Router State
 
+    var manifest: PublicDataManifest? { kindergartenRepo.manifest }
+    var catalogOrigin: SnapshotOrigin { kindergartenRepo.origin }
+    var catalogRefreshFailed: Bool { kindergartenRepo.refreshFailed }
+    var catalogNeedsUpdate: Bool { manifest?.catalog?.needsUpdate() != false || manifest?.regionCodes?.needsUpdate() != false }
+    var vacancyVersion: String? { vacancyRepo.vacancyData?.version }
+    var vacancyAvailability: VacancyAvailability? { vacancyRepo.vacancyData?.availability }
+    private(set) var isRefreshingCatalog = false
     public var reviewsData: ReviewsData? { reviewRepo.reviewsData }
     public var compareSelectionIDs: [String] { compareRepo.selection.ids }
     public var favorites: [FavoriteItem] { favoriteRepo.favorites }
@@ -365,7 +371,7 @@ public final class SearchViewModel {
         var result: [(label: String, reset: () -> Void)] = []
         if filters.hasBus == true { result.append(("통학차량", { [self] in filters.hasBus = nil })) }
         if filters.hasAfterSchool == true { result.append(("방과후", { [self] in filters.hasAfterSchool = nil })) }
-        if filters.hasVacancy == true { result.append(("여유정원", { [self] in filters.hasVacancy = nil })) }
+        if filters.hasVacancy == true { result.append(("공시 현원 < 정원", { [self] in filters.hasVacancy = nil })) }
         if filters.hasLargeSpace == true { result.append(("넓은공간", { [self] in filters.hasLargeSpace = nil })) }
         if filters.hasIndoorPlayground == true { result.append(("실내놀이터", { [self] in filters.hasIndoorPlayground = nil })) }
         if filters.hasModernBuilding == true { result.append(("최신건물", { [self] in filters.hasModernBuilding = nil })) }
@@ -386,34 +392,49 @@ public final class SearchViewModel {
     }
 
     public func loadCatalog() async {
-        guard !isCatalogLoading else { return }
-        isCatalogLoading = true
+        guard !isRefreshingCatalog else { return }
+        isRefreshingCatalog = true
+        isCatalogLoading = kindergartenRepo.kindergartens.isEmpty
         catalogError = nil
-        defer { isCatalogLoading = false }
-
+        defer {
+            isCatalogLoading = false
+            isRefreshingCatalog = false
+        }
         let start = ProcessInfo.processInfo.systemUptime
+        if isCatalogLoading {
+            await kindergartenRepo.loadInitial()
+            if !kindergartenRepo.kindergartens.isEmpty {
+                applyCatalog()
+                isCatalogLoading = false
+                trackCatalogLoad(since: start)
+            }
+        }
+        let previous = kindergartenRepo.kindergartens
         await kindergartenRepo.load()
+        if previous.isEmpty { trackCatalogLoad(since: start) }
+        if kindergartenRepo.kindergartens.isEmpty {
+            catalogError = kindergartenRepo.error ?? "기관 자료가 비어 있어요."
+        } else if previous != kindergartenRepo.kindergartens || deferredTrigger != nil {
+            applyCatalog()
+        }
+    }
+
+    private func trackCatalogLoad(since start: TimeInterval) {
         analytics?.track(event: .catalogLoadFinished, properties: [
-            "success": .bool(kindergartenRepo.error == nil && !kindergartenRepo.kindergartens.isEmpty),
+            "success": .bool(!kindergartenRepo.kindergartens.isEmpty),
+            "source": .string(catalogOrigin.rawValue),
             "result_count": .int(kindergartenRepo.kindergartens.count),
             "elapsed_ms": .int(Int((ProcessInfo.processInfo.systemUptime - start) * 1_000))
         ])
+    }
 
-        if let repoError = kindergartenRepo.error {
-            catalogError = repoError
-            results = []
-        } else {
-            kindergartenLookup = Dictionary(
-                uniqueKeysWithValues: kindergartenRepo.kindergartens.map { ($0.kindercode, $0) }
-            )
-            refresh(trigger: deferredTrigger ?? .automatic)
-            deferredTrigger = nil
-            refreshSearchSuggestions()
-
-            if let pendingSearchDeepLinkQuery {
-                self.pendingSearchDeepLinkQuery = nil
-                applySearchDeepLink(query: pendingSearchDeepLinkQuery)
-            }
+    private func applyCatalog() {
+        refresh(trigger: deferredTrigger ?? .automatic)
+        deferredTrigger = nil
+        refreshSearchSuggestions()
+        if let pendingSearchDeepLinkQuery {
+            self.pendingSearchDeepLinkQuery = nil
+            applySearchDeepLink(query: pendingSearchDeepLinkQuery)
         }
     }
 
@@ -615,6 +636,9 @@ public final class SearchViewModel {
             isReviewsLoading: isReviewsLoading,
             reviewError: reviewsError,
             reviewsVersion: reviewRepo.reviewsData?.version,
+            catalogCheckedAt: kindergartenRepo.manifest?.catalog?.checkedAt,
+            catalogIsStale: kindergartenRepo.manifest?.catalog?.needsUpdate() != false,
+            vacancyIsExpired: vacancyRepo.isExpired,
             vacancySummary: vacancy(for: kindergarten.kindercode),
             vacancyAvailability: vacancyRepo.vacancyData?.availability,
             isVacancyLoading: isVacancyLoading,

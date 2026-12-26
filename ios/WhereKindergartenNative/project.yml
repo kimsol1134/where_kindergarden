@@ -48,6 +48,9 @@ targets:
       - path: ../../public/data/reviews.json
         group: Resources/Data
         buildPhase: resources
+      - path: ../../public/data/freshness.json
+        group: Resources/Data
+        buildPhase: resources
       - path: ../../public/data/vacancy.json
         group: Resources/Data
         buildPhase: resources

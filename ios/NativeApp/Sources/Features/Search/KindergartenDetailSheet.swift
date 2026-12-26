@@ -12,6 +12,9 @@ struct KindergartenDetailSheet: View {
     let isReviewsLoading: Bool
     let reviewError: String?
     let reviewsVersion: String?
+    let catalogCheckedAt: String?
+    let catalogIsStale: Bool
+    let vacancyIsExpired: Bool
     let vacancySummary: VacancySummary?
     let vacancyAvailability: VacancyAvailability?
     let isVacancyLoading: Bool
@@ -161,7 +164,12 @@ struct KindergartenDetailSheet: View {
                             Label("공시 운영시간  \(kindergarten.operationHours ?? "확인 필요")", systemImage: "clock")
                             Label(kindergarten.hasAfterSchool ? "방과후 운영" : "방과후 미운영", systemImage: "sun.max")
                             Label(kindergarten.hasBus ? "통학차량 운영 · \(kindergarten.busCount)대" : "통학차량 미운영", systemImage: "bus")
-                            Text("유치원알리미 공시 기준").font(.caption).foregroundStyle(slateSoft)
+                            Text("유치원알리미 · \(PublicDataManifest.dateLabel(catalogCheckedAt)) 확인")
+                                .font(.caption).foregroundStyle(slateSoft)
+                            if catalogIsStale {
+                                Text("이전 공시 자료입니다. 최신 운영 조건은 원에 확인하세요.")
+                                    .font(.footnote).foregroundStyle(slateBlue)
+                            }
                         }.font(.subheadline)
                     }
                     sectionVacancy
@@ -241,9 +249,9 @@ struct KindergartenDetailSheet: View {
                     ProgressView("결원정보 확인 중")
                 } else if let availability = vacancyAvailability, availability.isOutsidePublicationPeriod {
                     Text("공개 기간 종료").font(.headline)
-                    if let next = availability.nextOpensOn {
-                        Text("다음 공개 예정일 \(next)").font(.subheadline).foregroundStyle(slateBlue)
-                    }
+                    Text(availability.announcement()).font(.subheadline).foregroundStyle(slateBlue)
+                } else if vacancyIsExpired {
+                    Text("최근 72시간 내 결원 자료가 없어 인원 표시를 보류했어요.").font(.subheadline)
                 } else if let error = vacancyError {
                     Text(error)
                         .font(.subheadline)
@@ -265,6 +273,13 @@ struct KindergartenDetailSheet: View {
                 } else {
                     Text("이 원의 결원정보를 확인할 수 없어요. 모집 여부는 원에 문의해 주세요.")
                         .font(.subheadline).foregroundStyle(slateBlue)
+                }
+                Text("공시 인원과 실제 모집 여부는 다를 수 있어요.")
+                    .font(.footnote).foregroundStyle(slateBlue)
+                if let phoneURL {
+                    Link(destination: phoneURL) {
+                        Label("모집 여부 전화 확인", systemImage: "phone").frame(minHeight: 44)
+                    }.accessibilityIdentifier("detail.verifyAdmission")
                 }
             }
         }
@@ -500,7 +515,7 @@ private struct VacancyBarRow: View {
                 .fill(hasVacancy ? jadeGreen : coralRed)
                 .frame(height: 8)
 
-            Text(hasVacancy ? "\(vacancy)명 여유" : "마감")
+            Text("공시 \(vacancy)명")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(hasVacancy ? jadeDeep : coralRed)
                 .frame(width: 64, alignment: .trailing)

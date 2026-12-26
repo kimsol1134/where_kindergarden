@@ -18,7 +18,7 @@ export interface SearchFilters {
   radius: RadiusOption;
   type: InstitutionFilter;
   hasBus: boolean | null;
-  hasVacancy: boolean | null; // 여유정원 있음
+  hasVacancy: boolean | null; // 공시 현원 < 정원 있음
   hasIndoorPlayground: boolean | null; // 실내놀이터
   hasLargeSpace: boolean | null; // 넓은 공간 (1인당 5㎡ 이상)
   hasModernBuilding: boolean | null; // 최신 건물 (2010년 이후)
@@ -271,7 +271,7 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
       filtered = filtered.filter((k) => k.hasBus === filters.hasBus);
     }
 
-    // 여유정원 필터 (capacity > currentCount)
+    // 공시 현원 < 정원 필터 (capacity > currentCount)
     if (filters.hasVacancy === true) {
       filtered = filtered.filter((k) => k.capacity > k.currentCount);
     }

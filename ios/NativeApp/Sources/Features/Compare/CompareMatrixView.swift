@@ -52,6 +52,8 @@ struct CompareMatrixView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Toggle("차이점만 보기", isOn: $differencesOnly).font(.subheadline.bold())
+            Text("공시 결원과 정원은 등록 당시 기준이에요. 현재 모집 여부는 원에 확인하세요.")
+                .font(.footnote).foregroundStyle(slateBlue)
             if let distanceOrigin {
                 Text("직선거리는 \(distanceOrigin) 기준이에요.").font(.footnote).foregroundStyle(slateBlue)
             }
