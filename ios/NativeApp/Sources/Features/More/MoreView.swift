@@ -115,6 +115,12 @@ public struct MoreView: View {
                 }
 
                 Section {
+                    NavigationLink("기기 안정성 기록") { StabilitySettings() }
+                } header: {
+                    MoreSectionHeader(title: "기기 진단")
+                }
+
+                Section {
                     if viewModel.configuration.mixpanelToken != nil {
                         Toggle("앱 사용 분석 허용", isOn: Binding(
                             get: { analyticsEnabled },
@@ -257,5 +263,42 @@ private struct SettingsRow: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+}
+
+private struct StabilitySettings: View {
+    private let health = DeviceStability.shared
+
+    var body: some View {
+        List {
+            Section {
+                Toggle("이 기기에 진단 건수 보관", isOn: Binding(
+                    get: { health.enabled }, set: health.setEnabled
+                ))
+                .accessibilityIdentifier("more.localDiagnostics")
+            } footer: {
+                Text("켜 둔 기간에 iOS가 제공한 앱 종료와 멈춤 건수만 이 기기에서 정리합니다. 원본 보고서와 호출 기록은 저장하지 않으며 사용 분석으로 보내지 않습니다. 끄면 기록을 지웁니다.")
+            }
+            if health.enabled {
+                Section {
+                    if health.totals.isEmpty {
+                        Text("아직 받은 진단이 없습니다. iOS에서 진단을 늦게 보내거나 보내지 않을 수 있어요.")
+                    }
+                    ForEach(health.totals) { item in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("버전 \(item.version) · 빌드 \(item.build)").font(.headline)
+                            Text("충돌 \(item.crashes)건 · 멈춤 \(item.hangs)건").font(.subheadline)
+                        }.accessibilityElement(children: .combine)
+                    }
+                } header: {
+                    Text("최근 14일 · 최대 100개 구간")
+                } footer: {
+                    Text("앱 사용 횟수나 전체 사용자의 충돌 비율을 나타내는 수치는 아닙니다.")
+                }
+            }
+        }
+        .navigationTitle("기기 안정성 기록")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { health.resume() }
     }
 }

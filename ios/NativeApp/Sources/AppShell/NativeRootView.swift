@@ -145,6 +145,7 @@ public struct NativeRootView: View {
             _ = await (services, bootstrap)
         }
         .onAppear {
+            DeviceStability.shared.resume()
             #if canImport(UIKit)
             configureNativeTabBarAppearance()
             #endif
@@ -163,6 +164,7 @@ public struct NativeRootView: View {
         .environment(consultations)
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
             router.comparisonHistory.prune()
+            DeviceStability.shared.resume()
         }
         .tint(jadeDeep)
         .preferredColorScheme(.light)
