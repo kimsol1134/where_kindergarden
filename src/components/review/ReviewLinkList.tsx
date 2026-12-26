@@ -51,17 +51,7 @@ export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
   const reviews = getByKindergartenId(kindergartenId);
 
   if (reviews.length === 0) {
-    return (
-      <>
-        <ReviewEmpty kindergartenId={kindergartenId} />
-        <ReviewSuggestionModal
-          isOpen={isAddModalOpen}
-          onClose={() => setIsAddModalOpen(false)}
-          kindergartenId={kindergartenId}
-          type="add"
-        />
-      </>
-    );
+    return <ReviewEmpty kindergartenId={kindergartenId} />;
   }
 
   const sortedReviews = visibleReviewLinks(reviews, kindergartenId);

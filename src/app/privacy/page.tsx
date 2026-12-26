@@ -79,10 +79,11 @@ export default function PrivacyPage() {
                 </li>
               </ul>
               <p className="mb-4 text-[var(--brand-ink-soft)]">
-                웹에서 직접 후기를 제보하거나 정정을 요청하면 기관 코드, 링크·제목·출처 또는
+                웹 내 접수 기능이 제공되는 경우, 여기서 제출한 기관 코드, 링크·제목·출처 또는
                 대상 후기 코드와 사유, 선택적으로 입력한 이메일을 Supabase에 저장합니다.
-                제출 횟수 제한을 위해 IP 주소도 저장합니다. iOS에서 제보 양식을 열면
-                유치원 이름과 코드가 Google Forms에 전달됩니다.
+                이때 제출 횟수 제한을 위해 IP 주소도 저장합니다. 웹 또는 iOS에서 외부 제보
+                양식을 열면 유치원 이름과 코드가 Google Forms에 전달됩니다. 정정 요청을
+                메일로 보내는 경우 수신자는 보낸 주소와 직접 전송한 내용을 확인할 수 있습니다.
               </p>
               <h3 className="font-semibold text-[var(--brand-ink)] mb-2">
                 나. 자동 수집 항목 (분석)
@@ -225,8 +226,8 @@ export default function PrivacyPage() {
                 <div>
                   <h3 className="font-semibold text-[var(--brand-ink)] mb-1">Android</h3>
                   <p className="text-[var(--brand-ink-soft)] text-sm">
-                    설정 &gt; 앱 &gt; 우리동네 유치원 &gt; 권한에서 위치 접근
-                    권한 변경
+                    Android 브라우저의 사이트 설정에서 위치 권한을 변경할 수 있습니다.
+                    설치형 웹앱은 앱 정보 또는 해당 브라우저의 사이트 설정에서 확인해 주세요.
                   </p>
                 </div>
               </div>

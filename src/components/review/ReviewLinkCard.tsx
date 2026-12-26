@@ -115,7 +115,7 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
       {onDeleteSuggestion && (
         <button
           onClick={handleDeleteClick}
-          className="absolute bottom-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-gray-200 opacity-100 md:opacity-0 md:group-hover/card:opacity-100 hover:bg-red-50 hover:border-red-200 transition-all"
+          className="absolute bottom-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-gray-200 opacity-100 md:opacity-0 md:group-hover/card:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-emerald-700 hover:bg-red-50 hover:border-red-200 transition-all"
           title="삭제 제안"
           aria-label="잘못된 정보 정정·삭제 요청"
         >

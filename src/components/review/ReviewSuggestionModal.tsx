@@ -1,5 +1,8 @@
 'use client';
 
+import { ActionDialog } from '@/components/common/ActionDialog';
+import { useKindergartenStore } from '@/stores/kindergartenStore';
+import { correctionContact, correctionDraft, submissionLink } from '@/lib/review-submission';
 import { useState } from 'react';
 import Flag from 'lucide-react/dist/esm/icons/flag';
 import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
@@ -26,7 +29,43 @@ interface ReviewSuggestionModalProps {
   reviewTitle?: string;
 }
 
-export function ReviewSuggestionModal({
+export function ReviewSuggestionModal(props: ReviewSuggestionModalProps) {
+  if (!props.isOpen) return null;
+  // The exported site has no POST handler. Use the in-app form only on an API-enabled host.
+  return process.env.NEXT_PUBLIC_REVIEW_SUGGESTIONS_API === 'enabled'
+    ? <ServerSuggestion {...props} />
+    : <ExternalSuggestion {...props} />;
+}
+
+function ExternalSuggestion({ onClose, kindergartenId, type, reviewId, reviewTitle }: ReviewSuggestionModalProps) {
+  const school = useKindergartenStore(state => state.getByKindercode(kindergartenId));
+  const add = type === 'add';
+  const href = add ? submissionLink(kindergartenId, school?.name ?? '') : correctionDraft(kindergartenId, reviewId);
+  return (
+    <ActionDialog title={add ? '후기 추가 제안' : '후기 정정·삭제 요청'} onClose={onClose}>
+      <p className="font-bold">{school?.name}</p>
+      {add ? (
+        <p>제보 양식을 열면 유치원 이름과 기관 코드가 Google Forms에 전달돼요. 원문 링크를 확인하고 양식에서 직접 제출해 주세요.</p>
+      ) : (
+        <>
+          <p className="break-words">{reviewTitle}</p>
+          <p>메일 앱에 기관 코드와 후기 코드만 미리 채워요. 사유를 적고 받는 주소를 확인한 후 직접 보내 주세요.</p>
+        </>
+      )}
+      <p>아이의 이름이나 연락처, 사진 등 개인정보는 적지 마세요.</p>
+      {href && <a className="block min-h-11 rounded-xl bg-emerald-800 p-3 text-center font-semibold text-white"
+        href={href} target={add ? '_blank' : undefined} rel="noopener noreferrer">
+        {add ? 'Google 제보 양식 열기 (새 창)' : '메일 앱에서 정정 요청 작성'}
+      </a>}
+      <details className="break-words text-stone-600">
+        <summary className="cursor-pointer py-3">열리지 않을 때 문의 방법</summary>
+        <p>{correctionContact}로 기관 코드 {kindergartenId}{!add && reviewId ? '와 후기 코드 ' + reviewId : ''}를 알려 주세요.</p>
+      </details>
+    </ActionDialog>
+  );
+}
+
+function ServerSuggestion({
   isOpen,
   onClose,
   kindergartenId,
@@ -88,6 +127,9 @@ export function ReviewSuggestionModal({
         body: JSON.stringify(payload),
       });
 
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('제안 접수에 연결할 수 없어요. 입력하신 내용을 확인하고 다시 시도해 주세요.');
+      }
       const data = await response.json();
 
       if (!response.ok) {
