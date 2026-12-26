@@ -2,14 +2,11 @@
 
 App Store Connect 분석 데이터를 매일 자동으로 수집하는 GitHub Actions 워크플로우.
 
-## 워크플로우
+## 실행과 보관
 
-`.github/workflows/daily-asc-analytics.yml`
-
-- **스케줄**: 매일 08:10 KST (23:10 UTC 전일)
-- **수동 실행**: GitHub → Actions → Daily ASC Analytics Collection → Run workflow
-- **결과**: `scripts/data-output/asc-analytics-YYYY-MM.json`을 artifact로 업로드 (90일 보관)
-- **토리거**: `schedule` + `workflow_dispatch`
+- `.github/workflows/daily-asc-analytics.yml`의 기존 일정은 매일 08:10 KST다. 보고서 일자는 UTC 실행일을 기준으로 고른다. 수동 실행은 GitHub Actions에서 `Daily ASC Analytics Collection`을 선택한다.
+- 월별 파일 `scripts/data-output/asc-analytics-YYYY-MM.json`과 요청별 `asc-sales-status.json`을 실행별 산출물로 최대 90일 보관한다.
+- **공개 저장소에서는 실행 로그와 산출물을 다른 열람자가 확인할 수 있다.** 공개 여부를 결정할 권한이 없거나 다운로드 수치를 비공개로 관리해야 하면 비공개 실행 환경에서만 수집한다. 원본 응답, 사용자별 행, 서명된 주소, 인증 자료를 산출물에 추가하지 않는다.
 
 ## 필요한 GitHub Secrets
 
@@ -21,25 +18,13 @@ Repo Settings → Secrets and variables → Actions에 아래 설정을 사용�
 | `APP_STORE_CONNECT_API_ISSUER_ID` | ASC Issuer ID | `<ASC_ISSUER_ID>` |
 | `APP_STORE_CONNECT_API_KEY_P8_B64` | .p8 파일 내용을 base64로 인코딩한 문자열 | (아래 참조) |
 | `APP_STORE_APP_ID` | Apple App ID (숫자, CSV Apple Identifier 필터용) | `6758149645` |
-| `APP_STORE_VENDOR_NUMBER` | ASC Vendor Number (Sales Reports API 필수, 계정 레벨 식별자) | `<ASC_PROVIDER_NUMBER>` |
+| `APP_STORE_VENDOR_NUMBER` | ASC Vendor Number (Sales Reports API 필수, 계정 레벨 식별자) | `<ASC_VENDOR_NUMBER>` |
 
-> **주의**: `APP_STORE_APP_ID`와 `APP_STORE_VENDOR_NUMBER`는 서로 다른 값입니다.
-> - **App ID**: 앱 단위 식별자, App Store URL에 노출됨 (`6758149645`)
-> - **Vendor Number**: 계정 레벨 식별자, ASC → Sales and Trends 우측 상단 계정 메뉴에서 확인 (`solkim|<ASC_PROVIDER_NUMBER>|1` 형식)
+### 계정 확인
 
-### .p8 파일 base64 인코딩
+Apple 공개 앱 ID는 `6758149645`다. `APP_STORE_VENDOR_NUMBER`에는 App Store Connect의 지불 및 재무 보고서에서 확인한 **공급업체 번호**를 쓴다. 우측 상단의 Provider Number로는 판매 보고서 요청이 거절될 수 있다.
 
-로컬에서 한 번만 실행:
-
-```bash
-base64 -i /Users/solkim/.private_keys/AuthKey_<ASC_API_KEY_ID>.p8 | tr -d '\n' | pbcopy
-```
-
-클립보드에 복사된 값을 `APP_STORE_CONNECT_API_KEY_P8_B64` secret으로 등록.
-
-### 값 레퍼런스 (.env.testflight.local과 동일)
-
-이미 로컬에서 사용 중이면 해당 파일에서 값 그대로 가져다 쓰면 됨. `.p8` 경로만 base64 변환 필요.
+로컬 실행에는 `APP_STORE_CONNECT_API_KEY_FILEPATH`로 저장소 외부의 키 파일을 지정한다. GitHub Actions는 `APP_STORE_CONNECT_API_KEY_P8_B64`에서 러너 전용 임시 파일을 준비한다. 키 원문과 인코딩된 문자열 모두 비공개로 관리한다.
 
 ## 수동 실행
 
@@ -50,9 +35,15 @@ gh workflow run "Daily ASC Analytics Collection"
 # 특정 월 수집
 gh workflow run "Daily ASC Analytics Collection" -f month=2026-03
 
-# Analytics Reports API 사용 (비동기 3단계)
-gh workflow run "Daily ASC Analytics Collection" -f use_analytics_api=true
+# 일별 보고서 범위 지정
+gh workflow run "Daily ASC Analytics Collection" -f from_date=2026-10-01 -f to_date=2026-10-07
 ```
+
+### 별도 Analytics Reports 경로
+
+기본 수집 경로는 Sales and Trends다. 선택형 `--analytics`는 Apple에 별도 요청을 생성한다. 요청·응답 계약과 권한을 확인한 환경에서만 사용한다. 기본 일별 수집이나 재시도와 함께 사용하지 않는다. 이 경로의 실계정 동작은 아직 확인되지 않았다.
+
+선택형 경로는 직접 다운로드 주소가 있는 응답과 날짜·지표명·값이 명시된 단일 시계열 형식을 기대한다. 다른 형식과 같은 날 같은 지표의 중복 행은 실패로 처리한다. 다른 세부 분류를 합산하거나 누락값을 0으로 바꾸지 않는다. 인증 헤더는 App Store Connect API 호스트에만 보내고, Apple 하위 도메인의 서명된 파일 요청에는 추가 인증 정보를 싣지 않는다. 지원하지 않는 출처와 리디렉션은 거절한다.
 
 ## 데이터 다운로드
 
@@ -61,7 +52,7 @@ gh workflow run "Daily ASC Analytics Collection" -f use_analytics_api=true
 gh run list --workflow="Daily ASC Analytics Collection" --limit 10
 
 # 특정 run의 artifact 다운로드
-gh run download <RUN_ID> -n asc-analytics-<RUN_ID>
+gh run download "$RUN_ID" -n "asc-analytics-$RUN_ID" --dir "$PRIVATE_OUTPUT"
 ```
 
 ## 일별 집계와 복원
@@ -72,7 +63,7 @@ gh run download <RUN_ID> -n asc-analytics-<RUN_ID>
     pnpm collect:asc-analytics -- --retry
     pnpm collect:asc-analytics -- --from 2026-10-01 --to 2026-10-07
 
-앱 ID는 공개 스토어 ID와 대조한다. 공급자 번호와는 다른 값이다. [Apple 상품 유형](https://developer.apple.com/help/app-store-connect/reference/reporting/product-type-identifiers/) 중 이 앱의 신규 다운로드는 1, 1F, 1T를 합산하고 재다운로드는 3, 3F, 3T를 합산한다. 7 계열 업데이트와 인앱결제 등은 제외한다. 음수 조정은 별도로 행 수만 기록한다. 이전 installs 수치와 이어 붙이지 않는다.
+앱 ID는 공개 스토어 ID와 대조한다. 공급업체 번호와 분리해 관리한다. [Apple 상품 유형](https://developer.apple.com/help/app-store-connect/reference/reporting/product-type-identifiers/) 중 이 앱의 신규 다운로드는 1, 1F, 1T를 합산하고 재다운로드는 3, 3F, 3T를 합산한다. 7 계열 업데이트와 인앱결제 등은 제외한다. 음수 조정은 별도로 행 수만 기록한다. 이전 installs 수치와 이어 붙이지 않는다.
 
 | asc-sales-status.json | 해석 |
 |---|---|

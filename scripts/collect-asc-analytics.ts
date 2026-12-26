@@ -13,9 +13,9 @@ import * as zlib from 'zlib';
 import jwt from 'jsonwebtoken';
 
 // .env.testflight.local 우선, .env.local fallback
-config({ path: '.env.testflight.local' });
-config({ path: '.env.local' });
-config();
+config({ path: '.env.testflight.local', quiet: true });
+config({ path: '.env.local', quiet: true });
+config({ quiet: true });
 
 // ============================================================================
 // 타입 정의 (any 타입 사용 금지 — CLAUDE.md 절대 규칙)
@@ -131,7 +131,7 @@ async function ascFetch(
 ): Promise<Response> {
   await delay(500);
   return fetch(url, {
-    signal: AbortSignal.timeout(30_000),
+    redirect: 'error', signal: AbortSignal.timeout(30_000),
     headers: {
       Authorization: `Bearer ${jwtToken}`,
       Accept: acceptOverride ?? 'application/json',
@@ -223,7 +223,7 @@ export async function fetchAnalyticsReport(
   const createRes = await fetch(
     'https://api.appstoreconnect.apple.com/v1/analyticsReportRequests',
     {
-      method: 'POST',
+      method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30_000),
       headers: {
         Authorization: `Bearer ${jwtToken}`,
         'Content-Type': 'application/json',
@@ -248,13 +248,16 @@ export async function fetchAnalyticsReport(
   );
 
   if (!createRes.ok) {
-    const text = await createRes.text();
-    throw new Error(`Analytics Report Request failed ${createRes.status}: ${text.slice(0, 200)}`);
+    throw new Error('Analytics Report Request failed HTTP ' + createRes.status);
   }
 
-  const createBody = await createRes.json() as AnalyticsReportRequestResponse;
-  const requestId = createBody.data.id;
-  log(`[ASC Analytics] Request ID: ${requestId}`);
+  const createBody = await createRes.json().catch(() => {
+    throw new Error('Invalid analytics request response');
+  }) as AnalyticsReportRequestResponse;
+  const requestId = createBody.data?.id;
+  if (typeof requestId !== 'string' || !/^[a-zA-Z0-9_-]{1,160}$/.test(requestId)) {
+    throw new Error('Invalid analytics report identifier');
+  }
 
   // Step 2: polling — 최대 10분, 30초 간격
   const POLL_INTERVAL_MS = 30_000;
@@ -271,6 +274,7 @@ export async function fetchAnalyticsReport(
     const pollRes = await fetch(
       `https://api.appstoreconnect.apple.com/v1/analyticsReportRequests/${requestId}/reports`,
       {
+        redirect: 'error', signal: AbortSignal.timeout(30_000),
         headers: {
           Authorization: `Bearer ${freshJwt}`,
           Accept: 'application/json',
@@ -283,74 +287,76 @@ export async function fetchAnalyticsReport(
       continue;
     }
 
-    const pollBody = await pollRes.json() as AnalyticsReportInstancesResponse;
+    const pollBody = await pollRes.json().catch(() => {
+      throw new Error('Invalid analytics report response');
+    }) as AnalyticsReportInstancesResponse;
     if (pollBody.data && pollBody.data.length > 0) {
       // 첫 번째 인스턴스 사용
-      instancesUrl = pollBody.data[0].links.url;
-      log(`[ASC Analytics] Report ready: ${instancesUrl}`);
+      instancesUrl = pollBody.data[0].links?.url;
+      if (!instancesUrl) throw new Error('Unsupported analytics report format. No download URL.');
+      log('[ASC Analytics] Report ready.');
       break;
     }
 
     log('[ASC Analytics] Not ready yet, waiting...');
   }
 
-  if (!instancesUrl) {
-    process.stderr.write('ERROR: Analytics Report timed out after 10 minutes.\n');
-    process.exit(1);
-  }
+  if (!instancesUrl) throw new Error('Analytics Report timed out after 10 minutes.');
 
-  // Step 3: 데이터 다운로드
-  log('[ASC Analytics] Step 3: Downloading report data...');
-  const freshJwt2 = generateJwt(config);
-  const dataRes = await fetch(instancesUrl, {
-    headers: {
-      Authorization: `Bearer ${freshJwt2}`,
-      Accept: 'application/json',
-    },
-  });
-
-  if (!dataRes.ok) {
-    throw new Error(`Analytics data download failed ${dataRes.status}`);
-  }
-
-  const text = await dataRes.text();
-  return parseAnalyticsReportData(text);
+  const dataRes = await downloadAnalyticsAsset(instancesUrl, () => generateJwt(config));
+  const rows = parseAnalyticsReportData(await readMaybeGzippedText(dataRes));
+  return rows.filter(row => row.date >= startDate && row.date <= endDate);
 }
 
-function parseAnalyticsReportData(
+/** A signed download URL is a credential itself. Never log it or forward our JWT across hosts. */
+export async function downloadAnalyticsAsset(raw: string, token: () => string): Promise<Response> {
+  let url: URL;
+  try { url = new URL(raw); } catch { throw new Error('Invalid analytics report URL'); }
+  if (url.protocol !== 'https:' || url.port || url.username || url.password || url.hash ||
+      !url.hostname.endsWith('.apple.com')) {
+    throw new Error('Unsupported analytics report host');
+  }
+  const headers: Record<string, string> = { Accept: 'application/a-gzip, text/tab-separated-values' };
+  if (url.origin === 'https://api.appstoreconnect.apple.com') headers.Authorization = 'Bearer ' + token();
+  const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(30_000) })
+    .catch(() => { throw new Error('Analytics report download failed'); });
+  if (!response.ok) throw new Error('Analytics report download failed HTTP ' + response.status);
+  return response;
+}
+
+export function parseAnalyticsReportData(
   content: string
 ): AscDailyMetric[] {
   const metrics: AscDailyMetric[] = [];
   const lines = content.split('\n').filter((l) => l.trim().length > 0);
-  if (lines.length < 2) return metrics;
+  if (!lines.length) throw new Error('Empty analytics report.');
 
   const headers = lines[0].split('\t').map((h) => h.trim().toLowerCase());
   const dateIdx = headers.findIndex((h) => h === 'date' || h === 'day');
   const metricIdx = headers.findIndex((h) => h === 'value' || h === 'count');
   const nameIdx = headers.findIndex((h) => h === 'metric' || h === 'metric name');
 
-  if (dateIdx === -1 || metricIdx === -1) {
-    logWarn(`Analytics report missing required columns. headers=${headers.join(',')}`);
-    return metrics;
+  if (dateIdx === -1 || metricIdx === -1 || nameIdx === -1 ||
+      headers.filter(h => h === 'date' || h === 'day').length !== 1 ||
+      headers.filter(h => h === 'value' || h === 'count').length !== 1 ||
+      headers.filter(h => h === 'metric' || h === 'metric name').length !== 1) {
+    throw new Error('Analytics report missing required columns.');
   }
-
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split('\t');
-    const rawDate = cols[dateIdx]?.trim() ?? '';
-    const valueStr = cols[metricIdx]?.trim() ?? '0';
-    const metricName = nameIdx !== -1 ? (cols[nameIdx]?.trim() ?? 'sessions') : 'sessions';
-    const value = parseFloat(valueStr);
-
-    const date = normalizeDate(rawDate);
-    if (!date || isNaN(value)) continue;
-
-    metrics.push({
-      date,
-      cohort_date: date,
-      metric_name: metricName.toLowerCase().replace(/\s+/g, '_'),
-      value,
-      source: 'asc_analytics_report',
-    });
+  const keys = new Set<string>();
+  for (const line of lines.slice(1)) {
+    const cols = line.split('\t');
+    if (cols.length !== headers.length) throw new Error('Invalid analytics report row.');
+    const date = normalizeDate(cols[dateIdx]?.trim() ?? '');
+    const valueStr = cols[metricIdx]?.trim() ?? '';
+    const metric = (cols[nameIdx]?.trim() ?? '').toLowerCase().replace(/\s+/g, '_');
+    const value = Number(valueStr);
+    if (!date || !metric || !/^\d+(?:\.\d+)?$/.test(valueStr) || !Number.isFinite(value)) {
+      throw new Error('Invalid analytics report row.');
+    }
+    const key = date + '|' + metric;
+    if (keys.has(key)) throw new Error('Duplicate analytics report metrics require separate dimension checks.');
+    keys.add(key);
+    metrics.push({ date, cohort_date: date, metric_name: metric, value, source: 'asc_analytics_report' });
   }
 
   return metrics;
@@ -433,7 +439,7 @@ export function loadConfig(): AscApiConfig {
     process.env.APP_STORE_CONNECT_API_KEY_PATH ??
     '';
   const appId = process.env.APP_STORE_APP_ID?.trim() || APP_STORE_ID;
-  const vendorNumber = process.env.APP_STORE_VENDOR_NUMBER ?? '';
+  const vendorNumber = process.env.APP_STORE_VENDOR_NUMBER?.trim() ?? '';
 
   if (!keyId || !issuerId || !keyPath || !appId) {
     return { keyId, issuerId, privateKey: '', appId, vendorNumber };
@@ -444,7 +450,7 @@ export function loadConfig(): AscApiConfig {
     : keyPath;
 
   if (!fs.existsSync(expandedPath)) {
-    logWarn(`Private key file not found: ${expandedPath}`);
+    logWarn('Configured App Store Connect API key file is unavailable.');
     return { keyId, issuerId, privateKey: '', appId, vendorNumber };
   }
 

@@ -4,11 +4,8 @@
  * generateJwt, parseSalesReportCsv, normalizeDate, AscDailyMetric 스키마 검증
  */
 
-import { describe, it, expect, beforeAll } from 'vitest';
-import { execSync } from 'child_process';
-import * as fs from 'fs';
-import * as path from 'path';
-import * as os from 'os';
+import { describe, it, expect } from 'vitest';
+import { generateKeyPairSync } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 
 import {
@@ -19,41 +16,15 @@ import {
   type AscDailyMetric,
 } from '../../scripts/collect-asc-analytics';
 
-// ============================================================================
-// 테스트용 ES256 키 쌍 생성 (openssl 사용)
-// ============================================================================
-
-let testPrivateKey = '';
-let testPublicKey = '';
-const tmpDir = os.tmpdir();
-
-beforeAll(() => {
-  try {
-    // ES256 (P-256) 키 쌍 생성
-    const privKeyPath = path.join(tmpDir, 'test-asc-priv.pem');
-    const pubKeyPath = path.join(tmpDir, 'test-asc-pub.pem');
-    execSync(`openssl ecparam -name prime256v1 -genkey -noout -out "${privKeyPath}"`, { stdio: 'pipe' });
-    execSync(`openssl ec -in "${privKeyPath}" -pubout -out "${pubKeyPath}"`, { stdio: 'pipe' });
-    testPrivateKey = fs.readFileSync(privKeyPath, 'utf-8');
-    testPublicKey = fs.readFileSync(pubKeyPath, 'utf-8');
-  } catch {
-    // openssl 없는 환경 — 테스트 키 스킵
-    testPrivateKey = '';
-    testPublicKey = '';
-  }
+// Ephemeral fixtures. No key files or host OpenSSL command needed.
+const { privateKey: testPrivateKey, publicKey: testPublicKey } = generateKeyPairSync('ec', {
+  namedCurve: 'prime256v1',
+  publicKeyEncoding: { type: 'spki', format: 'pem' },
+  privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
 });
-
-// ============================================================================
-// generateJwt 테스트
-// ============================================================================
 
 describe('generateJwt', () => {
   it('should generate a valid JWT with correct header and claims', () => {
-    if (!testPrivateKey) {
-      // openssl 없는 환경에서는 스킵
-      return;
-    }
-
     const config: AscApiConfig = {
       keyId: 'TESTKEYID1',
       issuerId: 'test-issuer-uuid',
@@ -100,8 +71,6 @@ describe('generateJwt', () => {
   });
 
   it('should set exp approximately 20 minutes from now', () => {
-    if (!testPrivateKey) return;
-
     const config: AscApiConfig = {
       keyId: 'KEY1',
       issuerId: 'issuer-1',
