@@ -1,5 +1,5 @@
 import type { ReviewLink, ReviewsData } from '@/types/review';
-import { isSafeReviewUrl, reviewDates, reviewIdentityNote } from './review-presentation';
+import { isSafeReviewUrl, reviewDestination, reviewDates, reviewIdentityNote } from './review-presentation';
 
 export interface KindergartenLookupItem {
   kindercode: string;
@@ -105,11 +105,12 @@ export function getEvidenceUrl(review: ReviewLink): string | null {
   const evidenceSearchUrl = getStringField(review.evidence?.structuredFields?.searchUrl);
   const evidenceUrl = sourcePageUrl ?? structuredSearchUrl ?? evidenceSearchUrl;
 
-  if (!evidenceUrl || !isSafeReviewUrl(evidenceUrl) || normalizeUrlForCompare(evidenceUrl) === normalizeUrlForCompare(review.url)) {
+  const destination = evidenceUrl && reviewDestination(evidenceUrl);
+  if (!destination || normalizeUrlForCompare(destination) === normalizeUrlForCompare(review.url)) {
     return null;
   }
 
-  return evidenceUrl;
+  return destination;
 }
 
 export function detectReviewPlatform(review: ReviewLink): ReviewPlatformKey {

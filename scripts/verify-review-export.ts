@@ -12,6 +12,7 @@ async function verify() {
   const { items, reviewsData, publicCount } = loadReviewLinkItems();
   assert.equal(index.version, reviewsData.version);
   assert.equal(items.length, index.totalCount);
+  assert(items.every(({ review }) => new URL(review.url).protocol === 'https:'));
   let groupBytes = 0, maxGroupBytes = 0, schools = 0, links = 0, shared = 0;
   for (let i = 0; i < REVIEW_GROUPS; i++) {
     const file = read('data/review-groups/' + i + '.json');
@@ -34,6 +35,7 @@ async function verify() {
   let rendered = 0;
   for (let i = 1; i <= pages; i++) {
     const page = read('reviews/all/' + (i > 1 ? 'page/' + i + '/' : '') + 'index.html').toString();
+    assert(!page.includes('href="http://'), 'Unsecured destination on review page ' + i);
     const articles = page.match(/<article\b/g)?.length ?? 0;
     assert.equal(articles, Math.min(items.length - rendered, REVIEW_LINK_PAGE_SIZE));
     rendered += articles;

@@ -1,13 +1,20 @@
 import type { ReviewLink, ReviewsData } from '@/types/review';
 
-export function isSafeReviewUrl(value: string): boolean {
+/** Upgrade only the old Cafe host. Keep the post path, identifiers and query unchanged. */
+export function reviewDestination(value: string): string | null {
+  if (typeof value !== 'string' || value.includes('\\') || /[\r\n\t]/u.test(value)) return null;
+  const url = value.replace(/^http:\/\/cafe\.naver\.com\//i, 'https://cafe.naver.com/');
+  if (!/^https:\/\//i.test(url)) return null;
   try {
-    const parsed = new URL(value);
-    return ['https:', 'http:'].includes(parsed.protocol) && !!parsed.hostname &&
-      !parsed.username && !parsed.password;
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' && parsed.hostname && !parsed.username && !parsed.password ? url : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function isSafeReviewUrl(value: string): boolean {
+  return reviewDestination(value) !== null;
 }
 
 export function getReviewAccessLabel(review: ReviewLink): string {
@@ -91,9 +98,12 @@ export function compareReviewLinks(a: ReviewLink, b: ReviewLink): number {
 export function visibleReviewLinks(links: ReviewLink[], school: string): ReviewLink[] {
   const urls = new Set<string>();
   const ids = new Set<string>();
-  return links.filter(item => item && item.id && item.kindergartenId === school &&
-    (!item.approvalStatus || item.approvalStatus === 'approved') &&
-    typeof item.title === 'string' && isSafeReviewUrl(item.url))
+  return links.flatMap(item => {
+    if (!item?.id || item.kindergartenId !== school || typeof item.title !== 'string' ||
+        (item.approvalStatus && item.approvalStatus !== 'approved')) return [];
+    const url = reviewDestination(item.url);
+    return url ? [url === item.url ? item : { ...item, url }] : [];
+  })
     .sort(compareReviewLinks)
     .filter(item => {
       if (urls.has(item.url) || ids.has(item.id)) return false;

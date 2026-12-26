@@ -44,12 +44,19 @@ public enum ReviewAccess: String, Sendable {
 public extension ReviewLink {
     var access: ReviewAccess { ReviewAccess(rawValue: accessMode ?? "") ?? .unknown }
 
+    private var destination: String? {
+        let old = "http://cafe.naver.com/"
+        let target = url.lowercased().hasPrefix(old) ? "https://cafe.naver.com/" + url.dropFirst(old.count) : url
+        guard !target.contains("\\"), !target.contains(where: { $0.isNewline || $0 == "\t" }),
+              let parts = URLComponents(string: target),
+              parts.scheme?.lowercased() == "https",
+              let host = parts.host, !host.isEmpty, parts.user == nil, parts.password == nil,
+              parts.url != nil else { return nil }
+        return target
+    }
+
     var originalURL: URL? {
-        guard let parts = URLComponents(string: url),
-              ["http", "https"].contains(parts.scheme?.lowercased() ?? ""),
-              let host = parts.host, !host.isEmpty, parts.user == nil, parts.password == nil
-        else { return nil }
-        return parts.url
+        destination.flatMap { URLComponents(string: $0)?.url }
     }
 
     var evidenceLabel: String {
@@ -132,10 +139,13 @@ public extension ReviewLink {
     }
 
     static func visible(_ links: [ReviewLink], for schoolID: String) -> [ReviewLink] {
-        let sorted = links.filter {
-            ($0.kindergartenId == nil || $0.kindergartenId == schoolID)
-                && !$0.id.isEmpty && $0.originalURL != nil
-                && ($0.approvalStatus == nil || $0.approvalStatus == "approved")
+        let sorted = links.compactMap { item -> ReviewLink? in
+            guard item.kindergartenId == nil || item.kindergartenId == schoolID,
+                  !item.id.isEmpty, item.approvalStatus == nil || item.approvalStatus == "approved",
+                  let destination = item.destination else { return nil }
+            var normalized = item
+            normalized.url = destination
+            return normalized
         }.sorted {
             if $0.access.order != $1.access.order { return $0.access.order < $1.access.order }
             return ($0.writtenDay ?? "") > ($1.writtenDay ?? "")

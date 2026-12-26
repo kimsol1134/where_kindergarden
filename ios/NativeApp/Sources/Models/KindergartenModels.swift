@@ -440,7 +440,7 @@ public struct ReviewLink: Codable, Identifiable, Hashable, Sendable {
     public let id: String
     public let kindergartenId: String?
     public let title: String
-    public let url: String
+    public internal(set) var url: String
     public let source: String
     public let sourceName: String?
     public let snippet: String

@@ -24,6 +24,17 @@ final class ReviewEvidenceTests: XCTestCase {
         XCTAssertFalse(try JSONDecoder().decode(ReviewLink.self, from: JSONEncoder().encode(derived)).sharedDestination)
     }
 
+    func testCafeLinksUseHTTPSPreserveArticleQueryAndDeduplicateBeforeDisplay() throws {
+        let address = "cafe.naver.com/ArticleRead.nhn?clubid=20&articleid=137"
+        let legacy = try review(url: "http://" + address)
+        let secure = try review(id: "other", url: "https://" + address)
+        XCTAssertEqual(legacy.originalURL?.absoluteString, secure.url)
+        XCTAssertEqual(ReviewLink.visible([legacy, secure], for: "A").map(\.url), [secure.url])
+        XCTAssertTrue(legacy.url.hasPrefix("http:"))
+        XCTAssertNil(try review(url: "http://example.org/test").originalURL)
+        XCTAssertNil(try review(url: "http://cafe.naver.com.example.org/test").originalURL)
+    }
+
     func testLegacyLinksAccessAndExperienceDates() throws {
         let old = try review()
         XCTAssertEqual(old.access, .unknown)

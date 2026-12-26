@@ -67,11 +67,24 @@ describe('review access, time and evidence', () => {
     expect(() => presentReviews({ version: '2026-11-01', totalCount: 1, kindergartenCount: 1, reviews: { K2: [base] } })).toThrow();
   });
 
+  it('opens old Cafe posts over HTTPS without changing IDs and merges the same destination once', () => {
+    const legacy = { ...base, url: 'http://cafe.naver.com/ArticleRead.nhn?clubid=20&articleid=137' };
+    const secure = { ...legacy, id: 'r2', url: 'https://cafe.naver.com/ArticleRead.nhn?clubid=20&articleid=137' };
+    const other = { ...secure, id: 'r3', url: secure.url.replace('137','138') };
+    const result = visibleReviewLinks([legacy, secure, other], 'K1');
+    expect(result.map(item => item.url)).toEqual([secure.url, other.url]);
+    expect(result.map(item => item.id)).toEqual([legacy.id, other.id]);
+    expect(legacy.url.startsWith('http:')).toBe(true);
+    expect(isSafeReviewUrl('http://example.org/')).toBe(false);
+    expect(isSafeReviewUrl('http://cafe.naver.com.example.org/post')).toBe(false);
+  });
+
   it('validates every published row and accounts for duplicate destinations per school', () => {
     const raw = JSON.parse(readFileSync('public/data/reviews.json', 'utf8')) as ReviewsData;
     const result = presentReviews(raw);
     const links = Object.values(result.reviews).flat();
     expect(links).toHaveLength(result.totalCount);
+    expect(links.every(link => link.url.startsWith('https://'))).toBe(true);
     const uses = new Map<string, number>();
     for (const link of links) uses.set(link.url, (uses.get(link.url) ?? 0) + 1);
     expect(links.every(link => !!link.sharedDestination === ((uses.get(link.url) ?? 0) > 1))).toBe(true);

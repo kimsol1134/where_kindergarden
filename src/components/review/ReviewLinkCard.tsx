@@ -1,6 +1,6 @@
 'use client';
 
-import { getReviewAccessLabel, isSafeReviewUrl, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote } from '@/lib/review-presentation';
+import { getReviewAccessLabel, reviewDestination, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote } from '@/lib/review-presentation';
 
 import ExternalLink from 'lucide-react/dist/esm/icons/external-link';
 import Trash2 from 'lucide-react/dist/esm/icons/trash-2';
@@ -29,7 +29,8 @@ interface ReviewLinkCardProps {
 }
 
 export function ReviewLinkCard({ review, schoolName, onDeleteSuggestion }: ReviewLinkCardProps) {
-  if (!isSafeReviewUrl(review.url)) return null;
+  const destination = reviewDestination(review.url);
+  if (!destination) return null;
   const sourceStyle = SOURCE_STYLES[review.source] ?? SOURCE_STYLES.other;
   const note = reviewIdentityNote(review, schoolName);
   const insights = note ? [] : getReviewInsights(review);
@@ -43,7 +44,7 @@ export function ReviewLinkCard({ review, schoolName, onDeleteSuggestion }: Revie
   return (
     <div className="relative group/card">
       <a
-        href={review.url}
+        href={destination}
         target="_blank"
         rel="noopener noreferrer"
         className="block bg-white border border-gray-200 hover:border-emerald-200 hover:shadow-sm rounded-xl p-4 transition-all group"
