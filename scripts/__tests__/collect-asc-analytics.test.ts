@@ -140,7 +140,7 @@ describe('parseSalesReportCsv', () => {
     'APPLE\tUS\tCOM.EXAMPLE.APP\tTest Dev\tTest App\t1.0\t1F\t0\t0\t01/03/2025\t01/03/2025\tKRW\tKR\tKRW\t9999999999\t0\t\t\t\t\t\t\t\t\t\t\t\t',
   ].join('\n');
 
-  it('should parse TSV correctly and extract daily Units as installs', () => {
+  it('should parse TSV correctly and aggregate first downloads by date', () => {
     const metrics = parseSalesReportCsv(sampleTsv, '1234567890');
 
     expect(Array.isArray(metrics)).toBe(true);
@@ -150,7 +150,7 @@ describe('parseSalesReportCsv', () => {
     const first = metrics[0];
     expect(first.date).toBe('2025-01-01');
     expect(first.cohort_date).toBe('2025-01-01');
-    expect(first.metric_name).toBe('installs');
+    expect(first.metric_name).toBe('first_time_downloads');
     expect(first.value).toBe(5);
     expect(first.source).toBe('asc_sales_report_daily');
 
@@ -166,20 +166,20 @@ describe('parseSalesReportCsv', () => {
   });
 
   it('should return empty array for empty content', () => {
-    const metrics = parseSalesReportCsv('', 'any');
+    const metrics = parseSalesReportCsv('', '1234567890');
     expect(metrics).toHaveLength(0);
   });
 
   it('should return empty array for header-only content', () => {
-    const headerOnly = 'Provider\tUnits\tBegin Date\tApple Identifier';
+    const headerOnly = 'Provider\tUnits\tBegin Date\tApple Identifier\tProduct Type Identifier';
     const metrics = parseSalesReportCsv(headerOnly, '1234567890');
     expect(metrics).toHaveLength(0);
   });
 
   it('should handle YYYY-MM-DD date format', () => {
     const isoDateTsv = [
-      'Provider\tUnits\tBegin Date\tApple Identifier',
-      'APPLE\t7\t2025-03-15\t1234567890',
+      'Provider\tUnits\tBegin Date\tApple Identifier\tProduct Type Identifier',
+      'APPLE\t7\t2025-03-15\t1234567890\t1F',
     ].join('\n');
 
     const metrics = parseSalesReportCsv(isoDateTsv, '1234567890');
@@ -214,8 +214,8 @@ describe('AscDailyMetric schema', () => {
   it('should produce metrics whose dates are Mixpanel-JOIN-compatible', () => {
     // Mixpanel Export CSV의 time 필드가 YYYY-MM-DD와 매칭 가능해야 함
     const sampleTsv = [
-      'Provider\tUnits\tBegin Date\tApple Identifier',
-      'APPLE\t4\t03/20/2025\t9876543210',
+      'Provider\tUnits\tBegin Date\tApple Identifier\tProduct Type Identifier',
+      'APPLE\t4\t03/20/2025\t9876543210\t1',
     ].join('\n');
 
     const metrics = parseSalesReportCsv(sampleTsv, '9876543210');

@@ -1,28 +1,11 @@
 /**
- * App Store Connect Analytics データ収集スクリプト
- *
- * ASC Sales Reports API を使用して設置/セッション/インプレッション指標を収集します。
- * Mixpanel の日次データと date (YYYY-MM-DD) をJOINキーとして教差分析に使用します。
- *
- * 사용법:
- *   pnpm collect:asc-analytics                          # 기본: T-2 일자 DAILY 수집 (cron용)
- *   pnpm collect:asc-analytics -- --day 2026-04-21      # 특정 일자 수집 (DAILY)
- *   pnpm collect:asc-analytics -- --month 2025-03       # 완료된 월 수집 (MONTHLY, backfill)
- *   pnpm collect:asc-analytics -- --dry-run             # JWT 구성 확인 (API 호출 없음)
- *   pnpm collect:asc-analytics -- --dry-run --print-jwt # JWT 출력 후 종료
- *   pnpm collect:asc-analytics -- --analytics           # Analytics Reports API (비동기 3단계)
- *
- * 결과는 scripts/data-output/asc-analytics-YYYY-MM.json에 저장되며,
- * DAILY 수집을 매일 돌리면 같은 월 파일에 dedupe 후 누적된다.
- *
- * 환경 변수 (.env.testflight.local 또는 .env.local):
- *   APP_STORE_CONNECT_API_KEY_ID      — API Key ID (예: <ASC_API_KEY_ID>)
- *   APP_STORE_CONNECT_API_KEY_ISSUER_ID — Issuer ID
- *   APP_STORE_CONNECT_API_KEY_PATH    — .p8 파일 절대 경로
- *   APP_STORE_APP_ID                  — Apple App ID (숫자, CSV 행 필터에 사용)
- *   APP_STORE_VENDOR_NUMBER           — ASC Vendor Number (Sales Reports API filter[vendorNumber])
+ * App Store Connect Sales & Trends. See docs/ASC_ANALYTICS_CRON.md.
+ * Use --day YYYY-MM-DD, --month YYYY-MM, --from YYYY-MM-DD --to YYYY-MM-DD
+ * or --retry for daily T-2 / T-3 / T-7. No credentials are printed.
  */
-
+import { APP_STORE_ID, emptyReport, normalizeDate, reportDays, summarizeSalesReport, validateTarget,
+  type SalesReportResult } from './asc-sales';
+export { normalizeDate, type SalesReportResult } from './asc-sales';
 import { config } from 'dotenv';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -49,7 +32,7 @@ export interface AscApiConfig {
 export interface AscDailyMetric {
   date: string;         // YYYY-MM-DD (JOIN key)
   cohort_date: string;  // YYYY-MM-DD (= date for daily snapshot)
-  metric_name: string;  // "installs" | "sessions" | "impressions" | "page_views"
+  metric_name: string;  // "first_time_downloads" | "redownloads" | "sessions" | "impressions" | "page_views"
   value: number;
   source: string;       // "asc_sales_report_daily" | "asc_sales_report_monthly" | "asc_analytics_report"
 }
@@ -58,7 +41,7 @@ export interface AscCollectionResult {
   collected_at: string;                       // ISO-8601
   period: { start: string; end: string };     // YYYY-MM-DD
   metrics: AscDailyMetric[];
-  raw_header?: string[];                      // Sales Report 헤더 (디버그용)
+  app_id?: string;
 }
 
 // Analytics Reports API 응답 타입
@@ -148,6 +131,7 @@ async function ascFetch(
 ): Promise<Response> {
   await delay(500);
   return fetch(url, {
+    signal: AbortSignal.timeout(30_000),
     headers: {
       Authorization: `Bearer ${jwtToken}`,
       Accept: acceptOverride ?? 'application/json',
@@ -169,20 +153,15 @@ async function readMaybeGzippedText(response: Response): Promise<string> {
 // ============================================================================
 // Sales Reports API (Primary)
 // GET /v1/salesReports?filter[reportType]=SALES&filter[reportSubType]=SUMMARY
-// 동기 응답. Units 컬럼을 installs 근사치로 사용.
+// 동기 응답. 앱과 상품 유형을 검증한 뒤 적격 Units만 합산.
 //   - DAILY:   reportDate = YYYY-MM-DD (단일 일자, T-2 lag)
 //   - MONTHLY: reportDate = YYYY-MM    (완료된 월만 가능)
-// 404 NOT_FOUND ("no sales for the date specified")는 정상 응답이며 빈 배열을 반환한다.
+// 보고서를 받지 못한 날과 0건이 명시된 날은 다르다.
 // ============================================================================
 
 export type SalesReportRequest =
   | { frequency: 'DAILY'; reportDate: string /* YYYY-MM-DD */ }
   | { frequency: 'MONTHLY'; reportDate: string /* YYYY-MM */ };
-
-export interface SalesReportResult {
-  metrics: AscDailyMetric[];
-  noData: boolean; // Apple이 404 NOT_FOUND를 반환한 경우 true
-}
 
 export async function fetchSalesReport(
   config: AscApiConfig,
@@ -201,7 +180,7 @@ export async function fetchSalesReport(
   });
 
   const url = `https://api.appstoreconnect.apple.com/v1/salesReports?${params.toString()}`;
-  log(`[ASC] Fetching Sales Report (${request.frequency} ${request.reportDate}): ${url}`);
+  log('[ASC] Fetching Sales Report ' + request.frequency + ' ' + request.reportDate);
 
   const response = await ascFetch(jwtToken, url, 'application/a-gzip');
 
@@ -209,104 +188,20 @@ export async function fetchSalesReport(
     const text = await response.text();
     if (text.includes('NOT_FOUND') || /no sales/i.test(text)) {
       logWarn(
-        `Sales Report ${request.frequency} ${request.reportDate}: no data yet (404 NOT_FOUND). Treating as empty.`
+        `Sales Report ${request.frequency} ${request.reportDate}: no data yet (404 NOT_FOUND). Download count unknown.`
       );
-      return { metrics: [], noData: true };
+      return emptyReport('not_available');
     }
-    throw new Error(`Sales Report API error 404: ${text.slice(0, 1500)}`);
+    throw new Error('Unexpected Sales Report API 404');
   }
-
-  if (!response.ok) {
-    const text = await response.text();
-    throw new Error(`Sales Report API error ${response.status}: ${text.slice(0, 1500)}`);
-  }
-
-  const text = await readMaybeGzippedText(response);
-  const metrics = parseSalesReportCsv(text, config.appId, sourceTag);
-  return { metrics, noData: metrics.length === 0 };
+  if (!response.ok) throw new Error('Sales Report API HTTP ' + response.status);
+  return summarizeSalesReport(await readMaybeGzippedText(response), config.appId, sourceTag, request.reportDate);
 }
-
-// ============================================================================
-// Sales Report TSV/CSV 파싱 → AscDailyMetric[]
-// ============================================================================
 
 export function parseSalesReportCsv(
-  tsvContent: string,
-  appId: string,
-  source: string = 'asc_sales_report_daily'
+  tsvContent: string, appId: string, source: string = 'asc_sales_report_daily'
 ): AscDailyMetric[] {
-  const lines = tsvContent.split('\n').filter((line) => line.trim().length > 0);
-  if (lines.length < 2) {
-    return [];
-  }
-
-  // 첫 번째 행이 헤더
-  const headers = lines[0].split('\t').map((h) => h.trim().toLowerCase());
-
-  const unitsIdx = headers.findIndex((h) => h === 'units');
-  const dateIdx = headers.findIndex((h) => h === 'begin date' || h === 'begindate');
-  const appleIdIdx = headers.findIndex((h) => h === 'apple identifier' || h === 'appleid');
-
-  if (unitsIdx === -1 || dateIdx === -1) {
-    logWarn(`Sales Report missing required columns. headers=${headers.join(',')}`);
-    return [];
-  }
-
-  const metrics: AscDailyMetric[] = [];
-
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split('\t');
-
-    // Apple ID 필터링 (appId가 숫자인 경우)
-    if (appleIdIdx !== -1 && appId) {
-      const rowAppId = cols[appleIdIdx]?.trim() ?? '';
-      if (rowAppId && rowAppId !== appId) {
-        continue;
-      }
-    }
-
-    const rawDate = cols[dateIdx]?.trim() ?? '';
-    const unitsStr = cols[unitsIdx]?.trim() ?? '0';
-    const units = parseInt(unitsStr, 10);
-
-    if (!rawDate || isNaN(units) || units < 0) {
-      continue;
-    }
-
-    // 날짜 정규화 (MM/DD/YYYY → YYYY-MM-DD)
-    const date = normalizeDate(rawDate);
-    if (!date) {
-      continue;
-    }
-
-    metrics.push({
-      date,
-      cohort_date: date,
-      metric_name: 'installs',
-      value: units,
-      source,
-    });
-  }
-
-  return metrics;
-}
-
-/**
- * 날짜 문자열을 YYYY-MM-DD 형식으로 정규화
- * 입력: MM/DD/YYYY 또는 YYYY-MM-DD
- */
-export function normalizeDate(raw: string): string | null {
-  // YYYY-MM-DD 형식
-  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
-    return raw;
-  }
-  // MM/DD/YYYY 형식
-  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(raw);
-  if (match) {
-    const [, m, d, y] = match;
-    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
-  }
-  return null;
+  return summarizeSalesReport(tsvContent, appId, source).metrics;
 }
 
 // ============================================================================
@@ -476,15 +371,18 @@ export function mergeAndSave(result: AscCollectionResult, outputDir: string): vo
   const filename = `asc-analytics-${monthKey}.json`;
   const outputPath = path.join(outputDir, filename);
 
+  if (!result.metrics.length) return;
   let existingMetrics: AscDailyMetric[] = [];
+  let appId = result.app_id;
   if (fs.existsSync(outputPath)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(outputPath, 'utf-8')) as AscCollectionResult;
-      existingMetrics = Array.isArray(parsed.metrics) ? parsed.metrics : [];
-    } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
-      logWarn(`Existing file corrupt, overwriting: ${outputPath} (${message})`);
-    }
+    // A corrupt previous file must survive for investigation.
+    const parsed = JSON.parse(fs.readFileSync(outputPath, 'utf-8')) as AscCollectionResult;
+    if (!Array.isArray(parsed.metrics)) throw new Error('Missing metrics in ' + filename);
+    if (parsed.app_id && appId && parsed.app_id !== appId) throw new Error('Cannot merge different apps');
+    appId ??= parsed.app_id;
+    const refreshed = new Set(result.metrics.filter(row => row.source.startsWith('asc_sales_report_'))
+      .map(row => row.date + '|' + row.source));
+    existingMetrics = parsed.metrics.filter(row => !refreshed.has(row.date + '|' + row.source));
   }
 
   const dedupe = new Map<string, AscDailyMetric>();
@@ -504,6 +402,7 @@ export function mergeAndSave(result: AscCollectionResult, outputDir: string): vo
   const dates = merged.map((m) => m.date).sort();
   const finalResult: AscCollectionResult = {
     collected_at: result.collected_at,
+    app_id: appId,
     period: {
       start: dates[0] ?? result.period.start,
       end: dates[dates.length - 1] ?? result.period.end,
@@ -511,7 +410,9 @@ export function mergeAndSave(result: AscCollectionResult, outputDir: string): vo
     metrics: merged,
   };
 
-  fs.writeFileSync(outputPath, JSON.stringify(finalResult, null, 2), 'utf-8');
+  const temporary = outputPath + '.' + process.pid + '.tmp';
+  fs.writeFileSync(temporary, JSON.stringify(finalResult, null, 2), { mode: 0o600 });
+  fs.renameSync(temporary, outputPath);
   log(
     `[ASC] Saved to: ${outputPath} (added ${result.metrics.length}, total ${merged.length}, period ${finalResult.period.start} ~ ${finalResult.period.end})`
   );
@@ -521,7 +422,7 @@ export function mergeAndSave(result: AscCollectionResult, outputDir: string): vo
 // 환경 변수 로드 + Config 생성
 // ============================================================================
 
-function loadConfig(): AscApiConfig {
+export function loadConfig(): AscApiConfig {
   const keyId = process.env.APP_STORE_CONNECT_API_KEY_ID ?? '';
   const issuerId =
     process.env.APP_STORE_CONNECT_API_ISSUER_ID ??
@@ -531,7 +432,7 @@ function loadConfig(): AscApiConfig {
     process.env.APP_STORE_CONNECT_API_KEY_FILEPATH ??
     process.env.APP_STORE_CONNECT_API_KEY_PATH ??
     '';
-  const appId = process.env.APP_STORE_APP_ID ?? process.env.APP_IDENTIFIER ?? '';
+  const appId = process.env.APP_STORE_APP_ID?.trim() || APP_STORE_ID;
   const vendorNumber = process.env.APP_STORE_VENDOR_NUMBER ?? '';
 
   if (!keyId || !issuerId || !keyPath || !appId) {
@@ -557,7 +458,9 @@ function loadConfig(): AscApiConfig {
 
 interface CliArgs {
   dryRun: boolean;
-  printJwt: boolean;
+  retry: boolean;
+  from: string | null;
+  to: string | null;
   useAnalytics: boolean;
   month: string | null; // YYYY-MM (MONTHLY backfill)
   day: string | null;   // YYYY-MM-DD (DAILY single-day collection)
@@ -567,7 +470,7 @@ interface CliArgs {
 function parseArgs(argv: string[]): CliArgs {
   const args: CliArgs = {
     dryRun: false,
-    printJwt: false,
+    retry: false, from: null, to: null,
     useAnalytics: false,
     month: null,
     day: null,
@@ -578,8 +481,12 @@ function parseArgs(argv: string[]): CliArgs {
     const arg = argv[i];
     if (arg === '--dry-run') {
       args.dryRun = true;
-    } else if (arg === '--print-jwt') {
-      args.printJwt = true;
+    } else if (arg === '--retry') {
+      args.retry = true;
+    } else if (arg === '--from' && argv[i + 1]) {
+      args.from = argv[++i];
+    } else if (arg === '--to' && argv[i + 1]) {
+      args.to = argv[++i];
     } else if (arg === '--analytics') {
       args.useAnalytics = true;
     } else if (arg === '--month' && argv[i + 1]) {
@@ -591,9 +498,16 @@ function parseArgs(argv: string[]): CliArgs {
     } else if (arg === '--app-id' && argv[i + 1]) {
       args.appIdOverride = argv[i + 1];
       i++;
+    } else if (arg !== '--') {
+      throw new Error('Unknown or incomplete collector argument');
     }
   }
 
+  if (Boolean(args.from) !== Boolean(args.to)) throw new Error('Supply both --from and --to');
+  if (Number(args.retry) + Number(!!args.from) + Number(!!args.day) + Number(!!args.month) > 1 ||
+      (args.useAnalytics && (args.retry || args.from || args.day))) throw new Error('Conflicting period options');
+  if (args.day && normalizeDate(args.day) !== args.day) throw new Error('Invalid --day');
+  if (args.month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(args.month)) throw new Error('Invalid --month');
   return args;
 }
 
@@ -620,27 +534,13 @@ export async function main(): Promise<void> {
     ? { ...loadedConfig, appId: args.appIdOverride }
     : loadedConfig;
 
-  // --dry-run: JWT 구성까지만 확인하고 종료
+  validateTarget(ascConfig.appId);
   if (args.dryRun) {
-    log('[dry-run] Config loaded:');
-    log(`  keyId        = ${ascConfig.keyId || '(missing APP_STORE_CONNECT_API_KEY_ID)'}`);
-    log(`  issuerId     = ${ascConfig.issuerId || '(missing APP_STORE_CONNECT_API_ISSUER_ID)'}`);
-    log(`  appId        = ${ascConfig.appId || '(missing APP_STORE_APP_ID or --app-id flag)'}`);
-    log(`  vendorNumber = ${ascConfig.vendorNumber || '(missing APP_STORE_VENDOR_NUMBER — required for Sales Reports)'}`);
-    log(`  privateKey   = ${ascConfig.privateKey ? '[loaded]' : '(missing APP_STORE_CONNECT_API_KEY_FILEPATH or file not found)'}`);
-
     if (ascConfig.privateKey && ascConfig.keyId && ascConfig.issuerId) {
-      const token = generateJwt(ascConfig);
-      if (args.printJwt) {
-        process.stdout.write(token + '\n');
-      } else {
-        log(`[dry-run] JWT generated (first 60 chars): ${token.slice(0, 60)}...`);
-      }
-    } else {
-      log('[dry-run] JWT skipped — missing credentials (expected in dry-run mode)');
-    }
-
-    log('[dry-run] Done. No API calls made.');
+      generateJwt(ascConfig);
+      log('[dry-run] Signing configuration OK.');
+    } else log('[dry-run] Signing skipped. Missing credentials.');
+    log('[dry-run] No API calls made.');
     return;
   }
 
@@ -660,80 +560,57 @@ export async function main(): Promise<void> {
     process.exit(1);
   }
 
-  // 수집 대상 결정: --month > --day > 기본값(T-2 DAILY)
-  let startDate: string;
-  let endDate: string;
-  let metrics: AscDailyMetric[] = [];
-
+  const outputDir = path.resolve('scripts/data-output');
   if (args.useAnalytics) {
-    // Analytics Reports API는 기존대로 월 단위
-    const now = new Date();
-    let year = now.getFullYear();
-    let month = now.getMonth() + 1;
-    if (args.month) {
-      const match = /^(\d{4})-(\d{2})$/.exec(args.month);
-      if (!match) {
-        logError(`Invalid --month format: ${args.month}. Use YYYY-MM.`);
-        process.exit(1);
-      }
-      year = parseInt(match[1], 10);
-      month = parseInt(match[2], 10);
-    }
-    const monthStr = String(month).padStart(2, '0');
-    startDate = `${year}-${monthStr}-01`;
-    const lastDay = new Date(year, month, 0).getDate();
-    endDate = `${year}-${monthStr}-${String(lastDay).padStart(2, '0')}`;
-    log(`[ASC] Collecting (Analytics Reports) ${startDate} ~ ${endDate}`);
-    metrics = await fetchAnalyticsReport(ascConfig, startDate, endDate);
-  } else if (args.month) {
-    // 완료된 월 backfill — MONTHLY frequency
-    const match = /^(\d{4})-(\d{2})$/.exec(args.month);
-    if (!match) {
-      logError(`Invalid --month format: ${args.month}. Use YYYY-MM.`);
-      process.exit(1);
-    }
-    const year = parseInt(match[1], 10);
-    const month = parseInt(match[2], 10);
-    const monthStr = String(month).padStart(2, '0');
-    startDate = `${year}-${monthStr}-01`;
-    const lastDay = new Date(year, month, 0).getDate();
-    endDate = `${year}-${monthStr}-${String(lastDay).padStart(2, '0')}`;
-    log(`[ASC] Collecting (Sales Reports MONTHLY) ${args.month}`);
-    const result = await fetchSalesReport(ascConfig, {
-      frequency: 'MONTHLY',
-      reportDate: args.month,
-    });
-    metrics = result.metrics;
-  } else {
-    // 기본 흐름: T-2 일자 DAILY 수집 (cron 용)
-    const reportDay = args.day ?? computeDefaultReportDate();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(reportDay)) {
-      logError(`Invalid --day format: ${reportDay}. Use YYYY-MM-DD.`);
-      process.exit(1);
-    }
-    startDate = reportDay;
-    endDate = reportDay;
-    log(`[ASC] Collecting (Sales Reports DAILY) ${reportDay}`);
-    const result = await fetchSalesReport(ascConfig, {
-      frequency: 'DAILY',
-      reportDate: reportDay,
-    });
-    metrics = result.metrics;
-    if (result.noData) {
-      log(`[ASC] No data for ${reportDay} yet — file will not be modified for this date.`);
-    }
+    const month = args.month ?? new Date().toISOString().slice(0, 7);
+    const period = monthPeriod(month);
+    const metrics = await fetchAnalyticsReport(ascConfig, period.start, period.end);
+    mergeAndSave({ collected_at: new Date().toISOString(), app_id: ascConfig.appId, period, metrics }, outputDir);
+    return;
   }
 
-  const result: AscCollectionResult = {
-    collected_at: new Date().toISOString(),
-    period: { start: startDate, end: endDate },
-    metrics,
-  };
+  const now = new Date();
+  const days = args.from && args.to ? reportDays(args.from, args.to)
+    : args.retry ? [2, 3, 7].map(lag => computeDefaultReportDate(now, lag))
+    : [args.day ?? computeDefaultReportDate(now)];
+  const requests: SalesReportRequest[] = args.month ? [{ frequency: 'MONTHLY', reportDate: args.month }]
+    : days.map(reportDate => ({ frequency: 'DAILY', reportDate }));
+  const audit = await collectSalesBatch(requests, outputDir, request => fetchSalesReport(ascConfig, request));
+  if (audit.some(row => row.status === 'failed')) throw new Error('Failed sales requests. Inspect the status file.');
+}
 
-  const outputDir = path.resolve('scripts/data-output');
-  mergeAndSave(result, outputDir);
+function monthPeriod(month: string) {
+  const [year, number] = month.split('-').map(Number);
+  return { start: month + '-01', end: new Date(Date.UTC(year, number, 0)).toISOString().slice(0, 10) };
+}
 
-  log(`[ASC] Collection complete. New metrics this run: ${metrics.length}`);
+export async function collectSalesBatch(
+  requests: SalesReportRequest[], outputDir: string, load: (request: SalesReportRequest) => Promise<SalesReportResult>
+) {
+  fs.mkdirSync(outputDir, { recursive: true });
+  const audit: Array<SalesReportRequest & Omit<SalesReportResult, 'metrics'> & { checkedAt: string }> = [];
+  for (const request of requests) {
+    const checkedAt = new Date().toISOString();
+    const date = request.reportDate;
+    let result: SalesReportResult;
+    try {
+      result = await load(request);
+      const period = request.frequency === 'MONTHLY' ? monthPeriod(date) : { start: date, end: date };
+      if (result.metrics.length) mergeAndSave({
+        app_id: APP_STORE_ID, collected_at: checkedAt, period, metrics: result.metrics,
+      }, outputDir);
+    } catch (error) {
+      result = emptyReport('failed');
+      const message = error instanceof Error ? error.message : 'Collection failed';
+      // Only local errors and HTTP codes. No response bodies, credentials or request URLs.
+      logError(date + ' ' + (message.startsWith('Sales Report API HTTP') ? message : 'Collection or validation failed'));
+    }
+    const { status, rows, matched, excluded, adjustments } = result;
+    audit.push({ ...request, checkedAt, status, rows, matched, excluded, adjustments });
+    fs.writeFileSync(path.join(outputDir, 'asc-sales-status.json'), JSON.stringify(audit, null, 2), { mode: 0o600 });
+    if (status !== 'collected' && status !== 'zero') logWarn('Sales report ' + date + ' ' + status);
+  }
+  return audit;
 }
 
 // スクリプトとして直接実行された場合のみmainを呼ぶ

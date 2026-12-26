@@ -8,7 +8,15 @@ on:
         required: false
         type: string
       month:
-        description: 'Backfill a completed month (YYYY-MM, MONTHLY). Overrides "day".'
+        description: 'Backfill a completed month (YYYY-MM, MONTHLY).'
+        required: false
+        type: string
+      from_date:
+        description: 'Daily backfill start, YYYY-MM-DD (supply both dates).'
+        required: false
+        type: string
+      to_date:
+        description: 'Daily backfill end, YYYY-MM-DD inclusive.'
         required: false
         type: string
       use_analytics_api:
@@ -17,7 +25,7 @@ on:
         default: false
         type: boolean
   schedule:
-    # 08:10 KST daily (GitHub Actions cron uses UTC) — collects T-2 day DAILY report
+    # 08:10 KST daily (GitHub Actions cron uses UTC) — collects T-2 plus T-3 and T-7 retries
     - cron: '10 23 * * *'
 
 permissions:
@@ -74,15 +82,20 @@ jobs:
           APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
           APP_STORE_APP_ID: ${{ secrets.APP_STORE_APP_ID }}
           APP_STORE_VENDOR_NUMBER: ${{ secrets.APP_STORE_VENDOR_NUMBER }}
+          FROM_DATE: ${{ inputs.from_date }}
+          TO_DATE: ${{ inputs.to_date }}
           DAY_INPUT: ${{ inputs.day }}
           MONTH_INPUT: ${{ inputs.month }}
           USE_ANALYTICS: ${{ inputs.use_analytics_api }}
         run: |
           ARGS=()
-          # --month wins over --day; if neither, script defaults to T-2 day DAILY
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then ARGS+=(--retry); fi
+          if [ -n "$FROM_DATE" ]; then ARGS+=(--from "$FROM_DATE"); fi
+          if [ -n "$TO_DATE" ]; then ARGS+=(--to "$TO_DATE"); fi
           if [ -n "$MONTH_INPUT" ]; then
             ARGS+=(--month "$MONTH_INPUT")
-          elif [ -n "$DAY_INPUT" ]; then
+          fi
+          if [ -n "$DAY_INPUT" ]; then
             ARGS+=(--day "$DAY_INPUT")
           fi
           if [ "$USE_ANALYTICS" = "true" ]; then
@@ -91,32 +104,49 @@ jobs:
 
           pnpm collect:asc-analytics -- "${ARGS[@]}"
 
-      - name: Summarize output
-        if: always()
+      - name: Check release event receipts
+        if: always() && github.event_name == 'schedule'
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
+          APP_STORE_CONNECT_API_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_API_ISSUER_ID }}
+          MIXPANEL_PROJECT_ID: ${{ secrets.MIXPANEL_PROJECT_ID }}
+          MIXPANEL_SERVICE_ACCOUNT: ${{ secrets.MIXPANEL_SERVICE_ACCOUNT }}
+          MIXPANEL_SERVICE_SECRET: ${{ secrets.MIXPANEL_SERVICE_SECRET }}
         run: |
-          OUTPUT_DIR="scripts/data-output"
-          if [ ! -d "$OUTPUT_DIR" ]; then
-            echo "::warning title=No output directory::$OUTPUT_DIR missing"
-            exit 0
+          if [ -n "$MIXPANEL_PROJECT_ID" ] && [ -n "$MIXPANEL_SERVICE_ACCOUNT" ] && [ -n "$MIXPANEL_SERVICE_SECRET" ]; then
+            pnpm exec tsx scripts/check-ios-receipts.ts
+          else
+            echo "::warning::Receipt check not configured. Missing Mixpanel read credentials."
           fi
 
-          echo "## ASC Analytics Collection" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| File | Size | Metrics |" >> "$GITHUB_STEP_SUMMARY"
-          echo "|------|------|---------|" >> "$GITHUB_STEP_SUMMARY"
-
-          shopt -s nullglob
-          for file in "$OUTPUT_DIR"/asc-analytics-*.json; do
-            size=$(wc -c < "$file")
-            count=$(node -e "const d=require('./$file'); console.log(d.metrics?.length ?? 0)")
-            echo "| \`$(basename "$file")\` | ${size}B | $count |" >> "$GITHUB_STEP_SUMMARY"
-          done
+      - name: Summarize reports
+        if: always()
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const status = 'scripts/data-output/asc-sales-status.json';
+          if (!fs.existsSync(status)) {
+            console.log('::notice::No sales status file. Check Analytics mode and previous steps.');
+          } else {
+            const rows = JSON.parse(fs.readFileSync(status, 'utf8'));
+            const table = ['## ASC Sales & Trends', '| Report | Status |', '|---|---|'];
+            for (const row of rows) {
+              table.push('| ' + row.reportDate + ' | ' + row.status + ' |');
+              if (!['collected', 'zero'].includes(row.status)) {
+                console.log('::warning::' + row.reportDate + ' ' + row.status + '. Download count unknown.');
+              }
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, table.join('\n') + '\n');
+          }
+          NODE
 
       - name: Upload ASC analytics artifact
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: asc-analytics-${{ github.run_id }}
-          path: scripts/data-output/asc-analytics-*.json
+          path: |
+            scripts/data-output/asc-analytics-*.json
+            scripts/data-output/asc-sales-status.json
           if-no-files-found: warn
           retention-days: 90
