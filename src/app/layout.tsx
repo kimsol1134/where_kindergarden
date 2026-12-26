@@ -4,7 +4,7 @@ import { GlobalProviders } from '@/components/GlobalProviders';
 import { KakaoSDKProvider } from '@/components/KakaoSDKProvider';
 import { WebsiteJsonLd, OrganizationJsonLd } from '@/components/JsonLd';
 import { OfflineBanner } from '@/components/common/OfflineBanner';
-import { Analytics } from '@vercel/analytics/next';
+import { PrivateAnalytics } from '@/components/common/PrivateAnalytics';
 import { OG_IMAGE } from '@/lib/constants';
 
 const SITE_URL = 'https://where-kindergarden.vercel.app';
@@ -18,6 +18,7 @@ const HOME_SEO_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  referrer: 'strict-origin',
   title: {
     default: HOME_SEO_TITLE,
     template: '%s | 우리동네 유치원',
@@ -115,8 +116,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: 'cover',
   themeColor: '#f6f5ef',
 };
@@ -135,7 +134,7 @@ export default function RootLayout({
         </GlobalProviders>
         <WebsiteJsonLd />
         <OrganizationJsonLd />
-        <Analytics />
+        <PrivateAnalytics />
       </body>
     </html>
   );

@@ -10,6 +10,7 @@ import SearchX from 'lucide-react/dist/esm/icons/search-x';
 import MapPin from 'lucide-react/dist/esm/icons/map-pin';
 import {
   useSearchStore,
+  useKindergartenStore,
   useCompareStore,
   useFavoriteStore,
   useReviewStore,
@@ -17,6 +18,8 @@ import {
   useUIStore,
 } from '@/stores';
 import { KindergartenDetailPanel } from './KindergartenDetailPanel';
+import { closingTime } from '@/lib/search/hours';
+import { previewRelaxations, suggestSchools, visibleSchools } from '@/lib/search/schools';
 import { TYPE_STYLES } from '@/lib/constants';
 import type { Kindergarten } from '@/types';
 import type { SortOption } from '@/stores/searchStore';
@@ -40,15 +43,20 @@ interface KindergartenListProps {
 
 export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }: KindergartenListProps) {
   const {
-    address,
+    keyword,
+    location,
+    setLocation,
+    setKeyword,
     filters,
+    undoFilters,
+    applyRelaxation,
+    undoRelaxation,
     isLoading,
     error,
     selectedId,
     sortBy,
     totalCount,
     results: storeResults,
-    getFilteredAndSortedResults,
     setDetailId,
     getDetailKindergarten,
     setSortBy,
@@ -80,7 +88,12 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
 
   // Memoize filtered and sorted results to avoid recalculation on every render
   // storeResults를 의존성에 추가하여 검색 결과 변경 시 재계산
-  const results = useMemo(() => getFilteredAndSortedResults(), [getFilteredAndSortedResults, storeResults, filters, sortBy]);
+  const results = useMemo(() => visibleSchools(storeResults, filters, keyword, sortBy), [storeResults, filters, keyword, sortBy]);
+  const allData = useKindergartenStore(s => s.allData);
+  const relaxations = useMemo(() => previewRelaxations(storeResults, filters, keyword), [storeResults, filters, keyword]);
+  const outside = useMemo(() => results.length === 0 && keyword && location
+    ? suggestSchools(allData, keyword, location, filters.radius, 20).filter(row => row.outsideRadius).slice(0, 3)
+    : [], [results.length, keyword, allData, location, filters.radius]);
   const detailKindergarten = getDetailKindergarten();
 
   // Scroll container ref for virtualization
@@ -121,10 +134,17 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
   const rowVirtualizer = useVirtualizer({
     count: results.length,
     getScrollElement: () => scrollContainerRef.current,
-    estimateSize: () => 180, // Estimated card height
+    estimateSize: () => 255,
+    getItemKey: index => results[index]?.kindercode ?? index,
     overscan: 5, // Render 5 extra items above/below viewport
     paddingEnd: compareBarHeight,
   });
+
+  useEffect(() => {
+    if (!selectedId) return;
+    const index = results.findIndex(item => item.kindercode === selectedId);
+    if (index >= 0) rowVirtualizer.scrollToIndex(index, { align: 'auto' });
+  }, [selectedId, results, rowVirtualizer]);
 
   // 정렬 변경 핸들러
   const handleSortChange = useCallback(
@@ -138,9 +158,8 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
   const handleExpandRadius = useCallback(
     (newRadius: 2 | 5) => {
       setRadius(newRadius);
-      search();
     },
-    [setRadius, search]
+    [setRadius]
   );
 
   // 비교함 토글 핸들러
@@ -180,7 +199,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
             주변 유치원 <span className="text-[var(--brand-leaf)]">{results.length}</span>곳
           </h1>
           <p className="text-xs text-[var(--brand-ink-soft)] mt-1">
-            {address || '위치를 선택해주세요'} 기준 {filters.radius}km 이내
+            {keyword ? '‘' + keyword + '’ 검색' : '거리 기준은 직선거리예요'}
             {/* 필터로 인해 결과가 줄어든 경우 안내 표시 */}
             {totalCount > results.length && (
               <span className="ml-2 text-amber-600">
@@ -206,6 +225,19 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
         </div>
       </div>
 
+      {relaxations.length > 0 || undoFilters?.after === filters || keyword ? (
+        <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-slate-100 px-4 py-1 text-xs">
+          {undoFilters?.after === filters && (
+            <button onClick={undoRelaxation} className="min-h-11 shrink-0 font-bold text-emerald-800">조건 되돌리기</button>
+          )}
+          {relaxations.map(choice => (
+            <button key={choice.key} className="min-h-11 shrink-0 rounded-xl bg-slate-50 px-3 text-slate-800"
+              onClick={() => applyRelaxation(choice.updated)}>{choice.label} 해제 시 {choice.count}곳</button>
+          ))}
+          {keyword && <button className="min-h-11 shrink-0 px-2 underline" onClick={() => setKeyword('')}>검색어 조건 해제</button>}
+        </div>
+      ) : null}
+
       {/* List Content */}
       <div
         ref={scrollContainerRef}
@@ -222,7 +254,8 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
         {/* 에러 상태 */}
         {!isLoading && error && (
           <div className="flex flex-col items-center justify-center py-12">
-            <p className="text-red-500 text-sm">{error}</p>
+            <p role="alert" className="text-red-700 text-sm">{error}</p>
+            <button onClick={() => void search()} className="mt-3 min-h-11 rounded-xl bg-white px-4">기관 자료 다시 확인</button>
           </div>
         )}
 
@@ -231,8 +264,23 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <SearchX className="h-12 w-12 text-[var(--brand-ink-soft)]/60 mb-4" />
             <p className="text-[var(--brand-ink-soft)] mb-4">
-              주변 {filters.radius}km 안에 유치원이 없어요.
+              {filters.radius}km 안에 {keyword ? '‘' + keyword + '’ 검색과 ' : ''}현재 조건에 맞는 원이 없어요.
             </p>
+            {outside.length > 0 && (
+              <div className="mb-4 space-y-2 text-left">
+                <h2 className="font-bold">현재 반경 밖 · 선택하면 이 원 주변으로 이동</h2>
+                {outside.map(row => (
+                  <button key={row.kindercode} className="block w-full rounded-xl bg-white p-3 text-left"
+                    onClick={() => {
+                      setLocation({ lat: row.lat, lng: row.lng }, row.address);
+                      setDetailId(row.kindercode);
+                    }}>
+                    <strong>{row.name} · {row.distance?.toFixed(1)}km</strong>
+                    <span className="block text-sm text-slate-600">{row.address}</span>
+                  </button>
+                ))}
+              </div>
+            )}
 
             {filters.radius < 5 && (
               <div className="flex flex-col gap-2">
@@ -273,12 +321,13 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
               return (
                 <div
                   key={kindergarten.kindercode}
+                  data-index={virtualItem.index}
+                  ref={rowVirtualizer.measureElement}
                   style={{
                     position: 'absolute',
                     top: 0,
                     left: 0,
                     width: '100%',
-                    height: `${virtualItem.size}px`,
                     transform: `translateY(${virtualItem.start}px)`,
                   }}
                   className="pb-4"
@@ -358,10 +407,6 @@ function KindergartenCard({
 
   return (
     <div
-      onClick={onClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } }}
       className={`bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(129,136,97,0.04)] relative group cursor-pointer transition-all hover:shadow-[0_8px_24px_rgba(129,136,97,0.08)] hover:-translate-y-0.5 ${
         isSelected
           ? 'border-2 border-[var(--brand-leaf)] z-10'
@@ -380,6 +425,8 @@ function KindergartenCard({
               : 'text-[var(--brand-ink-soft)]/60 bg-[var(--brand-mist)] hover:text-red-500 hover:bg-red-50'
           }`}
           title={isFavorite ? '찜 해제' : '찜하기'}
+          aria-label={kindergarten.name + (isFavorite ? ' 찜 해제' : ' 찜하기')}
+          aria-pressed={isFavorite}
         >
           <Heart className={`w-5 h-5 ${isFavorite ? 'fill-red-500' : ''}`} />
         </button>
@@ -394,20 +441,22 @@ function KindergartenCard({
             </span>
           </div>
           <h3 className="font-bold text-[var(--brand-ink)] text-xl tracking-tight leading-snug pr-8">
-            {kindergarten.name}
+            <button onClick={onClick} className="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-emerald-700">
+              {kindergarten.name}
+            </button>
           </h3>
         </div>
 
         {/* 주요 정보 */}
-        <div className="flex items-center gap-3 text-sm text-[var(--brand-ink-soft)] font-medium">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-700 font-medium">
           <div className="flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[var(--brand-ink-soft)]/60" />
             <span>{kindergarten.distance.toFixed(1)}km</span>
           </div>
           <div className="w-0.5 h-3 bg-[rgba(203,188,174,0.18)]" />
-          <span>정원 {kindergarten.capacity}명</span>
+          <span>{closingTime(kindergarten.operationHours)}</span>
           <div className="w-0.5 h-3 bg-[rgba(203,188,174,0.18)]" />
-          <span>현원 {kindergarten.currentCount}명</span>
+          <span>통학차량 {kindergarten.hasBus === true ? '운영' : kindergarten.hasBus === false ? '미운영' : '확인 필요'}</span>
         </div>
 
         {/* 태그들 */}
@@ -422,16 +471,6 @@ function KindergartenCard({
               방과후과정
             </span>
           )}
-          {kindergarten.hasBus && (
-            <span className="px-2 py-1 rounded-md bg-[rgba(78,169,109,0.06)] border border-[rgba(78,169,109,0.12)] text-[var(--brand-leaf)] text-xs font-medium">
-              셔틀운행 ({kindergarten.busCount}대)
-            </span>
-          )}
-          {kindergarten.hasPlayground && (
-            <span className="px-2 py-1 rounded-md bg-sky-50 border border-sky-100 text-sky-600 text-xs font-medium">
-              실외놀이터
-            </span>
-          )}
           {reviewCount > 0 && (
             <span className="px-2 py-1 rounded-md bg-amber-50 border border-amber-100 text-amber-600 text-xs font-medium">
               후기 {reviewCount}건
@@ -441,7 +480,7 @@ function KindergartenCard({
 
         {/* 하단: 주소 + 비교함 버튼 */}
         <div className="mt-2 pt-4 border-t border-[rgba(203,188,174,0.08)] flex items-center justify-between gap-4">
-          <div className="text-xs text-[var(--brand-ink-soft)]/60 line-clamp-2 break-keep flex-1 min-w-0 font-medium">
+          <div className="text-xs text-slate-600 line-clamp-2 break-keep flex-1 min-w-0 font-medium">
             {kindergarten.address}
           </div>
           
@@ -452,7 +491,7 @@ function KindergartenCard({
             }}
             disabled={!isInCompare && !canAddToCompare}
             aria-label={isInCompare ? '비교 목록에서 빼기' : canAddToCompare ? '비교 목록에 추가' : '비교 목록이 가득 찼어요'}
-            className={`flex-shrink-0 text-xs font-bold px-3 py-2 min-h-[36px] rounded-lg transition-all active:scale-95 border ${
+            className={`relative z-10 flex-shrink-0 text-xs font-bold px-3 py-2 min-h-[44px] rounded-lg transition-all active:scale-95 border ${
               isInCompare
                 ? 'bg-[rgba(78,169,109,0.06)] text-[var(--brand-leaf-deep)] border-[rgba(78,169,109,0.18)] hover:bg-[rgba(78,169,109,0.12)]'
                 : canAddToCompare

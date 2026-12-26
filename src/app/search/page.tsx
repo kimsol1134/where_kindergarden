@@ -24,7 +24,7 @@ import {
 type MobileViewMode = 'list' | 'map';
 
 function SearchPageContent() {
-  const { location, setLocation, search, isLoading, error, setError } = useSearchStore();
+  const { location, filters: { radius }, setLocation, search, error, beginLocationIntent } = useSearchStore();
   const { items } = useCompareStore();
   const { getSearchMode } = useURLSync();
 
@@ -33,9 +33,9 @@ function SearchPageContent() {
   const permissionResolveRef = useRef<((value: boolean) => void) | null>(null);
 
   const handleBeforeLocationRequest = useCallback(async (): Promise<boolean> => {
-    if (localStorage.getItem(LOCATION_PERMISSION_KEY)) {
-      return true;
-    }
+    try {
+      if (localStorage.getItem(LOCATION_PERMISSION_KEY)) return true;
+    } catch { /* Ask on each use if storage is unavailable. */ }
 
     return new Promise<boolean>((resolve) => {
       permissionResolveRef.current = resolve;
@@ -45,14 +45,14 @@ function SearchPageContent() {
 
   const resolvePermission = useCallback((allowed: boolean) => {
     if (allowed) {
-      localStorage.setItem(LOCATION_PERMISSION_KEY, 'true');
+      try { localStorage.setItem(LOCATION_PERMISSION_KEY, 'true'); } catch { /* Session only. */ }
     }
     setIsPermissionModalOpen(false);
     permissionResolveRef.current?.(allowed);
     permissionResolveRef.current = null;
   }, []);
 
-  const { getCurrentPosition } = useGeolocation({
+  const { getCurrentPosition, isLoading: isGeoLoading } = useGeolocation({
     onBeforeRequest: handleBeforeLocationRequest,
   });
   const { loadData: loadKindergartenData } = useKindergartenStore();
@@ -68,7 +68,7 @@ function SearchPageContent() {
   const toast = useUIStore((state) => state.toast);
   const showToast = useUIStore((state) => state.showToast);
   const dismissToast = useUIStore((state) => state.dismissToast);
-  const [isToastFading, setIsToastFading] = useState(false);
+  const [fadingToast, setFadingToast] = useState<typeof toast>(null);
   const manualDismissTimer = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(() => {
@@ -78,9 +78,8 @@ function SearchPageContent() {
   useEffect(() => {
     if (error) {
       showToast(error, 'error');
-      setError(null);
     }
-  }, [error, showToast, setError]);
+  }, [error, showToast]);
 
   useEffect(() => {
     if (!toast) return;
@@ -89,9 +88,8 @@ function SearchPageContent() {
       clearTimeout(manualDismissTimer.current);
       manualDismissTimer.current = null;
     }
-    setIsToastFading(false);
 
-    const fadeTimer = setTimeout(() => setIsToastFading(true), TOAST_FADE_DELAY);
+    const fadeTimer = setTimeout(() => setFadingToast(toast), TOAST_FADE_DELAY);
     const hideTimer = setTimeout(() => dismissToast(), TOAST_DISMISS_DELAY);
     return () => {
       clearTimeout(fadeTimer);
@@ -100,34 +98,41 @@ function SearchPageContent() {
   }, [toast, dismissToast]);
 
   const handleDismissToast = useCallback(() => {
-    setIsToastFading(true);
+    setFadingToast(toast);
     manualDismissTimer.current = setTimeout(() => dismissToast(), TOAST_MANUAL_DISMISS_DELAY);
-  }, [dismissToast]);
+  }, [dismissToast, toast]);
 
-  // mode=location 파라미터가 있으면 현재 위치로 검색
-  useEffect(() => {
-    if (getSearchMode() === 'location' && !location) {
-      getCurrentPosition()
-        .then((coords) => setLocation(coords))
-        .catch(() => {
-          // 에러는 useGeolocation 내부에서 처리됨
-        });
+  const didRequestLocation = useRef(false);
+  const requestLocation = useCallback(async () => {
+    const intent = beginLocationIntent();
+    try {
+      const coords = await getCurrentPosition();
+      if (intent !== useSearchStore.getState().locationIntent) return false;
+      setLocation(coords, '현재 위치');
+      return true;
+    } catch {
+      if (intent === useSearchStore.getState().locationIntent) {
+        showToast('검색 지역을 유지했어요. 다른 동네 찾기에서 직접 고를 수 있어요.', 'error');
+      }
+      return false;
     }
-  }, [getSearchMode, location, getCurrentPosition, setLocation]);
+  }, [getCurrentPosition, setLocation, beginLocationIntent, showToast]);
 
-  // location이 설정되면 검색 실행
   useEffect(() => {
-    if (location && !isLoading) {
-      search();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location?.lat, location?.lng]);
+    if (didRequestLocation.current || getSearchMode() !== 'location') return;
+    didRequestLocation.current = true;
+    void requestLocation();
+  }, [getSearchMode, requestLocation]);
+
+  useEffect(() => {
+    if (location) void search();
+  }, [location, radius, search]);
 
   const toastBgClass = toast?.type === 'success' ? 'bg-emerald-500' : 'bg-red-500';
 
   return (
     <div className="flex h-screen flex-col text-[var(--brand-ink)]">
-      <SearchHeader />
+      <SearchHeader onLocate={requestLocation} locating={isGeoLoading} />
       <main className="flex-1 flex overflow-hidden relative">
         <KindergartenList
           mobileView={mobileView}
@@ -141,6 +146,8 @@ function SearchPageContent() {
           initialWidth={panelWidth}
         />
         <MapView
+          onLocate={requestLocation}
+          locating={isGeoLoading}
           mobileView={mobileView}
           onToggleMobileView={toggleMobileView}
         />
@@ -156,10 +163,10 @@ function SearchPageContent() {
       {toast ? (
         <div
           className={`fixed bottom-[calc(var(--total-bottom-offset,0px)+var(--compare-bar-height,0px)+1rem)] left-1/2 -translate-x-1/2 ${toastBgClass} text-white px-4 py-2 rounded-lg shadow-lg z-[55] flex items-center gap-3 transition-opacity duration-300 ${
-            isToastFading ? 'opacity-0' : 'opacity-100'
+            fadingToast === toast ? 'opacity-0' : 'opacity-100'
           }`}
         >
-          <span>{toast.message}</span>
+          <span role="status">{toast.message}</span>
           <button
             onClick={handleDismissToast}
             className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center hover:bg-white/20 rounded-full transition-colors"

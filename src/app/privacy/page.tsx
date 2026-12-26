@@ -1,3 +1,4 @@
+import { WebAnalyticsPreference } from '@/components/common/PrivateAnalytics';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import ArrowLeft from 'lucide-react/dist/esm/icons/arrow-left';
@@ -166,6 +167,8 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 text-[var(--brand-ink-soft)] space-y-2 mt-2">
                 <li>
+                  웹의 최근 지역에는 직접 선택한 시군구 코드만 10개까지 저장합니다.
+                  ‘다른 동네 찾기’에서 기록을 지울 수 있습니다.
                   iOS의 현재 GPS 좌표는 최근 검색에 저장하지 않습니다. 사용자가
                   직접 선택한 지역·장소와 해당 좌표는 기기에 최근 10개까지 저장되며
                   더보기에서 지울 수 있습니다. 찜·비교 목록과 상담 질문은 기기에서
@@ -205,6 +208,15 @@ export default function PrivacyPage() {
                     위치 접근 권한 변경. 더보기에서 앱 사용 분석 허용을 끄면
                     이후의 사용 분석을 중단합니다. 이미 전송된 기록의 삭제는 별도로 요청할 수 있습니다.
                   </p>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-[var(--brand-ink)] mb-1">웹 브라우저</h3>
+                  <p className="text-[var(--brand-ink-soft)] text-sm">
+                    Vercel Web Analytics로 화면 종류별 방문과 기능 사용을 집계합니다.
+                    분석 주소에서 검색어, 좌표, 주소, 기관 코드와 공유 목록을 제외합니다.
+                    아래 설정은 이 브라우저에 저장되며 추적 거부 설정을 우선합니다.
+                  </p>
+                  <WebAnalyticsPreference />
                 </div>
                 <div>
                   <h3 className="font-semibold text-[var(--brand-ink)] mb-1">Android</h3>

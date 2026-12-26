@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.route('https://**', route => route.abort());
+});
+
+test('legacy coordinates are consumed once and a typed match outside the radius moves only on selection', async ({ page }) => {
+  await page.goto('/search/?lat=37.5665&lng=126.978&address=private-marker&radius=2');
+  await expect(page.getByText('private-marker', { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/search\/?\?radius=2$/);
+  const input = page.getByRole('searchbox');
+  await input.fill('21 세기 유 치 원');
+  const outside = page.getByRole('button', { name: /21세기유치원.*부산.*현재 반경 밖/ }).first();
+  await expect(outside).toBeVisible();
+  await expect(page.getByText('private-marker', { exact: true })).toBeVisible();
+  await input.press('Enter');
+  await expect(page.getByRole('heading', { name: /현재 반경 밖/ })).toBeVisible();
+  await expect(input).toHaveValue('21 세기 유 치 원');
+  await page.getByRole('button', { name: /21세기유치원.*부산/ }).first().click();
+  await expect(page.getByRole('dialog', { name: '21세기유치원 상세 정보' })).toBeVisible();
+  await expect(page).toHaveURL(/\/search\/?\?radius=2$/);
+  await page.keyboard.press('Escape');
+  await expect(page.getByText(/부산광역시 북구 금곡대로330번길 20/).first()).toBeVisible();
+});
+
+test('a delayed GPS result cannot replace the chosen district, and its coarse history can be deleted', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'geolocation', { get: () => ({
+      getCurrentPosition: (accept: PositionCallback) => {
+        window.addEventListener('test-position', () => accept({ coords: {
+          latitude: 37.123456, longitude: 127.654321,
+        }} as GeolocationPosition), { once: true });
+      },
+    }) });
+  });
+  await page.goto('/search/?mode=location');
+  await page.getByRole('button', { name: '위치 허용하기' }).click();
+  await expect(page.getByTitle('내 위치 찾기')).toBeDisabled();
+  const change = page.getByRole('button', { name: '다른 동네 찾기' });
+  await change.click();
+  const picker = page.getByRole('dialog', { name: '다른 동네 찾기' });
+  await picker.getByRole('button', { name: /^강남구 \d+곳/ }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event('test-position')));
+  await expect(page.getByTitle('내 위치 찾기')).toBeEnabled();
+  await expect(page.getByText(/^서울특별시 강남구 · .* 부근$/)).toBeVisible();
+  await expect(page).toHaveURL(/\/search\/?$/);
+  expect(await page.evaluate(() => localStorage.getItem('kindergarten.recent-districts'))).toBe('["11680"]');
+  await change.click();
+  await picker.getByRole('button', { name: '기록 지우기' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('kindergarten.recent-districts'))).toBeNull();
+  await page.keyboard.press('Escape');
+  await expect(change).toBeFocused();
+});
+
+test('single filter preview and undo keep the search area and show the predicted actual total', async ({ page }) => {
+  await page.goto('/search/');
+  const heading = page.getByRole('heading', { name: /주변 유치원/ });
+  await expect(heading).toHaveText(/주변 유치원 [1-9]\d*곳/);
+  const initial = await heading.innerText();
+  const bus = page.getByRole('button', { name: '셔틀버스', exact: true });
+  await bus.click();
+  const filtered = await heading.innerText();
+  const preview = page.getByRole('button', { name: /통학차량 해제 시/ });
+  await expect(preview).toContainText(initial.match(/\d+곳/)![0]);
+  await preview.click();
+  await expect(heading).toHaveText(initial);
+  await page.getByRole('button', { name: '조건 되돌리기' }).click();
+  await expect(heading).toHaveText(filtered);
+  await expect(bus).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText('기본 지역 · 서울시청')).toBeVisible();
+});

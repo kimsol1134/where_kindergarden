@@ -144,6 +144,7 @@ declare global {
   }
 
   interface KakaoMap {
+    getCenter: () => KakaoLatLng;
     setCenter: (latLng: KakaoLatLng) => void;
     setLevel: (level: number) => void;
     getLevel: () => number;
@@ -292,7 +293,6 @@ export function useKakaoMap(
   const mapRef = useRef<KakaoMap | null>(null);
   const markersRef = useRef<MarkerData[]>([]);
   const currentLocationMarkerRef = useRef<KakaoMarker | null>(null);
-  const customOverlayRef = useRef<KakaoCustomOverlay | null>(null);
   const selectedMarkerIdRef = useRef<string | null>(null);
   const compareItemsRef = useRef<string[]>([]); // 비교함 아이템 ID 배열 (순서 보존)
 
@@ -403,71 +403,6 @@ export function useKakaoMap(
     mapRef.current.setLevel(newLevel);
   }, []);
 
-  // 인포윈도우 표시
-  const showInfoWindow = useCallback((marker: KakaoMarker, kindergarten: Kindergarten) => {
-    if (!mapRef.current || !window.kakao) return;
-
-    // 기존 오버레이 제거
-    if (customOverlayRef.current) {
-      customOverlayRef.current.setMap(null);
-    }
-
-    const position = marker.getPosition();
-
-    // 닫기 버튼이 있는 스타일링된 컨텐츠
-    const content = `
-      <div style="
-        position: relative;
-        background: white;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-        padding: 10px 12px;
-        min-width: 120px;
-        font-size: 13px;
-        border: 1px solid #e5e7eb;
-        transform: translateY(-8px);
-      ">
-        <button onclick="this.parentElement.parentElement.style.display='none'" style="
-          position: absolute;
-          top: 4px;
-          right: 6px;
-          background: none;
-          border: none;
-          font-size: 16px;
-          cursor: pointer;
-          color: #9ca3af;
-          padding: 0;
-          line-height: 1;
-        ">×</button>
-        <strong style="display: block; margin-bottom: 3px; padding-right: 16px; color: #111827;">${kindergarten.name}</strong>
-        <span style="color: #6b7280; font-size: 12px;">${kindergarten.distance.toFixed(1)}km</span>
-        <div style="
-          position: absolute;
-          bottom: -8px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 0;
-          height: 0;
-          border-left: 8px solid transparent;
-          border-right: 8px solid transparent;
-          border-top: 8px solid white;
-          filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
-        "></div>
-      </div>
-    `;
-
-    // 새 CustomOverlay 생성 (yAnchor를 높게 설정하여 마커 위에 표시)
-    customOverlayRef.current = new window.kakao.maps.CustomOverlay({
-      content,
-      position,
-      xAnchor: 0.5,
-      yAnchor: 1.3, // 마커 위로 충분히 올림
-      zIndex: 100,
-    });
-
-    customOverlayRef.current.setMap(mapRef.current);
-  }, []);
-
   // 비교함 위치 가져오기 (1, 2, 3 또는 null)
   const getComparePosition = useCallback((kindercode: string): number | null => {
     const index = compareItemsRef.current.indexOf(kindercode);
@@ -498,12 +433,11 @@ export function useKakaoMap(
       // 클릭 이벤트
       kakao.maps.event.addListener(marker, 'click', () => {
         onMarkerClick?.(kindergarten);
-        showInfoWindow(marker, kindergarten);
       });
 
       return marker;
     },
-    [onMarkerClick, showInfoWindow, getComparePosition]
+    [onMarkerClick, getComparePosition]
   );
 
   // 마커 업데이트
@@ -562,12 +496,8 @@ export function useKakaoMap(
       const markerImage = new window.kakao.maps.MarkerImage(imageSrc, imageSize, imageOption);
       marker.setImage(markerImage);
 
-      // 선택된 마커로 인포윈도우 표시
-      if (isSelected) {
-        showInfoWindow(marker, kindergarten);
-      }
     });
-  }, [showInfoWindow, getComparePosition]);
+  }, [getComparePosition]);
 
   // 비교함 아이템 업데이트
   const updateCompareItems = useCallback((compareItemIds: string[]) => {
@@ -620,13 +550,6 @@ export function useKakaoMap(
     mapRef.current.setCenter(position);
   }, []);
 
-  // 인포윈도우 닫기
-  const closeInfoWindow = useCallback(() => {
-    if (customOverlayRef.current) {
-      customOverlayRef.current.setMap(null);
-    }
-  }, []);
-
   // 지도 존재 여부 확인 (렌더링 중 ref 접근 방지)
   const getMap = useCallback(() => mapRef.current, []);
 
@@ -643,6 +566,5 @@ export function useKakaoMap(
     selectMarker,
     updateCompareItems,
     showCurrentLocation,
-    closeInfoWindow,
   };
 }

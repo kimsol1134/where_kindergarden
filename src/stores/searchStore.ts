@@ -2,7 +2,9 @@ import { create } from 'zustand';
 import type { Coordinates, Kindergarten, RadiusOption } from '@/types';
 import { RADIUS_DEFAULT } from '@/types';
 import { useKindergartenStore } from './kindergartenStore';
-import { transformWithRawDistance } from '@/lib/transforms';
+import { transformToKindergartenWithDistance } from '@/lib/transforms';
+import { calculateDistance } from '@/lib/geo';
+import { visibleSchools, normalizeKeyword } from '@/lib/search/schools';
 
 /** 기관 유형 필터 (공립/사립) */
 export type InstitutionFilter = 'all' | 'public' | 'private';
@@ -29,6 +31,9 @@ interface SearchState {
   // 위치 정보
   location: Coordinates | null;
   address: string;
+  keyword: string;
+  locationIntent: number;
+  undoFilters: { before: SearchFilters; after: SearchFilters } | null;
 
   // 검색 결과
   results: Kindergarten[];
@@ -51,6 +56,10 @@ interface SearchActions {
   // 위치 관련
   setLocation: (location: Coordinates, address?: string) => void;
   setAddress: (address: string) => void;
+  setKeyword: (value: string) => void;
+  beginLocationIntent: () => number;
+  applyRelaxation: (updated: SearchFilters) => void;
+  undoRelaxation: () => void;
   clearLocation: () => void;
 
   // 검색
@@ -96,6 +105,9 @@ const DEFAULT_FILTERS: SearchFilters = {
 const initialState: SearchState = {
   location: null,
   address: '',
+  keyword: '',
+  locationIntent: 0,
+  undoFilters: null,
   results: [],
   totalCount: 0,
   isLoading: false,
@@ -112,7 +124,30 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
 
   // 위치 관련 액션
   setLocation: (location, address = '') => {
-    set({ location, address, error: null });
+    if (!Number.isFinite(location.lat) || !Number.isFinite(location.lng) ||
+        Math.abs(location.lat) > 90 || Math.abs(location.lng) > 180) return;
+    set({ location, address, keyword: '', selectedId: null, detailId: null, error: null,
+      locationIntent: get().locationIntent + 1, undoFilters: null });
+  },
+
+  beginLocationIntent: () => {
+    const next = get().locationIntent + 1;
+    set({ locationIntent: next });
+    return next;
+  },
+
+  setKeyword: keyword => {
+    set({ keyword: normalizeKeyword(keyword), selectedId: null, undoFilters: null,
+      locationIntent: get().locationIntent + 1 });
+  },
+
+  applyRelaxation: updated => {
+    set({ filters: updated, undoFilters: { before: get().filters, after: updated } });
+  },
+
+  undoRelaxation: () => {
+    const { filters, undoFilters } = get();
+    if (undoFilters?.after === filters) set({ filters: undoFilters.before, undoFilters: null });
   },
 
   setAddress: (address) => {
@@ -120,12 +155,13 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
   },
 
   clearLocation: () => {
-    set({ location: null, address: '', results: [], totalCount: 0 });
+    set({ location: null, address: '', keyword: '', results: [], totalCount: 0, isLoading: false,
+      locationIntent: get().locationIntent + 1, detailId: null, selectedId: null, undoFilters: null });
   },
 
   // 검색 액션
   search: async () => {
-    const { location, filters } = get();
+    const { location } = get();
 
     if (!location) {
       set({ error: '위치 정보가 필요합니다.' });
@@ -142,11 +178,14 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
         await kindergartenStore.loadData();
       }
 
+      // A slower location search cannot overwrite a more recent selection or reset.
+      if (get().location !== location) return;
+      const { filters } = get();
       const allData = kindergartenStore.getAll();
 
       if (allData.length === 0) {
         set({
-          error: kindergartenStore.error || '데이터를 로드할 수 없습니다.',
+          error: useKindergartenStore.getState().error || '기관 자료를 불러오지 못했어요.',
           isLoading: false,
         });
         return;
@@ -154,11 +193,14 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
 
       // 거리 계산 및 반경 필터링
       // 원본 거리로 필터링 후 반올림된 거리를 사용 (경계값 문제 해결)
-      const withDistance = allData.map((item) => transformWithRawDistance(item, location));
-      const filtered = withDistance.filter(({ rawDistance }) => rawDistance <= filters.radius);
-      const results: Kindergarten[] = filtered.map(({ kindergarten }) => kindergarten);
-      // 정렬은 getFilteredAndSortedResults()에서 처리
-
+      const results: Kindergarten[] = [];
+      for (const row of allData) {
+        const distance = calculateDistance(location, row);
+        if (distance <= filters.radius) {
+          results.push(transformToKindergartenWithDistance(row, Math.round(distance * 100) / 100));
+        }
+      }
+      results.sort((a, b) => a.distance - b.distance);
       set({
         results,
         totalCount: results.length,
@@ -166,6 +208,7 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
         error: null,
       });
     } catch (err) {
+      if (get().location !== location) return;
       const errorMessage =
         err instanceof Error ? err.message : '검색 중 오류가 발생했습니다.';
       set({ error: errorMessage, isLoading: false });
@@ -257,61 +300,12 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
 
   // 필터링 및 정렬된 결과 반환
   getFilteredAndSortedResults: () => {
-    const { results, filters, sortBy } = get();
-
-    // 클라이언트 측 필터링
-    let filtered = results;
-
-    // 유형 필터 (공립/사립)
-    if (filters.type !== 'all') {
-      filtered = filtered.filter((k) => k.type === filters.type);
-    }
-
-    if (filters.hasBus !== null) {
-      filtered = filtered.filter((k) => k.hasBus === filters.hasBus);
-    }
-
-    // 공시 현원 < 정원 필터 (capacity > currentCount)
-    if (filters.hasVacancy === true) {
-      filtered = filtered.filter((k) => k.capacity > k.currentCount);
-    }
-
-    // 실내놀이터 필터 (indoorPlaygroundArea > 0)
-    if (filters.hasIndoorPlayground === true) {
-      filtered = filtered.filter((k) => k.indoorPlaygroundArea > 0);
-    }
-
-    // 넓은 공간 필터 (areaPerChild >= 5)
-    if (filters.hasLargeSpace === true) {
-      filtered = filtered.filter((k) => k.areaPerChild >= 5);
-    }
-
-    // 최신 건물 필터 (buildingYear >= 2010)
-    if (filters.hasModernBuilding === true) {
-      filtered = filtered.filter(
-        (k) => k.buildingYear !== null && k.buildingYear >= 2010
-      );
-    }
-
-    // 정렬 (toSorted 사용 - 원본 배열 불변성 유지)
-    const sorted = filtered.toSorted((a, b) => {
-      switch (sortBy) {
-        case 'distance':
-          return a.distance - b.distance;
-        case 'capacity':
-          return b.capacity - a.capacity;
-        case 'areaPerChild':
-          return b.areaPerChild - a.areaPerChild;
-        default:
-          return 0;
-      }
-    });
-
-    return sorted;
+    const { results, filters, sortBy, keyword } = get();
+    return visibleSchools(results, filters, keyword, sortBy);
   },
 
   // 리셋
   reset: () => {
-    set(initialState);
+    set({ ...initialState, locationIntent: get().locationIntent + 1 });
   },
 }));

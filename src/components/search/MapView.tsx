@@ -9,7 +9,8 @@ import List from 'lucide-react/dist/esm/icons/list';
 import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
 import MapPin from 'lucide-react/dist/esm/icons/map-pin';
 import { useSearchStore, useCompareStore } from '@/stores';
-import { useKakaoMap, useGeolocation } from '@/hooks';
+import { visibleSchools } from '@/lib/search/schools';
+import { useKakaoMap } from '@/hooks';
 import type { Kindergarten } from '@/types';
 
 /** 모바일 뷰 모드 타입 */
@@ -17,20 +18,27 @@ type MobileViewMode = 'list' | 'map';
 
 interface MapViewProps {
   mobileView: MobileViewMode;
+  onLocate: () => Promise<boolean>;
+  locating: boolean;
   onToggleMobileView: () => void;
 }
 
-export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
+export function MapView({ mobileView, onToggleMobileView, onLocate, locating: isGeoLoading }: MapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
   const {
     location,
-    results,
+    results: nearby,
+    filters,
+    keyword,
+    sortBy,
+    setDetailId,
+    beginLocationIntent,
+    setKeyword,
     isLoading,
     selectedId,
     setSelectedId,
     setLocation,
-    search,
   } = useSearchStore();
 
   const { items: compareItems } = useCompareStore();
@@ -41,7 +49,8 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
     [compareItems]
   );
 
-  const { getCurrentPosition, isLoading: isGeoLoading } = useGeolocation();
+  const results = useMemo(() => visibleSchools(nearby, filters, keyword, sortBy), [nearby, filters, sortBy, keyword]);
+  const selected = results.find(item => item.kindercode === selectedId);
 
   // 마커 클릭 핸들러
   const handleMarkerClick = useCallback(
@@ -56,7 +65,7 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
     isError,
     errorMessage,
     getLevel,
-    setCenter,
+    getMap,
     setLevel,
     updateMarkers,
     selectMarker,
@@ -70,7 +79,7 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
 
   // 결과가 변경되면 마커 업데이트 (사용자 위치 포함)
   useEffect(() => {
-    if (isLoaded && results.length > 0) {
+    if (isLoaded) {
       updateMarkers(results, location ?? undefined);
     }
   }, [isLoaded, results, location, updateMarkers]);
@@ -103,17 +112,13 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
     }
   }, [isError, mobileView, onToggleMobileView]);
 
-  // 현재 위치로 이동
-  const handleCurrentLocation = useCallback(async () => {
-    try {
-      const coords = await getCurrentPosition();
-      setLocation(coords);
-      setCenter(coords);
-      search();
-    } catch {
-      // 에러는 useGeolocation 내부에서 처리됨
-    }
-  }, [getCurrentPosition, setLocation, setCenter, search]);
+  useEffect(() => {
+    const map = getMap();
+    if (!isLoaded || !map) return;
+    const onDrag = () => { beginLocationIntent(); setSelectedId(null); };
+    window.kakao.maps.event.addListener(map, 'dragstart', onDrag);
+    return () => window.kakao.maps.event.removeListener(map, 'dragstart', onDrag);
+  }, [isLoaded, getMap, beginLocationIntent, setSelectedId]);
 
   // 확대
   const handleZoomIn = useCallback(() => {
@@ -129,10 +134,11 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
 
   // 이 지역 재검색
   const handleResearch = useCallback(() => {
-    if (location) {
-      search();
-    }
-  }, [location, search]);
+    const center = getMap()?.getCenter();
+    if (!center) return;
+    setLocation({ lat: center.getLat(), lng: center.getLng() }, '지도에서 선택한 곳');
+    if (keyword) setKeyword(keyword);
+  }, [getMap, setLocation, keyword, setKeyword]);
 
   return (
     <div className="flex-1 bg-[var(--brand-mist-strong)] relative h-full w-full">
@@ -169,7 +175,7 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
       {/* Map Controls - 44px min touch targets */}
       <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
         <button
-          onClick={handleCurrentLocation}
+          onClick={onLocate}
           disabled={isGeoLoading}
           className="bg-white min-w-[44px] min-h-[44px] rounded-xl shadow-[0_8px_20px_rgba(129,136,97,0.06)] text-[var(--brand-ink-soft)] hover:text-[var(--brand-leaf)] hover:bg-[var(--brand-mist)] disabled:opacity-50 flex items-center justify-center"
           aria-label="현재 위치로 이동"
@@ -200,7 +206,7 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
       <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10">
         <button
           onClick={handleResearch}
-          disabled={isLoading || !location}
+          disabled={isLoading || !isLoaded}
           className="bg-white px-4 py-2 rounded-full shadow-[0_8px_20px_rgba(129,136,97,0.06)] text-[var(--brand-leaf)] text-sm font-bold flex items-center gap-2 hover:bg-[var(--brand-mist)] transition-transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
         >
           {isLoading ? (
@@ -208,7 +214,7 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
           ) : (
             <RotateCw className="w-4 h-4" />
           )}
-          이 지역 재검색
+          이 지역 검색
         </button>
       </div>
 
@@ -223,8 +229,17 @@ export function MapView({ mobileView, onToggleMobileView }: MapViewProps) {
         </button>
       )}
 
+      {selected && isLoaded && (
+        <div className="absolute inset-x-4 bottom-4 z-20 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-white p-4 shadow-lg">
+          <button className="min-h-11 min-w-0 flex-1 text-left" onClick={() => setDetailId(selected.kindercode)}>
+            <strong className="block text-emerald-900">{selected.name} 상세 보기</strong>
+            <span className="text-sm">{selected.distance.toFixed(1)}km · {selected.operationHours || '시간 확인 필요'}</span>
+          </button>
+          <button className="min-h-11 min-w-11" aria-label="선택한 원 닫기" onClick={() => setSelectedId(null)}>닫기</button>
+        </div>
+      )}
       {/* 결과 개수 표시 */}
-      {isLoaded && results.length > 0 && (
+      {isLoaded && !selected && results.length > 0 && (
         <div className="absolute bottom-4 left-4 bg-white px-3 py-1.5 rounded-full shadow-[0_8px_20px_rgba(129,136,97,0.06)] text-xs text-[var(--brand-ink-soft)] z-10 hidden md:block">
           {results.length}개 기관 표시 중
         </div>

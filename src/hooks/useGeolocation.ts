@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback } from 'react';
 import type { Coordinates } from '@/types';
 
 interface GeolocationState {
@@ -54,13 +54,11 @@ export function useGeolocation(options: GeolocationOptions = {}) {
   const maximumAge = options.maximumAge ?? DEFAULT_MAXIMUM_AGE;
   const onBeforeRequest = options.onBeforeRequest;
 
-  const permissionShownRef = useRef(false);
 
   const getCurrentPosition = useCallback(async (): Promise<Coordinates> => {
     setState((prev) => ({ ...prev, isLoading: true, error: null }));
 
-    if (onBeforeRequest && !permissionShownRef.current) {
-      permissionShownRef.current = true;
+    if (onBeforeRequest) {
       const shouldProceed = await onBeforeRequest();
       if (!shouldProceed) {
         setState((prev) => ({ ...prev, isLoading: false }));

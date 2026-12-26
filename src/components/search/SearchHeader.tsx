@@ -17,8 +17,9 @@ import Crosshair from 'lucide-react/dist/esm/icons/crosshair';
 import { BrandMark } from '@/components/common/BrandMark';
 import { KindergartenIcon } from '@/components/icons/KindergartenIcon';
 import { useSearchStore, useFavoriteStore, useUIStore, type InstitutionFilter } from '@/stores';
-import { useAddressSearch, useGeolocation, type KindergartenSearchResult } from '@/hooks';
+import { useAddressSearch, type KindergartenSearchResult } from '@/hooks';
 import { RADIUS_MIN, RADIUS_MAX } from '@/types';
+import { AreaPicker } from './AreaPicker';
 import { FavoritesPanel } from './FavoritesPanel';
 
 /** 활성/비활성 필터 칩 클래스 */
@@ -43,7 +44,7 @@ const TYPE_OPTIONS: { value: InstitutionFilter; label: string }[] = [
 
 type ToggleFilterKey = (typeof TOGGLE_FILTERS)[number]['key'];
 
-export function SearchHeader() {
+export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: () => Promise<boolean>; locating: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const radiusButtonRef = useRef<HTMLButtonElement>(null);
   const typeButtonRef = useRef<HTMLButtonElement>(null);
@@ -80,10 +81,11 @@ export function SearchHeader() {
   }, [isTypeOpen]);
 
   const {
-    address,
+    keyword,
+    setKeyword,
+    beginLocationIntent,
     filters,
     setLocation,
-    setAddress,
     setRadius,
     setType,
     setHasBus,
@@ -91,7 +93,6 @@ export function SearchHeader() {
     setHasIndoorPlayground,
     setHasLargeSpace,
     setHasModernBuilding,
-    search,
   } = useSearchStore();
 
   const {
@@ -99,6 +100,7 @@ export function SearchHeader() {
     suggestions,
     kindergartenSuggestions,
     isLoading: isSearching,
+    error: addressError,
     isOpen,
     setQuery,
     selectAddress,
@@ -107,7 +109,7 @@ export function SearchHeader() {
     setOpen,
   } = useAddressSearch();
 
-  const { getCurrentPosition, isLoading: isGeoLoading } = useGeolocation();
+  const editing = useRef(false);
 
   const { setDetailId } = useSearchStore();
 
@@ -124,33 +126,31 @@ export function SearchHeader() {
     (suggestion: typeof suggestions[0]) => {
       selectAddress(suggestion);
       setLocation({ lat: suggestion.lat, lng: suggestion.lng }, suggestion.address);
-      search();
       inputRef.current?.blur();
     },
-    [selectAddress, setLocation, search]
+    [selectAddress, setLocation]
   );
 
   const handleSelectKindergarten = useCallback(
     (kindergarten: KindergartenSearchResult) => {
       selectKindergarten(kindergarten);
       setLocation({ lat: kindergarten.lat, lng: kindergarten.lng }, kindergarten.address);
-      search();
       setDetailId(kindergarten.kindercode);
       inputRef.current?.blur();
     },
-    [selectKindergarten, setLocation, search, setDetailId]
+    [selectKindergarten, setLocation, setDetailId]
   );
 
   const handleCurrentLocation = useCallback(async () => {
-    try {
-      const coords = await getCurrentPosition();
-      setLocation(coords);
-      clearSelection();
-      search();
-    } catch {
-      // 에러는 useGeolocation 내부에서 처리됨
-    }
-  }, [getCurrentPosition, setLocation, clearSelection, search]);
+    if (await onLocate()) clearSelection();
+  }, [onLocate, clearSelection]);
+
+  const submitKeyword = useCallback(() => {
+    if (editing.current) return;
+    setKeyword(query);
+    setOpen(false);
+    inputRef.current?.blur();
+  }, [query, setKeyword, setOpen]);
 
   const handleRadiusChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -159,18 +159,13 @@ export function SearchHeader() {
     [setRadius]
   );
 
-  const handleRadiusChangeEnd = useCallback(() => {
-    search();
-  }, [search]);
-
   const handleTypeChange = useCallback(
     (type: InstitutionFilter) => {
       setType(type);
       setIsTypeOpen(false);
       setBottomSheetOpen(false);
-      search();
     },
-    [setType, setBottomSheetOpen, search]
+    [setType, setBottomSheetOpen]
   );
 
   const handleToggleFilter = useCallback(
@@ -184,9 +179,9 @@ export function SearchHeader() {
 
   const handleClear = useCallback(() => {
     clearSelection();
-    setAddress('');
+    setKeyword('');
     inputRef.current?.focus();
-  }, [clearSelection, setAddress]);
+  }, [clearSelection, setKeyword]);
 
   const handleCloseDropdowns = useCallback(() => {
     setIsRadiusOpen(false);
@@ -202,7 +197,7 @@ export function SearchHeader() {
   return (
     <header className="relative z-50 flex-none safe-area-top">
       <div className="mx-auto max-w-[1920px] px-4 pt-3">
-        <div className="bg-white/80 backdrop-blur-md rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] md:brand-shell">
+        <div className="relative z-50 bg-white/95 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] md:brand-shell">
       <div className="h-14 flex items-center justify-between gap-3 px-3 md:h-16 md:gap-4 md:px-5">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 flex-shrink-0">
@@ -219,18 +214,27 @@ export function SearchHeader() {
             type="search"
             inputMode="search"
             enterKeyHint="search"
-            value={query || address}
-            onChange={(e) => setQuery(e.target.value)}
-            onFocus={() => {
-              if (suggestions.length > 0 || kindergartenSuggestions.length > 0) {
-                setOpen(true);
-              }
+            value={query}
+            aria-label="유치원 또는 주소 검색"
+            autoComplete="off"
+            maxLength={120}
+            onCompositionStart={() => { editing.current = true; }}
+            onCompositionEnd={e => { editing.current = false; setQuery(e.currentTarget.value); }}
+            onChange={e => {
+              beginLocationIntent();
+              if (keyword) setKeyword('');
+              setQuery(e.target.value, editing.current);
             }}
+            onKeyDown={e => {
+              if (e.key === 'Escape') setOpen(false);
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) submitKeyword();
+            }}
+            onFocus={() => { if (query.trim().length >= 2) setOpen(true); }}
             className="w-full rounded-full border border-white/80 bg-white/78 py-2.5 pl-10 pr-24 text-sm text-[var(--brand-ink)] outline-none transition-all placeholder:text-[var(--brand-ink-soft)] shadow-[0_14px_28px_rgba(125,132,96,0.08)] hover:bg-white/92 focus:border-[rgba(78,169,109,0.35)] focus:bg-white"
             placeholder="유치원, 주소 검색"
           />
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
-            {(query || address) && (
+            {(query || keyword) && (
               <>
                 <button
                   onClick={handleClear}
@@ -256,12 +260,13 @@ export function SearchHeader() {
 
           {/* Autocomplete Dropdown */}
           {isOpen && (
-            <div className="fixed top-[var(--search-header-height,116px)] left-0 right-0 bottom-0 z-50 overflow-y-auto border-t border-white/70 bg-[var(--brand-page)] md:absolute md:top-full md:left-0 md:right-0 md:bottom-auto md:mt-2 md:h-auto md:overflow-hidden md:rounded-[1.6rem] md:border md:bg-white/95 md:shadow-[0_28px_60px_rgba(121,128,92,0.14)]">
+            <div className="fixed top-[var(--search-header-height,116px)] left-0 right-0 bottom-0 z-50 overflow-y-auto border-t border-white/70 bg-[var(--brand-page)] md:absolute md:top-full md:left-0 md:right-0 md:bottom-auto md:mt-2 md:max-h-[65dvh] md:overflow-y-auto md:rounded-[1.6rem] md:border md:bg-white/95 md:shadow-[0_28px_60px_rgba(121,128,92,0.14)]">
               {/* 모바일 검색 결과 헤더 */}
               <div className="md:hidden sticky top-0 flex items-center justify-between border-b border-[rgba(203,188,174,0.24)] bg-[var(--brand-page)] px-4 py-3">
                 <span className="text-sm font-medium text-[var(--brand-ink-soft)]">검색 결과</span>
                 <button
                   onClick={() => setOpen(false)}
+                  aria-label="검색 제안 닫기"
                   className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-[var(--brand-ink-soft)] hover:bg-white/70"
                 >
                   <X className="w-5 h-5" />
@@ -286,10 +291,11 @@ export function SearchHeader() {
               </button>
 
               {/* 검색 결과 */}
-              {isSearching ? (
-                <div className="px-4 py-6 text-center text-[var(--brand-ink-soft)]">검색 중...</div>
-              ) : (
-                <>
+              <button onClick={submitKeyword} className="w-full px-4 py-3 text-left font-semibold text-emerald-800">
+                현재 반경에서 ‘{query}’ 찾기
+              </button>
+              {isSearching && <p className="px-4 py-2 text-sm text-slate-600" role="status">주소도 확인 중이에요</p>}
+              {addressError && <p className="px-4 py-2 text-sm text-slate-700">{addressError}</p>}
                   {/* 유치원 검색 결과 */}
                   {kindergartenSuggestions.length > 0 && (
                     <div>
@@ -321,6 +327,12 @@ export function SearchHeader() {
                                 <div className="text-xs text-[var(--brand-ink-soft)] truncate">
                                   {kindergarten.address}
                                 </div>
+                                {kindergarten.distance !== null && (
+                                  <span className="text-xs text-emerald-800">
+                                    {kindergarten.outsideRadius ? '현재 반경 밖 · ' : ''}{kindergarten.distance.toFixed(1)}km
+                                    {kindergarten.outsideRadius && ' · 선택하면 이 원 주변으로 이동'}
+                                  </span>
+                                )}
                               </div>
                               <span className={`text-xs px-2 py-0.5 rounded-full ${
                                 kindergarten.type === 'public'
@@ -370,13 +382,11 @@ export function SearchHeader() {
                   )}
 
                   {/* 검색 결과 없음 */}
-                  {query.length >= 2 && suggestions.length === 0 && kindergartenSuggestions.length === 0 && (
+                  {!isSearching && query.length >= 2 && suggestions.length === 0 && kindergartenSuggestions.length === 0 && (
                     <div className="px-4 py-6 text-center text-[var(--brand-ink-soft)]">
-                      검색 결과가 없습니다
+                      이름의 일부나 도로명, 동 이름으로 다시 찾아보세요.
                     </div>
                   )}
-                </>
-              )}
             </div>
           )}
         </div>
@@ -392,6 +402,7 @@ export function SearchHeader() {
         </Link>
         <button
           onClick={() => setFavoritesPanelOpen(true)}
+          aria-label="찜한 유치원"
           className="relative flex-shrink-0 rounded-2xl p-2 text-[var(--brand-ink-soft)] hover:bg-white/60 hover:text-[var(--brand-ink)] md:hidden"
         >
           <Heart className="w-5 h-5" />
@@ -439,7 +450,7 @@ export function SearchHeader() {
           }}
           aria-haspopup="listbox"
           aria-expanded={isRadiusOpen}
-          className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 min-h-[36px] text-xs font-bold ${CHIP_ACTIVE}`}
+          className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 min-h-[44px] text-xs font-bold ${CHIP_ACTIVE}`}
         >
           {filters.radius}km <ChevronDown className={`w-3 h-3 transition-transform ${isRadiusOpen ? 'rotate-180' : ''}`} />
         </button>
@@ -455,7 +466,7 @@ export function SearchHeader() {
           }}
           aria-haspopup="listbox"
           aria-expanded={isTypeOpen}
-          className={`flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-full border text-xs font-medium whitespace-nowrap ${
+          className={`flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border text-xs font-medium whitespace-nowrap ${
             filters.type !== 'all'
               ? `${CHIP_ACTIVE} font-bold`
               : CHIP_INACTIVE
@@ -470,7 +481,8 @@ export function SearchHeader() {
           <button
             key={key}
             onClick={() => handleToggleFilter(key)}
-            className={`flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-full border text-xs font-medium whitespace-nowrap ${
+            aria-pressed={filters[key] === true}
+            className={`flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border text-xs font-medium whitespace-nowrap ${
               filters[key] === true ? CHIP_ACTIVE : CHIP_INACTIVE
             }`}
           >
@@ -480,6 +492,8 @@ export function SearchHeader() {
       </div>
         </div>
       </div>
+
+      <AreaPicker onPick={() => { if (!keyword) clearSelection(); else setOpen(false); }} />
 
       {/* Backdrop for search dropdown - positioned below header (hidden on mobile since dropdown is fullscreen) */}
       {isOpen && (
@@ -514,8 +528,6 @@ export function SearchHeader() {
               step={1}
               value={filters.radius}
               onChange={handleRadiusChange}
-              onMouseUp={handleRadiusChangeEnd}
-              onTouchEnd={handleRadiusChangeEnd}
               className="w-full h-3 bg-[rgba(203,188,174,0.18)] rounded-lg appearance-none cursor-pointer accent-[var(--brand-leaf)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--brand-leaf)] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-md"
             />
             <div className="flex justify-between mt-2 text-xs text-[var(--brand-ink-soft)]/60">
@@ -545,8 +557,6 @@ export function SearchHeader() {
               step={1}
               value={filters.radius}
               onChange={handleRadiusChange}
-              onMouseUp={handleRadiusChangeEnd}
-              onTouchEnd={handleRadiusChangeEnd}
               className="w-full h-2 bg-[rgba(203,188,174,0.18)] rounded-lg appearance-none cursor-pointer accent-[var(--brand-leaf)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--brand-leaf)] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-md"
             />
             <div className="flex justify-between mt-2 text-xs text-[var(--brand-ink-soft)]/60">
