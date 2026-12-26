@@ -47,6 +47,8 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>WK_PARENT_EXPERIMENT</key>
+	<string>$(WK_PARENT_EXPERIMENT)</string>
 	<key>MIXPANEL_TOKEN</key>
 	<string>$(MIXPANEL_TOKEN)</string>
 	<key>NSAppTransportSecurity</key>

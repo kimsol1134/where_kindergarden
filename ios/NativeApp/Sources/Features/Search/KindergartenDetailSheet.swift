@@ -30,6 +30,8 @@ struct KindergartenDetailSheet: View {
     let fitReasons: [KindergartenFitReason]
     /// 후기 제보 폼 주소. 폼이 아직 설정되지 않았으면 `nil`이고 제보 진입점은 숨긴다.
     let reviewSubmissionURL: URL?
+    let emphasizeComparison: Bool
+    let onComparisonPresented: () -> Void
     let onToggleCompare: () -> Void
     let onScheduleEntry: () -> Void
     let onFindBySchedule: () -> Void
@@ -256,8 +258,10 @@ struct KindergartenDetailSheet: View {
             Button(action: onToggleCompare) {
                 Label(isCompared ? "비교에서 빼기" : (compareCount == 3 ? "한 곳 교체하기" : "이 원 비교에 담기"), systemImage: isCompared ? "minus" : "plus")
                     .frame(maxWidth: .infinity, minHeight: 48)
-                    .foregroundStyle(.white).background(jadeDeep, in: RoundedRectangle(cornerRadius: 14))
+                    .foregroundStyle(emphasizeComparison ? Color.white : jadeDeep)
+                    .background(emphasizeComparison ? jadeDeep : mistWhite, in: RoundedRectangle(cornerRadius: 14))
             }
+            .onAppear(perform: onComparisonPresented)
             .accessibilityIdentifier("detail.toggleCompare")
             .accessibilityValue(isCompared ? "비교에 담김" : "비교에 없음")
             if compareCount >= 1 {

@@ -569,7 +569,9 @@ private struct SearchChrome: View {
                     : AnyLayout(HStackLayout(spacing: 8))
                 areaLayout {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(viewModel.displayArea).font(.subheadline.bold()).lineLimit(listOnly ? nil : 1)
+                        Text(viewModel.displayArea)
+                            .font(viewModel.emphasizeArea ? Font.subheadline.bold() : Font.caption)
+                            .lineLimit(listOnly ? nil : 1)
                         let count = viewModel.isCatalogLoading ? "확인 중" : "\(viewModel.results.count)곳"
                         let expansion = viewModel.areaWasExpanded ? " · 자동 확대" : ""
                         Text("반경 \(Int(viewModel.filters.radiusKM))km · \(count)\(expansion)")
@@ -577,6 +579,7 @@ private struct SearchChrome: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("search.areaSummary")
+                    .onAppear(perform: viewModel.areaWasPresented)
                     if !listOnly { Spacer(minLength: 0) }
                     Button(action: viewModel.chooseDifferentArea) {
                         Label("다른 동네 찾기", systemImage: "location.magnifyingglass")
@@ -642,7 +645,7 @@ private struct SearchChrome: View {
         .fullScreenCover(isPresented: Binding(get: { viewModel.showsSchedulePlanner }, set: { viewModel.showsSchedulePlanner = $0 })) { SchedulePlanner(viewModel: viewModel) }
         .sheet(isPresented: Binding(get: { viewModel.showsAreaPicker }, set: { viewModel.showsAreaPicker = $0 })) {
             SchedulePlacePicker(viewModel: viewModel, center: viewModel.userLocation,
-                                onSelect: viewModel.changeAreaKeepingQuery)
+                                allowsCorrection: viewModel.canReportAreaCorrection, onSelect: viewModel.changeAreaKeepingQuery)
         }
         .sheet(isPresented: $isAdvancedFilterPresented) {
             AdvancedFilterSheet(viewModel: viewModel)

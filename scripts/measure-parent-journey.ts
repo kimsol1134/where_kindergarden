@@ -11,6 +11,7 @@ const day = 86_400 * second;
 const week = 7 * day;
 const tenMinutes = 600 * second;
 const names = new Set([
+  'Experiment Viewed', 'Area Correction Reported', 'Review Link Tapped',
   'App Launched', 'Search Executed', 'Result Tapped', 'Detail Opened', 'Comparison Added',
   'Comparison Removed', 'Review Viewer Closed', 'Compare Viewed', 'Favorite Added', 'Schedule Search Submitted', 'Schedule Results Viewed',
   'Consultation Questions Saved', 'Consultation Questions Opened', 'Consultation Status Changed',
@@ -18,12 +19,14 @@ const names = new Set([
 ]);
 type AnyRow = Record<string, unknown>;
 type Entry = {
-  at: number; name: string; version?: string; build?: string;
+  at: number; name: string; version?: string; build?: string; experiment?: string; arm?: string;
   comparison?: string; change?: string; undo: boolean; done: boolean; matched: boolean;
   query?: string; search?: string; direct: boolean; results?: number; school?: string;
   source?: string; session?: string; flow?: string; count?: number; saved?: number; share?: string; outcome?: string;
 };
-type Options = { from: string; to: string; through: string; version?: string; build?: string; testFlight?: boolean };
+export type StudyID = 'area_v1' | 'comparison_v1' | 'consultation_v1';
+type Options = { from: string; to: string; through: string; version?: string; build?: string; testFlight?: boolean;
+  experiment?: { id: StudyID; arm: 'A' | 'B' } };
 const text = (value: unknown) => typeof value === 'string' && value.length > 0 && value.length <= 255 ? value : undefined;
 const integer = (value: unknown) => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : undefined;
 function record(row: unknown): AnyRow | undefined {
@@ -81,6 +84,7 @@ export function createJourneyReport(options: Options) {
     }
     const rows = devices.get(subject) ?? [];
     rows.push({ name, at, version: text(p.app_version), build: text(p.build_number),
+      experiment: text(p.experiment_id), arm: text(p.experiment_arm),
       comparison: text(p.comparison_id), matched: p.matched_comparison === true,
       change: text(p.change_id), undo: p.is_undo === true, done: p.is_done === true && p.is_undo === false,
       search: text(p.search_id), query: text(p.query_type), results: integer(p.result_count), direct: p.is_direct === true,
@@ -93,23 +97,44 @@ export function createJourneyReport(options: Options) {
   function report() {
     const metrics = {
       reviewed7d: { eligible: 0, pending: 0, matched: 0, completed: 0, both: 0, any: 0 },
-      search10m: { eligible: 0, pending: 0, opened: 0 },
+      search10m: { eligible: 0, pending: 0, opened: 0, corrected: 0 },
+      assignment: { enrolled: 0, exposed: 0, mixed: 0, missing: 0, tagGaps: 0 },
       direct10m: { eligible: 0, pending: 0, opened: 0 },
       emptyKeyword10m: { eligible: 0, pending: 0, recovered: 0 },
       submittedKeywords: { total: 0, empty: 0 },
       add1d: { eligible: 0, pending: 0, reachedTwo: 0 },
       quickRemoval60s: { eligible: 0, pending: 0, removed: 0 },
       reviewReturn1d: { eligible: 0, pending: 0, sameSchool: 0 },
-      detail1d: { eligible: 0, pending: 0, sameSchool: 0 },
+      detail1d: { eligible: 0, pending: 0, sameSchool: 0, openedReview: 0 },
       launch1d: { eligible: 0, pending: 0, compared: 0, scheduled: 0 },
       schedule1d: { eligible: 0, pending: 0, saved: 0 },
       question7d: { eligible: 0, pending: 0, reopened: 0, completed: 0, missingSession: 0 },
       shares: { attempts: 0, reported: 0, failed: 0, unconfirmed: 0, conflicting: 0 },
     };
-    const included = (row: Entry) => row.at >= start && row.at < end &&
-      (!options.version || row.version === options.version) && (!options.build || row.build === options.build);
+    const target = (row: Entry) => (!options.version || row.version === options.version) &&
+      (!options.build || row.build === options.build);
+    const included = (row: Entry) => row.at >= start && row.at < end && target(row);
     for (const events of devices.values()) {
-      const sorted = events.toSorted((a, b) => a.at - b.at);
+      let sorted = events.toSorted((a, b) => a.at - b.at);
+      const assignment = options.experiment;
+      if (assignment) {
+        // Assign by first eligible launch. Exposure is a diagnostic and never a post-treatment filter.
+        const launch = sorted.find(e => included(e) && e.name === 'App Launched');
+        if (!launch) continue;
+        if (launch.experiment !== assignment.id || !['A', 'B'].includes(launch.arm ?? '')) {
+          metrics.assignment.missing++;
+          continue;
+        }
+        if (launch.arm !== assignment.arm) continue;
+        metrics.assignment.enrolled++;
+        sorted = sorted.filter(e => e.at >= launch.at);
+        if (sorted.some(e => e.experiment === assignment.id && !!e.arm && e.arm !== launch.arm)) {
+          metrics.assignment.mixed++;
+        }
+        if (sorted.some(e => target(e) && (e.experiment !== assignment.id || !e.arm))) metrics.assignment.tagGaps++;
+        if (sorted.some(e => included(e) && e.name === 'Experiment Viewed' && e.experiment === assignment.id &&
+          e.arm === assignment.arm)) metrics.assignment.exposed++;
+      }
       const cohort = sorted.filter(included);
       const isSearch = (e: Entry) => e.name === 'Search Executed';
       const direct = (e: Entry) => isSearch(e) && e.direct;
@@ -161,6 +186,9 @@ export function createJourneyReport(options: Options) {
           (!keywordOnly || s.query === 'keyword' && (s.results ?? 0) > 0)));
       for (const [predicate, count] of [[isSearch, metrics.search10m], [direct, metrics.direct10m]] as const) {
         const rows = window(predicate, tenMinutes, count);
+        if (count === metrics.search10m && rows?.some(e => e.name === 'Area Correction Reported')) {
+          metrics.search10m.corrected++;
+        }
         if (rows && tapped(rows).some(tap => rows.some(e => e.name === 'Detail Opened' && e.at >= tap.at &&
             e.school === tap.school && e.search === tap.search))) count.opened++;
       }
@@ -169,6 +197,7 @@ export function createJourneyReport(options: Options) {
       const detail = window(e => e.name === 'Detail Opened' && !!e.school, day, metrics.detail1d);
       if (detail) {
         const school = detail.find(e => e.name === 'Detail Opened' && !!e.school)!.school;
+        if (detail.some(e => e.name === 'Review Link Tapped' && e.school === school)) metrics.detail1d.openedReview++;
         if (detail.some(e => e.name === 'Comparison Added' && e.school === school && e.source !== 'replace_undo')) {
           metrics.detail1d.sameSchool++;
         }
@@ -206,6 +235,10 @@ export function createJourneyReport(options: Options) {
     return { period: options, audit: { ...audit }, counts: metrics, rates: {
       reviewed7d: ratio(reviewed7d.any, reviewed7d.eligible),
       tapToDetail10m: ratio(search10m.opened, search10m.eligible),
+      // The explicit correction option exists only during area_v1. Absence elsewhere is not zero.
+      ...(options.experiment?.id === 'area_v1'
+        ? { areaCorrection10m: ratio(search10m.corrected, search10m.eligible) } : {}),
+      firstDetailReview1d: ratio(detail1d.openedReview, detail1d.eligible),
       directToDetail10m: ratio(direct10m.opened, direct10m.eligible),
       recovered10m: ratio(emptyKeyword10m.recovered, emptyKeyword10m.eligible),
       submittedKeywordZeroRate: ratio(metrics.submittedKeywords.empty, metrics.submittedKeywords.total),

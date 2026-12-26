@@ -11,6 +11,8 @@ public enum AnalyticsValue: Sendable, Equatable {
 public typealias AnalyticsProperties = [String: AnalyticsValue]
 
 public enum AnalyticsEvent: String, Sendable {
+    case experimentViewed = "Experiment Viewed"
+    case areaCorrectionReported = "Area Correction Reported"
     case scheduleEntryShown = "Schedule Entry Shown"
     case schedulePlannerViewed = "Schedule Planner Viewed"
     case scheduleSearchSubmitted = "Schedule Search Submitted"
@@ -56,6 +58,7 @@ public enum AnalyticsEvent: String, Sendable {
 }
 
 public protocol AnalyticsTracking: AnyObject {
+    var experiment: ParentExperiment? { get }
     func track(event: AnalyticsEvent, properties: AnalyticsProperties)
     func updateSuperProperties(_ properties: AnalyticsProperties)
 }
@@ -111,7 +114,8 @@ public final class MockAnalytics: AnalyticsTracking {
     public private(set) var events: [RecordedEvent] = []
     public private(set) var superProperties: AnalyticsProperties = [:]
 
-    public init() {}
+    public let experiment: ParentExperiment?
+    public init(experiment: ParentExperiment? = nil) { self.experiment = experiment }
 
     public func track(event: AnalyticsEvent, properties: AnalyticsProperties) {
         events.append(RecordedEvent(event: event, properties: properties))

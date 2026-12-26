@@ -41,7 +41,9 @@ struct ScheduleClockPicker: View {
 struct SchedulePlacePicker: View {
     let viewModel: SearchViewModel
     let center: Coordinates
+    var allowsCorrection = false
     let onSelect: (SearchSuggestion) -> Void
+    @State private var markedCorrection = false
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
     @State private var local: [SearchSuggestion] = []
@@ -52,6 +54,14 @@ struct SchedulePlacePicker: View {
     var body: some View {
         NavigationStack {
             List {
+                if allowsCorrection {
+                    Section {
+                        Toggle("표시된 동네가 달라서 바꿔요", isOn: $markedCorrection)
+                            .accessibilityIdentifier("search.reportArea")
+                    } footer: {
+                        Text("선택 사항이에요. 이 항목을 켜고 새 장소를 고르면 정정했다는 사실을 기록해요.")
+                    }
+                }
                 if query.trimmingCharacters(in: .whitespacesAndNewlines).count < 2 {
                     Text("동네, 주소 또는 가까운 유치원을 두 글자 이상 입력해 주세요.").foregroundStyle(.secondary)
                     rows("최근 지역", viewModel.recentSearchSuggestions)
@@ -87,6 +97,7 @@ struct SchedulePlacePicker: View {
             Section(title) {
                 ForEach(items) { place in
                     Button {
+                        if allowsCorrection && markedCorrection { viewModel.reportAreaCorrection() }
                         onSelect(place); dismiss()
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {

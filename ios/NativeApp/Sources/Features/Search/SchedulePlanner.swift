@@ -283,7 +283,7 @@ struct SchedulePlanner: View {
         .background { NativeScreenBackground() }
         .safeAreaInset(edge: .bottom) {
             if result.selected.isEmpty { primary("시간 바꾸기") { steps.removeAll() } }
-            else { primary("확인할 항목 고르기") { steps.append(.questions(result)) } }
+            else { primary(viewModel.consultationActionTitle) { steps.append(.questions(result)) } }
         }
         .onAppear {
             guard !result.didReport else { return }

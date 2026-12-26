@@ -54,6 +54,8 @@ const SEARCH = ["search_id", "trigger", "is_direct", "query_length_bucket", "que
 const SHARE = ["share_id", "compare_count", "method", "measurement_version"];
 const DETAIL = ["search_id", "kindercode", "kindergarten_type", "source", "rank_position", "review_count"];
 const EVENT_PROPERTIES: Record<string, readonly string[]> = {
+  "Experiment Viewed": [],
+  "Area Correction Reported": [],
   "Schedule Entry Shown": ["source"],
   "Schedule Planner Viewed": ["flow_id", "source"],
   "Schedule Search Submitted": ["flow_id", "source", "trigger"],
@@ -65,7 +67,7 @@ const EVENT_PROPERTIES: Record<string, readonly string[]> = {
   "App Launched": ["is_first_launch"],
   "Session Started": ["entry"],
   "App Resumed": [],
-  "Catalog Load Finished": ["result_count", "elapsed_ms", "success"],
+  "Catalog Load Finished": ["result_count", "elapsed_ms", "success", "source"],
   "First Results Presented": ["result_count", "elapsed_ms"],
   "Search Executed": SEARCH,
   "Empty State Shown": SEARCH,
@@ -213,6 +215,8 @@ function run() {
 
     const attached = [
       ...SUPER_PROPS,
+      // Optional event-level fields. Never register an arm as an SDK super property.
+      "experiment_id", "experiment_arm",
       ...(EVENT_PROPERTIES[evName] ?? []),
     ];
     for (const propName of attached) {

@@ -113,6 +113,8 @@ public final class SavedViewModel {
                 kindergartenName: kindergarten.name,
                 kindercode: kindergarten.kindercode
             ),
+            emphasizeComparison: analytics?.experiment?.isControl(.comparison) != true,
+            onComparisonPresented: { [weak self] in self?.analytics?.recordExposure(to: .comparison) },
             onToggleCompare: { [weak self] in self?.toggleCompare(for: kindergarten) },
             onScheduleEntry: { [weak self] in
                 self?.analytics?.track(event: .scheduleEntryShown, properties: ["source": .string("detail")])

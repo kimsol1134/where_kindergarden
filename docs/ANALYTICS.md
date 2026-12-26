@@ -18,6 +18,8 @@
 
 이벤트·속성 사전은 [이벤트 CSV](mixpanel-lexicon-events.csv), [속성 CSV](mixpanel-lexicon-properties.csv), [속성 연결표](../scripts/generate-mixpanel-lexicon.ts)를 함께 관리한다. `pnpm gen:mixpanel-lexicon`은 로컬 파일만 생성한다.
 
+[iOS 화면 실험](PARENT_EXPERIMENTS.md)은 빌드에서 한 단계만 명시하면 사용할 수 있다. 그룹 배정과 화면 노출은 구분한다. 배정이 없는 빌드에서는 동네 정정률을 계산하지 않는다.
+
 ## 7일 후보 검토와 보조 지표
 
 승인된 이벤트를 밀리초 단위로 내보낸 JSONL을 표준 입력으로 전달한다. 파일은 저장소 밖에서 취급한다. 운영 데이터는 `analytics_schema = 2`와 `is_testflight = false`가 모두 있어야 포함한다. 출력은 합계와 비율, Wilson 95% 구간이며 개인의 식별자, 기관명, 검색어나 원본 행은 출력하지 않는다. 새 버전 이전 기록으로 이 수치를 소급 계산할 수 없다.

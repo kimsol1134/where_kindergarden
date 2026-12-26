@@ -257,7 +257,27 @@ public final class SearchViewModel {
         return searchUseCase.scheduleCandidates(catalog: kindergartenRepo.kindergartens, near: center, radius: radius, hours: hours)
     }
 
+    var canReportAreaCorrection: Bool { analytics?.experiment?.stage == .area }
+    var emphasizeArea: Bool { analytics?.experiment?.isControl(.area) != true }
+
+    var consultationActionTitle: String {
+        analytics?.experiment == ParentExperiment(stage: .consultation, arm: .candidate)
+            ? "원에 물어볼 질문 고르기" : "확인할 항목 고르기"
+    }
+
+    func areaWasPresented() {
+        analytics?.recordExposure(to: .area)
+    }
+
+    func reportAreaCorrection() {
+        guard canReportAreaCorrection else { return }
+        flushSearchAnalytics()
+        // A user must tick the option AND pick a replacement. Do not infer a mistake from a move.
+        analytics?.track(event: .areaCorrectionReported)
+    }
+
     func trackScheduleResults(count: Int, flowID: String) {
+        if count > 0 { analytics?.recordExposure(to: .consultation) }
         analytics?.track(event: .scheduleResultsViewed, properties: ["flow_id": .string(flowID), "result_count": .int(count)])
     }
 
@@ -783,6 +803,8 @@ public final class SearchViewModel {
                 kindergartenName: kindergarten.name,
                 kindercode: kindergarten.kindercode
             ),
+            emphasizeComparison: analytics?.experiment?.isControl(.comparison) != true,
+            onComparisonPresented: { [weak self] in self?.analytics?.recordExposure(to: .comparison) },
             onToggleCompare: { [weak self] in self?.toggleCompare(for: kindergarten, source: "detail") },
             onScheduleEntry: { [weak self] in
                 self?.analytics?.track(event: .scheduleEntryShown, properties: ["source": .string("detail")])

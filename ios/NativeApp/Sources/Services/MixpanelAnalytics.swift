@@ -10,6 +10,14 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     public static let enabledKey = ComparisonAttribution.preference
     private var isConfigured = false
     private var enabled = true
+    private var assignment: ParentExperiment?
+    private var didShowExperiment = false
+
+    public var experiment: ParentExperiment? {
+        lock.lock()
+        defer { lock.unlock() }
+        return enabled ? assignment : nil
+    }
     @MainActor private var tracker: SessionTracker?
 
     private init() {}
@@ -21,6 +29,10 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
 
         tracker = sessionTracker
         enabled = UserDefaults.standard.object(forKey: Self.enabledKey) as? Bool ?? true
+        assignment = ParentExperiment.prepare(
+            Bundle.main.object(forInfoDictionaryKey: ParentExperiment.setting) as? String,
+            enabled: enabled, defaults: .standard
+        )
         let instance = Mixpanel.initialize(token: token, trackAutomaticEvents: false, optOutTrackingByDefault: !enabled)
         instance.useIPAddressForGeoLocation = false
         if enabled {
@@ -40,10 +52,15 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     @MainActor
     public func setTrackingEnabled(_ value: Bool) {
         UserDefaults.standard.set(value, forKey: Self.enabledKey)
-        if !value { ComparisonAttribution.eraseSavedReceipts(in: .standard) }
+        if !value {
+            ComparisonAttribution.eraseSavedReceipts(in: .standard)
+            ParentExperiment.erase(in: .standard)
+        }
         lock.lock()
         let changed = isConfigured && enabled != value
         enabled = value
+        // A mid-session opt-in never causes a new assignment before the next real launch.
+        if !value { assignment = nil }
         lock.unlock()
         guard changed, let tracker else { return }
         let instance = Mixpanel.mainInstance()
@@ -58,13 +75,18 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
 
     public func track(event: AnalyticsEvent, properties: AnalyticsProperties) {
         lock.lock()
-        let configured = isConfigured && enabled
+        guard isConfigured && enabled else { lock.unlock(); return }
+        if event == .experimentViewed {
+            guard assignment != nil && !didShowExperiment else { lock.unlock(); return }
+            didShowExperiment = true
+        }
+        let current = assignment
         lock.unlock()
-        guard configured else { return }
 
-        let mixpanelProps = properties.isEmpty
+        let fields = ParentExperiment.tagging(properties, with: current)
+        let mixpanelProps = fields.isEmpty
             ? nil
-            : properties.mapValues { Self.analyticsValueToMixpanel($0) }
+            : fields.mapValues { Self.analyticsValueToMixpanel($0) }
         Mixpanel.mainInstance().track(event: event.rawValue, properties: mixpanelProps)
     }
 

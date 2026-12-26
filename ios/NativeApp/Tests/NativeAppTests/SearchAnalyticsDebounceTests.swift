@@ -327,6 +327,38 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertEqual(last.properties["sigungu_code"], .string("11680"))
     }
 
+    func testExperimentsDoNotChangeUnrelatedDecisionsAndOnlyCollectExplicitCorrections() throws {
+        let school = try makeKindergarten(kindercode: "A", name: "원")
+        let off = MockAnalytics()
+        let normal = makeViewModel(kindergartens: [school], analytics: off)
+        normal.areaWasPresented()
+        normal.reportAreaCorrection()
+        XCTAssertTrue(normal.emphasizeArea)
+        XCTAssertFalse(normal.canReportAreaCorrection)
+        XCTAssertFalse(off.events.contains { [.areaCorrectionReported, .experimentViewed].contains($0.event) })
+
+        for stage in ParentExperiment.Stage.allCases {
+            for arm: ParentExperiment.Arm in [.control, .candidate] {
+                let analytics = MockAnalytics(experiment: .init(stage: stage, arm: arm))
+                let model = makeViewModel(kindergartens: [school], analytics: analytics)
+                model.areaWasPresented()
+                model.reportAreaCorrection()
+                let detail = model.makeDetailSheet(for: Kindergarten(raw: school, distance: 1))
+                detail.onComparisonPresented()
+                model.trackScheduleResults(count: 0, flowID: "empty")
+                model.trackScheduleResults(count: 1, flowID: "real")
+                XCTAssertEqual(model.emphasizeArea, !(stage == .area && arm == .control))
+                XCTAssertEqual(detail.emphasizeComparison, !(stage == .comparison && arm == .control))
+                XCTAssertEqual(model.consultationActionTitle, stage == .consultation && arm == .candidate
+                    ? "원에 물어볼 질문 고르기" : "확인할 항목 고르기")
+                XCTAssertEqual(analytics.events.filter { $0.event == .experimentViewed }.count, 1)
+                let corrections = analytics.events.filter { $0.event == .areaCorrectionReported }
+                XCTAssertEqual(corrections.count, stage == .area ? 1 : 0)
+                XCTAssertTrue(corrections.allSatisfy { $0.properties.isEmpty })
+            }
+        }
+    }
+
     func testNearbyHintIsCoarseOnlyWhenTwoNearbySchoolsAgree() throws {
         let a = try makeKindergarten(kindercode: "A", name: "첫째")
         let b = try makeKindergarten(kindercode: "B", name: "둘째")
