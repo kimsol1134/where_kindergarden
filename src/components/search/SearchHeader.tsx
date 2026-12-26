@@ -19,6 +19,9 @@ import { KindergartenIcon } from '@/components/icons/KindergartenIcon';
 import { useSearchStore, useFavoriteStore, useUIStore, type InstitutionFilter } from '@/stores';
 import { useAddressSearch, type KindergartenSearchResult } from '@/hooks';
 import { RADIUS_MIN, RADIUS_MAX } from '@/types';
+import { ResumeRow } from './ResumeRow';
+import { ChecklistButton } from './Consultation';
+import { SchedulePicker } from './SchedulePicker';
 import { AreaPicker } from './AreaPicker';
 import { FavoritesPanel } from './FavoritesPanel';
 
@@ -441,6 +444,8 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
 
       {/* Filters (Scrollable) */}
       <div className="relative z-50 flex gap-2 overflow-x-auto overflow-y-visible border-t border-white/70 bg-white/44 px-4 py-3 hide-scrollbar md:px-5">
+        <SchedulePicker />
+        <ChecklistButton />
         {/* 반경 필터 버튼 */}
         <button
           ref={radiusButtonRef}
@@ -495,6 +500,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
         </div>
       </div>
 
+      <ResumeRow />
       <AreaPicker onPick={() => { if (!keyword) clearSelection(); else setOpen(false); }} />
 
       {/* Backdrop for search dropdown - positioned below header (hidden on mobile since dropdown is fullscreen) */}

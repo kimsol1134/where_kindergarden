@@ -1,5 +1,7 @@
 'use client';
 
+import { ConsultationButton } from './Consultation';
+import { SchedulePicker } from './SchedulePicker';
 import { UndoComparison } from '@/components/compare/ReplacementDialog';
 import { DataSourceNote } from '@/components/DataSourceNote';
 import { isExpired, koreanDay } from '@/lib/vacancy/presentation';
@@ -321,7 +323,10 @@ export function KindergartenDetailPanel({
         {/* Content */}
         <div className="flex-1 overflow-y-auto bg-[var(--brand-mist)]" role="tabpanel">
           {activeTab === 'reviews' ? (
-            <ReviewLinkList kindergartenId={kindergarten.kindercode} />
+            <>
+              <div className="px-5 pt-4"><ConsultationButton school={kindergarten} /></div>
+              <ReviewLinkList kindergartenId={kindergarten.kindercode} />
+            </>
           ) : (
           <>
           <div className="px-5 pt-3"><DataSourceNote /></div>
@@ -376,6 +381,8 @@ export function KindergartenDetailPanel({
                   <Clock className="h-3.5 w-3.5" />
                   공시 운영시간 {kindergarten.operationHours || '확인 필요'}
                 </div>
+                <SchedulePicker onApplied={onClose} />
+                <ConsultationButton school={kindergarten} />
               </div>
             </div>
           </div>

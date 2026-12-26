@@ -2,6 +2,7 @@
 
 import XCircle from 'lucide-react/dist/esm/icons/x-circle';
 import { useEffect, useState } from 'react';
+import { ConsultationButton } from '@/components/search/Consultation';
 import { UndoComparison } from './ReplacementDialog';
 import { parseHours, timeLabel } from '@/lib/search/hours';
 import { DataSourceNote } from '@/components/DataSourceNote';
@@ -179,6 +180,9 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
 
         <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
           <h2 className="text-sm font-bold text-amber-900">상담 때 확인할 질문</h2>
+          {!readOnly && <div className="mt-3 flex flex-wrap gap-2">
+            {items.map(row => <ConsultationButton key={row.kindercode} school={row} />)}
+          </div>}
           <ol className="mt-3 space-y-2">
             {consultationQuestions.map((question, index) => (
               <li key={question} className="flex gap-2 text-xs leading-relaxed text-amber-900">

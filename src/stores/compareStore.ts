@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { collectionStorage } from '@/lib/local-collections';
 import { persist } from 'zustand/middleware';
 import type { Kindergarten } from '@/types';
 
@@ -135,6 +136,7 @@ export const useCompareStore = create<CompareState & CompareActions>()(
       },
     }),
     {
+      storage: collectionStorage(),
       name: 'kindergarten-compare',
       // partialize를 사용하여 필요한 데이터만 저장 (Map은 저장하지 않음)
       partialize: state => ({ items: state.items.map(row => ({ ...row, distance: -1 })) }),

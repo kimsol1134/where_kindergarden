@@ -18,7 +18,7 @@ import {
   useUIStore,
 } from '@/stores';
 import { KindergartenDetailPanel } from './KindergartenDetailPanel';
-import { closingTime } from '@/lib/search/hours';
+import { closingTime, fitNote, parseHours } from '@/lib/search/hours';
 import { previewRelaxations, suggestSchools, visibleSchools } from '@/lib/search/schools';
 import { TYPE_STYLES } from '@/lib/constants';
 import type { Kindergarten } from '@/types';
@@ -403,6 +403,7 @@ function KindergartenCard({
   onFavoriteToggle,
 }: KindergartenCardProps) {
   const typeStyle = TYPE_STYLES[kindergarten.type];
+  const hours = useSearchStore(s => s.filters.hours);
 
   return (
     <div
@@ -458,6 +459,7 @@ function KindergartenCard({
           <span>통학차량 {kindergarten.hasBus === true ? '운영' : kindergarten.hasBus === false ? '미운영' : '확인 필요'}</span>
         </div>
 
+        {hours && <p className="rounded-xl bg-emerald-50 p-2 text-xs leading-relaxed text-emerald-950">{fitNote(parseHours(kindergarten.operationHours), hours)}</p>}
         {/* 태그들 */}
         <div className="flex gap-1.5 flex-wrap mt-1">
           {vacancyCount > 0 && (

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { collectionStorage } from '@/lib/local-collections';
 import { persist } from 'zustand/middleware';
 import type { Kindergarten, InstitutionType } from '@/types';
 
@@ -93,6 +94,7 @@ export const useFavoriteStore = create<FavoriteState & FavoriteActions>()(
     }),
     {
       // client-version-localstorage: 버전 관리
+      storage: collectionStorage(),
       name: 'kindergarten-favorites:v1',
       // partialize를 사용하여 필요한 데이터만 저장 (Map은 저장하지 않음)
       partialize: (state) => ({ items: state.items }),

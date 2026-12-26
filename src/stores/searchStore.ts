@@ -1,3 +1,4 @@
+import type { SchoolHours } from '@/lib/search/hours';
 import { create } from 'zustand';
 import type { Coordinates, Kindergarten, RadiusOption } from '@/types';
 import { RADIUS_DEFAULT } from '@/types';
@@ -19,6 +20,7 @@ export type ViewMode = 'list' | 'map' | 'split';
 export interface SearchFilters {
   radius: RadiusOption;
   type: InstitutionFilter;
+  hours?: SchoolHours;
   hasBus: boolean | null;
   hasVacancy: boolean | null; // 공시 현원 < 정원 있음
   hasIndoorPlayground: boolean | null; // 실내놀이터
@@ -70,6 +72,7 @@ interface SearchActions {
 
   // 필터
   setRadius: (radius: RadiusOption) => void;
+  setHours: (hours?: SchoolHours) => void;
   setType: (type: InstitutionFilter) => void;
   setHasBus: (hasBus: boolean | null) => void;
   setHasVacancy: (hasVacancy: boolean | null) => void;
@@ -228,6 +231,8 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
   },
 
   // 필터 액션
+  setHours: hours => set(state => ({ filters: { ...state.filters, hours }, undoFilters: null })),
+
   setRadius: (radius) => {
     set((state) => ({
       filters: { ...state.filters, radius },

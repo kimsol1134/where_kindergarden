@@ -1,6 +1,7 @@
 import type { Coordinates, Kindergarten } from '@/types';
 import type { KindergartenRaw } from '@/stores/kindergartenStore';
 import type { SearchFilters, SortOption } from '@/stores/searchStore';
+import { covers, parseHours } from './hours';
 import { calculateDistance } from '@/lib/geo';
 
 const aliases = Object.entries({
@@ -80,6 +81,7 @@ export function filterSchools(rows: Kindergarten[], filters: SearchFilters, keyw
   const match = keyword ? schoolMatcher(keyword) : null;
   return rows.filter(k =>
     (!match || match(k) !== null) &&
+    (!filters.hours || covers(parseHours(k.operationHours), filters.hours)) &&
     (filters.type === 'all' || k.type === filters.type) &&
     (filters.hasBus === null || k.hasBus === filters.hasBus) &&
     (!filters.hasVacancy || k.capacity > k.currentCount) &&
