@@ -46,5 +46,21 @@ final class NativeVacancyTests: XCTestCase {
 
         XCTAssertEqual(dataset.version, "2026-03-19")
         XCTAssertEqual(dataset.items["A001"]?.vacancyCount, 2)
+        XCTAssertEqual(repository.publicationLabel(for: "A001"), "2명")
+        XCTAssertNil(repository.observationProperties(for: "missing")["vacancy_count"])
+    }
+
+    @MainActor
+    func testPublicationClosureIsDistinctFromZeroSeatsAndMissingSchool() async throws {
+        let json = """
+        {"version":"2026-10-08","source":"official","aidYear":"2026","totalCount":0,"positiveCount":0,
+         "availability":{"status":"outside_publication_period","nextOpensOn":"2027-03-02"},"items":{}}
+        """
+        let repository = VacancyRepository(localLoader: { Data(json.utf8) })
+        await repository.load()
+        XCTAssertEqual(repository.vacancyData?.availability?.nextOpensOn, "2027-03-02")
+        XCTAssertEqual(repository.publicationLabel(for: "school"), "공개 기간 종료")
+        XCTAssertEqual(repository.observationProperties(for: "school")["load_state"], .string("outside_publication_period"))
+        XCTAssertNil(repository.observationProperties(for: "school")["has_vacancy"])
     }
 }

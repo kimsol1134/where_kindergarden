@@ -42,7 +42,7 @@ public struct SearchHomeView: View {
     }
 
     private var trimmedSearchQuery: String {
-        viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        viewModel.resultQuery
     }
 
     private var hasSearchContext: Bool {
@@ -121,32 +121,9 @@ public struct SearchHomeView: View {
         }
 
         return [
-            "\(viewModel.results.count)곳 유치원",
             "반경 \(Int(viewModel.filters.radiusKM))km",
             viewModel.filters.sort.label,
         ].joined(separator: " · ")
-    }
-
-    private var mapStatusMessage: String? {
-        if let mapRuntimeMessage {
-            return mapRuntimeMessage
-        }
-
-        if !viewModel.configuration.hasKakaoMapKey {
-            return "지도를 불러오지 못했어요. 아래 목록으로 먼저 둘러보세요."
-        }
-
-        return nil
-    }
-
-    private var visibleMapStatusMessage: String? {
-        guard let message = mapStatusMessage else { return nil }
-        guard !isSearchPanelPresented else { return nil }
-        return message
-    }
-
-    private var shouldShowCurrentLocationFAB: Bool {
-        mapStatusMessage == nil && !isSearchPanelPresented
     }
 
     private var currentLocationRecenterRequestID: Int {
@@ -172,8 +149,7 @@ public struct SearchHomeView: View {
                     markers: mapMarkers,
                     selectedKindergartenID: viewModel.selectedKindergarten?.kindercode,
                     currentLocationRecenterRequestID: currentLocationRecenterRequestID,
-                    runtimeMessage: $mapRuntimeMessage,
-                    showsStatusCard: true
+                    runtimeMessage: $mapRuntimeMessage
                 ) { kindercode in
                     guard let kindergarten = viewModel.results.first(where: { $0.kindercode == kindercode }) else {
                         return
@@ -197,8 +173,7 @@ public struct SearchHomeView: View {
                 VStack(spacing: 16) {
                     SearchChrome(
                         viewModel: viewModel,
-                        isSuggestionPanelPresented: $isSearchPanelPresented,
-                        mapStatusMessage: visibleMapStatusMessage
+                        isSuggestionPanelPresented: $isSearchPanelPresented
                     )
                     Spacer()
                 }
@@ -252,7 +227,7 @@ public struct SearchHomeView: View {
                 }
             }
             .overlay(alignment: .bottomTrailing) {
-                if shouldShowCurrentLocationFAB {
+                if !isSearchPanelPresented {
                     SearchCurrentLocationFAB(isLoading: viewModel.isLocatingCurrentPosition && viewModel.currentDeviceLocation == nil) {
                         Task { await viewModel.recenterMapToCurrentLocation() }
                     }
@@ -365,10 +340,8 @@ private struct BottomFadeMask: View {
 }
 
 private struct SearchChrome: View {
-    @Environment(\.openURL) private var openURL
     var viewModel: SearchViewModel
     @Binding var isSuggestionPanelPresented: Bool
-    let mapStatusMessage: String?
     @FocusState private var isSearchFieldFocused: Bool
     @State private var isAdvancedFilterPresented = false
 
@@ -427,7 +400,9 @@ private struct SearchChrome: View {
                         searchPlaceholder,
                         text: Binding(
                             get: { viewModel.searchText },
-                            set: { viewModel.updateSearchText($0) }
+                            set: { text in
+                                if isSearchFieldFocused { viewModel.updateSearchText(text) }
+                            }
                         )
                     )
                     .accessibilityIdentifier("search.queryField")
@@ -437,10 +412,10 @@ private struct SearchChrome: View {
                     .foregroundStyle(inkBlack)
                     .submitLabel(.search)
                     .onSubmit {
-                        if let primarySuggestion {
+                        isSearchFieldFocused = false
+                        if let primarySuggestion, !trimmedSearchText.isEmpty {
                             viewModel.selectSearchSuggestion(primarySuggestion)
                         }
-                        isSearchFieldFocused = false
                     }
 
                     if !viewModel.searchText.isEmpty {
@@ -473,10 +448,11 @@ private struct SearchChrome: View {
                             localSuggestions: viewModel.localSearchSuggestions,
                             remoteSuggestions: viewModel.remoteSearchSuggestions,
                             isLoading: viewModel.isSearchSuggestionsLoading,
+                            message: viewModel.searchSuggestionMessage,
                             onClearRecentSearches: viewModel.clearRecentSearches
                         ) { suggestion in
-                            viewModel.selectSearchSuggestion(suggestion)
                             isSearchFieldFocused = false
+                            viewModel.selectSearchSuggestion(suggestion)
                         }
                         .padding(.horizontal, 18)
                         .padding(.vertical, 18)
@@ -497,7 +473,7 @@ private struct SearchChrome: View {
                     isSearchFieldFocused = false
                 }
             }
-            .onChange(of: viewModel.shouldFocusSearchField) { _, shouldFocus in
+            .onChange(of: viewModel.shouldFocusSearchField, initial: true) { _, shouldFocus in
                 if shouldFocus {
                     isSearchFieldFocused = true
                     viewModel.shouldFocusSearchField = false
@@ -507,6 +483,19 @@ private struct SearchChrome: View {
             if !shouldShowSuggestionPanel {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
+                        Button {
+                            viewModel.showsSchedulePlanner = true
+                        } label: {
+                            Label("등·하원 시간", systemImage: "clock")
+                                .font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 12).padding(.vertical, 9)
+                                .background(paperWhite, in: Capsule())
+                        }
+                        .tint(jadeDeep)
+                        .accessibilityIdentifier("schedule.open")
+                        Button { isAdvancedFilterPresented = true } label: {
+                            FilterChip(label: advancedFilterChipLabel, isActive: viewModel.activeAdvancedFilterCount > 0)
+                        }.buttonStyle(.plain)
                         Menu {
                             ForEach(SortOption.allCases, id: \.self) { option in
                                 Button(option.label) {
@@ -514,7 +503,7 @@ private struct SearchChrome: View {
                                 }
                             }
                         } label: {
-                            FilterChip(label: viewModel.filters.sort.label, isActive: true, variant: .selector, action: {})
+                            FilterChip(label: viewModel.filters.sort.label, isActive: true, variant: .selector)
                         }
                         .sensoryFeedback(.selection, trigger: viewModel.filters.sort)
 
@@ -528,43 +517,23 @@ private struct SearchChrome: View {
                         }
 
                         Menu {
-                            ForEach([1.0, 2.0, 5.0], id: \.self) { radius in
+                            ForEach(SearchViewModel.radiusOptions, id: \.self) { radius in
                                 Button("반경 \(Int(radius))km") {
                                     viewModel.updateRadius(to: radius)
                                 }
                             }
                         } label: {
-                            FilterChip(label: "반경 \(Int(viewModel.filters.radiusKM))km", isActive: true, variant: .selector, action: {})
+                            FilterChip(label: "반경 \(Int(viewModel.filters.radiusKM))km", isActive: true, variant: .selector)
                         }
                         .sensoryFeedback(.selection, trigger: viewModel.filters.radiusKM)
-                        FilterChip(label: advancedFilterChipLabel, isActive: viewModel.activeAdvancedFilterCount > 0) {
-                            isAdvancedFilterPresented = true
-                        }
+
                     }
                     .padding(.horizontal, 2)
                 }
             }
-
-            if let mapStatusMessage {
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(sunYellow)
-                        .padding(.top, 2)
-
-                    Text(mapStatusMessage)
-                        .font(.footnote)
-                        .foregroundStyle(inkBlack)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                .solidPanel(cornerRadius: CornerRadius.large, tint: warmSand.opacity(0.30))
-            }
         }
         .padding(.horizontal, 20)
+        .fullScreenCover(isPresented: Binding(get: { viewModel.showsSchedulePlanner }, set: { viewModel.showsSchedulePlanner = $0 })) { SchedulePlanner(viewModel: viewModel) }
         .sheet(isPresented: $isAdvancedFilterPresented) {
             AdvancedFilterSheet(viewModel: viewModel)
                 .presentationDetents([.medium])
@@ -578,6 +547,7 @@ private struct SearchSuggestionPanel: View {
     let localSuggestions: [SearchSuggestion]
     let remoteSuggestions: [SearchSuggestion]
     let isLoading: Bool
+    let message: String?
     let onClearRecentSearches: () -> Void
     let onSelect: (SearchSuggestion) -> Void
 
@@ -656,7 +626,7 @@ private struct SearchSuggestionPanel: View {
                 }
 
                 if shouldShowEmptyState {
-                    Text("입력한 내용과 맞는 결과가 없어요.")
+                    Text(searchText.count < 2 ? "두 글자 이상 입력해 주세요." : message ?? "입력한 내용과 맞는 결과가 없어요.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -840,13 +810,15 @@ private struct ResultSheet: View {
                     secondaryCTALabel: "동네 이름으로 검색",
                     secondaryCTAAction: { viewModel.focusSearchField() }
                 )
-            } else if viewModel.searchHomePresentationState == .permissionRecovery {
+            } else if viewModel.searchHomePresentationState == .permissionRecovery && viewModel.recentSearches.isEmpty {
                 EmptyStateView(
                     icon: "location.slash",
                     title: "위치 없이도 검색할 수 있어요",
                     message: "동네 이름이나 기관명으로 원하는 유치원을 찾아보세요.",
-                    ctaLabel: viewModel.shouldShowLocationSettingsCTA ? "설정 열기" : nil,
-                    ctaAction: {
+                    ctaLabel: "동네 직접 선택",
+                    ctaAction: { viewModel.focusSearchField() },
+                    secondaryCTALabel: viewModel.shouldShowLocationSettingsCTA ? "위치 권한 설정 열기" : nil,
+                    secondaryCTAAction: {
                         #if canImport(UIKit)
                         if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                             UIApplication.shared.open(settingsURL)
@@ -855,14 +827,18 @@ private struct ResultSheet: View {
                     }
                 )
             } else if viewModel.isCurrentLocationSearchActive || !viewModel.recentSearches.isEmpty {
+                let canExpand = viewModel.nextRadius > viewModel.filters.radiusKM
                 EmptyStateView(
                     icon: "map",
                     title: "이 근처에서는 찾지 못했어요",
                     message: viewModel.nextRadiusResultCount > 0
                         ? "반경 \(Int(viewModel.nextRadius))km로 넓히면 \(viewModel.nextRadiusResultCount)곳이 있어요."
-                        : "범위를 넓혀서 다시 찾아보세요.",
-                    ctaLabel: "범위 넓히기",
-                    ctaAction: { viewModel.updateRadius(to: viewModel.nextRadius) }
+                        : (canExpand ? "범위를 넓혀서 다시 찾아보세요." : "다른 동네에서 찾아보세요."),
+                    ctaLabel: canExpand ? "범위 넓히기" : "동네 직접 선택",
+                    ctaAction: {
+                        if canExpand { viewModel.updateRadius(to: viewModel.nextRadius) }
+                        else { viewModel.focusSearchField() }
+                    }
                 )
             } else {
                 EmptyStateView(
@@ -873,7 +849,7 @@ private struct ResultSheet: View {
                     ctaAction: { Task { await viewModel.centerOnCurrentLocation() } }
                 )
             }
-        } else if results.isEmpty && !trimmedSearchQuery.isEmpty && !viewModel.isCurrentLocationSearchActive {
+        } else if results.isEmpty && !trimmedSearchQuery.isEmpty {
             if viewModel.nextRadiusResultCount > 0 {
                 EmptyStateView(
                     icon: "magnifyingglass",
@@ -917,6 +893,10 @@ private struct ResultSheet: View {
             .fixedSize(horizontal: false, vertical: true)
             .layoutPriority(2)
 
+            if viewModel.locationError != nil && !results.isEmpty {
+                InlineNotice(message: "현재 위치를 확인할 수 없어 \(viewModel.locationLabel) 기준으로 표시해요.",
+                             actionLabel: "동네 선택", action: viewModel.focusSearchField)
+            }
             if let degradedMessage {
                 InlineNotice(message: degradedMessage)
                     .layoutPriority(1)
@@ -981,133 +961,42 @@ private struct SearchResultCard: View {
         kindergarten.distance >= 0 ? String(format: "%.1fkm", kindergarten.distance) : "거리 확인 전"
     }
 
-    private var specItems: [SpecBarView.Spec] {
-        [
-            .init(id: "bus", icon: "bus.fill", label: "셔틀",
-                  isMet: kindergarten.hasBus, tone: .slate),
-            .init(id: "vacancy", icon: "checkmark.seal.fill",
-                  label: vacancyCount > 0 ? "여유 \(vacancyCount)" : "여유",
-                  isMet: vacancyCount > 0, tone: .jade),
-            .init(id: "review", icon: "text.bubble.fill",
-                  label: reviewCount > 0 ? "후기 \(reviewCount)" : "후기",
-                  isMet: reviewCount > 0, tone: .amber),
-        ]
-    }
-
-    private var statusBadges: [(title: String, tone: NativeBadge.Tone)] {
-        let typeTone: NativeBadge.Tone = switch kindergarten.type {
-        case .public:
-            .jade
-        case .private:
-            .sand
-        case .home:
-            .slate
-        }
-
-        var items: [(String, NativeBadge.Tone)] = [
-            (kindergarten.type.label, typeTone)
-        ]
-
-        if vacancyCount > 0 {
-            items.append(("여유 \(vacancyCount)", .jade))
-        }
-
-        if isFavorite {
-            items.append(("저장됨", .sun))
-        }
-
-        if isCompared {
-            items.append(("비교중", .slate))
-        }
-
-        return items
-    }
-
-    @State private var isPressed = false
-
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .top) {
-                    HStack(spacing: 8) {
-                        ForEach(statusBadges, id: \.title) { item in
-                            NativeBadge(item.title, tone: item.tone)
-                        }
+        HStack(alignment: .top, spacing: 8) {
+            Button(action: onTap) {
+                VStack(alignment: .leading, spacing: 7) {
+                    Text(kindergarten.name).font(.headline).foregroundStyle(inkBlack)
+                    Text("\(kindergarten.type.label) · 직선 \(distanceText)")
+                        .font(.subheadline).foregroundStyle(slateBlue)
+                    Label(kindergarten.operationHours ?? "운영시간 확인 필요", systemImage: "clock")
+                        .font(.subheadline).monospacedDigit().foregroundStyle(inkBlack)
+                    if reviewCount > 0 || vacancyCount > 0 {
+                        Text([reviewCount > 0 ? "후기 \(reviewCount)건" : nil,
+                              vacancyCount > 0 ? "공식 결원 \(vacancyCount)명" : nil]
+                            .compactMap { $0 }.joined(separator: " · "))
+                            .font(.caption).foregroundStyle(slateSoft)
                     }
-                    Spacer(minLength: 12)
-                    Text(distanceText)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(slateBlue)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(slateBlue.opacity(0.08), in: Capsule())
                 }
-
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(kindergarten.name)
-                        .font(.headline.weight(.bold))
-                        .foregroundStyle(inkBlack)
-                        .lineLimit(2)
-
-                    (Text("현원 \(kindergarten.currentCount)/\(kindergarten.capacity)명")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(inkBlack)
-                     + Text(vacancyCount > 0 ? " · 여유 \(vacancyCount)명" : "")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(jadeDeep)
-                     + Text(" · \(kindergarten.address)")
-                        .font(.footnote)
-                        .foregroundStyle(slateBlue))
-                    .lineLimit(1)
-                }
-
-                SpecBarView(specs: specItems)
+                .frame(maxWidth: .infinity, minHeight: 66, alignment: .leading)
+                .contentShape(Rectangle())
             }
-
-            VStack(spacing: 12) {
-                Button(action: onToggleCompare) {
-                    Image(systemName: isCompared ? "checkmark" : "plus")
-                        .font(.system(size: 14, weight: .black))
-                        .foregroundStyle(isCompared ? inkBlack : jadeDeep)
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(kindergarten.name), \(kindergarten.type.label), 직선거리 \(distanceText), 공시 운영시간 \(kindergarten.operationHours ?? "확인 필요"). 상세 보기")
+            VStack(alignment: .trailing, spacing: 2) {
+                Button(action: onToggleFavorite) {
+                    Image(systemName: isFavorite ? "heart.fill" : "heart")
                         .frame(width: 44, height: 44)
-                        .background(
-                            Circle()
-                                .fill(isCompared ? jadeGreen.opacity(0.90) : jadeGreen.opacity(0.16))
-                        )
+                }
+                .accessibilityLabel(isFavorite ? "찜 취소" : "찜하기")
+                Button(action: onToggleCompare) {
+                    Label(isCompared ? "담김" : "비교 담기", systemImage: isCompared ? "checkmark" : "plus")
+                        .font(.caption.bold()).padding(.horizontal, 9).padding(.vertical, 6)
+                        .background(mistWhite, in: Capsule()).frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("search.compareToggle.\(kindergarten.kindercode)")
                 .accessibilityLabel(isCompared ? "비교에서 빼기" : "비교에 담기")
-                .buttonStyle(.plain)
-                .sensoryFeedback(.impact(flexibility: .soft), trigger: isCompared)
-                .contentTransition(.symbolEffect(.replace))
-
-                Button(action: onToggleFavorite) {
-                    Image(systemName: isFavorite ? "heart.fill" : "heart")
-                        .font(.system(size: 14, weight: .black))
-                        .foregroundStyle(isFavorite ? inkBlack : slateBlue)
-                        .frame(width: 44, height: 44)
-                        .background(
-                            Circle()
-                                .fill(isFavorite ? sunYellow.opacity(0.92) : warmSand.opacity(0.50))
-                        )
-                }
-                .accessibilityLabel(isFavorite ? "찜 취소" : "찜하기")
-                .buttonStyle(.plain)
-                .sensoryFeedback(.impact(flexibility: .solid, intensity: 0.6), trigger: isFavorite)
-                .contentTransition(.symbolEffect(.replace))
-            }
-        }
-        .padding(cardPadding)
-        .scaleEffect(isPressed ? 0.97 : 1.0)
-        .opacity(isPressed ? 0.92 : 1.0)
-        .animation(.spring(duration: 0.2), value: isPressed)
-        .solidPanel(cornerRadius: CornerRadius.large, tint: paperWhite.opacity(0.95))
-        .contentShape(RoundedRectangle(cornerRadius: CornerRadius.large, style: .continuous))
-        .onTapGesture { onTap() }
-        .onLongPressGesture(minimumDuration: .infinity, pressing: { pressing in isPressed = pressing }, perform: {})
-        .accessibilityIdentifier("search.resultCard.\(kindergarten.kindercode)")
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
+            }.buttonStyle(.plain).foregroundStyle(jadeDeep)
+        }.padding(cardPadding).solidPanel()
     }
 }
 
@@ -1199,62 +1088,61 @@ private struct SearchLensChip: View {
 }
 
 private struct AdvancedFilterSheet: View {
-    @Bindable var viewModel: SearchViewModel
+    let viewModel: SearchViewModel
     @Environment(\.dismiss) private var dismiss
+    @State private var draft: SearchFilters
+
+    init(viewModel: SearchViewModel) {
+        self.viewModel = viewModel
+        _draft = State(initialValue: viewModel.filters)
+    }
 
     var body: some View {
         NavigationStack {
             List {
                 Section("기관 유형") {
-                    Picker("유치원 유형", selection: $viewModel.filters.type) {
-                        ForEach(InstitutionFilter.allCases, id: \.self) { filter in
-                            Text(filter.label).tag(filter)
+                    Picker("유치원 유형", selection: $draft.type) {
+                        ForEach(InstitutionFilter.allCases, id: \.self) { Text($0.label).tag($0) }
+                    }.pickerStyle(.segmented)
+                }
+                Section("검색 반경") {
+                    Picker("검색 반경", selection: $draft.radiusKM) {
+                        ForEach(Array(Set(SearchViewModel.radiusOptions + [draft.radiusKM])).sorted(), id: \.self) {
+                            Text("\(Int($0))km").tag($0)
                         }
-                    }
-                    .pickerStyle(.segmented)
+                    }.pickerStyle(.menu)
                 }
-
                 Section("원하는 조건") {
-                    Toggle("방과후 운영", isOn: Binding(
-                        get: { viewModel.filters.hasAfterSchool == true },
-                        set: { viewModel.filters.hasAfterSchool = $0 ? true : nil }
-                    ))
-                    Toggle("여유 정원", isOn: Binding(
-                        get: { viewModel.filters.hasVacancy == true },
-                        set: { viewModel.filters.hasVacancy = $0 ? true : nil }
-                    ))
-                    Toggle("넓은 공간 (5㎡ 이상)", isOn: Binding(
-                        get: { viewModel.filters.hasLargeSpace == true },
-                        set: { viewModel.filters.hasLargeSpace = $0 ? true : nil }
-                    ))
-                    Toggle("실내 놀이터", isOn: Binding(
-                        get: { viewModel.filters.hasIndoorPlayground == true },
-                        set: { viewModel.filters.hasIndoorPlayground = $0 ? true : nil }
-                    ))
-                    Toggle("최근 지은 건물 (2015년 이후)", isOn: Binding(
-                        get: { viewModel.filters.hasModernBuilding == true },
-                        set: { viewModel.filters.hasModernBuilding = $0 ? true : nil }
-                    ))
+                    option("방과후 운영", \.hasAfterSchool)
+                    option("통학차량 운영", \.hasBus)
+                    option("현원이 정원보다 적은 원", \.hasVacancy)
+                    option("1인당 면적 5㎡ 이상", \.hasLargeSpace)
+                    option("실내 놀이터", \.hasIndoorPlayground)
+                    option("2010년 이후 지어진 건물", \.hasModernBuilding)
                 }
+                Button("필터 초기화") { draft = SearchFilters() }
             }
+            .scrollContentBackground(.hidden).background { NativeScreenBackground() }
             .navigationTitle("상세 필터")
-            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
-            #endif
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("초기화") {
-                        viewModel.resetFilters()
-                    }
-                }
+                ToolbarItem(placement: .cancellationAction) { Button("취소") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("완료") {
+                    Button("조건 적용") {
+                        if viewModel.filters != draft {
+                            viewModel.completeFirstLaunch()
+                            viewModel.filters = draft
+                        }
                         dismiss()
                     }
-                    .fontWeight(.semibold)
                 }
             }
         }
+    }
+
+    private func option(_ label: String, _ key: WritableKeyPath<SearchFilters, Bool?>) -> some View {
+        Toggle(label, isOn: Binding(get: { draft[keyPath: key] == true },
+                                    set: { draft[keyPath: key] = $0 ? true : nil }))
     }
 }
 
@@ -1267,29 +1155,26 @@ private struct FilterChip: View {
     let label: String
     let isActive: Bool
     var variant: Variant = .activeFilter
-    let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            HStack(spacing: 6) {
-                Text(label)
-                    .font(.footnote.weight(.semibold))
+        HStack(spacing: 6) {
+            Text(label)
+                .font(.footnote.weight(.semibold))
 
-                if variant == .selector {
-                    Image(systemName: "chevron.down")
-                        .font(.caption2.weight(.bold))
-                }
+            if variant == .selector {
+                Image(systemName: "chevron.down")
+                    .font(.caption2.weight(.bold))
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
-            .background(backgroundColor, in: Capsule())
-            .foregroundStyle(foregroundColor)
-            .overlay(
-                Capsule()
-                    .stroke(borderColor, lineWidth: 1)
-            )
         }
-        .buttonStyle(.plain)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(backgroundColor, in: Capsule())
+        .foregroundStyle(foregroundColor)
+        .overlay(
+            Capsule()
+                .stroke(borderColor, lineWidth: 1)
+        )
+        .frame(minHeight: 44)
     }
 
     private var foregroundColor: Color {
@@ -1343,74 +1228,6 @@ private struct InlineNotice: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .solidPanel(cornerRadius: CornerRadius.medium, tint: paperWhite.opacity(0.88))
-    }
-}
-
-private struct SpecBarView: View {
-    enum Tone {
-        case jade, slate, amber
-
-        var foreground: Color {
-            switch self {
-            case .jade: return jadeDeep
-            case .slate: return slateBlue
-            case .amber: return amberOrange
-            }
-        }
-
-        var background: Color {
-            switch self {
-            case .jade: return jadeGreen.opacity(0.14)
-            case .slate: return slateBlue.opacity(0.10)
-            case .amber: return sunYellow.opacity(0.18)
-            }
-        }
-
-        var stroke: Color {
-            switch self {
-            case .jade: return jadeGreen.opacity(0.18)
-            case .slate: return slateBlue.opacity(0.16)
-            case .amber: return sunYellow.opacity(0.28)
-            }
-        }
-    }
-
-    struct Spec: Identifiable {
-        let id: String
-        let icon: String
-        let label: String
-        let isMet: Bool
-        var tone: Tone = .jade
-    }
-
-    let specs: [Spec]
-
-    var body: some View {
-        HStack(spacing: 8) {
-            ForEach(specs) { spec in
-                if spec.isMet {
-                    iconLabel(spec, iconSize: 9, weight: .bold)
-                        .foregroundStyle(spec.tone.foreground)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 5)
-                        .background(spec.tone.background, in: Capsule())
-                        .overlay(Capsule().stroke(spec.tone.stroke, lineWidth: 1))
-                } else {
-                    iconLabel(spec, iconSize: 10, weight: .semibold)
-                        .foregroundStyle(slateSoft.opacity(0.6))
-                }
-            }
-        }
-    }
-
-    private func iconLabel(_ spec: Spec, iconSize: CGFloat, weight: Font.Weight) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: spec.icon)
-                .font(.system(size: iconSize, weight: .bold))
-            Text(spec.label)
-                .font(.caption2.weight(weight))
-                .lineLimit(1)
-        }
     }
 }
 

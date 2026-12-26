@@ -57,6 +57,13 @@ public final class CompareViewModel {
         }
     }
 
+    var hasStoredSelection: Bool { !compareRepo.selection.ids.isEmpty }
+    var isCatalogLoading: Bool { kindergartenRepo.isLoading }
+    var catalogFailed: Bool { kindergartenRepo.error != nil }
+    var hasKakaoKey: Bool { configuration.kakaoAppKey != nil }
+
+    func reloadCatalog() async { await kindergartenRepo.load() }
+
     public var scores: [Int] {
         compareUseCase.calculateScores(for: comparedKindergartens)
     }
@@ -153,6 +160,15 @@ public final class CompareViewModel {
 
     public func reviews(for kindercode: String) -> [ReviewLink] {
         reviewRepo.reviews(for: kindercode)
+    }
+
+    func vacancyLabel(for id: String) -> String {
+        vacancyRepo.publicationLabel(for: id)
+    }
+
+    func reviewLabel(for id: String) -> String {
+        guard reviewRepo.reviewsData != nil else { return reviewRepo.isLoading ? "확인 중" : "확인 필요" }
+        return "\(reviewRepo.reviews(for: id).count)건"
     }
 
     public func vacancyCount(for kindercode: String) -> Int {

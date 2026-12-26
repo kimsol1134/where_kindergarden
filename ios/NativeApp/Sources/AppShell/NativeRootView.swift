@@ -9,9 +9,8 @@ public struct NativeRootView: View {
     @State private var router: AppRouter
     @State private var searchVM: SearchViewModel
     @State private var compareVM: CompareViewModel
+    @State private var consultations: ConsultationStore
     @State private var savedVM: SavedViewModel
-    @State private var showSplash = true
-    @State private var showOnboarding = false
     @AppStorage("native.hasSeenOnboarding") private var hasSeenOnboarding = false
 
     private let configuration: NativeAppConfiguration
@@ -65,6 +64,7 @@ public struct NativeRootView: View {
         self.configuration = config
 
         // ViewModels
+        _consultations = State(initialValue: ConsultationStore(analytics: analytics))
         _router = State(initialValue: router)
         _searchVM = State(initialValue: SearchViewModel(
             kindergartenRepo: kindergartenRepo,
@@ -111,30 +111,19 @@ public struct NativeRootView: View {
             mistWhite
                 .ignoresSafeArea()
 
-            TabView(selection: $router.activeTab) {
-                SearchHomeView(viewModel: searchVM)
-                    .tabItem {
-                        Label("탐색", systemImage: "magnifyingglass")
-                    }
-                    .tag(NativeTab.search)
-
-                CompareView(viewModel: compareVM)
-                    .tabItem {
-                        Label("비교", systemImage: "square.split.2x2")
-                    }
-                    .tag(NativeTab.compare)
-
-                SavedView(viewModel: savedVM)
-                    .tabItem {
-                        Label("찜한곳", systemImage: "heart")
-                    }
-                    .tag(NativeTab.saved)
-
-                MoreView(viewModel: searchVM)
-                    .tabItem {
-                        Label("더보기", systemImage: "ellipsis.circle")
-                    }
-                    .tag(NativeTab.more)
+            if hasSeenOnboarding {
+                mainTabs
+            } else {
+                OnboardingOverlay {
+                    hasSeenOnboarding = true
+                    Task { await searchVM.centerOnCurrentLocation() }
+                } onChooseArea: {
+                    searchVM.focusSearchField()
+                    hasSeenOnboarding = true
+                } onSkip: {
+                    searchVM.completeFirstLaunch()
+                    hasSeenOnboarding = true
+                }
             }
         }
         .task {
@@ -153,12 +142,13 @@ public struct NativeRootView: View {
                 return
             }
             #endif
-            searchVM.applyDeepLink(url)
+            if searchVM.applyDeepLink(url) { hasSeenOnboarding = true }
         }
         .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { userActivity in
-            searchVM.applyUniversalLink(userActivity)
+            if let url = userActivity.webpageURL, searchVM.applyDeepLink(url) { hasSeenOnboarding = true }
         }
-        .tint(leafGreen)
+        .environment(consultations)
+        .tint(jadeDeep)
         .preferredColorScheme(.light)
         .toast(
             isPresented: Binding(
@@ -172,32 +162,36 @@ public struct NativeRootView: View {
             router.toast?.isWarning == true ? .warning : .success,
             trigger: router.toast?.id
         )
-        .overlay {
-            if showSplash {
-                SplashView {
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        showSplash = false
-                        if !hasSeenOnboarding {
-                            showOnboarding = true
-                        }
-                    }
-                }
-                .transition(.opacity)
-            }
-        }
-        .overlay {
-            if showOnboarding {
-                OnboardingOverlay(isPresented: $showOnboarding)
-                    .transition(.opacity)
-            }
-        }
-        .onChange(of: showOnboarding) { _, isPresented in
-            if !isPresented {
-                hasSeenOnboarding = true
-            }
-        }
         .onChange(of: router.activeTab) { oldTab, newTab in
             searchVM.trackTabChanged(from: oldTab, to: newTab)
+        }
+    }
+
+    private var mainTabs: some View {
+        TabView(selection: $router.activeTab) {
+            SearchHomeView(viewModel: searchVM)
+                .tabItem {
+                    Label("탐색", systemImage: "magnifyingglass")
+                }
+                .tag(NativeTab.search)
+
+            CompareView(viewModel: compareVM, origin: searchVM.userLocation, originLabel: searchVM.locationLabel)
+                .tabItem {
+                    Label("비교", systemImage: "square.split.2x2")
+                }
+                .tag(NativeTab.compare)
+
+            SavedView(viewModel: savedVM)
+                .tabItem {
+                    Label("찜한곳", systemImage: "heart")
+                }
+                .tag(NativeTab.saved)
+
+            MoreView(viewModel: searchVM)
+                .tabItem {
+                    Label("더보기", systemImage: "ellipsis.circle")
+                }
+                .tag(NativeTab.more)
         }
     }
 

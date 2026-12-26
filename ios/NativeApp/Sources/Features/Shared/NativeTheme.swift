@@ -11,78 +11,13 @@ public struct NativeScreenBackground: View {
     }
 
     public var body: some View {
-        let base = Color(red: 0.98, green: 0.992, blue: 0.973)
-
-        ZStack {
-            base
-
-            // Watercolor wash stains — organic shapes with radial gradients
-            Ellipse()
-                .fill(
-                    RadialGradient(
-                        colors: [jadeGreen.opacity(topTintOpacity), jadeGreen.opacity(0.06), .clear],
-                        center: UnitPoint(x: 0.3, y: 0.4),
-                        startRadius: 0,
-                        endRadius: 140
-                    )
-                )
-                .frame(width: 280, height: 220)
-                .offset(x: 100, y: -280)
-                .blur(radius: 40)
-
-            Ellipse()
-                .fill(
-                    RadialGradient(
-                        colors: [sunYellow.opacity(0.22), sunYellow.opacity(0.08), .clear],
-                        center: UnitPoint(x: 0.6, y: 0.5),
-                        startRadius: 0,
-                        endRadius: 120
-                    )
-                )
-                .frame(width: 240, height: 200)
-                .offset(x: -120, y: -40)
-                .blur(radius: 40)
-
-            Ellipse()
-                .fill(
-                    RadialGradient(
-                        colors: [jadeGreen.opacity(0.12), jadeGreen.opacity(0.04), .clear],
-                        center: UnitPoint(x: 0.4, y: 0.6),
-                        startRadius: 0,
-                        endRadius: 130
-                    )
-                )
-                .frame(width: 200, height: 260)
-                .offset(x: 80, y: 200)
-                .blur(radius: 40)
-
-            Ellipse()
-                .fill(
-                    RadialGradient(
-                        colors: [sunYellow.opacity(0.14), sunYellow.opacity(0.04), .clear],
-                        center: UnitPoint(x: 0.5, y: 0.3),
-                        startRadius: 0,
-                        endRadius: 160
-                    )
-                )
-                .frame(width: 320, height: 180)
-                .offset(x: -60, y: 300)
-                .blur(radius: 40)
-
-            // Bleed layers — softer, deeper blur
-            Ellipse()
-                .fill(jadeGreen.opacity(0.08))
-                .frame(width: 160, height: 140)
-                .offset(x: 60, y: -180)
-                .blur(radius: 60)
-
-            Ellipse()
-                .fill(sunYellow.opacity(0.10))
-                .frame(width: 180, height: 120)
-                .offset(x: -40, y: 80)
-                .blur(radius: 60)
-        }
+        LinearGradient(
+            colors: [mistWhite.opacity(topTintOpacity), Color.clear],
+            startPoint: .top, endPoint: .bottom
+        )
+        .background(Color(red: 0.981, green: 0.982, blue: 0.960))
         .ignoresSafeArea()
+        .accessibilityHidden(true)
     }
 }
 
@@ -331,9 +266,9 @@ private struct NativeSolidPanelModifier: ViewModifier {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(paperWhite.opacity(0.92), lineWidth: 1)
+                    .stroke(lineSoft, lineWidth: 1)
             )
-            .shadow(color: inkBlack.opacity(0.06), radius: 18, y: 8)
+            .shadow(color: inkBlack.opacity(0.025), radius: 4, y: 2)
     }
 }
 

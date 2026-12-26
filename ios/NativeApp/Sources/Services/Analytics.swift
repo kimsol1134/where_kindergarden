@@ -11,6 +11,10 @@ public enum AnalyticsValue: Sendable, Equatable {
 public typealias AnalyticsProperties = [String: AnalyticsValue]
 
 public enum AnalyticsEvent: String, Sendable {
+    case scheduleSearchSubmitted = "Schedule Search Submitted"
+    case scheduleResultsViewed = "Schedule Results Viewed"
+    case consultationQuestionsSaved = "Consultation Questions Saved"
+    case consultationQuestionsOpened = "Consultation Questions Opened"
     case appLaunched       = "App Launched"
     case searchExecuted    = "Search Executed"
     case emptyStateShown   = "Empty State Shown"

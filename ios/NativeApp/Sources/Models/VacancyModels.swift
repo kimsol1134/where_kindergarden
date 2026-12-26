@@ -63,10 +63,18 @@ public struct VacancySummary: Codable, Hashable, Sendable, Identifiable {
     }
 }
 
+public struct VacancyAvailability: Codable, Hashable, Sendable {
+    public let status: String
+    public let nextOpensOn: String?
+
+    public var isOutsidePublicationPeriod: Bool { status == "outside_publication_period" }
+}
+
 public struct VacancyDataset: Codable, Hashable, Sendable {
     public let version: String
     public let source: String
     public let aidYear: String
+    public let availability: VacancyAvailability?
     public let totalCount: Int
     public let positiveCount: Int
     public let items: [String: VacancySummary]
@@ -77,11 +85,13 @@ public struct VacancyDataset: Codable, Hashable, Sendable {
         aidYear: String,
         totalCount: Int,
         positiveCount: Int,
-        items: [String: VacancySummary]
+        items: [String: VacancySummary],
+        availability: VacancyAvailability? = nil
     ) {
         self.version = version
         self.source = source
         self.aidYear = aidYear
+        self.availability = availability
         self.totalCount = totalCount
         self.positiveCount = positiveCount
         self.items = items

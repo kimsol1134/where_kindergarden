@@ -27,33 +27,6 @@ public struct MoreView: View {
     public var body: some View {
         NavigationStack {
             List {
-                // 리뷰 진입점을 목록 맨 위에 둔다. 이전에는 세 번째 섹션에 있어서
-                // 스크롤하지 않으면 보이지 않았다.
-                Section {
-                    Link(destination: URL(string: "itms-apps://apps.apple.com/app/id6758149645?action=write-review")!) {
-                        HStack(spacing: 12) {
-                            Image(systemName: "star.fill")
-                                .font(.body.weight(.medium))
-                                .foregroundStyle(.white)
-                                .frame(width: 28, height: 28)
-                                .background(sunYellow, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("앱스토어에 리뷰 남기기")
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(inkBlack)
-                                Text("한 줄 후기가 다른 학부모에게 큰 도움이 돼요")
-                                    .font(.caption)
-                                    .foregroundStyle(slateSoft)
-                            }
-                        }
-                    }
-                    .simultaneousGesture(TapGesture().onEnded {
-                        viewModel.trackAppStoreReviewTapped()
-                    })
-                    .accessibilityElement(children: .combine)
-                }
-
                 Section {
                     SettingsRow(
                         title: "문의하기",
@@ -96,57 +69,38 @@ public struct MoreView: View {
                         )
                     }
                     #endif
-                    StatRow(title: "데이터 버전", value: reviewVersionText)
+                    DisclosureGroup("데이터 출처") {
+                        StatRow(title: "유치원 정보", value: "유치원알리미 공시")
+                        StatRow(title: "공식 결원", value: "유보통합 입소·입학신청사이트")
+                        StatRow(title: "후기 원문", value: "네이버 블로그·카페")
+                        StatRow(title: "후기 목록 버전", value: reviewVersionText)
+                        StatRow(title: "지도", value: "카카오맵 · Apple 지도")
+                    }
                 } header: {
-                    MoreSectionHeader(title: "정보")
+                    MoreSectionHeader(title: "권한 및 정보")
                 }
 
                 Section {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Label {
-                            Text("유치원 카드의 비교 버튼을 눌러 최대 3곳을 비교하세요.")
-                                .font(.caption)
-                                .foregroundStyle(slateBlue)
-                        } icon: {
-                            Image(systemName: "square.split.2x2")
-                                .foregroundStyle(jadeDeep)
-                        }
-                        Label {
-                            Text("찜한곳에서 왼쪽 스와이프로 삭제, 오른쪽 스와이프로 비교에 추가할 수 있어요.")
-                                .font(.caption)
-                                .foregroundStyle(slateBlue)
-                        } icon: {
-                            Image(systemName: "hand.draw")
-                                .foregroundStyle(jadeDeep)
+                    Link(destination: URL(string: "itms-apps://apps.apple.com/app/id6758149645?action=write-review")!) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "star.fill")
+                                .font(.body.weight(.medium))
+                                .foregroundStyle(.white)
+                                .frame(width: 28, height: 28)
+                                .background(sunYellow, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("앱스토어에 리뷰 남기기")
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(inkBlack)
+                            }
                         }
                     }
-                    .padding(.vertical, 4)
-                } header: {
-                    MoreSectionHeader(title: "이용 팁")
+                    .simultaneousGesture(TapGesture().onEnded {
+                        viewModel.trackAppStoreReviewTapped()
+                    })
+                    .accessibilityElement(children: .combine)
                 }
-
-                Section {
-                    StatRow(title: "유치원 정보", value: "유치원 알리미 공공데이터")
-                    StatRow(title: "후기", value: "네이버 블로그/카페")
-                    StatRow(title: "지도", value: "카카오맵")
-                } header: {
-                    MoreSectionHeader(title: "데이터 출처")
-                }
-
-                Section {
-                    VStack(spacing: 8) {
-                        BrandGlyphView(size: 48, cornerRadius: 14)
-                        Text("우리동네 유치원")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(slateBlue)
-                        Text("가까운 유치원 찾기")
-                            .font(.caption2)
-                            .foregroundStyle(slateSoft)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                }
-                .listRowBackground(Color.clear)
 
                 #if DEBUG
                 if isDebugModeActive {
@@ -175,7 +129,7 @@ public struct MoreView: View {
             .scrollContentBackground(.hidden)
             .background { NativeScreenBackground(topTintOpacity: 0.16) }
             .navigationTitle("더보기")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .task {
                 viewModel.refreshLocationPermissionState()
             }

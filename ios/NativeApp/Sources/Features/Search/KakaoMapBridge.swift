@@ -1,3 +1,4 @@
+import MapKit
 import Models
 import Services
 import SwiftUI
@@ -76,7 +77,6 @@ struct KakaoSearchMapSurface: View {
     let selectedKindergartenID: String?
     let currentLocationRecenterRequestID: Int
     @Binding var runtimeMessage: String?
-    let showsStatusCard: Bool
     let onMarkerTap: (String) -> Void
 
     private var state: SearchMapViewState {
@@ -93,111 +93,79 @@ struct KakaoSearchMapSurface: View {
         ZStack {
 #if os(iOS) && canImport(UIKit) && canImport(KakaoMapsSDK)
             if let appKey {
-                KakaoSearchMapRepresentable(
-                    appKey: appKey,
-                    state: state,
-                    runtimeMessage: $runtimeMessage,
-                    onMarkerTap: onMarkerTap
-                )
-            } else {
-                MapUnavailablePlaceholder(
-                    title: "지도를 준비 중이에요",
-                    message: "지도를 불러오지 못했어요. 아래 목록으로 먼저 둘러보세요.",
-                    showsContent: !showsStatusCard
-                )
+                KakaoSearchMapRepresentable(appKey: appKey, state: state,
+                                            runtimeMessage: $runtimeMessage, onMarkerTap: onMarkerTap)
+            }
+            if appKey == nil || runtimeMessage != nil {
+                NeighborhoodMap(state: state, onMarkerTap: onMarkerTap)
             }
 #else
-            MapUnavailablePlaceholder(
-                title: "지도를 준비 중이에요",
-                message: "지도를 불러오지 못했어요. 아래 목록으로 먼저 둘러보세요.",
-                showsContent: !showsStatusCard
-            )
+            NeighborhoodMap(state: state, onMarkerTap: onMarkerTap)
 #endif
-            if let runtimeMessage, appKey != nil {
-                MapUnavailablePlaceholder(
-                    title: "지도를 불러오지 못했어요",
-                    message: runtimeMessage,
-                    showsContent: !showsStatusCard
-                )
-                .transition(.opacity)
-            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
-private struct MapUnavailablePlaceholder: View {
-    let title: String
-    let message: String
-    var showsContent = true
+/// Keeps the real search center, school pins and detail actions available when Kakao cannot render.
+private struct NeighborhoodMap: View {
+    let state: SearchMapViewState
+    let onMarkerTap: (String) -> Void
+    @State private var camera: MapCameraPosition = .automatic
 
     var body: some View {
-        GeometryReader { proxy in
-            ZStack {
-                Color(red: 0.98, green: 0.992, blue: 0.973)
-
-                Ellipse()
-                    .fill(
-                        RadialGradient(
-                            colors: [sunYellow.opacity(0.20), sunYellow.opacity(0.06), .clear],
-                            center: UnitPoint(x: 0.6, y: 0.5),
-                            startRadius: 0,
-                            endRadius: 110
-                        )
-                    )
-                    .frame(width: 220, height: 180)
-                    .offset(x: -100, y: 100)
-                    .blur(radius: 40)
-
-                Ellipse()
-                    .fill(
-                        RadialGradient(
-                            colors: [jadeGreen.opacity(0.16), jadeGreen.opacity(0.04), .clear],
-                            center: UnitPoint(x: 0.3, y: 0.4),
-                            startRadius: 0,
-                            endRadius: 130
-                        )
-                    )
-                    .frame(width: 260, height: 200)
-                    .offset(x: 100, y: -160)
-                    .blur(radius: 40)
-
-                if showsContent {
-                    VStack {
-                        Spacer(minLength: max(220, proxy.size.height * 0.46))
-
-                        HStack(alignment: .top, spacing: 14) {
-                            ZStack {
-                                Circle()
-                                    .fill(jadeGreen.opacity(0.16))
-                                    .frame(width: 46, height: 46)
-                                Image(systemName: "map.circle.fill")
-                                    .font(.title2.weight(.bold))
-                                    .foregroundStyle(jadeDeep)
+        Map(position: $camera) {
+            if let location = state.currentLocation {
+                Annotation("현재 위치", coordinate: coordinate(location)) {
+                    Image(systemName: "location.circle.fill").foregroundStyle(.blue, .white)
+                        .accessibilityLabel("현재 위치")
+                }.annotationTitles(.hidden)
+            }
+            ForEach(state.markers) { pin in
+                Annotation(pin.title, coordinate: coordinate(pin.coordinates)) {
+                    Button {
+                        onMarkerTap(pin.id)
+                    } label: {
+                        Group {
+                            if let order = pin.compareOrder {
+                                Text("\(order)").font(.caption.bold())
+                            } else {
+                                Image(systemName: "building.2.fill").font(.caption)
                             }
-
-                            VStack(alignment: .leading, spacing: 8) {
-                                NativeBadge("지도 상태", tone: .slate)
-                                Text(title)
-                                    .font(.headline.weight(.semibold))
-                                    .foregroundStyle(inkBlack)
-                                Text(message)
-                                    .font(.footnote)
-                                    .foregroundStyle(slateBlue)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            Spacer(minLength: 0)
                         }
-                        .padding(18)
-                        .glassPanel(cornerRadius: 28)
-                        .padding(.horizontal, 24)
-
-                        Spacer()
-                    }
-                }
+                        .frame(width: 28, height: 28)
+                        .background(pin.compareOrder == nil ? Color.white : jadeDeep, in: Circle())
+                        .foregroundStyle(pin.compareOrder == nil ? jadeDeep : .white)
+                        .overlay(Circle().stroke(jadeDeep, lineWidth: 1))
+                        .frame(width: 44, height: 44).contentShape(Rectangle())
+                    }.buttonStyle(.plain).accessibilityLabel(pin.title)
+                }.annotationTitles(.hidden)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .onChange(of: state, initial: true) { old, new in
+            let command = SearchMapCameraDecision.command(previousRenderedState: old == new ? nil : old,
+                                                          nextState: new, isPerformingExplicitCurrentLocationRecenter: false)
+            switch command {
+            case .none: break
+            case .centerOnCurrentLocation:
+                let center = coordinate(new.currentLocation ?? new.center)
+                camera = .region(MKCoordinateRegion(center: center, latitudinalMeters: 2000, longitudinalMeters: 2000))
+            case .fitSearchContext:
+                let points = new.markers.map(\.coordinates) + [new.center]
+                let lat = points.map(\.lat)
+                let lon = points.map(\.lng)
+                let south = lat.min() ?? new.center.lat, north = lat.max() ?? new.center.lat
+                let west = lon.min() ?? new.center.lng, east = lon.max() ?? new.center.lng
+                camera = .region(MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: (north + south) / 2,
+                                                                                    longitude: (east + west) / 2),
+                                                    span: MKCoordinateSpan(latitudeDelta: max(0.016, (north - south) * 1.5),
+                                                                           longitudeDelta: max(0.016, (east - west) * 1.5))))
+            }
+        }
+    }
+
+    private func coordinate(_ point: Coordinates) -> CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: point.lat, longitude: point.lng)
     }
 }
 
