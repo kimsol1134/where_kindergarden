@@ -115,3 +115,43 @@ test('choosing a district from the initial prompt never requests GPS', async ({ 
   await expect(page.getByText(/^서울특별시 강남구 · .* 부근$/)).toBeVisible();
   expect(await page.evaluate(() => sessionStorage.getItem('position-requested'))).toBeNull();
 });
+
+test('a distant suggestion keeps the whole address readable and dismisses without moving or clearing text', async ({ page }, info) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/search/?lat=37.5665&lng=126.978&address=origin&radius=2');
+  await page.addStyleTag({ content: 'html { font-size: 200% !important }' });
+  const input = page.getByRole('searchbox');
+  await expect(page.getByText('origin', { exact: true })).toBeVisible();
+  const menu = page.getByRole('region', { name: '검색 제안' });
+  const match = menu.getByRole('button', { name: /21세기유치원.*부산.*현재 반경 밖/ }).first();
+  await input.fill('21세기유치원');
+  await expect(match).toBeVisible();
+  await expect(menu.getByText('주소도 확인 중이에요')).toBeHidden();
+  await match.evaluate(button => button.scrollIntoView({ block: 'center' }));
+  await page.evaluate(() => document.fonts.ready);
+  expect(await match.evaluate(el => [...el.querySelectorAll('div,span')].every(n =>
+    !n.clientWidth || (n.scrollWidth <= n.clientWidth + 1 && n.scrollHeight <= n.clientHeight + 1)
+  ))).toBe(true);
+  const text = match.getByText(/부산광역시 북구/).first();
+  await expect(text).toBeInViewport({ ratio: 1 });
+  expect(await text.evaluate(el => el.clientWidth)).toBeGreaterThan(225);
+  if (process.env.JOURNEY_SCREENSHOTS) {
+    await page.screenshot({ path: info.outputPath('suggestion.png'), scale: 'css', animations: 'disabled' });
+  }
+  await match.focus();
+  await page.keyboard.press('Escape');
+  await expect(menu).not.toBeVisible();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('21세기유치원');
+  await input.press('ArrowDown');
+  await expect(match).toBeVisible();
+  await input.press('Escape');
+  await expect(menu).not.toBeVisible();
+  await expect(input).toHaveValue('21세기유치원');
+  await input.fill('a'.repeat(120));
+  await expect(menu.getByRole('button', { name: /현재 반경에서/ })).toBeVisible();
+  expect(await menu.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.getByRole('button', { name: '찜한 유치원' }).focus();
+  await expect(menu).not.toBeVisible();
+  await expect(page.getByText('origin', { exact: true })).toBeVisible();
+});

@@ -314,6 +314,16 @@ input[type="search"]::-webkit-search-cancel-button {
 
 /* Keep touch targets usable without doubling empty space when the user enlarges text. */
 .search-controls input[type="search"]::-webkit-search-cancel-button { display: none; }
+/* Match the width available for a name and an address, including at 200% text. */
+.search-suggestions {
+  container: suggestions / inline-size;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 54px;
+}
+@container suggestions (width < 22rem) {
+  .suggestion-icon { display: none; }
+}
 #listPanel { container: results / inline-size; }
 .school-results {
   padding-bottom: calc(var(--total-bottom-offset, 0px) + var(--compare-bar-height, 0px) + 16px);
