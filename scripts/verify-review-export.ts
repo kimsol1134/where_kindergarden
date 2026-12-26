@@ -36,6 +36,8 @@ async function verify() {
   for (let i = 1; i <= pages; i++) {
     const page = read('reviews/all/' + (i > 1 ? 'page/' + i + '/' : '') + 'index.html').toString();
     assert(!page.includes('href="http://'), 'Unsecured destination on review page ' + i);
+    assert(!/https:\/\/(?:m\.)?cafe\.naver\.com\/[^\s"<>]*[?&](?:amp;)?art=/i.test(page),
+      'Cafe search context on review page ' + i);
     const articles = page.match(/<article\b/g)?.length ?? 0;
     assert.equal(articles, Math.min(items.length - rendered, REVIEW_LINK_PAGE_SIZE));
     rendered += articles;

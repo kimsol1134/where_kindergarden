@@ -48,10 +48,25 @@ public extension ReviewLink {
         let old = "http://cafe.naver.com/"
         let target = url.lowercased().hasPrefix(old) ? "https://cafe.naver.com/" + url.dropFirst(old.count) : url
         guard !target.contains("\\"), !target.contains(where: { $0.isNewline || $0 == "\t" }),
-              let parts = URLComponents(string: target),
+              var parts = URLComponents(string: target),
               parts.scheme?.lowercased() == "https",
               let host = parts.host, !host.isEmpty, parts.user == nil, parts.password == nil,
               parts.url != nil else { return nil }
+        // Ignore Cafe search context when displaying and matching the same post.
+        // Keep article IDs and unrelated query values in their original encoding.
+        if ["cafe.naver.com", "m.cafe.naver.com"].contains(host.lowercased()),
+           let query = parts.percentEncodedQuery {
+            let fields = query.components(separatedBy: "&")
+            let keep = fields.filter { field in
+                let key = String(field.prefix { $0 != "=" })
+                return key.removingPercentEncoding?.lowercased() != "art"
+            }
+            if keep.count != fields.count {
+                let remaining = keep.filter { !$0.isEmpty }.joined(separator: "&")
+                parts.percentEncodedQuery = remaining.isEmpty ? nil : remaining
+                return parts.url?.absoluteString
+            }
+        }
         return target
     }
 

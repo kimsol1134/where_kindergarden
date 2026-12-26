@@ -35,6 +35,25 @@ final class ReviewEvidenceTests: XCTestCase {
         XCTAssertNil(try review(url: "http://cafe.naver.com.example.org/test").originalURL)
     }
 
+    func testCafeContextIsNotASeparateArticleOrSentToTheBrowser() throws {
+        let clean = "https://cafe.naver.com/parent/42"
+        let access = #", "accessMode":"login""#
+        let item = try review(extra: access, url: clean + "?art=old")
+        let duplicate = try review(extra: access, id: "other", url: clean + "?a%72t=other&ART=")
+        let visible = ReviewLink.visible([item, duplicate], for: "A")
+        XCTAssertEqual(visible.map(\.url), [clean])
+        XCTAssertEqual(visible.first?.access, .login)
+        XCTAssertEqual(item.originalURL?.absoluteString, clean)
+        XCTAssertEqual(item.url, clean + "?art=old")
+        let query = "http://cafe.naver.com/read?clubid=7&art=x&articleid=89&sort=a%20b#post"
+        XCTAssertEqual(try review(url: query).originalURL?.absoluteString,
+                       "https://cafe.naver.com/read?clubid=7&articleid=89&sort=a%20b#post")
+        XCTAssertEqual(try review(url: "https://m.cafe.naver.com/c/24?art=").originalURL?.absoluteString,
+                       "https://m.cafe.naver.com/c/24")
+        let other = "https://cafe.naver.com.example.org/parent/42?art=other"
+        XCTAssertEqual(try review(url: other).originalURL?.absoluteString, other)
+    }
+
     func testLegacyLinksAccessAndExperienceDates() throws {
         let old = try review()
         XCTAssertEqual(old.access, .unknown)

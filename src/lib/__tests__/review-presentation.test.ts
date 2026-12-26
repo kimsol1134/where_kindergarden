@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { getReviewAccessLabel, isSafeReviewUrl, presentReviews, reviewDateLabel, reviewEvidenceLabel,
+import { getReviewAccessLabel, isSafeReviewUrl, presentReviews, reviewDestination, reviewDateLabel, reviewEvidenceLabel,
   referenceNameDiffers, reviewDates, reviewIdentityNote, visibleReviewLinks } from '../review-presentation';
 import type { ReviewLink, ReviewsData } from '../../types/review';
 
@@ -33,6 +33,28 @@ describe('review access, time and evidence', () => {
     expect(reviewDateLabel(conflict)).toBe('작성일 확인 필요 · 수집 2026-12-01');
     expect(visibleReviewLinks([conflict, valid], 'K1')).toEqual([valid, conflict]);
     expect(reviewDates({ ...base, date: '0001-01-01' }).written).toBeNull();
+  });
+
+  it('removes Cafe search context before comparison while preserving access labels and article numbers', () => {
+    const clean = 'https://cafe.naver.com/parent/42';
+    const first = { ...base, url: clean + '?art=old', accessMode: 'login' as const };
+    const duplicate = { ...first, url: clean + '?a%72t=other&ART=', id: 'R2' };
+    const related = { ...first, url: clean, kindergartenId: 'K2', id: 'R3' };
+    const data = presentReviews({ version: '2026-12-01', totalCount: 3, kindergartenCount: 2,
+      reviews: { K1: [first, duplicate], K2: [related] } });
+    expect(data.totalCount).toBe(2);
+    expect(data.reviews.K1).toHaveLength(1);
+    for (const row of Object.values(data.reviews).flat()) {
+      expect(row.url).toBe(clean);
+      expect(getReviewAccessLabel(row)).toBe('로그인 필요');
+      expect(row.sharedDestination).toBe(true);
+    }
+    expect(first.url).toBe(clean + '?art=old');
+    expect(reviewDestination('http://cafe.naver.com/read?clubid=7&art=x&articleid=89&sort=a%20b#post'))
+      .toBe('https://cafe.naver.com/read?clubid=7&articleid=89&sort=a%20b#post');
+    expect(reviewDestination('https://m.cafe.naver.com/c/24?art=')).toBe('https://m.cafe.naver.com/c/24');
+    const other = 'https://cafe.naver.com.example.org/parent/42?art=other';
+    expect(reviewDestination(other)).toBe(other);
   });
 
   it('derives multi-school warnings after moderation without mutating the source', () => {

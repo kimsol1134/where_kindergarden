@@ -1,13 +1,24 @@
 import type { ReviewLink, ReviewsData } from '@/types/review';
 
-/** Upgrade only the old Cafe host. Keep the post path, identifiers and query unchanged. */
+/** Use the post itself for navigation and matching. Leave the raw acquisition record intact. */
 export function reviewDestination(value: string): string | null {
   if (typeof value !== 'string' || value.includes('\\') || /[\r\n\t]/u.test(value)) return null;
   const url = value.replace(/^http:\/\/cafe\.naver\.com\//i, 'https://cafe.naver.com/');
   if (!/^https:\/\//i.test(url)) return null;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' && parsed.hostname && !parsed.username && !parsed.password ? url : null;
+    if (parsed.protocol !== 'https:' || !parsed.hostname || parsed.username || parsed.password) return null;
+    if (parsed.search && (parsed.hostname === 'cafe.naver.com' || parsed.hostname === 'm.cafe.naver.com')) {
+      // Cafe links to a single post can differ only by the search context. Preserve
+      // article identifiers and the original encoding of all unrelated parameters.
+      const fields = parsed.search.slice(1).split('&');
+      const keep = fields.filter(field => new URLSearchParams(field).keys().next().value?.toLowerCase() !== 'art');
+      if (keep.length !== fields.length) {
+        parsed.search = keep.filter(Boolean).join('&');
+        return parsed.href;
+      }
+    }
+    return url;
   } catch {
     return null;
   }

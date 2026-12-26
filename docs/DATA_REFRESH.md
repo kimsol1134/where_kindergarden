@@ -28,6 +28,12 @@ the reviews if the same official institution ID reappears later.
 - 다음 수집부터 `authorized_capacity`에 인가 총정원 양수 원값을 보관한다. 미제공·0은 `null`로 두고 학급 합계만 비교 기준으로 사용한다. 이 필드가 없는 기존 자료에서 인가 총정원을 추정해 채우지 않는다. 음수나 분수, 새 필드와 비교 기준의 모순은 수집·검증 단계에서 중단한다.
 - `pnpm exec tsx scripts/audit-disclosures.ts`로 비교 기준 정원과 학급별 정원 합계 차이, 현원 세부 값의 합계, 연락처·차량·시설 등 확인이 필요한 항목 수를 본다. 항목별 중복이 있다. 공식 결원은 별도 자료와 공개 기간을 확인한다.
 
+## 후기 게시글 주소
+
+iOS와 웹은 옛 네이버 카페 주소를 HTTPS로 열고, 카페 원문에 붙은 `art` 검색 문맥을 제외한 주소로 비교한다. 카페와 게시글을 구분하는 `clubid`, `articleid` 등은 유지한다. 다른 서비스의 같은 이름 매개변수는 변경하지 않는다. 원자료와 수집 증빙은 그대로 유지하므로 원자료 파일과 화면의 링크 수가 다를 수 있다. 이 처리는 로그인이나 가입 조건을 바꾸지 않는다.
+
+같은 원의 중복 게시글을 한 번만 보여 주고, 여러 원과 연결된 게시글에는 기관을 확인하라는 안내를 표시한다. `pnpm exec tsx scripts/audit-review-access.ts`로 다시 뽑은 표본의 주소, 기관과 순서를 확인한다. 표본이 달라지면 이전 행 번호로 결정을 옮기지 않는다. 정적 빌드 뒤 `pnpm exec tsx scripts/verify-review-export.ts`로 목록과 상세용 파일을 대조한다.
+
 ## Commands
 
 ```bash
