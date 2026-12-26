@@ -91,3 +91,11 @@ ios/WhereKindergartenNative/fastlane/report.xml
 /.playwright-mcp/
 /tmp_compare.png
 /.codex-kakao-stable.png
+
+# Keep Android signing material and workstation-specific paths outside source control.
+*.keystore
+*.jks
+/android/local.properties
+/android/openjdk-*.jdk
+/android/.gradle/
+/android/**/build/
