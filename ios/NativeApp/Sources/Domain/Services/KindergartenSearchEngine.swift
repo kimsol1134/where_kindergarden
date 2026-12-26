@@ -44,18 +44,14 @@ public struct KindergartenSearchEngine: Sendable {
     }
 
     public func filter(kindergartens: [Kindergarten], query: String?) -> [Kindergarten] {
-        let trimmedQuery = query?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        guard !trimmedQuery.isEmpty else {
-            return kindergartens
-        }
-
-        return kindergartens.filter { kindergarten in
-            kindergarten.name.localizedCaseInsensitiveContains(trimmedQuery)
-                || kindergarten.address.localizedCaseInsensitiveContains(trimmedQuery)
+        let input = SchoolSearchKey.Query(query ?? "")
+        guard !input.name.isEmpty else { return kindergartens }
+        return kindergartens.filter {
+            SchoolSearchKey(name: $0.name, address: $0.address).priority(for: input) != nil
         }
     }
 
-    private func filter(kindergartens: [Kindergarten], filters: SearchFilters) -> [Kindergarten] {
+    func filter(kindergartens: [Kindergarten], filters: SearchFilters) -> [Kindergarten] {
         kindergartens.filter { kindergarten in
             if filters.type != .all && kindergarten.type.rawValue != filters.type.rawValue {
                 return false

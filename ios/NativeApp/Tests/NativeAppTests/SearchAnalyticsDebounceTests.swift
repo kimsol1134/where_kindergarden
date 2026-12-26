@@ -210,6 +210,7 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertNil(last.properties["query_length"])
         XCTAssertEqual(last.properties["query_length_bucket"], .string("2-3"))
         XCTAssertEqual(last.properties["trigger"], .string("typing"))
+        XCTAssertEqual(last.properties["included_ime_composition"], .bool(true))
         XCTAssertEqual(last.properties["is_direct"], .bool(false))
     }
 
@@ -446,5 +447,45 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         let event = try XCTUnwrap(analytics.events.last { $0.event == .searchExecuted })
         XCTAssertEqual(event.properties["trigger"], .string("map_area"))
         XCTAssertFalse(String(describing: event).contains("36.997"))
+    }
+
+    func testOutOfRadiusCandidatesRequireExplicitSelectionTwentyTimes() throws {
+        let raw = try makeKindergarten(kindercode: "A", name: "푸른유치원")
+        let vm = makeViewModel(kindergartens: [raw], analytics: MockAnalytics())
+        for i in 0..<20 {
+            let center = Coordinates(lat: 35.0 + Double(i) * 0.1, lng: 128.0)
+            vm.setLocation(center, label: "다른 지역", recordRecents: false)
+            vm.updateSearchText("푸른 유")
+            vm.submitSearch()
+            XCTAssertEqual(vm.userLocation, center)
+            XCTAssertTrue(vm.results.isEmpty)
+            let selected = try XCTUnwrap(vm.outsideMatches.first)
+            XCTAssertTrue(selected.outsideRadius)
+            XCTAssertEqual(selected.subtitle, raw.address)
+            vm.selectSearchSuggestion(selected)
+            XCTAssertEqual(vm.userLocation, SearchViewModel.defaultCenter)
+            XCTAssertEqual(vm.results.first?.kindercode, "A")
+        }
+    }
+
+    func testRelaxOneFilterUndoAndAreaChangeRetainKeyword() throws {
+        let vm = makeViewModel(kindergartens: [try makeKindergarten(kindercode: "A", name: "푸른유치원")],
+                               analytics: MockAnalytics())
+        vm.updateSearchText("푸른")
+        let original = SearchFilters(radiusKM: 3, hasBus: true, hasLargeSpace: true)
+        vm.filters = original
+        let removeSpace = try XCTUnwrap(vm.filterRelaxations.first { $0.id == "space" })
+        XCTAssertEqual(removeSpace.count, 1)
+        vm.relaxFilter(removeSpace)
+        XCTAssertEqual(vm.results.count, 1)
+        XCTAssertEqual(vm.filters.hasBus, true)
+        vm.undoFilterChange()
+        XCTAssertEqual(vm.filters, original)
+        XCTAssertTrue(vm.results.isEmpty)
+        vm.changeAreaKeepingQuery(SearchSuggestion(id: "B", kind: .address, title: "다른 동네", subtitle: nil,
+                                                  coordinates: Coordinates(lat: 35, lng: 128)))
+        XCTAssertEqual(vm.searchText, "푸른")
+        XCTAssertEqual(vm.resultQuery, "푸른")
+        XCTAssertEqual(vm.filters, original)
     }
 }

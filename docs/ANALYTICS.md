@@ -8,7 +8,7 @@
 - `Session Started`는 시작 시점과 백그라운드에서 30분을 초과해 복귀한 경우다. 30분 이내면 같은 `session_id`로 `App Resumed`를 기록한다. 권한 시트 등 비활성 전환만으로는 세션을 만들지 않는다.
 - `days_since_install`은 첫 실행과 현재 기기 달력 날짜의 차이다. 자정과 복귀 시 다시 계산한다. 재방문은 첫 실행 후 특정 날짜의 활동으로 산출하고 정확히 24시간을 뜻하는 지표와 구별한다.
 - `Catalog Load Finished`는 성공과 실패 모두 기록한다. `First Results Presented`는 탐색 결과 영역이 준비되고 실제로 나타난 한 번이다. 초기 로딩과 온보딩이 포함될 수 있다.
-- `Search Executed`의 `trigger`는 자동 갱신, 입력 대기, 검색 버튼, 지역 선택, 현재 위치, 지도 재검색, 원 선택, 조건 변경, 지우기, 최근 검색, 링크 진입을 구분한다. `is_direct`가 참인 경우만 직접 실행으로 센다. 입력 대기와 자동 갱신에는 600ms 지연을 둔다. 미완성 한글 끝 자모를 계측하지 않는다. 결과를 빨리 눌러도 검색을 먼저 보내고 같은 `search_id`로 `Result Tapped`와 실제 `Detail Opened`를 연결한다.
+- `Search Executed`의 `trigger`는 자동 갱신, 입력 대기, 검색 버튼, 지역 선택, 현재 위치, 지도 재검색, 원 선택, 조건 변경, 지우기, 최근 검색, 링크 진입을 구분한다. `is_direct`가 참인 경우만 직접 실행으로 센다. 입력 대기와 자동 갱신에는 600ms 지연을 둔다. 미완성 한글 끝 자모로 별도의 검색을 세지 않는다. 입력 중 자모를 감지했는지만 `included_ime_composition`에 남기며 자판이 조합 중간값을 노출하지 않으면 거짓으로 남는다. 결과를 빨리 눌러도 검색을 먼저 보내고 같은 `search_id`로 `Result Tapped`와 실제 `Detail Opened`를 연결한다.
 - 검색 길이는 0, 1, 2–3, 4–7, 8자 이상으로만 보낸다. 입력 원문, 좌표, 휴대전화 번호, 상담 문장, 시간표, 외부 URL이나 자유 형식 오류는 보내지 않는다. 지역 코드는 첫 결과의 시군구를 나타낸다. 빈 결과에서는 생략한다.
 - `Compare Viewed`는 원이 두 곳 이상 표시될 때다. `Compare Share Initiated`와 `Compare Share Result`는 `share_id`로 묶는다. 시스템 완료와 카카오 인계만 기존 `Compare Shared`에 포함하며 취소, 실패, 복사, 결과 미확인은 따로 집계한다. 재시도는 새 ID를 쓴다. 수신자 열람은 측정하지 않는다.
 - `Consultation Questions Saved`는 새로 저장된 개수만 기록한다. 저장 직후 전환은 `Consultation Questions Shown After Save`다. 수동 열람은 `Consultation Questions Opened`다. 새 세션 재열람은 최초 저장의 세션과 대조한다. `Consultation Status Changed`에서 완료와 취소는 `is_done`으로 나뉜다.

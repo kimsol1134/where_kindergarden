@@ -2,8 +2,6 @@ import Foundation
 import Models
 
 public struct SearchUseCase: Sendable {
-    private static let searchLocale = Locale(identifier: "ko_KR")
-
     private let searchEngine: KindergartenSearchEngine
     private let distanceCalculator: DistanceCalculator
 
@@ -36,62 +34,15 @@ public struct SearchUseCase: Sendable {
         query: String,
         catalog: [KindergartenRaw],
         userLocation: Coordinates,
-        limit: Int = 6
+        limit: Int = 6,
+        index: SchoolSearchIndex? = nil,
+        radius: Double? = nil,
+        outsideOnly: Bool = false
     ) -> [SearchSuggestion] {
-        let normalizedQuery = normalizedSearchText(query)
-
-        let rankedMatches = catalog.compactMap { raw -> (priority: Int, distance: Double, raw: KindergartenRaw)? in
-            let normalizedName = normalizedSearchText(raw.name)
-            let normalizedAddress = normalizedSearchText(raw.address)
-
-            let priority: Int?
-            if normalizedName == normalizedQuery {
-                priority = 0
-            } else if normalizedName.hasPrefix(normalizedQuery) {
-                priority = 1
-            } else if normalizedName.localizedCaseInsensitiveContains(normalizedQuery) {
-                priority = 2
-            } else if normalizedAddress.localizedCaseInsensitiveContains(normalizedQuery) {
-                priority = 3
-            } else {
-                priority = nil
-            }
-
-            guard let priority else {
-                return nil
-            }
-
-            let distance = distanceCalculator.kilometers(
-                from: userLocation,
-                to: Coordinates(lat: raw.lat, lng: raw.lng)
-            )
-
-            return (priority, distance, raw)
-        }
-
-        return rankedMatches
-            .sorted { lhs, rhs in
-                if lhs.priority != rhs.priority {
-                    return lhs.priority < rhs.priority
-                }
-
-                if lhs.distance != rhs.distance {
-                    return lhs.distance < rhs.distance
-                }
-
-                return lhs.raw.name.localizedCompare(rhs.raw.name) == .orderedAscending
-            }
-            .prefix(limit)
-            .map { match in
-                SearchSuggestion(
-                    id: "kindergarten:\(match.raw.kindercode)",
-                    kind: .kindergarten,
-                    title: match.raw.name,
-                    subtitle: match.raw.address,
-                    coordinates: Coordinates(lat: match.raw.lat, lng: match.raw.lng),
-                    kindercode: match.raw.kindercode
-                )
-            }
+        (index ?? SchoolSearchIndex(catalog: catalog)).suggestions(
+            query: query, near: userLocation, limit: limit, radius: radius,
+            outsideOnly: outsideOnly, calculator: distanceCalculator
+        )
     }
 
     /// 검색 결과가 비어있을 때 반경 자동 확장
@@ -145,11 +96,44 @@ public struct SearchUseCase: Sendable {
         searchEngine.makeKindergartens(raws: [raw], relativeTo: location).first
             ?? Kindergarten(raw: raw, distance: -1)
     }
+}
 
-    // MARK: - Private
+public struct FilterRelaxation: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let label: String
+    public let count: Int
+    public let original: SearchFilters
+    public let updated: SearchFilters
+}
 
-    private func normalizedSearchText(_ text: String) -> String {
-        text.trimmingCharacters(in: .whitespacesAndNewlines)
-            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Self.searchLocale)
+public extension SearchUseCase {
+    /// Previews use the actual filter predicate. Distance and keyword matching run once.
+    func relaxations(catalog: [KindergartenRaw], location: Coordinates,
+                     filters: SearchFilters, query: String) -> [FilterRelaxation] {
+        let options: [(String, String, WritableKeyPath<SearchFilters, Bool?>)] = [
+            ("bus", "통학차량", \.hasBus), ("after_school", "방과후", \.hasAfterSchool),
+            ("capacity", "공시 현원 조건", \.hasVacancy), ("space", "넓은 공간", \.hasLargeSpace),
+            ("playground", "실내 놀이터", \.hasIndoorPlayground), ("building", "건축 연도", \.hasModernBuilding)
+        ]
+        var changes: [(String, String, SearchFilters)] = []
+        for (id, label, key) in options where filters[keyPath: key] != nil {
+            var next = filters
+            next[keyPath: key] = nil
+            changes.append((id, label, next))
+        }
+        if filters.type != .all {
+            var next = filters
+            next.type = .all
+            changes.append(("type", filters.type.label, next))
+        }
+        guard !changes.isEmpty else { return [] }
+
+        let nearby = search(catalog: catalog, location: location,
+                            filters: SearchFilters(radiusKM: filters.radiusKM), query: query)
+        return changes.map { id, label, updated in
+            FilterRelaxation(id: id, label: label,
+                count: searchEngine.filter(kindergartens: nearby, filters: updated).count,
+                original: filters, updated: updated)
+        }
     }
 }

@@ -29,6 +29,7 @@ public final class SearchViewModel {
     public var filters: SearchFilters {
         didSet {
             guard !isAutomaticallyExpandingRadius, oldValue != filters else { return }
+            undoFilters = oldValue
             hasExplicitFilters = true
             refresh(trigger: .filter)
             scheduleFilterAppliedTracking()
@@ -56,6 +57,7 @@ public final class SearchViewModel {
     public private(set) var locationPermissionState: LocationPermissionState
     public private(set) var isFirstLaunch: Bool
     public var shouldFocusSearchField: Bool = false
+    var showsAreaPicker = false
 
     public let configuration: NativeAppConfiguration
 
@@ -108,6 +110,12 @@ public final class SearchViewModel {
     /// 빈 결과를 피하려고 반경을 코드가 넓히는 중이면 필터 적용 이벤트를 남기지 않는다.
     private var isAutomaticallyExpandingRadius = false
     private var hasExplicitFilters = false
+    private var undoFilters: SearchFilters?
+    private(set) var filterRelaxations: [FilterRelaxation] = []
+    private(set) var outsideMatches: [SearchSuggestion] = []
+    private var keywordMatches: [SearchSuggestion] = []
+    private var includedComposition = false
+    var canUndoFilterChange: Bool { undoFilters != nil }
     private(set) var resultQuery: String
     private var pendingDetailAnalyticsProperties: AnalyticsProperties?
     private var currentDeviceLocationTask: Task<Coordinates, Error>?
@@ -225,7 +233,8 @@ public final class SearchViewModel {
     }
 
     func scheduleLocalPlaces(query: String, near center: Coordinates) -> [SearchSuggestion] {
-        searchUseCase.localSuggestions(query: query, catalog: kindergartenRepo.kindergartens, userLocation: center)
+        searchUseCase.localSuggestions(query: query, catalog: kindergartenRepo.kindergartens, userLocation: center,
+                                       index: kindergartenRepo.searchIndex)
     }
 
     func placeSuggestions(query: String, near center: Coordinates) async -> RemoteLocationSearchResult {
@@ -371,16 +380,15 @@ public final class SearchViewModel {
         return count
     }
 
-    public var activeAdvancedFilterDescriptions: [(label: String, reset: () -> Void)] {
-        var result: [(label: String, reset: () -> Void)] = []
-        if filters.hasBus == true { result.append(("통학차량", { [self] in filters.hasBus = nil })) }
-        if filters.hasAfterSchool == true { result.append(("방과후", { [self] in filters.hasAfterSchool = nil })) }
-        if filters.hasVacancy == true { result.append(("공시 현원 < 정원", { [self] in filters.hasVacancy = nil })) }
-        if filters.hasLargeSpace == true { result.append(("넓은공간", { [self] in filters.hasLargeSpace = nil })) }
-        if filters.hasIndoorPlayground == true { result.append(("실내놀이터", { [self] in filters.hasIndoorPlayground = nil })) }
-        if filters.hasModernBuilding == true { result.append(("최신건물", { [self] in filters.hasModernBuilding = nil })) }
-        if filters.type != .all { result.append((filters.type.label, { [self] in filters.type = .all })) }
-        return result
+    func relaxFilter(_ choice: FilterRelaxation) {
+        guard filters == choice.original, filterRelaxations.contains(choice) else { return }
+        filters = choice.updated
+    }
+
+    func undoFilterChange() {
+        guard let previous = undoFilters else { return }
+        filters = previous
+        undoFilters = nil
     }
 
     // MARK: - Bootstrap & Data Loading
@@ -473,6 +481,9 @@ public final class SearchViewModel {
     public func updateSearchText(_ text: String) {
         guard text != searchText else { return }
         beginManualSearch()
+        if let last = trimmedSearchText(text).last, SearchQueryPolicy.isIncompleteHangulJamo(last) {
+            includedComposition = true
+        }
         if !trimmedSearchText(text).isEmpty {
             dismissFirstLaunchIfNeeded()
         }
@@ -501,6 +512,7 @@ public final class SearchViewModel {
             case .recent: return nil
             }
         }()
+        includedComposition = false
         searchText = suggestion.kind == .kindergarten ? suggestion.title : ""
         resultQuery = SearchQueryPolicy.normalizedQuery(searchText)
         clearSearchSuggestions()
@@ -639,6 +651,17 @@ public final class SearchViewModel {
     public func refreshLocationPermissionState() {
         locationPermissionState = locationProvider.permissionState()
         if shouldShowLocationSettingsCTA || locationPermissionState == .servicesDisabled { currentDeviceLocation = nil }
+    }
+
+    func chooseDifferentArea() {
+        searchFieldDidFocus()
+        showsAreaPicker = true
+    }
+
+    func changeAreaKeepingQuery(_ place: SearchSuggestion) {
+        clearSearchSuggestions()
+        setLocation(place.coordinates, label: place.title,
+                    searchType: place.kind == .address ? .address : .place, trigger: .area)
     }
 
     func searchFieldDidFocus() {
@@ -1028,6 +1051,13 @@ public final class SearchViewModel {
             self.highlightedMarkerID = nil
         }
         results = workingResults
+        filterRelaxations = searchUseCase.relaxations(catalog: catalog, location: userLocation,
+                                                      filters: filters, query: resultQuery)
+        keywordMatches = resultQuery.count >= Self.searchSuggestionMinimumLength ? searchUseCase.localSuggestions(
+            query: resultQuery, catalog: catalog, userLocation: userLocation,
+            index: kindergartenRepo.searchIndex, radius: filters.radiusKM
+        ) : []
+        outsideMatches = results.isEmpty ? Array(keywordMatches.filter(\.outsideRadius).prefix(3)) : []
         scheduleSearchAnalytics(trigger: trigger, start: start, expanded: requestedRadius != filters.radiusKM)
         refreshSelectedKindergarten()
     }
@@ -1043,7 +1073,8 @@ public final class SearchViewModel {
         let snapshot = SearchMeasurement(
             trigger: trigger, length: resultQuery.count, resultCount: results.count, filters: filters,
             filterCount: activeAdvancedFilterCount, district: results.first?.sigunguCode,
-            elapsed: ProcessInfo.processInfo.systemUptime - start, expanded: expanded
+            elapsed: ProcessInfo.processInfo.systemUptime - start, expanded: expanded,
+            includedComposition: (trigger == .typing || trigger == .submit) && includedComposition
         )
         currentSearchID = snapshot.id
         pendingMeasurement = snapshot
@@ -1111,6 +1142,7 @@ public final class SearchViewModel {
     }
 
     private func setSearchText(_ text: String, refreshSuggestions: Bool, applyAsResultQuery: Bool, trigger: SearchTrigger = .deepLink) {
+        if trigger == .clear { includedComposition = false }
         searchText = text
         // 조합 중인 한글 자모(`강ㄴ`의 끝 `ㄴ`)를 떼고 검색한다. 떼지 않으면 타이핑 도중
         // 결과가 0건이 되어 빈 결과 화면이 깜빡인다.
@@ -1184,11 +1216,13 @@ public final class SearchViewModel {
             return
         }
 
-        localSearchSuggestions = searchUseCase.localSuggestions(
-            query: trimmedQuery,
-            catalog: kindergartenRepo.kindergartens,
-            userLocation: userLocation
-        )
+        // Never send partial IME text to the geocoder.
+        if let last = trimmedQuery.last, SearchQueryPolicy.isIncompleteHangulJamo(last) {
+            clearSearchSuggestions()
+            localSearchSuggestions = keywordMatches
+            return
+        }
+        localSearchSuggestions = keywordMatches
         remoteSearchSuggestions = []
         searchSuggestionMessage = nil
 
@@ -1252,7 +1286,7 @@ public final class SearchViewModel {
         let localResults = searchUseCase.localSuggestions(
             query: trimmedQuery,
             catalog: kindergartenRepo.kindergartens,
-            userLocation: userLocation
+            userLocation: userLocation, index: kindergartenRepo.searchIndex
         )
         if let matchingKindercode = localResults.first?.kindercode {
             openKindergartenDetail(kindercode: matchingKindercode, recordRecents: false)

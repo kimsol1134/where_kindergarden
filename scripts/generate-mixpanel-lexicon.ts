@@ -50,7 +50,7 @@ const SUPER_PROPS = [
 ] as const;
 
 const SEARCH = ["search_id", "trigger", "is_direct", "query_length_bucket", "query_type", "radius",
-  "result_count", "has_results", "sigungu_code", "auto_expanded", "filter_count", "bus_filter", "sort", "elapsed_ms"];
+  "result_count", "has_results", "sigungu_code", "auto_expanded", "included_ime_composition", "filter_count", "bus_filter", "sort", "elapsed_ms"];
 const SHARE = ["share_id", "compare_count", "method", "measurement_version"];
 const DETAIL = ["search_id", "kindercode", "kindergarten_type", "source", "rank_position", "review_count"];
 const EVENT_PROPERTIES: Record<string, readonly string[]> = {

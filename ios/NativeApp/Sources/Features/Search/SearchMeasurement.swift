@@ -25,7 +25,7 @@ struct SearchMeasurement {
     let fields: AnalyticsProperties
 
     init(trigger: SearchTrigger, length: Int, resultCount: Int, filters: SearchFilters,
-         filterCount: Int, district: String?, elapsed: TimeInterval, expanded: Bool) {
+         filterCount: Int, district: String?, elapsed: TimeInterval, expanded: Bool, includedComposition: Bool = false) {
         self.resultCount = resultCount
         var values: AnalyticsProperties = [
             "search_id": .string(id),
@@ -34,6 +34,7 @@ struct SearchMeasurement {
             "query_length_bucket": .string(Self.bucket(length)),
             "query_type": .string(length > 0 ? "keyword" : "location"),
             "radius": .int(Int(filters.radiusKM)),
+            "included_ime_composition": .bool(includedComposition),
             "auto_expanded": .bool(expanded),
             "sort": .string(filters.sort.rawValue),
             "filter_count": .int(filterCount),

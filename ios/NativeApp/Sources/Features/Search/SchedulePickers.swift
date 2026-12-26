@@ -1,4 +1,5 @@
 import Models
+import Domain
 import SwiftUI
 
 struct ScheduleClockPicker: View {
@@ -53,6 +54,7 @@ struct SchedulePlacePicker: View {
             List {
                 if query.trimmingCharacters(in: .whitespacesAndNewlines).count < 2 {
                     Text("동네, 주소 또는 가까운 유치원을 두 글자 이상 입력해 주세요.").foregroundStyle(.secondary)
+                    rows("최근 지역", viewModel.recentSearchSuggestions)
                 } else {
                     rows("주소·장소", remote)
                     rows("유치원 위치", local)
@@ -66,7 +68,8 @@ struct SchedulePlacePicker: View {
             .task(id: query) {
                 let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
                 remote = []; local = []; loading = false; message = nil
-                guard term.count >= 2 else { return }
+                guard term.count >= 2, let last = term.last,
+                      !SearchQueryPolicy.isIncompleteHangulJamo(last) else { return }
                 loading = true
                 do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
                 local = viewModel.scheduleLocalPlaces(query: term, near: center)

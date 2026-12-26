@@ -30,6 +30,7 @@ search_id,검색 ID,string,event,한 번의 검색과 결과 선택 및 상세 �
 trigger,동작 계기,string,event,검색 실행 또는 리뷰 요청이 발생한 계기.,submit
 is_direct,직접 검색 여부,boolean,event,입력 제출이나 지역 선택 등 직접 실행 여부.,true
 query_length_bucket,검색어 길이 구간,string,event,검색어 길이를 구간으로만 기록.,2-3
+included_ime_composition,입력 중 자모 감지,boolean,event,검색어 입력 중 조합 중인 끝 자모를 감지했는지 표시. 원문 미포함.,true
 auto_expanded,자동 반경 확대,boolean,event,검색 중 결과 확보를 위해 반경이 자동 변경됨.,false
 bus_filter,통학차량 필터,boolean,event,통학차량 조건 선택 여부.,true
 filter_count,조건 수,number,event,통학차량을 포함한 활성 조건 수.,2

@@ -8,6 +8,7 @@ import Domain
 public final class KindergartenRepository: KindergartenProviding {
     public private(set) var kindergartens: [KindergartenRaw] = []
     public private(set) var lookup: [String: KindergartenRaw] = [:]
+    public private(set) var searchIndex: SchoolSearchIndex?
     public private(set) var isLoading = false
     public private(set) var error: String?
     public private(set) var manifest: PublicDataManifest?
@@ -28,6 +29,7 @@ public final class KindergartenRepository: KindergartenProviding {
     private struct Catalog: Sendable {
         let rows: [KindergartenRaw]
         let lookup: [String: KindergartenRaw]
+        let searchIndex: SchoolSearchIndex
         let metadata: PublicDataManifest?
         let origin: SnapshotOrigin
     }
@@ -121,12 +123,14 @@ public final class KindergartenRepository: KindergartenProviding {
                   date <= Date().addingTimeInterval(300), date >= (previous ?? Date.distantPast)
             else { throw ValidationError.invalid }
         }
-        return Catalog(rows: rows, lookup: index, metadata: payload.manifest, origin: origin)
+        return Catalog(rows: rows, lookup: index, searchIndex: SchoolSearchIndex(catalog: rows),
+                       metadata: payload.manifest, origin: origin)
     }
 
     private func replace(with catalog: Catalog) {
         kindergartens = catalog.rows
         lookup = catalog.lookup
+        searchIndex = catalog.searchIndex
         manifest = catalog.metadata
         origin = catalog.origin
         error = nil

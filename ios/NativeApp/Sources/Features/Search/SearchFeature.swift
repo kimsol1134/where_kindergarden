@@ -499,7 +499,7 @@ private struct SearchChrome: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("search.areaSummary")
                     Spacer(minLength: 0)
-                    Button(action: viewModel.focusSearchField) {
+                    Button(action: viewModel.chooseDifferentArea) {
                         Label("다른 동네 찾기", systemImage: "location.magnifyingglass")
                             .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                     }.foregroundStyle(jadeDeep).accessibilityIdentifier("search.chooseArea")
@@ -560,6 +560,10 @@ private struct SearchChrome: View {
         }
         .padding(.horizontal, 20)
         .fullScreenCover(isPresented: Binding(get: { viewModel.showsSchedulePlanner }, set: { viewModel.showsSchedulePlanner = $0 })) { SchedulePlanner(viewModel: viewModel) }
+        .sheet(isPresented: Binding(get: { viewModel.showsAreaPicker }, set: { viewModel.showsAreaPicker = $0 })) {
+            SchedulePlacePicker(viewModel: viewModel, center: viewModel.userLocation,
+                                onSelect: viewModel.changeAreaKeepingQuery)
+        }
         .sheet(isPresented: $isAdvancedFilterPresented) {
             AdvancedFilterSheet(viewModel: viewModel)
                 .presentationDetents([.medium])
@@ -627,7 +631,7 @@ private struct SearchSuggestionPanel: View {
             } else {
                 if !localSuggestions.isEmpty {
                     SearchSuggestionSection(
-                        title: "기관 이름 \(localSuggestions.count)건",
+                        title: "유치원 이름·주소 \(localSuggestions.count)건",
                         suggestions: localSuggestions,
                         onSelect: onSelect
                     )
@@ -716,7 +720,15 @@ private struct SearchSuggestionRow: View {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(slateBlue)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                }
+                if let distance = suggestion.distanceKM {
+                    let label = String(format: "%.1fkm", distance)
+                    Text(suggestion.outsideRadius
+                         ? "현재 반경 밖 · 직선 \(label) · 선택하면 기준 위치가 바뀌어요"
+                         : "기준 위치에서 직선 \(label)")
+                        .font(.caption.weight(.medium)).foregroundStyle(jadeDeep)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
@@ -875,30 +887,62 @@ private struct ResultSheet: View {
                     ctaAction: { Task { await viewModel.centerOnCurrentLocation() } }
                 )
             }
-        } else if results.isEmpty && !trimmedSearchQuery.isEmpty {
-            if viewModel.nextRadiusResultCount > 0 {
-                EmptyStateView(
-                    icon: "magnifyingglass",
-                    title: "'\(trimmedSearchQuery)' 결과가 없어요",
-                    message: "반경 \(Int(viewModel.nextRadius))km로 넓히면 \(viewModel.nextRadiusResultCount)곳이 있어요.",
-                    ctaLabel: "범위 넓히기",
-                    ctaAction: { viewModel.updateRadius(to: viewModel.nextRadius) }
-                )
-            } else {
-                EmptyStateView(
-                    icon: "magnifyingglass",
-                    title: "'\(trimmedSearchQuery)' 결과가 없어요",
-                    message: "다른 이름이나 동네로 다시 찾아보세요."
-                )
+        } else if results.isEmpty {
+            VStack(alignment: .leading, spacing: 14) {
+                Text(trimmedSearchQuery.isEmpty
+                     ? "선택한 조건을 모두 만족하는 곳이 없어요."
+                     : "이 근처에 ‘\(trimmedSearchQuery)’ 검색 결과가 없어요.")
+                    .font(.headline).fixedSize(horizontal: false, vertical: true)
+                filterRecovery
+                let count = viewModel.nextRadiusResultCount
+                if count > 0 {
+                    Button("반경 \(Int(viewModel.nextRadius))km로 넓히면 \(count)곳") {
+                        viewModel.updateRadius(to: viewModel.nextRadius)
+                    }
+                    .buttonStyle(.bordered)
+                }
+                if !viewModel.outsideMatches.isEmpty {
+                    Text("전국 이름·주소 일치 · 선택한 필터는 그대로 유지돼요.")
+                        .font(.footnote).foregroundStyle(slateBlue)
+                    ForEach(viewModel.outsideMatches) { suggestion in
+                        Button {
+                            viewModel.selectSearchSuggestion(suggestion)
+                        } label: {
+                            SearchSuggestionRow(suggestion: suggestion)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                Button("조건을 유지하고 다른 동네 찾기", action: viewModel.chooseDifferentArea)
+                    .frame(minHeight: 44)
+                if !trimmedSearchQuery.isEmpty {
+                    Button("검색어 수정", action: viewModel.focusSearchField).frame(minHeight: 44)
+                }
             }
-        } else if results.isEmpty && viewModel.hasActiveAdvancedFilters {
-            EmptyStateView(
-                icon: "line.3.horizontal.decrease.circle",
-                title: "조건에 맞는 곳이 없어요",
-                message: "필터를 조금 줄이면 더 많이 볼 수 있어요.",
-                ctaLabel: "필터 초기화",
-                ctaAction: { viewModel.resetFilters() }
-            )
+            .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 8)
+        }
+    }
+
+    @ViewBuilder
+    private var filterRecovery: some View {
+        if !viewModel.filterRelaxations.isEmpty || viewModel.canUndoFilterChange {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack {
+                    if viewModel.canUndoFilterChange {
+                        Button(action: viewModel.undoFilterChange) {
+                            Label("조건 되돌리기", systemImage: "arrow.uturn.backward")
+                        }
+                        .accessibilityIdentifier("search.undoFilter")
+                    }
+                    ForEach(viewModel.filterRelaxations) { choice in
+                        Button("\(choice.label) 해제 시 \(choice.count)곳") {
+                            viewModel.relaxFilter(choice)
+                        }
+                        .accessibilityIdentifier("search.relax.\(choice.id)")
+                    }
+                }
+                .font(.subheadline).buttonStyle(.bordered).tint(jadeDeep)
+            }
         }
     }
 
@@ -932,12 +976,16 @@ private struct ResultSheet: View {
             }
 
             if results.isEmpty {
-                emptyContent
-                    .frame(maxHeight: .infinity, alignment: .top)
+                ScrollView {
+                    if trimmedSearchQuery.isEmpty && !viewModel.hasActiveAdvancedFilters { filterRecovery }
+                    emptyContent
+                }
+                .frame(maxHeight: .infinity, alignment: .top)
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
                         VStack(alignment: .leading, spacing: 12) {
+                            filterRecovery
                             if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {
                                 let last = PublicDataManifest.dateLabel(viewModel.manifest?.catalog?.checkedAt)
                                 Text("유치원알리미 · \(last) 확인 · 이전 자료 포함. 더보기에서 다시 확인할 수 있어요.")
