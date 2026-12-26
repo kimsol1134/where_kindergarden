@@ -4,11 +4,14 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { storageWarning, subscribeToStorage } from '@/lib/local-collections';
 import { ReplacementDialog } from '@/components/compare/ReplacementDialog';
 import { EmailAuthModal } from '@/components/auth/EmailAuthModal';
+import { connectCollectionTabs } from '@/stores/collectionSync';
 import { useAuthStore } from '@/stores/authStore';
 
 export function GlobalProviders({ children }: { children: React.ReactNode }) {
   const unreliable = useSyncExternalStore(subscribeToStorage, storageWarning, () => false);
   const initialize = useAuthStore((state) => state.initialize);
+
+  useEffect(connectCollectionTabs, []);
 
   useEffect(() => {
     try {

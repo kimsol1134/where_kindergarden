@@ -1,7 +1,7 @@
 import { busAvailability } from '@/lib/bus-disclosure';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { collectionStorage } from '@/lib/local-collections';
+import { collectionKeys, collectionStorage } from '@/lib/local-collections';
 import { parseHours, timeLabel, type SchoolHours } from '@/lib/search/hours';
 import type { Kindergarten } from '@/types';
 
@@ -68,7 +68,7 @@ export const useConsultationStore = create<ConsultationState>()(persist((set, ge
   remove: id => set(state => ({ items: state.items.filter(item => item.id !== id) })),
   clear: () => set({ items: [] }),
 }), {
-  name: 'kindergarten-questions:v1',
+  name: collectionKeys.questions,
   storage: collectionStorage(),
   partialize: ({ items, hideResume }) => ({ items, hideResume }),
   merge(persisted, current) {

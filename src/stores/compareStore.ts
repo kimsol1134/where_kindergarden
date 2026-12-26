@@ -1,18 +1,21 @@
 import { create } from 'zustand';
-import { collectionStorage } from '@/lib/local-collections';
+import { collectionKeys, collectionStorage } from '@/lib/local-collections';
 import { persist } from 'zustand/middleware';
 import type { Kindergarten } from '@/types';
 
 /** 비교함 최대 아이템 수 */
 export const MAX_COMPARE_ITEMS = 3;
 
+// Current attributes are always read by school code from the validated catalog.
+type CompareItem = Pick<Kindergarten, 'kindercode' | 'name' | 'address'>;
+
 /** 비교 스토어 상태 */
 interface CompareState {
-  items: Kindergarten[];
-  pending: { before: Kindergarten[]; candidate: Kindergarten } | null;
-  undo: { before: Kindergarten[]; after: Kindergarten[] } | null;
+  items: CompareItem[];
+  pending: { before: CompareItem[]; candidate: Kindergarten } | null;
+  undo: { before: CompareItem[]; after: CompareItem[] } | null;
   /** Map for O(1) lookup by kindercode */
-  itemsMap: Map<string, Kindergarten>;
+  itemsMap: Map<string, CompareItem>;
 }
 
 /** 비교 스토어 액션 */
@@ -24,18 +27,18 @@ interface CompareActions {
   undoReplacement: () => boolean;
   removeItem: (id: string) => void;
   clearAll: () => void;
-  setItems: (items: Kindergarten[], reversible?: boolean) => void;
+  setItems: (items: CompareItem[], reversible?: boolean) => void;
   isInCompare: (id: string) => boolean;
   canAdd: () => boolean;
   getItemCount: () => number;
 }
 
 /** Helper to create Map from items array */
-function createItemsMap(items: Kindergarten[]): Map<string, Kindergarten> {
+function createItemsMap(items: CompareItem[]): Map<string, CompareItem> {
   return new Map(items.map(item => [item.kindercode, item]));
 }
 
-function uniqueSelection(rows: Kindergarten[]) {
+function uniqueSelection(rows: CompareItem[]) {
   const seen = new Set<string>();
   return rows.filter(row => {
     if (!row || typeof row.kindercode !== 'string' || !row.kindercode || seen.has(row.kindercode)) return false;
@@ -137,17 +140,12 @@ export const useCompareStore = create<CompareState & CompareActions>()(
     }),
     {
       storage: collectionStorage(),
-      name: 'kindergarten-compare',
-      // partialize를 사용하여 필요한 데이터만 저장 (Map은 저장하지 않음)
-      partialize: state => ({ items: state.items.map(row => ({ ...row, distance: -1 })) }),
-      // onRehydrateStorage: 로컬 스토리지에서 복원 시 Map 재생성
-      onRehydrateStorage: () => (state) => {
-        if (state) {
-          state.items = uniqueSelection(Array.isArray(state.items) ? state.items : []).map(row => ({ ...row, distance: -1 }));
-          state.itemsMap = createItemsMap(state.items);
-          state.pending = null;
-          state.undo = null;
-        }
+      name: collectionKeys.compare,
+      partialize: state => ({ items: state.items.map(({ kindercode, name, address }) => ({ kindercode, name, address })) }),
+      merge(persisted, current) {
+        const saved = persisted as { items?: CompareItem[] } | null;
+        const items = uniqueSelection(saved?.items ?? []);
+        return { ...current, items, itemsMap: createItemsMap(items), pending: null, undo: null };
       },
     }
   )

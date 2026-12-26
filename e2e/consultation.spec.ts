@@ -57,3 +57,27 @@ test('invalid time prevents submission and a zero-result preview leaves all exis
   await expect(start).toBeVisible();
   await expect(page.getByRole('button', { name: '21세기유치원', exact: true }).first()).toBeVisible();
 });
+
+test('a second tab can check off and delete questions without leaving a stale first tab', async ({ context, page }) => {
+  const other = await context.newPage();
+  await other.route('https://**', route => route.abort());
+  await other.goto('/search/');
+  await expect(other.getByRole('button', { name: '내 상담 질문' })).toBeVisible();
+  await page.getByRole('button', { name: '21세기유치원', exact: true }).first().click();
+  await page.getByRole('button', { name: '21세기유치원 상담 질문 고르기' }).click();
+  const picker = page.getByRole('dialog', { name: '상담 질문 고르기' });
+  await picker.getByRole('checkbox').first().check();
+  await picker.getByRole('button', { name: '질문 1개 저장' }).click();
+  const original = page.getByRole('dialog', { name: '내 상담 질문' });
+  await expect(original.getByText('미확인 1개 · 완료 0개')).toBeVisible();
+  await other.getByRole('button', { name: '미확인 질문 1' }).click();
+  const list = other.getByRole('dialog', { name: '내 상담 질문' });
+  await list.getByRole('button', { name: '확인 완료' }).click();
+  await expect(original.getByText('미확인 0개 · 완료 1개')).toBeVisible();
+  other.once('dialog', dialog => dialog.accept());
+  await list.getByRole('button', { name: '모든 질문 삭제' }).click();
+  await expect(original.getByText('미확인 0개 · 완료 0개')).toBeVisible();
+  expect(await page.evaluate(() => ['kindergarten-questions:v1', 'kindergarten-questions:v1.mirror']
+    .every(key => JSON.parse(localStorage.getItem(key) ?? 'null')?.state.items.length === 0))).toBe(true);
+  await other.close();
+});
