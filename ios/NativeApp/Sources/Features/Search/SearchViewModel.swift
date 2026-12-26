@@ -87,6 +87,7 @@ public final class SearchViewModel {
     private var hasBootstrapped: Bool
     private var kindergartenLookup: [String: KindergartenRaw] { kindergartenRepo.lookup }
     private var pendingSearchDeepLinkQuery: String?
+    private var pendingSchool: (id: String, source: String)?
     @ObservationIgnored nonisolated(unsafe) private var searchDeepLinkTask: Task<Void, Never>?
     @ObservationIgnored nonisolated(unsafe) private var searchSuggestionTask: Task<Void, Never>?
     @ObservationIgnored nonisolated(unsafe) private var filterAppliedTask: Task<Void, Never>?
@@ -451,6 +452,7 @@ public final class SearchViewModel {
         defer {
             isCatalogLoading = false
             isRefreshingCatalog = false
+            resolvePendingSchool()
         }
         let start = ProcessInfo.processInfo.systemUptime
         if isCatalogLoading {
@@ -484,6 +486,7 @@ public final class SearchViewModel {
         refresh(trigger: deferredTrigger ?? .automatic)
         deferredTrigger = nil
         refreshSearchSuggestions()
+        resolvePendingSchool()
         if let pendingSearchDeepLinkQuery {
             self.pendingSearchDeepLinkQuery = nil
             applySearchDeepLink(query: pendingSearchDeepLinkQuery)
@@ -598,6 +601,7 @@ public final class SearchViewModel {
         locationIntent &+= 1
         searchDeepLinkTask?.cancel()
         pendingSearchDeepLinkQuery = nil
+        pendingSchool = nil
         pendingMapCenter = nil
         highlightedMarkerID = nil
     }
@@ -721,6 +725,7 @@ public final class SearchViewModel {
         source: String = "result",
         rankPosition: Int? = nil
     ) {
+        beginManualSearch()
         flushSearchAnalytics()
         let properties = kindergartenAnalyticsProperties(
             for: kindergarten,
@@ -927,11 +932,19 @@ public final class SearchViewModel {
     public func applyDeepLink(_ url: URL) -> Bool {
         guard let destination = deepLinkUseCase.resolve(url) else { return false }
 
+        beginManualSearch()
+        router.prepareForExternalLink()
+        selectedKindergarten = nil
+        pendingDetailAnalyticsProperties = nil
+        showsAreaPicker = false
         switch destination {
+        case let .school(id):
+            dismissFirstLaunchIfNeeded()
+            clearSearchSuggestions()
+            router.activeTab = .search
+            pendingSchool = (id, url.scheme == "wherekindergarten" ? "school_web_button" : "school_universal")
+            resolvePendingSchool()
         case let .compare(ids):
-            beginManualSearch()
-            selectedKindergarten = nil
-            router.showsSchedulePlanner = false
             router.sharedComparison = ids.isEmpty ? nil : CompareSelection(ids: ids)
             router.activeTab = .compare
         case let .search(query):
@@ -939,6 +952,24 @@ public final class SearchViewModel {
             applySearchDeepLink(query: query)
         }
         return true
+    }
+
+    /// A newly published school may be absent from the bundled copy but present after refresh.
+    /// Keep a failed load retryable. A later user choice always supersedes the incoming URL.
+    private func resolvePendingSchool() {
+        guard let pendingSchool else { return }
+        guard kindergartenLookup[pendingSchool.id] != nil else {
+            guard !kindergartenRepo.kindergartens.isEmpty, !isRefreshingCatalog else { return }
+            self.pendingSchool = nil
+            router.showToast(.warning("현재 자료에 없는 유치원이에요. 이름으로 다시 찾아보세요."))
+            return
+        }
+        openKindergartenDetail(kindercode: pendingSchool.id)
+        if let school = selectedKindergarten {
+            pendingDetailAnalyticsProperties = kindergartenAnalyticsProperties(
+                for: school, source: pendingSchool.source, rankPosition: nil
+            )
+        }
     }
 
     public func applyUniversalLink(_ userActivity: NSUserActivity) {

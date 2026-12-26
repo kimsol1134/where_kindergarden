@@ -148,10 +148,12 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         kindergartens: [KindergartenRaw],
         analytics: MockAnalytics,
         provider: CurrentLocationProviding? = nil,
-        remote: (any RemoteLocationSuggesting)? = nil
+        remote: (any RemoteLocationSuggesting)? = nil,
+        catalog: StubKindergartenRepo? = nil,
+        router: AppRouter? = nil
     ) -> SearchViewModel {
         SearchViewModel(
-            kindergartenRepo: StubKindergartenRepo(kindergartens: kindergartens),
+            kindergartenRepo: catalog ?? StubKindergartenRepo(kindergartens: kindergartens),
             reviewRepo: StubReviewRepo(),
             vacancyRepo: StubVacancyRepo(),
             compareRepo: StubCompareRepo(),
@@ -160,7 +162,7 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
             locationProvider: provider ?? StubLocationProvider(),
             remoteSearchService: remote ?? StubRemoteSearch(),
             analytics: analytics,
-            router: AppRouter(),
+            router: router ?? AppRouter(),
             persistence: NativeAppPersistence(store: InMemoryNativeAppStore()),
             configuration: NativeAppConfiguration(kakaoAppKey: nil),
             searchDebounceDuration: remote == nil ? .milliseconds(300) : .zero,
@@ -435,6 +437,46 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertTrue(last.allSatisfy { $0.properties["search_id"] == id })
         vm.toggleBusFilter()
         XCTAssertEqual(analytics.events.last { $0.event == .searchExecuted }?.properties["filter_count"], .int(1))
+    }
+
+    func testSchoolLinkResolvesOnceAfterLoadWithoutSyntheticTapOrAmbiguousName() async throws {
+        let analytics = MockAnalytics()
+        let repo = StubKindergartenRepo(kindergartens: [])
+        let router = AppRouter()
+        let model = makeViewModel(kindergartens: [], analytics: analytics, catalog: repo, router: router)
+        router.openConsultations(from: .saved)
+        XCTAssertTrue(model.applyDeepLink(try XCTUnwrap(URL(string: "https://where-kindergarden.vercel.app/kindergarten/B/"))))
+        XCTAssertFalse(router.showsConsultations)
+        XCTAssertNil(model.selectedKindergarten)
+        repo.kindergartens = try ["A", "B"].map { try makeKindergarten(kindercode: $0, name: "푸른유치원") }
+        await model.loadCatalog()
+        let school = try XCTUnwrap(model.selectedKindergarten)
+        XCTAssertEqual(school.kindercode, "B")
+        model.makeDetailSheet(for: school).onDetailPresented()
+        XCTAssertEqual(analytics.events.last?.properties["source"], .string("school_universal"))
+        XCTAssertFalse(analytics.events.contains { $0.event == .resultTapped })
+        model.dismissDetail()
+        await model.loadCatalog()
+        XCTAssertNil(model.selectedKindergarten)
+        XCTAssertTrue(model.applyDeepLink(try XCTUnwrap(URL(string: "wherekindergarten://school?id=A"))))
+        let other = try XCTUnwrap(model.selectedKindergarten)
+        XCTAssertEqual(other.kindercode, "A")
+        model.makeDetailSheet(for: other).onDetailPresented()
+        XCTAssertEqual(analytics.events.last?.properties["source"], .string("school_web_button"))
+        XCTAssertTrue(model.applyDeepLink(try XCTUnwrap(URL(string: "wherekindergarten://school?id=missing"))))
+        XCTAssertNil(model.selectedKindergarten)
+        XCTAssertEqual(router.toast?.isWarning, true)
+    }
+
+    func testManualSearchSupersedesUnresolvedSchoolURL() async throws {
+        let repo = StubKindergartenRepo(kindergartens: [])
+        let vm = makeViewModel(kindergartens: [], analytics: MockAnalytics(), catalog: repo)
+        XCTAssertTrue(vm.applyDeepLink(try XCTUnwrap(URL(string: "wherekindergarten://school?id=A"))))
+        vm.updateSearchText("한빛")
+        repo.kindergartens = [try makeKindergarten(kindercode: "A", name: "푸른유치원")]
+        await vm.loadCatalog()
+        XCTAssertNil(vm.selectedKindergarten)
+        XCTAssertEqual(vm.searchText, "한빛")
     }
 
     func testSubmitDoesNotMoveCenterOrSelectFirstSuggestion() throws {

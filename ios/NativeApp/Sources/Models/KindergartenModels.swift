@@ -595,4 +595,5 @@ public struct RecentSearch: Codable, Hashable, Sendable, Identifiable {
 public enum DeepLinkDestination: Equatable, Sendable {
     case compare(ids: [String])
     case search(query: String?)
+    case school(id: String)
 }

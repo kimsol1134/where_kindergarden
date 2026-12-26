@@ -22,6 +22,15 @@ public final class AppRouter {
     private var wantsSavedQuestions = false
 
     // Present the next screen only after a detail sheet has actually closed.
+    func prepareForExternalLink() {
+        pendingScheduleAnchor = nil
+        wantsSavedQuestions = false
+        showsConsultations = false
+        showsSchedulePlanner = false
+        sharedComparison = nil
+        dismissToast()
+    }
+
     func afterDetailSchedule(_ school: Kindergarten) { pendingScheduleAnchor = school }
     func afterDetailQuestions() { wantsSavedQuestions = true }
     func finishDetail() {
