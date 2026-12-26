@@ -98,3 +98,13 @@ test('landing and privacy pages meet automated WCAG A and AA checks', async ({ p
     await checkAccessibility(page, path);
   }
 });
+
+test('home area picker and interactive hours example meet automated WCAG A and AA checks', async ({ page }) => {
+  await page.route('https://**', route => route.abort());
+  await page.goto('/');
+  const region = page.getByRole('region', { name: '동네 직접 선택' });
+  await region.getByRole('combobox', { name: '시·도' }).selectOption({ label: '경기도' });
+  await region.getByRole('combobox', { name: '시·군·구' }).selectOption('41110');
+  await expect(region.getByRole('button', { name: '수원시 주변 검색' })).toBeEnabled();
+  await checkAccessibility(page, 'Home');
+});

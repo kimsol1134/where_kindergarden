@@ -4,6 +4,7 @@ import regionMetadata from '../../public/data/region-codes.meta.json';
 
 /** 프로덕션 사이트 URL */
 export const SITE_URL = 'https://where-kindergarden.vercel.app';
+export const APP_STORE_URL = 'https://apps.apple.com/kr/app/id6758149645';
 
 /** 전국 유치원 수 (sync-kindergartens 기준) */
 export const TOTAL_KINDERGARTEN_COUNT = kindergartenMetadata.totalCount;

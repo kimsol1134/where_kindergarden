@@ -1,5 +1,6 @@
 'use client';
 
+import { APP_STORE_URL } from '@/lib/constants';
 import { useState } from 'react';
 import Users from 'lucide-react/dist/esm/icons/users';
 import Palette from 'lucide-react/dist/esm/icons/palette';
@@ -15,7 +16,6 @@ import Star from 'lucide-react/dist/esm/icons/star';
 import Clock from 'lucide-react/dist/esm/icons/clock';
 import School from 'lucide-react/dist/esm/icons/school';
 import type { LucideIcon } from 'lucide-react';
-import Link from 'next/link';
 import { QUESTIONS, RESULTS, calculateResult, ResultType } from '../_lib/testData';
 
 type TestPhase = 'intro' | 'questions' | 'result';
@@ -468,7 +468,7 @@ export function TestFlow() {
           </button>
 
           <a
-            href="https://apps.apple.com/us/app/%EC%9C%A0%EC%B9%98%EC%9B%90-%EC%95%8C%EB%A6%AC%EB%AF%B8-%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4-%EC%9C%A0%EC%B9%98%EC%9B%90/id6758149645"
+            href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold py-4 px-4 rounded-xl shadow-lg shadow-emerald-200 transition-all hover:scale-[1.02] active:scale-[0.98]"

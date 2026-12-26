@@ -10,11 +10,11 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 safe-area-top">
+    <header className="fixed top-0 left-0 right-0 z-50 max-h-dvh overflow-y-auto safe-area-top">
       <div className="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
-        <div className="brand-shell flex h-18 items-center justify-between rounded-[2rem] px-4 sm:px-6">
+        <div className="brand-shell flex min-h-18 items-center justify-between rounded-[2rem] px-4 sm:px-6">
           <Link href="/" className="min-w-0">
-            <BrandMark compact />
+            <BrandMark compact iconClassName="max-h-[36px] max-w-[36px]" labelClassName="leading-tight" />
           </Link>
           <nav className="hidden gap-8 text-sm font-medium text-[var(--brand-ink-soft)] md:flex">
             <Link href="#features" className="transition-colors hover:text-[var(--brand-leaf)]">
@@ -39,7 +39,7 @@ export function Header() {
           <button
             aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="p-2 text-[var(--brand-ink-soft)] md:hidden"
+            className="min-h-11 min-w-11 shrink-0 p-[8px] text-[var(--brand-ink-soft)] md:hidden" aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>

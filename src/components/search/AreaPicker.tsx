@@ -3,18 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SIGUNGU_CODES } from '../../../scripts/data/sigungu-codes';
 import { useKindergartenStore, useSearchStore, useUIStore } from '@/stores';
+import { measureWeb } from '@/lib/web-milestones';
 import { filterSchools } from '@/lib/search/schools';
-import { calculateDistance } from '@/lib/geo';
+import {
+  districtAnchor, districtHistoryKey as historyKey, groupByDistrict, readRecentDistricts as readRecent, rememberDistrict,
+} from '@/lib/search/districts';
 
-const historyKey = 'kindergarten.recent-districts';
 const provinces = [...new Set(SIGUNGU_CODES.map(row => row.sidoName))];
-
-function readRecent(): string[] {
-  try {
-    const codes: unknown = JSON.parse(localStorage.getItem(historyKey) || '[]');
-    return Array.isArray(codes) ? [...new Set(codes.filter(code => typeof code === 'string' && /^\d{5}$/.test(code)))].slice(0, 10) : [];
-  } catch { return []; }
-}
 
 export function AreaPicker({ onPick }: { onPick: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -32,14 +27,7 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
   const [storageUnavailable, setStorageUnavailable] = useState(false);
   const { address, filters, keyword, results, setLocation, setKeyword, beginLocationIntent } = useSearchStore();
   const catalog = useKindergartenStore(s => s.allData);
-  const groups = useMemo(() => {
-    const groups = new Map<string, typeof catalog>();
-    for (const school of catalog) {
-      if (!groups.has(school.sigungu_code)) groups.set(school.sigungu_code, []);
-      groups.get(school.sigungu_code)!.push(school);
-    }
-    return groups;
-  }, [catalog]);
+  const groups = useMemo(() => groupByDistrict(catalog).expanded, [catalog]);
   const count = useMemo(() => filterSchools(results, filters, keyword).length,
     [results, filters, keyword]);
 
@@ -50,11 +38,13 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
     return () => { picker.close(); };
   }, [open]);
 
-  function remember(codes: string[]) {
-    setRecent(codes);
+  function remember(code?: string) {
     try {
-      if (codes.length > 0) localStorage.setItem(historyKey, JSON.stringify(codes));
-      else localStorage.removeItem(historyKey);
+      if (code) setRecent(rememberDistrict(code));
+      else {
+        localStorage.removeItem(historyKey);
+        setRecent([]);
+      }
       setStorageUnavailable(false);
     } catch { setStorageUnavailable(true); }
   }
@@ -63,13 +53,12 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
     const rows = groups.get(code);
     const district = SIGUNGU_CODES.find(d => d.sggCode === code);
     if (!rows?.length || !district) return;
-    // Pin the closest published school to the mean, never a fictitious municipal centroid.
-    const center = rows.reduce((sum, row) => ({ lat: sum.lat + row.lat / rows.length, lng: sum.lng + row.lng / rows.length }),
-      { lat: 0, lng: 0 });
-    const pin = rows.reduce((best, row) => calculateDistance(row, center) < calculateDistance(best, center) ? row : best);
+    const pin = districtAnchor(rows);
+    if (!pin) return;
     setLocation({ lat: pin.lat, lng: pin.lng }, district.sidoName + ' ' + district.sggName + ' · ' + pin.name + ' 부근');
     if (keyword) setKeyword(keyword);
-    remember([code, ...recent.filter(id => id !== code)].slice(0, 10));
+    remember(code);
+    measureWeb({ name: 'District Selected', source: 'search' });
     onPick();
     setOpen(false);
   }
@@ -93,7 +82,7 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
           <div className="mb-2 border-b border-slate-200 pb-2">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold">최근 선택한 지역</h3>
-              <button className="min-h-11 text-sm underline" onClick={() => remember([])}>기록 지우기</button>
+              <button className="min-h-11 text-sm underline" onClick={() => remember()}>기록 지우기</button>
             </div>
             {recent.map(code => {
               const row = SIGUNGU_CODES.find(d => d.sggCode === code);

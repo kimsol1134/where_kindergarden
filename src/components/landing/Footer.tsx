@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { BrandMark } from '@/components/common/BrandMark';
-import { DATA_VERSION } from '@/lib/constants';
+import { APP_STORE_URL, DATA_VERSION } from '@/lib/constants';
 
 export function Footer() {
   const [isNative, setIsNative] = useState(false);
@@ -28,7 +28,7 @@ export function Footer() {
             </p>
             {!isNative ? (
               <Link
-                href="https://apps.apple.com/us/app/%EC%9C%A0%EC%B9%98%EC%9B%90-%EC%95%8C%EB%A6%AC%EB%AF%B8-%EC%9A%B0%EB%A6%AC%EB%8F%99%EB%84%A4-%EC%9C%A0%EC%B9%98%EC%9B%90/id6758149645"
+                href={APP_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block transition-opacity hover:opacity-80"

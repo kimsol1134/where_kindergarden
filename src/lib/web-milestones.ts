@@ -5,6 +5,7 @@ export type DetailSource = 'list' | 'map' | 'school_page' | 'outside_radius' | '
 export type Milestone = { name: 'Search Ready'; source: 'installed' | 'search' | 'school_page' }
   | { name: 'School Page Viewed' | 'App Link Tapped'; source: 'search_engine' | 'internal' | 'external' | 'unknown' }
   | { name: 'Detail Opened'; source: DetailSource }
+  | { name: 'District Selected'; source: 'landing' | 'search' }
   | { name: 'Compare Viewed'; source: 'shared' | 'saved' }
   | { name: 'Question Saved'; source: 'detail' | 'compare' };
 

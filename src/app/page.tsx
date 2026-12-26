@@ -1,4 +1,6 @@
+import { DataSourceNote } from '@/components/DataSourceNote';
 import { Header } from '@/components/landing/Header';
+import { landingSchools } from '@/lib/landing-schools';
 import { Hero } from '@/components/landing/Hero';
 import { Features } from '@/components/landing/Features';
 import { Stats } from '@/components/landing/Stats';
@@ -13,13 +15,15 @@ const FAQ_DATA = parentFAQ.map(({ question, answer }) => ({
 }));
 
 export default function Home() {
+  const { districts, example } = landingSchools();
   return (
-    <div className="min-h-screen font-sans text-[var(--brand-ink)]">
+    <div className="min-h-screen font-sans [overflow-wrap:anywhere] text-[var(--brand-ink)]">
       <Header />
       <main>
-        <Hero />
-        <Features />
+        <Hero districts={districts} />
+        <Features example={example} />
         <Stats />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><DataSourceNote /></div>
         <FAQ />
         <CTA />
       </main>

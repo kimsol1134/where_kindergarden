@@ -62,6 +62,7 @@ function CompareContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isShared = searchParams.has('ids');
+  const isExample = isShared && searchParams.get('example') === '1';
   const ids = parseComparison(searchParams.getAll('ids'));
   const { items: saved, setItems, removeItem } = useCompareStore();
   const { isLoaded, error, loadData, getByKindercode } = useKindergartenStore();
@@ -119,10 +120,11 @@ function CompareContent() {
       <ComparePageShell items={items} readOnly={isShared} canShare={!missing}>
         <main className="mx-auto max-w-5xl pb-24">
           <section className="mx-4 mt-4 rounded-2xl border border-emerald-100 bg-white p-5">
-            <h1 className="text-xl font-bold">{isShared ? '공유받은 비교표' : '내 비교 목록'}</h1>
+            <h1 className="text-xl font-bold">{isExample ? '예시 비교표' : isShared ? '공유받은 비교표' : '내 비교 목록'}</h1>
             {isShared && (
               <p className="mt-2 text-sm leading-relaxed text-slate-700">
-                받은 순서대로 현재 공시 정보를 보여드려요. 위치와 메모는 공유되지 않으며 내 목록은 그대로예요.
+                {isExample ? '두 곳의 공시 정보를 살펴보세요. 예시에서 고른 시각과 내 위치는 반영하지 않으며, 내 비교 목록은 그대로예요.'
+                  : '받은 순서대로 현재 공시 정보를 보여드려요. 위치와 메모는 공유되지 않으며 내 목록은 그대로예요.'}
               </p>
             )}
             {missing > 0 && (
@@ -141,7 +143,7 @@ function CompareContent() {
               </button>
             ))}
           </section>
-          {items.length > 0 && <CompareGrid items={items} readOnly={isShared} />}
+          {items.length > 0 && <CompareGrid items={items} readOnly={isShared} example={isExample} />}
         </main>
       </ComparePageShell>
     );

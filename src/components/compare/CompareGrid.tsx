@@ -32,16 +32,17 @@ const MEAL_TYPE_LABELS: Record<MealType, string> = {
 interface CompareGridProps {
   items: Kindergarten[];
   readOnly?: boolean;
+  example?: boolean;
 }
 
-export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
+export function CompareGrid({ items, readOnly = false, example = false }: CompareGridProps) {
   const meaningful = items.length >= 2;
   useEffect(() => {
-    if (!meaningful) return;
+    if (!meaningful || example) return;
     const source = readOnly ? 'shared' : 'saved';
     const timer = window.setTimeout(() => measureWeb({ name: 'Compare Viewed', source }), 0);
     return () => clearTimeout(timer);
-  }, [readOnly, meaningful]);
+  }, [readOnly, meaningful, example]);
   const { removeItem } = useCompareStore();
   const { data: vacancy, loadData, isLoading, error } = useVacancyStore();
   useEffect(() => { void loadData(); }, [loadData]);
