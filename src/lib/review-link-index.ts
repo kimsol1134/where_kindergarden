@@ -22,10 +22,10 @@ interface ReviewIndex {
 let latest: { version: string; result: ReviewIndex } | undefined;
 
 export function loadReviewLinkItems(): ReviewIndex {
-  const version = [REVIEWS_DATA_PATH, KINDERGARTENS_DATA_PATH].map(file => {
-    const stat = fs.statSync(file, { bigint: true });
-    return [stat.ino, stat.mtimeNs, stat.size].join('/');
-  }).join('|');
+  const version = [
+    fs.statSync(REVIEWS_DATA_PATH, { bigint: true }),
+    fs.statSync(KINDERGARTENS_DATA_PATH, { bigint: true }),
+  ].map(stat => [stat.ino, stat.mtimeNs, stat.size].join('/')).join('|');
   if (latest?.version === version) return latest.result;
   const reviewsData = presentReviews(JSON.parse(fs.readFileSync(REVIEWS_DATA_PATH, 'utf8')));
   const schools = JSON.parse(fs.readFileSync(KINDERGARTENS_DATA_PATH, 'utf8')) as KindergartenLookupItem[];
