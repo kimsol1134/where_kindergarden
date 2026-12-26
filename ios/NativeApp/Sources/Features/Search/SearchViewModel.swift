@@ -569,6 +569,11 @@ public final class SearchViewModel {
     }
 
     public func selectSearchSuggestion(_ suggestion: SearchSuggestion, trigger: SearchTrigger? = nil) {
+        if suggestion.kind == .recent,
+           let recent = recentSearches.first(where: { "recent:\($0.id.uuidString)" == suggestion.id }) {
+            restoreRecentSearch(recent)
+            return
+        }
         dismissFirstLaunchIfNeeded()
         let mappedType: SearchType? = {
             switch suggestion.kind {
@@ -1015,13 +1020,24 @@ public final class SearchViewModel {
     // MARK: - Recent Search
 
     public func restoreRecentSearch(_ search: RecentSearch) {
+        let label = trimmedSearchText(search.label)
+        guard !label.isEmpty, search.searchType != .currentLocation else { return }
         dismissFirstLaunchIfNeeded()
-        guard let coordinates = search.coordinates else { return }
-        searchText = ""
-        resultQuery = ""
+        includedComposition = false
+        shouldFocusSearchField = false
         clearSearchSuggestions()
-        setLocation(coordinates, label: search.label, searchType: search.searchType, trigger: .recent)
         router.activeTab = .search
+        guard let coordinates = search.coordinates, (-90...90).contains(coordinates.lat),
+              (-180...180).contains(coordinates.lng) else {
+            // Older records can contain a label only. Do a local keyword search
+            // without moving the map to an inferred location.
+            beginManualSearch()
+            setSearchText(label, refreshSuggestions: false, applyAsResultQuery: true, trigger: .recent)
+            return
+        }
+        searchText = search.searchType == .kindergarten ? label : ""
+        resultQuery = SearchQueryPolicy.normalizedQuery(searchText)
+        setLocation(coordinates, label: label, searchType: search.searchType, trigger: .recent)
     }
 
     public func openKindergartenDetail(kindercode: String, recordRecents: Bool = false) {

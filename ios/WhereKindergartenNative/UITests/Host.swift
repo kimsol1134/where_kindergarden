@@ -1,5 +1,6 @@
 import AppShell
 import Foundation
+import Models
 import Services
 import SwiftUI
 
@@ -21,6 +22,14 @@ struct NativeQA: App {
 
     init() {
         precondition(Bundle.main.bundleIdentifier == "com.solkim.kindergarden.qa")
+        if ProcessInfo.processInfo.arguments.contains("-qaSeedRecentPlaces") {
+            let persistence = NativeAppPersistence()
+            persistence.markAsLaunched()
+            persistence.saveRecentSearches([
+                RecentSearch(label: "서울시청", coordinates: Coordinates(lat: 37.5665, lng: 126.9780), searchType: .place),
+                RecentSearch(label: "부산시청", coordinates: Coordinates(lat: 35.1796, lng: 129.0756), searchType: .place)
+            ])
+        }
         let config = URLSessionConfiguration.ephemeral
         config.protocolClasses = [OfflineProtocol.self]
         session = URLSession(configuration: config)

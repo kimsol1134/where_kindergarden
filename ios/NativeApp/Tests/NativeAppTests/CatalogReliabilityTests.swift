@@ -68,6 +68,29 @@ final class CatalogReliabilityTests: XCTestCase {
         XCTAssertEqual(recent.recentSearches.first?.label, "동네 12")
     }
 
+    func testRecentUndoCannotReplayGpsDuplicatesOrDisplaceNewerSearches() {
+        let persistence = NativeAppPersistence(store: InMemoryNativeAppStore())
+        let legacy = RecentSearch(label: "현재 위치", coordinates: SearchViewModel.defaultCenter)
+        let invalid = RecentSearch(label: "잘못된 곳", coordinates: Coordinates(lat: 100, lng: 181))
+        let gps = RecentSearch(label: "현재", coordinates: SearchViewModel.defaultCenter, searchType: .currentLocation)
+        let old = RecentSearch(label: "동네", searchType: .address)
+        persistence.saveRecentSearches([old, old, legacy, invalid, gps])
+        let repo = RecentSearchRepository(persistence: persistence)
+        XCTAssertEqual(repo.recentSearches, [old])
+        let removed = repo.deleteAll()
+        let latest = RecentSearch(label: "동네", searchType: .address)
+        repo.record(latest)
+        repo.restore(removed + [IndexedRecentSearch(value: gps, index: 0)])
+        XCTAssertEqual(repo.recentSearches, [latest])
+        for n in 1...9 { repo.record(RecentSearch(label: "동네 \(n)")) }
+        let ten = repo.deleteAll()
+        repo.record(RecentSearch(label: "새 장소"))
+        repo.restore(ten)
+        XCTAssertEqual(repo.recentSearches.count, 10)
+        XCTAssertTrue(repo.recentSearches.contains { $0.label == "새 장소" })
+        XCTAssertEqual(persistence.restore().recentSearches, repo.recentSearches)
+    }
+
     func testSavedItemsSurviveTwelveFaultsAndSuccessfulRetryWithoutDuplication() async throws {
         let stable = try JSONEncoder().encode(Array(NativePreviewFixtures.kindergartens.prefix(1)))
         let restored = try JSONEncoder().encode(Array(NativePreviewFixtures.kindergartens.prefix(2)))

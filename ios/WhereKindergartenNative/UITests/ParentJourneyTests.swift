@@ -91,5 +91,18 @@ final class ParentJourneyTests: XCTestCase {
         tap(app.buttons["compare.dismissPreview"], scroll: false)
         XCTAssertTrue(app.buttons["compare.shareButton"].waitForExistence(timeout: 5))
         // Do not open a third-party app, modify the clipboard or send a message.
+        app.terminate()
+        app.launchArguments.append("-qaSeedRecentPlaces")
+        app.launch()
+        let area = app.descendants(matching: .any)["search.areaSummary"]
+        XCTAssertTrue(area.waitForExistence(timeout: 8))
+        XCTAssertTrue(area.label.contains("서울시청"))
+        tap(app.tabBars.buttons["찜한곳"], scroll: false)
+        let busan = app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS %@",
+                                                      "saved.recent", "부산시청")).firstMatch
+        tap(busan)
+        XCTAssertTrue(area.waitForExistence(timeout: 5))
+        XCTAssertTrue(area.label.contains("부산시청"))
+        XCTAssertTrue(app.tabBars.buttons["탐색"].isSelected)
     }
 }

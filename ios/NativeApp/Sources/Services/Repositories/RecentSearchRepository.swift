@@ -8,21 +8,37 @@ import Domain
 public final class RecentSearchRepository: RecentSearchStoring, @unchecked Sendable {
     public private(set) var recentSearches: [RecentSearch]
     private let persistence: NativeAppPersistence
+    private static let limit = 10
+
+    private static func isAllowed(_ item: RecentSearch) -> Bool {
+        let label = item.label.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let p = item.coordinates,
+           !(-90...90).contains(p.lat) || !(-180...180).contains(p.lng) { return false }
+        return item.searchType != .currentLocation && !label.isEmpty &&
+            !(item.searchType == nil && label == "현재 위치")
+    }
+
+    private static func same(_ lhs: RecentSearch, _ rhs: RecentSearch) -> Bool {
+        lhs.id == rhs.id || (lhs.label == rhs.label && lhs.coordinates == rhs.coordinates)
+    }
 
     public init(persistence: NativeAppPersistence) {
         let previous = persistence.restore().recentSearches
-        self.recentSearches = Array(previous.filter { $0.searchType != .currentLocation }.prefix(10))
+        var visible: [RecentSearch] = []
+        for item in previous where Self.isAllowed(item) {
+            if !visible.contains(where: { Self.same($0, item) }) { visible.append(item) }
+            if visible.count == Self.limit { break }
+        }
+        self.recentSearches = visible
         self.persistence = persistence
         if previous.count != recentSearches.count { persistence.saveRecentSearches(recentSearches) }
     }
 
     public func record(_ search: RecentSearch) {
-        guard search.searchType != .currentLocation else { return }
-        recentSearches.removeAll {
-            $0.id == search.id || ($0.label == search.label && $0.coordinates == search.coordinates)
-        }
+        guard Self.isAllowed(search) else { return }
+        recentSearches.removeAll { Self.same($0, search) }
         recentSearches.insert(search, at: 0)
-        if recentSearches.count > 10 { recentSearches.removeLast() }
+        if recentSearches.count > Self.limit { recentSearches.removeLast() }
         persistence.saveRecentSearches(recentSearches)
     }
 
@@ -49,10 +65,9 @@ public final class RecentSearchRepository: RecentSearchStoring, @unchecked Senda
         guard !items.isEmpty else { return }
 
         for item in items.sorted(by: { $0.index < $1.index }) {
-            recentSearches.removeAll {
-                $0.id == item.value.id || ($0.label == item.value.label && $0.coordinates == item.value.coordinates)
-            }
-            recentSearches.insert(item.value, at: min(item.index, recentSearches.count))
+            guard recentSearches.count < Self.limit else { break }
+            guard Self.isAllowed(item.value), !recentSearches.contains(where: { Self.same($0, item.value) }) else { continue }
+            recentSearches.insert(item.value, at: max(0, min(item.index, recentSearches.count)))
         }
         persistence.saveRecentSearches(recentSearches)
     }

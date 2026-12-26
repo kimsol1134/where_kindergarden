@@ -18,10 +18,6 @@ public final class SavedViewModel {
     private let analytics: AnalyticsTracking?
     private let router: AppRouter
 
-    // Undo state (local to this ViewModel)
-    public var favoriteUndoItems: [IndexedFavoriteItem]?
-    public var recentSearchUndoItems: [IndexedRecentSearch]?
-
     public init(
         favoriteRepo: any FavoriteStoring,
         recentSearchRepo: any RecentSearchStoring,
@@ -209,18 +205,6 @@ public final class SavedViewModel {
 
     // MARK: - Favorite Actions
 
-    public func deleteFavorite(atOffsets offsets: IndexSet) {
-        let removed = favoriteRepo.delete(atOffsets: offsets)
-        guard !removed.isEmpty else { return }
-        favoriteUndoItems = removed
-    }
-
-    public func undoFavoriteDelete() {
-        guard let items = favoriteUndoItems else { return }
-        favoriteRepo.restore(items)
-        favoriteUndoItems = nil
-    }
-
     public func toggleFavorite(for kindergarten: Kindergarten) {
         let wasFavorite = favoriteRepo.isFavorite(kindergarten.kindercode)
         favoriteRepo.toggle(for: kindergarten)
@@ -271,22 +255,5 @@ public final class SavedViewModel {
 
     public func takeAllRecentSearches() -> [IndexedRecentSearch] {
         recentSearchRepo.deleteAll()
-    }
-
-    // MARK: - Recent Search Actions
-
-    public func deleteRecentSearch(_ search: RecentSearch) {
-        guard let index = recentSearchRepo.recentSearches.firstIndex(where: {
-            $0.id == search.id || ($0.label == search.label && $0.coordinates == search.coordinates)
-        }) else { return }
-        let removed = recentSearchRepo.delete(atOffsets: IndexSet(integer: index))
-        guard !removed.isEmpty else { return }
-        recentSearchUndoItems = removed
-    }
-
-    public func restoreRecentSearch(_ search: RecentSearch) {
-        guard let items = recentSearchUndoItems else { return }
-        recentSearchRepo.restore(items)
-        recentSearchUndoItems = nil
     }
 }

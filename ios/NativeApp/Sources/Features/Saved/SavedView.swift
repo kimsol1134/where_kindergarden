@@ -15,8 +15,11 @@ public struct SavedView: View {
     @AppStorage("native.hasSeenSwipeHint") private var hasSeenSwipeHint = false
 
     private let origin: Coordinates?
+    private let onRecentSearch: (RecentSearch) -> Void
 
-    public init(viewModel: SavedViewModel, origin: Coordinates? = nil) {
+    public init(viewModel: SavedViewModel, origin: Coordinates? = nil,
+                onRecentSearch: @escaping (RecentSearch) -> Void) {
+        self.onRecentSearch = onRecentSearch
         self.origin = origin
         self.viewModel = viewModel
     }
@@ -189,7 +192,7 @@ public struct SavedView: View {
                         } else {
                             ForEach(viewModel.recentSearches) { item in
                                 Button {
-                                    viewModel.restoreRecentSearch(item)
+                                    onRecentSearch(item)
                                 } label: {
                                     RecentSavedCard(item: item)
                                 }
@@ -197,7 +200,10 @@ public struct SavedView: View {
                                 .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 4, trailing: 20))
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
-                                .accessibilityLabel("\(item.label), \(item.resolvedDisplayName)")
+                                .accessibilityLabel(item.label == item.resolvedDisplayName
+                                    ? item.label : "\(item.label), \(item.resolvedDisplayName)")
+                                .accessibilityHint(item.coordinates == nil ? "이 이름으로 다시 검색합니다" : "이 위치로 돌아갑니다")
+                                .accessibilityIdentifier("saved.recent")
                                 .swipeActions {
                                     Button(role: .destructive) {
                                         guard let removed = viewModel.takeRecentSearch(item) else {
@@ -271,6 +277,7 @@ public struct SavedView: View {
                     .animation(.spring(duration: 0.35), value: pendingUndo.id)
                 }
             }
+            .onDisappear { pendingUndo = nil }
             .task(id: pendingUndo?.id) {
                 guard pendingUndo != nil else { return }
                 try? await Task.sleep(for: .seconds(6))
@@ -429,7 +436,9 @@ private struct RecentSavedCard: View {
                 Text(item.label)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(inkBlack)
-                Text(item.resolvedDisplayName)
+                Text(item.resolvedDisplayName != item.label ? item.resolvedDisplayName
+                     : item.coordinates == nil ? "이 이름으로 다시 검색" :
+                       item.searchType == .kindergarten ? "이 유치원 다시 찾기" : "이 주변 다시 보기")
                     .font(.caption)
                     .foregroundStyle(slateBlue)
                     .lineLimit(2)

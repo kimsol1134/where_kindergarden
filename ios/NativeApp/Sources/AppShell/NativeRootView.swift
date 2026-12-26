@@ -201,7 +201,9 @@ public struct NativeRootView: View {
                 }
                 .tag(NativeTab.compare)
 
-            SavedView(viewModel: savedVM, origin: searchVM.userLocation)
+            SavedView(viewModel: savedVM, origin: searchVM.userLocation) { recent in
+                searchVM.restoreRecentSearch(recent)
+            }
                 .tabItem {
                     Label("찜한곳", systemImage: "heart")
                 }

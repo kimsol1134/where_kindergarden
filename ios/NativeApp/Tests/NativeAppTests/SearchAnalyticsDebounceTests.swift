@@ -229,6 +229,43 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertEqual(vm.userLocation, start)
     }
 
+    func testRecentFromSavedAndSuggestionPreserveSchoolIntentAndRestoreArea() async throws {
+        let analytics = MockAnalytics()
+        let router = AppRouter()
+        let vm = makeViewModel(kindergartens: try [
+            makeKindergarten(kindercode: "one", name: "별빛유치원"),
+            makeKindergarten(kindercode: "two", name: "달빛유치원")
+        ], analytics: analytics, router: router)
+        await vm.bootstrapIfNeeded()
+        vm.updateSearchText("달빛")
+        router.activeTab = .saved
+        let center = SearchViewModel.defaultCenter
+        vm.restoreRecentSearch(RecentSearch(label: "별빛유치원", coordinates: center, searchType: .kindergarten))
+        try await waitForDebounce()
+        XCTAssertEqual(router.activeTab, .search)
+        XCTAssertEqual(vm.searchText, "별빛유치원")
+        XCTAssertEqual(vm.results.map(\.kindercode), ["one"])
+        let event = try XCTUnwrap(analytics.events.last { $0.event == .searchExecuted })
+        XCTAssertEqual(event.properties["trigger"], .string("recent"))
+        XCTAssertEqual(event.properties["is_direct"], .bool(true))
+        XCTAssertEqual(event.properties["query_type"], .string("keyword"))
+        let school = try XCTUnwrap(vm.recentSearchSuggestions.first)
+        vm.restoreRecentSearch(RecentSearch(label: "동네", coordinates: center, searchType: .address))
+        XCTAssertTrue(vm.searchText.isEmpty)
+        XCTAssertEqual(vm.locationLabel, "동네")
+        XCTAssertEqual(vm.activeSearchType, .address)
+        vm.selectSearchSuggestion(school)
+        XCTAssertEqual(vm.activeSearchType, .kindergarten)
+        XCTAssertEqual(vm.searchText, "별빛유치원")
+        router.activeTab = .saved
+        vm.restoreRecentSearch(RecentSearch(label: "달빛유치원"))
+        XCTAssertEqual(router.activeTab, .search)
+        XCTAssertEqual(vm.searchText, "달빛유치원")
+        XCTAssertEqual(vm.userLocation, center)
+        try await waitForDebounce()
+        XCTAssertEqual(vm.results.map(\.kindercode), ["two"])
+    }
+
     func testTypingHangulEmitsSingleSearchEvent() async throws {
         let analytics = MockAnalytics()
         let viewModel = makeViewModel(
