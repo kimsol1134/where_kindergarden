@@ -146,7 +146,8 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
 
     private func makeViewModel(
         kindergartens: [KindergartenRaw],
-        analytics: MockAnalytics
+        analytics: MockAnalytics,
+        provider: CurrentLocationProviding? = nil
     ) -> SearchViewModel {
         SearchViewModel(
             kindergartenRepo: StubKindergartenRepo(kindergartens: kindergartens),
@@ -155,7 +156,7 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
             compareRepo: StubCompareRepo(),
             favoriteRepo: StubFavoriteRepo(),
             recentSearchRepo: StubRecentSearchRepo(),
-            locationProvider: StubLocationProvider(),
+            locationProvider: provider ?? StubLocationProvider(),
             remoteSearchService: StubRemoteSearch(),
             analytics: analytics,
             router: AppRouter(),
@@ -392,5 +393,58 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         vm.resultsPresented()
         vm.resultsPresented()
         XCTAssertEqual(analytics.events.filter { $0.event == .firstResultsPresented }.count, 1)
+    }
+
+    private final class DelayedGPS: CurrentLocationProviding, @unchecked Sendable {
+        let permission: LocationPermissionState
+        init(_ permission: LocationPermissionState = .granted) { self.permission = permission }
+        func permissionState() -> LocationPermissionState { permission }
+        func requestCurrentLocation() async throws -> Coordinates {
+            guard permission == .granted else { throw LocationServiceError.authorizationDenied }
+            try await Task.sleep(for: .milliseconds(50))
+            return Coordinates(lat: 35.123, lng: 129.123)
+        }
+    }
+
+    func testLateGPSDoesNotOverrideManualSelectionOrRevealCoordinates() async throws {
+        let analytics = MockAnalytics()
+        let vm = makeViewModel(kindergartens: [], analytics: analytics, provider: DelayedGPS())
+        let request = Task { await vm.centerOnCurrentLocation() }
+        while !vm.isLocatingCurrentPosition { await Task.yield() }
+        let manual = Coordinates(lat: 37.1, lng: 127.1)
+        vm.setLocation(manual, label: "내가 고른 동네", searchType: .address)
+        await request.value
+        XCTAssertEqual(vm.userLocation, manual)
+        XCTAssertEqual(vm.locationLabel, "내가 고른 동네")
+        XCTAssertEqual(vm.recentSearches.count, 1)
+        XCTAssertNil(vm.locationError)
+        for denied in [LocationPermissionState.denied, .restricted, .servicesDisabled] {
+            let limited = makeViewModel(kindergartens: [], analytics: analytics, provider: DelayedGPS(denied))
+            limited.setLocation(manual, label: "직접 선택", searchType: .address)
+            await limited.centerOnCurrentLocation()
+            XCTAssertEqual(limited.userLocation, manual)
+            XCTAssertEqual(limited.recentSearches.first?.label, "직접 선택")
+        }
+    }
+
+    func testMapPanRequiresExplicitSearchKeepsQueryAndDoesNotPersistPin() throws {
+        let analytics = MockAnalytics()
+        let vm = makeViewModel(kindergartens: [try makeKindergarten(kindercode: "A", name: "햇살유치원")], analytics: analytics)
+        vm.highlightMarker(id: "A")
+        XCTAssertEqual(vm.highlightedMarkerID, "A")
+        vm.updateSearchText("햇살")
+        let moved = Coordinates(lat: 36.997, lng: 126.9)
+        vm.mapDidMove(to: moved)
+        XCTAssertEqual(vm.userLocation, SearchViewModel.defaultCenter)
+        XCTAssertEqual(vm.pendingMapCenter, moved)
+        XCTAssertNil(vm.highlightedMarkerID)
+        vm.searchThisArea()
+        XCTAssertEqual(vm.userLocation, moved)
+        XCTAssertEqual(vm.resultQuery, "햇살")
+        XCTAssertNil(vm.pendingMapCenter)
+        XCTAssertTrue(vm.recentSearches.isEmpty)
+        let event = try XCTUnwrap(analytics.events.last { $0.event == .searchExecuted })
+        XCTAssertEqual(event.properties["trigger"], .string("map_area"))
+        XCTAssertFalse(String(describing: event).contains("36.997"))
     }
 }

@@ -21,6 +21,10 @@ public final class SearchViewModel {
     public private(set) var activeSearchType: SearchType?
     public private(set) var isLocatingCurrentPosition = false
     public private(set) var currentLocationRecenterRequestID = 0
+    private var locationIntent = 0
+    private(set) var pendingMapCenter: Coordinates?
+    private(set) var highlightedMarkerID: String?
+    private(set) var areaWasExpanded = false
 
     public var filters: SearchFilters {
         didSet {
@@ -468,6 +472,7 @@ public final class SearchViewModel {
 
     public func updateSearchText(_ text: String) {
         guard text != searchText else { return }
+        beginManualSearch()
         if !trimmedSearchText(text).isEmpty {
             dismissFirstLaunchIfNeeded()
         }
@@ -482,6 +487,7 @@ public final class SearchViewModel {
     }
 
     public func clearSearchText() {
+        beginManualSearch()
         setSearchText("", refreshSuggestions: false, applyAsResultQuery: true, trigger: .clear)
     }
 
@@ -513,6 +519,7 @@ public final class SearchViewModel {
         trigger: SearchTrigger = .area
     ) {
         dismissFirstLaunchIfNeeded()
+        beginManualSearch()
         userLocation = coordinates
         locationLabel = label
         activeSearchType = searchType
@@ -532,6 +539,41 @@ public final class SearchViewModel {
         )
         recentSearchRepo.record(nextSearch)
         refresh(trigger: trigger)
+    }
+
+    /// Also invalidates pending GPS and URL resolutions without losing the chosen area.
+    private func beginManualSearch() {
+        locationIntent &+= 1
+        searchDeepLinkTask?.cancel()
+        pendingSearchDeepLinkQuery = nil
+        pendingMapCenter = nil
+        highlightedMarkerID = nil
+    }
+
+    func mapDidMove(to next: Coordinates) {
+        guard (-90...90).contains(next.lat), (-180...180).contains(next.lng) else { return }
+        beginManualSearch()
+        guard DistanceCalculator().kilometers(from: userLocation, to: next) >= 0.1 else { return }
+        pendingMapCenter = next
+    }
+
+    func searchThisArea() {
+        guard let center = pendingMapCenter else { return }
+        clearSearchSuggestions()
+        setLocation(center, label: "지도에서 선택한 곳", recordRecents: false, trigger: .mapArea)
+    }
+
+    func highlightMarker(id: String) {
+        guard results.contains(where: { $0.kindercode == id }) else { return }
+        beginManualSearch()
+        highlightedMarkerID = id
+    }
+
+    var displayArea: String {
+        if activeSearchType == nil && locationLabel == Self.defaultLocationLabel {
+            return "기본 지역 · " + locationLabel
+        }
+        return locationLabel
     }
 
     public func primeCurrentDeviceLocationIfAuthorized() async {
@@ -558,21 +600,25 @@ public final class SearchViewModel {
 
     public func centerOnCurrentLocation() async {
         dismissFirstLaunchIfNeeded()
+        beginManualSearch()
+        let intent = locationIntent
         refreshLocationPermissionState()
-
-        if kindergartenRepo.kindergartens.isEmpty {
-            await loadCatalog()
+        guard !shouldShowLocationSettingsCTA, locationPermissionState != .servicesDisabled else {
+            locationError = locationPermissionMessage
+            return
         }
-
+        if kindergartenRepo.kindergartens.isEmpty && !isRefreshingCatalog {
+            Task { await loadCatalog() }
+        }
         do {
             let coordinates = try await resolveCurrentDeviceLocation()
-            applyCurrentLocationSearch(using: coordinates, requestMapRecenter: false)
+            guard !Task.isCancelled, locationIntent == intent else { return }
+            applyCurrentLocationSearch(using: coordinates, requestMapRecenter: true)
         } catch {
+            guard !Task.isCancelled, locationIntent == intent else { return }
             let nextPermissionState = resolvedPermissionState(for: error)
             locationPermissionState = nextPermissionState
-            if nextPermissionState != .granted {
-                currentDeviceLocation = nil
-            }
+            if nextPermissionState != .granted { currentDeviceLocation = nil }
             locationError = error.localizedDescription
             shouldFocusSearchField = false
         }
@@ -582,7 +628,7 @@ public final class SearchViewModel {
         dismissFirstLaunchIfNeeded()
         refreshLocationPermissionState()
 
-        if let currentDeviceLocation {
+        if let currentDeviceLocation, locationPermissionState == .granted {
             applyCurrentLocationSearch(using: currentDeviceLocation, requestMapRecenter: true)
             return
         }
@@ -592,10 +638,16 @@ public final class SearchViewModel {
 
     public func refreshLocationPermissionState() {
         locationPermissionState = locationProvider.permissionState()
+        if shouldShowLocationSettingsCTA || locationPermissionState == .servicesDisabled { currentDeviceLocation = nil }
+    }
+
+    func searchFieldDidFocus() {
+        dismissFirstLaunchIfNeeded()
+        beginManualSearch()
     }
 
     public func focusSearchField() {
-        dismissFirstLaunchIfNeeded()
+        searchFieldDidFocus()
         shouldFocusSearchField = true
     }
 
@@ -932,6 +984,7 @@ public final class SearchViewModel {
 
     private func refresh(trigger: SearchTrigger = .automatic) {
         let start = ProcessInfo.processInfo.systemUptime
+        if trigger == .filter { pendingMapCenter = nil }
         let catalog = kindergartenRepo.kindergartens
         guard !catalog.isEmpty else {
             deferredTrigger = trigger
@@ -970,6 +1023,10 @@ public final class SearchViewModel {
             }
         }
 
+        areaWasExpanded = requestedRadius != filters.radiusKM
+        if let highlightedMarkerID, !workingResults.contains(where: { $0.kindercode == highlightedMarkerID }) {
+            self.highlightedMarkerID = nil
+        }
         results = workingResults
         scheduleSearchAnalytics(trigger: trigger, start: start, expanded: requestedRadius != filters.radiusKM)
         refreshSelectedKindergarten()

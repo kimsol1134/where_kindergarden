@@ -77,6 +77,7 @@ struct KakaoSearchMapSurface: View {
     let selectedKindergartenID: String?
     let currentLocationRecenterRequestID: Int
     @Binding var runtimeMessage: String?
+    let onAreaMoved: (Coordinates) -> Void
     let onMarkerTap: (String) -> Void
 
     private var state: SearchMapViewState {
@@ -94,13 +95,13 @@ struct KakaoSearchMapSurface: View {
 #if os(iOS) && canImport(UIKit) && canImport(KakaoMapsSDK)
             if let appKey {
                 KakaoSearchMapRepresentable(appKey: appKey, state: state,
-                                            runtimeMessage: $runtimeMessage, onMarkerTap: onMarkerTap)
+                                            runtimeMessage: $runtimeMessage, onAreaMoved: onAreaMoved, onMarkerTap: onMarkerTap)
             }
             if appKey == nil || runtimeMessage != nil {
-                NeighborhoodMap(state: state, onMarkerTap: onMarkerTap)
+                NeighborhoodMap(state: state, onAreaMoved: onAreaMoved, onMarkerTap: onMarkerTap)
             }
 #else
-            NeighborhoodMap(state: state, onMarkerTap: onMarkerTap)
+            NeighborhoodMap(state: state, onAreaMoved: onAreaMoved, onMarkerTap: onMarkerTap)
 #endif
         }
     }
@@ -109,6 +110,7 @@ struct KakaoSearchMapSurface: View {
 /// Keeps the real search center, school pins and detail actions available when Kakao cannot render.
 private struct NeighborhoodMap: View {
     let state: SearchMapViewState
+    let onAreaMoved: (Coordinates) -> Void
     let onMarkerTap: (String) -> Void
     @State private var camera: MapCameraPosition = .automatic
 
@@ -135,13 +137,19 @@ private struct NeighborhoodMap: View {
                         .frame(width: 28, height: 28)
                         .background(pin.compareOrder == nil ? Color.white : jadeDeep, in: Circle())
                         .foregroundStyle(pin.compareOrder == nil ? jadeDeep : .white)
-                        .overlay(Circle().stroke(jadeDeep, lineWidth: 1))
+                        .overlay(Circle().stroke(jadeDeep, lineWidth: state.selectedKindergartenID == pin.id ? 3 : 1))
+                        .accessibilityAddTraits(state.selectedKindergartenID == pin.id ? .isSelected : [])
                         .frame(width: 44, height: 44).contentShape(Rectangle())
                     }.buttonStyle(.plain).accessibilityLabel(pin.title)
                 }.annotationTitles(.hidden)
             }
         }
         .mapStyle(.standard(pointsOfInterest: .excludingAll))
+        .onMapCameraChange(frequency: .onEnd) { context in
+            guard camera.positionedByUser else { return }
+            let center = context.region.center
+            onAreaMoved(Coordinates(lat: center.latitude, lng: center.longitude))
+        }
         .onChange(of: state, initial: true) { old, new in
             let command = SearchMapCameraDecision.command(previousRenderedState: old == new ? nil : old,
                                                           nextState: new, isPerformingExplicitCurrentLocationRecenter: false)
@@ -178,12 +186,14 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
     let appKey: String
     let state: SearchMapViewState
     @Binding var runtimeMessage: String?
+    let onAreaMoved: (Coordinates) -> Void
     let onMarkerTap: (String) -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
             appKey: appKey,
             runtimeMessage: $runtimeMessage,
+            onAreaMoved: onAreaMoved,
             onMarkerTap: onMarkerTap
         )
     }
@@ -209,6 +219,7 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
 
         private let appKey: String
         private let runtimeMessage: Binding<String?>
+        private let onAreaMoved: (Coordinates) -> Void
         private let onMarkerTap: (String) -> Void
 
         private weak var container: KMViewContainer?
@@ -235,10 +246,12 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
         init(
             appKey: String,
             runtimeMessage: Binding<String?>,
+            onAreaMoved: @escaping (Coordinates) -> Void,
             onMarkerTap: @escaping (String) -> Void
         ) {
             self.appKey = appKey
             self.runtimeMessage = runtimeMessage
+            self.onAreaMoved = onAreaMoved
             self.onMarkerTap = onMarkerTap
         }
 
@@ -548,6 +561,10 @@ private struct KakaoSearchMapRepresentable: UIViewRepresentable {
             )
 
             completeActiveCurrentLocationRecenter(on: kakaoMap, reason: "cameraDidStopped")
+            guard by != .notUserAction, !kakaoMap.viewRect.isEmpty else { return }
+            let point = kakaoMap.getPosition(CGPoint(x: kakaoMap.viewRect.midX, y: kakaoMap.viewRect.midY)).wgsCoord
+            let moved = Coordinates(lat: point.latitude, lng: point.longitude)
+            DispatchQueue.main.async { [weak self] in self?.onAreaMoved(moved) }
         }
 
         private static func describe(_ mode: RenderMode) -> String {

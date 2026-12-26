@@ -147,15 +147,13 @@ public struct SearchHomeView: View {
                     center: viewModel.userLocation,
                     currentLocation: viewModel.currentDeviceLocation,
                     markers: mapMarkers,
-                    selectedKindergartenID: viewModel.selectedKindergarten?.kindercode,
+                    selectedKindergartenID: viewModel.selectedKindergarten?.kindercode ?? viewModel.highlightedMarkerID,
                     currentLocationRecenterRequestID: currentLocationRecenterRequestID,
-                    runtimeMessage: $mapRuntimeMessage
+                    runtimeMessage: $mapRuntimeMessage,
+                    onAreaMoved: viewModel.mapDidMove(to:)
                 ) { kindercode in
-                    guard let kindergarten = viewModel.results.first(where: { $0.kindercode == kindercode }) else {
-                        return
-                    }
+                    viewModel.highlightMarker(id: kindercode)
                     updateResultsDetent(.mid)
-                    viewModel.select(kindergarten: kindergarten, source: "map_marker")
                 }
                 .ignoresSafeArea()
 
@@ -224,6 +222,21 @@ public struct SearchHomeView: View {
                         )
                     }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if !isSearchPanelPresented && viewModel.pendingMapCenter != nil && selectedResultsDetent != .expanded {
+                    Button {
+                        viewModel.searchThisArea()
+                        updateResultsDetent(.mid)
+                    } label: {
+                        Label("이 지역 검색", systemImage: "magnifyingglass")
+                            .font(.subheadline.bold()).frame(minHeight: 44).padding(.horizontal, 16)
+                            .foregroundStyle(.white).background(jadeDeep, in: Capsule())
+                    }
+                    .shadow(color: .black.opacity(0.13), radius: 6, y: 2)
+                    .accessibilityIdentifier("search.mapArea")
+                    .padding(.bottom, 14).offset(y: -liveSheetHeight)
                 }
             }
             .overlay(alignment: .bottomTrailing) {
@@ -459,6 +472,7 @@ private struct SearchChrome: View {
             .solidPanel(cornerRadius: CornerRadius.xlarge, tint: paperWhite.opacity(0.98))
             .shadow(color: inkBlack.opacity(0.04), radius: 4, y: 2)
             .onChange(of: isSearchFieldFocused) { _, isFocused in
+                if isFocused { viewModel.searchFieldDidFocus() }
                 isSuggestionPanelPresented = isFocused
             }
             .onChange(of: isSuggestionPanelPresented) { _, isPresented in
@@ -474,6 +488,25 @@ private struct SearchChrome: View {
             }
 
             if !shouldShowSuggestionPanel {
+                HStack(spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(viewModel.displayArea).font(.subheadline.bold()).lineLimit(1)
+                        let count = viewModel.isCatalogLoading ? "확인 중" : "\(viewModel.results.count)곳"
+                        let expansion = viewModel.areaWasExpanded ? " · 자동 확대" : ""
+                        Text("반경 \(Int(viewModel.filters.radiusKM))km · \(count)\(expansion)")
+                            .font(.caption).foregroundStyle(slateBlue)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("search.areaSummary")
+                    Spacer(minLength: 0)
+                    Button(action: viewModel.focusSearchField) {
+                        Label("다른 동네 찾기", systemImage: "location.magnifyingglass")
+                            .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                    }.foregroundStyle(jadeDeep).accessibilityIdentifier("search.chooseArea")
+                }
+                .padding(.horizontal, 14).padding(.vertical, 3)
+                .solidPanel(cornerRadius: CornerRadius.medium)
+
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         Button {
@@ -771,9 +804,9 @@ private struct ResultSheet: View {
             }
         }
         if let lens = viewModel.activeSearchLens {
-            return "\(viewModel.locationLabel) 근처 \(lens.label) \(results.count)곳"
+            return "\(viewModel.displayArea) 근처 \(lens.label) \(results.count)곳"
         }
-        return "\(viewModel.locationLabel) 근처 \(results.count)곳"
+        return "\(viewModel.displayArea) 근처 \(results.count)곳"
     }
 
     @ViewBuilder
@@ -874,7 +907,7 @@ private struct ResultSheet: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(sectionTitle)
-                        .font(.title3.weight(.bold))
+                        .font(.title3.weight(.bold)).lineLimit(2)
                         .foregroundStyle(inkBlack)
                     Text(summaryText)
                         .font(.footnote)
@@ -902,41 +935,49 @@ private struct ResultSheet: View {
                 emptyContent
                     .frame(maxHeight: .infinity, alignment: .top)
             } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {
-                            let last = PublicDataManifest.dateLabel(viewModel.manifest?.catalog?.checkedAt)
-                            Text("유치원알리미 · \(last) 확인 · 이전 자료 포함. 더보기에서 다시 확인할 수 있어요.")
-                                .font(.footnote).foregroundStyle(slateBlue)
-                        }
-                        if !recentSearchPreview.isEmpty {
-                            RecentSearchSummaryStrip(searches: recentSearchPreview) { search in
-                                viewModel.restoreRecentSearch(search)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 12) {
+                            if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {
+                                let last = PublicDataManifest.dateLabel(viewModel.manifest?.catalog?.checkedAt)
+                                Text("유치원알리미 · \(last) 확인 · 이전 자료 포함. 더보기에서 다시 확인할 수 있어요.")
+                                    .font(.footnote).foregroundStyle(slateBlue)
                             }
-                        }
+                            if !recentSearchPreview.isEmpty {
+                                RecentSearchSummaryStrip(searches: recentSearchPreview) { search in
+                                    viewModel.restoreRecentSearch(search)
+                                }
+                            }
 
-                        LazyVStack(spacing: 12) {
-                            ForEach(Array(results.enumerated()), id: \.element.kindercode) { index, kindergarten in
-                                SearchResultCard(
-                                    kindergarten: kindergarten,
-                                    isCompared: comparedIDs.contains(kindergarten.kindercode),
-                                    isFavorite: favoriteIDs.contains(kindergarten.kindercode),
-                                    vacancyCount: viewModel.vacancyCount(for: kindergarten.kindercode),
-                                    reviewCount: viewModel.reviews(for: kindergarten.kindercode).count,
-                                    onTap: {
-                                        viewModel.select(
-                                            kindergarten: kindergarten,
-                                            source: "result_card",
-                                            rankPosition: index + 1
-                                        )
-                                    },
-                                    onToggleCompare: { viewModel.toggleCompare(for: kindergarten, source: "result_card") },
-                                    onToggleFavorite: { viewModel.toggleFavorite(for: kindergarten, source: "result_card") }
-                                )
+                            LazyVStack(spacing: 12) {
+                                ForEach(Array(results.enumerated()), id: \.element.kindercode) { index, kindergarten in
+                                    SearchResultCard(
+                                        kindergarten: kindergarten,
+                                        isHighlighted: viewModel.highlightedMarkerID == kindergarten.kindercode,
+                                        isCompared: comparedIDs.contains(kindergarten.kindercode),
+                                        isFavorite: favoriteIDs.contains(kindergarten.kindercode),
+                                        vacancyCount: viewModel.vacancyCount(for: kindergarten.kindercode),
+                                        reviewCount: viewModel.reviews(for: kindergarten.kindercode).count,
+                                        onTap: {
+                                            viewModel.select(
+                                                kindergarten: kindergarten,
+                                                source: viewModel.highlightedMarkerID == kindergarten.kindercode ? "map_marker" : "result_card",
+                                                rankPosition: index + 1
+                                            )
+                                        },
+                                        onToggleCompare: { viewModel.toggleCompare(for: kindergarten, source: "result_card") },
+                                        onToggleFavorite: { viewModel.toggleFavorite(for: kindergarten, source: "result_card") }
+                                    )
+                                    .id(kindergarten.kindercode)
+                                }
                             }
                         }
+                        .padding(.bottom, 8)
                     }
-                    .padding(.bottom, 8)
+                    .onChange(of: viewModel.highlightedMarkerID, initial: true) { _, id in
+                        guard let id else { return }
+                        withAnimation { proxy.scrollTo(id, anchor: .top) }
+                    }
                 }
                 .frame(maxHeight: .infinity, alignment: .top)
             }
@@ -948,6 +989,7 @@ private struct ResultSheet: View {
 
 private struct SearchResultCard: View {
     let kindergarten: Kindergarten
+    let isHighlighted: Bool
     let isCompared: Bool
     let isFavorite: Bool
     let vacancyCount: Int
@@ -958,6 +1000,16 @@ private struct SearchResultCard: View {
 
     @ScaledMetric(relativeTo: .body) private var cardPadding: CGFloat = 16
 
+    private var closeTimeText: String {
+        guard let hours = SchoolHours(disclosed: kindergarten.operationHours) else { return "종료 시각 확인 필요" }
+        return "공시 종료 " + SchoolHours.clock(hours.end)
+    }
+
+    private var busText: String {
+        if kindergarten.hasBus { return kindergarten.busCount > 0 ? "통학차량 \(kindergarten.busCount)대" : "통학차량 운영" }
+        return kindergarten.busCount == 0 ? "통학차량 미운영" : "통학차량 확인 필요"
+    }
+
     private var distanceText: String {
         kindergarten.distance >= 0 ? String(format: "%.1fkm", kindergarten.distance) : "거리 확인 전"
     }
@@ -966,11 +1018,16 @@ private struct SearchResultCard: View {
         HStack(alignment: .top, spacing: 8) {
             Button(action: onTap) {
                 VStack(alignment: .leading, spacing: 7) {
+                    if isHighlighted {
+                        Label("지도에서 선택", systemImage: "mappin.circle.fill").font(.caption.bold()).foregroundStyle(jadeDeep)
+                    }
                     Text(kindergarten.name).font(.headline).foregroundStyle(inkBlack)
                     Text("\(kindergarten.type.label) · 직선 \(distanceText)")
                         .font(.subheadline).foregroundStyle(slateBlue)
-                    Label(kindergarten.operationHours ?? "운영시간 확인 필요", systemImage: "clock")
+                    Label(closeTimeText, systemImage: "clock")
                         .font(.subheadline).monospacedDigit().foregroundStyle(inkBlack)
+                    Label(busText, systemImage: "bus")
+                        .font(.subheadline).foregroundStyle(inkBlack)
                     if reviewCount > 0 || vacancyCount > 0 {
                         Text([reviewCount > 0 ? "후기 \(reviewCount)건" : nil,
                               vacancyCount > 0 ? "공식 결원 \(vacancyCount)명" : nil]
@@ -982,7 +1039,7 @@ private struct SearchResultCard: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(kindergarten.name), \(kindergarten.type.label), 직선거리 \(distanceText), 공시 운영시간 \(kindergarten.operationHours ?? "확인 필요"). 상세 보기")
+            .accessibilityLabel("\(kindergarten.name), \(kindergarten.type.label), 직선거리 \(distanceText), \(closeTimeText), \(busText). 상세 보기")
             VStack(alignment: .trailing, spacing: 2) {
                 Button(action: onToggleFavorite) {
                     Image(systemName: isFavorite ? "heart.fill" : "heart")
@@ -998,6 +1055,12 @@ private struct SearchResultCard: View {
                 .accessibilityLabel(isCompared ? "비교에서 빼기" : "비교에 담기")
             }.buttonStyle(.plain).foregroundStyle(jadeDeep)
         }.padding(cardPadding).solidPanel()
+        .overlay {
+            if isHighlighted {
+                RoundedRectangle(cornerRadius: CornerRadius.large).stroke(jadeDeep, lineWidth: 2)
+                    .allowsHitTesting(false)
+            }
+        }
     }
 }
 
