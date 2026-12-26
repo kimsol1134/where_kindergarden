@@ -231,7 +231,7 @@ export function MapView({ mobileView, onToggleMobileView, onLocate, locating: is
 
       {selected && isLoaded && (
         <div className="absolute inset-x-4 bottom-4 z-20 mx-auto flex max-w-md items-center gap-2 rounded-2xl bg-white p-4 shadow-lg">
-          <button className="min-h-11 min-w-0 flex-1 text-left" onClick={() => setDetailId(selected.kindercode)}>
+          <button className="min-h-11 min-w-0 flex-1 text-left" onClick={() => setDetailId(selected.kindercode, 'map')}>
             <strong className="block text-emerald-900">{selected.name} 상세 보기</strong>
             <span className="text-sm">{selected.distance.toFixed(1)}km · {selected.operationHours || '시간 확인 필요'}</span>
           </button>

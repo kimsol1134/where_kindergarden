@@ -1,6 +1,7 @@
 'use client';
 
 import XCircle from 'lucide-react/dist/esm/icons/x-circle';
+import { measureWeb } from '@/lib/web-milestones';
 import { useEffect, useState } from 'react';
 import { ConsultationButton } from '@/components/search/Consultation';
 import { UndoComparison } from './ReplacementDialog';
@@ -33,6 +34,13 @@ interface CompareGridProps {
 }
 
 export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
+  const meaningful = items.length >= 2;
+  useEffect(() => {
+    if (!meaningful) return;
+    const source = readOnly ? 'shared' : 'saved';
+    const timer = window.setTimeout(() => measureWeb({ name: 'Compare Viewed', source }), 0);
+    return () => clearTimeout(timer);
+  }, [readOnly, meaningful]);
   const { removeItem } = useCompareStore();
   const { data: vacancy, loadData, isLoading, error } = useVacancyStore();
   useEffect(() => { void loadData(); }, [loadData]);
@@ -181,7 +189,7 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
         <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
           <h2 className="text-sm font-bold text-amber-900">상담 때 확인할 질문</h2>
           {!readOnly && <div className="mt-3 flex flex-wrap gap-2">
-            {items.map(row => <ConsultationButton key={row.kindercode} school={row} />)}
+            {items.map(row => <ConsultationButton source="compare" key={row.kindercode} school={row} />)}
           </div>}
           <ol className="mt-3 space-y-2">
             {consultationQuestions.map((question, index) => (

@@ -5,6 +5,9 @@ import { SchedulePicker } from './SchedulePicker';
 import { UndoComparison } from '@/components/compare/ReplacementDialog';
 import { DataSourceNote } from '@/components/DataSourceNote';
 import { isExpired, koreanDay } from '@/lib/vacancy/presentation';
+import Link from 'next/link';
+import { measureWeb } from '@/lib/web-milestones';
+import { useSearchStore } from '@/stores/searchStore';
 import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import X from 'lucide-react/dist/esm/icons/x';
@@ -125,6 +128,12 @@ export function KindergartenDetailPanel({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const typeStyle = TYPE_STYLES[kindergarten.type];
+
+  useEffect(() => {
+    const source = useSearchStore.getState().detailSource;
+    const timer = window.setTimeout(() => measureWeb({ name: 'Detail Opened', source }), 0);
+    return () => clearTimeout(timer);
+  }, [kindergarten.kindercode]);
 
   useEffect(() => {
     if (typeof window.matchMedia !== 'function') return;
@@ -339,6 +348,10 @@ export function KindergartenDetailPanel({
               <span className="text-xs text-[var(--brand-ink-soft)]">{kindergarten.distance >= 0 ? '직선 ' + kindergarten.distance.toFixed(1) + 'km' : '거리 확인 필요'}</span>
             </div>
             <h3 className="text-2xl font-bold text-[var(--brand-ink)] mb-4">{kindergarten.name}</h3>
+            <Link prefetch={false} className="inline-block pb-4 pt-1 font-medium text-emerald-900 underline"
+              href={'/kindergarten/' + kindergarten.kindercode + '/'}>
+              이 유치원 공시 요약과 앱 링크
+            </Link>
 
             <div className="space-y-2.5">
               <div className="flex items-start gap-3 text-sm text-[var(--brand-ink-soft)]">
@@ -465,7 +478,7 @@ export function KindergartenDetailPanel({
                     />
                   </div>
                   <div className="text-right text-xs text-[var(--brand-ink-soft)]/60 mt-1">
-                    여유 정원 {Math.max(0, kindergarten.capacity - kindergarten.currentCount)}명
+                    공시 정원과 현원의 차이 {Math.abs(kindergarten.capacity - kindergarten.currentCount)}명
                   </div>
                </div>
             </div>

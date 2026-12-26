@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { measureWeb } from '@/lib/web-milestones';
 import { ActionDialog } from '@/components/common/ActionDialog';
 import { questionsFor, useConsultationStore, bySchool } from '@/stores/consultationStore';
 import { useKindergartenStore, useSearchStore } from '@/stores';
@@ -8,7 +9,7 @@ import { storageWarning } from '@/lib/local-collections';
 import { fitNote, parseHours } from '@/lib/search/hours';
 import type { Kindergarten } from '@/types';
 
-export function ConsultationButton({ school }: { school: Kindergarten }) {
+export function ConsultationButton({ school, source = 'detail' }: { school: Kindergarten; source?: 'detail' | 'compare' }) {
   const [action, setAction] = useState<'choose' | 'view' | null>(null);
   const [notice, setNotice] = useState('');
   const close = () => { setAction(null); setNotice(''); };
@@ -18,14 +19,15 @@ export function ConsultationButton({ school }: { school: Kindergarten }) {
         className="min-h-11 rounded-xl bg-emerald-50 px-3 text-left text-sm font-semibold text-emerald-900">
         {school.name} 상담 질문 고르기
       </button>
-      {action === 'choose' && <QuestionChoices school={school} onClose={close}
+      {action === 'choose' && <QuestionChoices source={source} school={school} onClose={close}
         onList={message => { setNotice(message); setAction('view'); }} />}
       {action === 'view' && <Checklist onClose={close} notice={notice} />}
     </>
   );
 }
 
-function QuestionChoices({ school, onClose, onList }: {
+function QuestionChoices({ school, onClose, onList, source }: {
+  source: 'detail' | 'compare';
   school: Kindergarten; onClose: () => void; onList: (message: string) => void;
 }) {
   const [selected, setSelected] = useState<string[]>([]);
@@ -35,6 +37,7 @@ function QuestionChoices({ school, onClose, onList }: {
   const options = questionsFor(school, hours);
   const add = () => {
     const added = save(options.filter(item => selected.includes(item.id)));
+    if (added > 0 && !storageWarning()) measureWeb({ name: 'Question Saved', source });
     onList(storageWarning() ? '저장 공간이 부족해 브라우저를 닫으면 질문이 사라질 수 있어요.'
       : added > 0 ? '새 질문 ' + added + '개를 이 기기에 저장했어요.' : '이미 저장한 질문이에요.');
   };

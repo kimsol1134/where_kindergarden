@@ -1,4 +1,5 @@
 import type { SchoolHours } from '@/lib/search/hours';
+import type { DetailSource } from '@/lib/web-milestones';
 import { create } from 'zustand';
 import type { Coordinates, Kindergarten, RadiusOption } from '@/types';
 import { RADIUS_DEFAULT } from '@/types';
@@ -50,6 +51,7 @@ interface SearchState {
   // UI 상태
   viewMode: ViewMode;
   selectedId: string | null;
+  detailSource: DetailSource;
   detailId: string | null; // 상세 패널에 표시할 유치원 ID
 }
 
@@ -87,7 +89,7 @@ interface SearchActions {
   // UI
   setViewMode: (mode: ViewMode) => void;
   setSelectedId: (id: string | null) => void;
-  setDetailId: (id: string | null) => void;
+  setDetailId: (id: string | null, source?: DetailSource) => void;
   getDetailKindergarten: () => Kindergarten | null;
 
   // 유틸리티
@@ -119,6 +121,7 @@ const initialState: SearchState = {
   sortBy: 'distance',
   viewMode: 'split',
   selectedId: null,
+  detailSource: 'list',
   detailId: null,
 };
 
@@ -293,8 +296,8 @@ export const useSearchStore = create<SearchState & SearchActions>((set, get) => 
     set({ selectedId: id });
   },
 
-  setDetailId: (id) => {
-    set({ detailId: id, selectedId: id });
+  setDetailId: (id, source = 'list') => {
+    set({ detailId: id, selectedId: id, detailSource: source, locationIntent: get().locationIntent + 1 });
   },
 
   getDetailKindergarten: () => {

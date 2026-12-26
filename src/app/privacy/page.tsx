@@ -216,6 +216,7 @@ export default function PrivacyPage() {
                   <h3 className="font-semibold text-[var(--brand-ink)] mb-1">웹 브라우저</h3>
                   <p className="text-[var(--brand-ink-soft)] text-sm">
                     Vercel Web Analytics로 화면 종류별 방문과 기능 사용을 집계합니다.
+                    브라우저와 설치형 웹앱, 운영체제 유형, 유입 경로 유형을 구분합니다.
                     분석 주소에서 검색어, 좌표, 주소, 기관 코드와 공유 목록을 제외합니다.
                     아래 설정은 이 브라우저에 저장되며 추적 거부 설정을 우선합니다.
                   </p>

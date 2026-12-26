@@ -272,7 +272,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
                   <button key={row.kindercode} className="block w-full rounded-xl bg-white p-3 text-left"
                     onClick={() => {
                       setLocation({ lat: row.lat, lng: row.lng }, row.address);
-                      setDetailId(row.kindercode);
+                      setDetailId(row.kindercode, 'outside_radius');
                     }}>
                     <strong>{row.name} · {row.distance?.toFixed(1)}km</strong>
                     <span className="block text-sm text-slate-600">{row.address}</span>

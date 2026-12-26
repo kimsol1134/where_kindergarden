@@ -138,7 +138,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
     (kindergarten: KindergartenSearchResult) => {
       selectKindergarten(kindergarten);
       setLocation({ lat: kindergarten.lat, lng: kindergarten.lng }, kindergarten.address);
-      setDetailId(kindergarten.kindercode);
+      setDetailId(kindergarten.kindercode, 'suggestion');
       inputRef.current?.blur();
     },
     [selectKindergarten, setLocation, setDetailId]

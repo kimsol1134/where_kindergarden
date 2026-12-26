@@ -23,6 +23,7 @@
     "sync:reviews-catalog": "tsx scripts/sync-reviews-with-catalog.ts",
     "refresh:data": "pnpm sync:region-codes && pnpm sync:kindergartens && pnpm sync:reviews-catalog && pnpm sync:vacancy && pnpm validate:data -- --write-manifest",
     "validate:data": "tsx scripts/validate-public-data.ts",
+    "verify:school-pages": "tsx scripts/verify-school-pages.ts",
     "verify:data:production": "tsx scripts/verify-production-data.ts",
     "collect:reviews": "tsx scripts/collect-reviews.ts",
     "collect:reviews:v3": "tsx scripts/collect-reviews-v3.ts",

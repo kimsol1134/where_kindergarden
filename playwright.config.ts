@@ -31,7 +31,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `node node_modules/next/dist/bin/next dev --turbopack --hostname 127.0.0.1 --port ${e2ePort}`,
+    command: process.env.PLAYWRIGHT_STATIC_EXPORT === '1'
+      ? 'python3 -m http.server --directory out --bind 127.0.0.1 ' + e2ePort
+      : `node node_modules/next/dist/bin/next dev --turbopack --hostname 127.0.0.1 --port ${e2ePort}`,
     url: e2eBaseUrl,
     // Never attach to an unrelated local service that happens to own the port.
     reuseExistingServer: false,
