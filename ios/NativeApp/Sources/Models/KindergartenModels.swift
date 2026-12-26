@@ -481,10 +481,17 @@ public struct CompareSelection: Codable, Hashable, Sendable {
     public private(set) var ids: [String]
 
     public init(ids: [String] = []) {
-        self.ids = Array(ids.prefix(Self.limit))
+        var seen = Set<String>()
+        self.ids = Array(ids.filter { !$0.isEmpty && seen.insert($0).inserted }.prefix(Self.limit))
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(ids: try container.decode([String].self, forKey: .ids))
     }
 
     public mutating func toggle(id: String) {
+        guard !id.isEmpty else { return }
         if let index = ids.firstIndex(of: id) {
             ids.remove(at: index)
             return

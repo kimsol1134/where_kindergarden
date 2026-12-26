@@ -66,6 +66,7 @@ public final class SearchViewModel {
     private let kindergartenRepo: any KindergartenProviding
     private let reviewRepo: any ReviewProviding
     private let vacancyRepo: any VacancyProviding
+    let comparisonActions: ComparisonActions
     private let compareRepo: any CompareStoring
     private let favoriteRepo: any FavoriteStoring
     private let recentSearchRepo: any RecentSearchStoring
@@ -149,6 +150,8 @@ public final class SearchViewModel {
         self.reviewRepo = reviewRepo
         self.vacancyRepo = vacancyRepo
         self.compareRepo = compareRepo
+        self.comparisonActions = ComparisonActions(compare: compareRepo, catalog: kindergartenRepo,
+                                                   analytics: analytics, router: router)
         self.favoriteRepo = favoriteRepo
         self.recentSearchRepo = recentSearchRepo
         self.searchUseCase = searchUseCase
@@ -745,6 +748,7 @@ public final class SearchViewModel {
     }
 
     private func trackDetailPresented(for kindergarten: Kindergarten) {
+        router.noteDetail(kindergarten.kindercode)
         let properties: AnalyticsProperties
         if case .string(let pendingID) = pendingDetailAnalyticsProperties?["kindercode"],
            pendingID == kindergarten.kindercode {
@@ -771,30 +775,8 @@ public final class SearchViewModel {
     // MARK: - Compare & Favorite
 
     public func toggleCompare(for kindergarten: Kindergarten, source: String = "search") {
-        let result = compareRepo.toggle(id: kindergarten.kindercode)
-        switch result {
-        case .added:
-            let compareCount = compareRepo.selection.ids.count
-            analytics?.track(event: .comparisonAdded, properties: [
-                "kindergarten_id": .string(kindergarten.kindercode),
-                "kindercode": .string(kindergarten.kindercode),
-                "source": .string(source),
-                "compare_count": .int(compareCount),
-            ])
-            refreshSelectedKindergarten()
-            router.showToast(.success("비교할 원 \(compareCount)곳을 담았어요"))
-        case .removed:
-            analytics?.track(event: .comparisonRemoved, properties: [
-                "kindergarten_id": .string(kindergarten.kindercode),
-                "kindercode": .string(kindergarten.kindercode),
-                "source": .string(source),
-                "compare_count": .int(compareRepo.selection.ids.count),
-            ])
-            refreshSelectedKindergarten()
-            router.showToast(.success("비교에서 뺐어요"))
-        case .limitReached:
-            router.showToast(.warning("비교는 최대 3곳까지 가능해요"))
-        }
+        comparisonActions.toggle(kindergarten, source: source)
+        refreshSelectedKindergarten()
     }
 
     public func toggleFavorite(for kindergarten: Kindergarten, source: String = "search") {

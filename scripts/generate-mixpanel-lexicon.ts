@@ -71,7 +71,7 @@ const EVENT_PROPERTIES: Record<string, readonly string[]> = {
   "Detail Opened": DETAIL,
   "Favorite Added": ["kindercode", "source"],
   "Favorite Removed": ["kindercode", "source"],
-  "Comparison Added": ["kindercode", "source", "compare_count"],
+  "Comparison Added": ["kindercode", "source", "compare_count", "is_replacement", "detail_seen_in_run"],
   "Comparison Removed": ["kindercode", "source", "compare_count"],
   "Compare Viewed": ["compare_count"],
   "Compare Share Initiated": SHARE,

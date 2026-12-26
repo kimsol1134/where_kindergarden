@@ -116,4 +116,86 @@ final class CompareAnalyticsSemanticsTests: XCTestCase {
         XCTAssertEqual(results.last?.properties["result"], .string("unconfirmed"))
         XCTAssertEqual(analytics.events.filter { $0.event == .compareShared }.count, 12)
     }
+
+    func testSuggestionsRankSimilarClosingTimeAndOnlyAddOnDemand() async throws {
+        let analytics = MockAnalytics()
+        let vm = await makeViewModel(selection: CompareSelection(ids: ["A001"]), analytics: analytics)
+        let options = vm.alternatives
+        XCTAssertEqual(options.map(\.id), ["A003", "A002"])
+        let candidate = try XCTUnwrap(options.first)
+        XCTAssertEqual(candidate.closingDifference, 0)
+        XCTAssertTrue(candidate.reason.contains("종료 시각 같음"))
+        XCTAssertEqual(vm.comparedKindergartens.count, 1)
+        XCTAssertFalse(analytics.events.contains { $0.event == .comparisonAdded })
+        vm.addAlternative(candidate)
+        vm.addAlternative(candidate)
+        XCTAssertEqual(vm.comparedKindergartens.map(\.kindercode), ["A001", "A003"])
+        XCTAssertTrue(vm.alternatives.isEmpty)
+        let added = analytics.events.filter { $0.event == .comparisonAdded }
+        XCTAssertEqual(added.count, 1)
+        XCTAssertEqual(added.first?.properties["source"], .string("recommended"))
+    }
+
+    func testSwapConfirmationUndoPersistenceAndConflictingChanges() async throws {
+        let catalog = KindergartenRepository(loader: { try JSONEncoder().encode(NativePreviewFixtures.kindergartens) })
+        await catalog.load()
+        let persistence = NativeAppPersistence(store: InMemoryNativeAppStore())
+        let repository = CompareRepository(persistence: persistence)
+        let original = CompareSelection(ids: ["A001", "retired", "A002"])
+        repository.replace(with: original)
+        let router = AppRouter()
+        let analytics = MockAnalytics()
+        let flow = ComparisonActions(compare: repository, catalog: catalog, analytics: analytics, router: router)
+        let candidate = Kindergarten(raw: try XCTUnwrap(catalog.lookup["A003"]), distance: 2)
+        router.noteDetail(candidate.kindercode)
+        flow.toggle(candidate, source: "detail")
+        let request = try XCTUnwrap(flow.request)
+        XCTAssertEqual(repository.selection, original)
+        XCTAssertEqual(request.slots[1].id, "retired")
+        XCTAssertTrue(analytics.events.isEmpty)
+        flow.request = nil
+        XCTAssertEqual(repository.selection, original)
+        flow.toggle(candidate, source: "saved")
+        let next = try XCTUnwrap(flow.request)
+        flow.replace(next.slots[1], in: next)
+        XCTAssertEqual(repository.selection.ids, ["A001", "A003", "A002"])
+        XCTAssertEqual(persistence.restore().compareSelection, repository.selection)
+        XCTAssertTrue(flow.canUndo)
+        let added = try XCTUnwrap(analytics.events.last { $0.event == .comparisonAdded })
+        XCTAssertEqual(added.properties["detail_seen_in_run"], .bool(true))
+        XCTAssertEqual(added.properties["is_replacement"], .bool(true))
+        flow.undo()
+        XCTAssertFalse(flow.canUndo)
+        XCTAssertEqual(persistence.restore().compareSelection, original)
+        flow.toggle(candidate, source: "saved")
+        let stale = try XCTUnwrap(flow.request)
+        repository.remove(at: 0)
+        flow.replace(stale.slots[1], in: stale)
+        XCTAssertEqual(repository.selection.ids, ["retired", "A002"])
+        repository.replace(with: original)
+        flow.toggle(candidate, source: "saved")
+        let last = try XCTUnwrap(flow.request)
+        flow.replace(last.slots[1], in: last)
+        repository.remove(at: 0)
+        flow.undo()
+        XCTAssertEqual(repository.selection.ids, ["A003", "A002"])
+    }
+
+    func testUnresolvedSelectionRequiresDeliberateRemoval() async {
+        let vm = await makeViewModel(selection: CompareSelection(ids: ["A001", "retired", "A002"]),
+                                     analytics: MockAnalytics())
+        XCTAssertEqual(vm.unresolvableIDs, ["retired"])
+        XCTAssertNil(vm.shareURL())
+        vm.removeMissing("A001")
+        XCTAssertEqual(vm.comparedKindergartens.count, 2)
+        vm.removeMissing("retired")
+        XCTAssertTrue(vm.unresolvableIDs.isEmpty)
+        XCTAssertNotNil(vm.shareURL())
+    }
+
+    func testRestoredSelectionDeduplicatesBeforeCapping() throws {
+        let data = Data(#"{"ids":["","A","A","B","C","D"]}"#.utf8)
+        let decoded = try JSONDecoder().decode(CompareSelection.self, from: data)
+        XCTAssertEqual(decoded.ids, ["A", "B", "C"])
+    }
 }

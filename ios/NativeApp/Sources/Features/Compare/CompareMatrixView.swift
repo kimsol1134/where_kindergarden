@@ -15,8 +15,11 @@ struct CompareMatrixView: View {
     private struct Row: Identifiable {
         let title: String
         let values: [String]
+        let pinned: Bool
+        var differs: Bool { Set(values).count > 1 }
         var id: String { title }
-        init(_ title: String, _ values: [String]) {
+        init(_ title: String, _ values: [String], pinned: Bool = false) {
+            self.pinned = pinned
             self.title = title
             self.values = values
         }
@@ -24,12 +27,12 @@ struct CompareMatrixView: View {
 
     private var rows: [Row] {
         var list = [
-            Row("공시 운영시간", items.map { $0.operationHours ?? "확인 필요" }),
-            Row("직선거리", distanceLabels),
+            Row("공시 운영시간", items.map { $0.operationHours ?? "확인 필요" }, pinned: true),
+            Row("직선거리", distanceLabels, pinned: true),
             Row("기관 유형", items.map { $0.type.label }),
-            Row("통학차량", items.map { $0.hasBus ? "운영 · \($0.busCount)대" : "미운영" }),
+            Row("통학차량", items.map { $0.hasBus ? "운영 · \($0.busCount)대" : "미운영" }, pinned: true),
             Row("방과후", items.map { $0.hasAfterSchool ? "운영" : "미운영" }),
-            Row("공식 결원", vacancyLabels),
+            Row("공식 결원", vacancyLabels, pinned: true),
             Row("후기 원문", reviewLabels)
         ]
         if expanded {
@@ -46,12 +49,16 @@ struct CompareMatrixView: View {
                 Row("전화", items.map { $0.phone ?? "확인 필요" })
             ]
         }
-        return differencesOnly ? list.filter { Set($0.values).count > 1 } : list
+        return differencesOnly ? list.filter { $0.pinned || $0.differs } : list
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Toggle("차이점만 보기", isOn: $differencesOnly).font(.subheadline.bold())
+            if differencesOnly {
+                Label("시간·거리·차량·결원은 같은 값도 표시해요.", systemImage: "pin")
+                    .font(.footnote).foregroundStyle(slateBlue)
+            }
             Text("공시 결원과 정원은 등록 당시 기준이에요. 현재 모집 여부는 원에 확인하세요.")
                 .font(.footnote).foregroundStyle(slateBlue)
             if let distanceOrigin {
@@ -63,7 +70,13 @@ struct CompareMatrixView: View {
                 }
                 ForEach(rows) { row in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(row.title).font(.caption.bold()).foregroundStyle(slateBlue)
+                        HStack(spacing: 6) {
+                            if differencesOnly && row.pinned {
+                                Image(systemName: "pin.fill").accessibilityLabel("고정")
+                            }
+                            Text(row.title)
+                            if row.differs { Text("· 차이 있음") }
+                        }.font(.caption.bold()).foregroundStyle(slateBlue)
                         let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 8))
                         layout {
                             ForEach(items.indices, id: \.self) { index in

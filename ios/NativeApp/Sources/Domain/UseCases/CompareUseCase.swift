@@ -78,3 +78,41 @@ public struct CompareUseCase: Sendable {
         return components.url
     }
 }
+
+public struct ComparisonCandidate: Identifiable, Sendable {
+    public let school: Kindergarten
+    public let closingDifference: Int?
+    public var id: String { school.kindercode }
+    public var reason: String {
+        let distance = String(format: "담은 원에서 직선 %.1fkm", school.distance)
+        guard let closingDifference else { return distance + " · 종료 시각 확인 필요" }
+        let clock = closingDifference == 0 ? "공시 종료 시각 같음" : "공시 종료 \(closingDifference)분 차이"
+        return "\(distance) · \(clock)"
+    }
+}
+
+public extension CompareUseCase {
+    /// No home location is required. Rank by similar closing time within 5 km,
+    /// then by distance from the first school. Never modify the selection.
+    func alternatives(to selected: Kindergarten, catalog: [KindergartenRaw], limit: Int = 3) -> [ComparisonCandidate] {
+        guard limit > 0 else { return [] }
+        let base = SchoolHours(disclosed: selected.operationHours)
+        let nearby = KindergartenSearchEngine().search(raws: catalog, location: selected.location,
+                                                       filters: SearchFilters(radiusKM: 5))
+        let candidates = nearby.compactMap { school -> ComparisonCandidate? in
+            guard school.kindercode != selected.kindercode else { return nil }
+            let hours = SchoolHours(disclosed: school.operationHours)
+            let difference = base.flatMap { first in hours.map { abs($0.end - first.end) } }
+            return ComparisonCandidate(school: school, closingDifference: difference)
+        }
+        func group(_ item: ComparisonCandidate) -> Int {
+            guard let minutes = item.closingDifference else { return 2 }
+            return minutes <= 30 ? 0 : 1
+        }
+        return Array(candidates.sorted { a, b in
+            if group(a) != group(b) { return group(a) < group(b) }
+            if a.school.distance != b.school.distance { return a.school.distance < b.school.distance }
+            return a.id < b.id
+        }.prefix(limit))
+    }
+}

@@ -11,6 +11,7 @@ public final class SavedViewModel {
     private let favoriteRepo: any FavoriteStoring
     private let recentSearchRepo: any RecentSearchStoring
     private let kindergartenRepo: any KindergartenProviding
+    let comparisonActions: ComparisonActions
     private let compareRepo: any CompareStoring
     private let reviewRepo: any ReviewProviding
     private let vacancyRepo: (any VacancyProviding)?
@@ -35,6 +36,8 @@ public final class SavedViewModel {
         self.recentSearchRepo = recentSearchRepo
         self.kindergartenRepo = kindergartenRepo
         self.compareRepo = compareRepo
+        self.comparisonActions = ComparisonActions(compare: compareRepo, catalog: kindergartenRepo,
+                                                   analytics: analytics, router: router)
         self.reviewRepo = reviewRepo
         self.vacancyRepo = vacancyRepo
         self.analytics = analytics
@@ -63,7 +66,7 @@ public final class SavedViewModel {
     }
 
     func phoneURL(for schoolID: String) -> URL? {
-        guard let phone = kindergartenRepo.kindergartens.first(where: { $0.kindercode == schoolID })?.phone,
+        guard let phone = kindergartenRepo.lookup[schoolID]?.phone,
               !phone.filter(\.isNumber).isEmpty else { return nil }
         return URL(string: "tel:\(phone.filter(\.isNumber))")
     }
@@ -123,6 +126,7 @@ public final class SavedViewModel {
     // MARK: - Review Engagement
 
     private func trackDetailPresented(for kindergarten: Kindergarten) {
+        router.noteDetail(kindergarten.kindercode)
         var properties: AnalyticsProperties = [
             "kindergarten_id": .string(kindergarten.kindercode),
             "kindercode": .string(kindergarten.kindercode),
@@ -165,10 +169,17 @@ public final class SavedViewModel {
 
     // MARK: - Computed Properties
 
-    public var favoriteKindergartens: [Kindergarten] {
+    public var favoriteKindergartens: [Kindergarten] { favoriteKindergartens(relativeTo: nil) }
+    var compareCount: Int { compareRepo.selection.ids.count }
+    func viewComparison() { router.activeTab = .compare }
+
+    func favoriteKindergartens(relativeTo origin: Coordinates?) -> [Kindergarten] {
         let lookup = kindergartenRepo.lookup
         return favoriteRepo.favorites.compactMap { item in
-            lookup[item.kindercode].map { Kindergarten(raw: $0, distance: -1) }
+            lookup[item.kindercode].map { row in
+                guard let origin else { return Kindergarten(raw: row, distance: -1) }
+                return SearchUseCase().makeKindergarten(from: row, relativeTo: origin)
+            }
         }
     }
 
@@ -210,28 +221,7 @@ public final class SavedViewModel {
     // MARK: - Compare Actions
 
     public func toggleCompare(for kindergarten: Kindergarten) {
-        let result = compareRepo.toggle(id: kindergarten.kindercode)
-        switch result {
-        case .added:
-            let compareCount = compareRepo.selection.ids.count
-            analytics?.track(event: .comparisonAdded, properties: [
-                "kindergarten_id": .string(kindergarten.kindercode),
-                "kindercode": .string(kindergarten.kindercode),
-                "source": .string("saved"),
-                "compare_count": .int(compareCount),
-            ])
-            router.showToast(.success("비교할 원 \(compareCount)곳을 담았어요"))
-        case .removed:
-            analytics?.track(event: .comparisonRemoved, properties: [
-                "kindergarten_id": .string(kindergarten.kindercode),
-                "kindercode": .string(kindergarten.kindercode),
-                "source": .string("saved"),
-                "compare_count": .int(compareRepo.selection.ids.count),
-            ])
-            router.showToast(.success("비교에서 뺐어요"))
-        case .limitReached:
-            router.showToast(.warning("비교는 최대 3곳까지 가능해요"))
-        }
+        comparisonActions.toggle(kindergarten, source: "saved")
     }
 
     public func takeFavorite(kindercode: String) -> IndexedFavoriteItem? {

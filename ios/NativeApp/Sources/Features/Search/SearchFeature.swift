@@ -249,9 +249,11 @@ public struct SearchHomeView: View {
                     .offset(y: -liveSheetHeight)
                 }
             }
+            .comparisonControls(viewModel.comparisonActions, active: viewModel.selectedKindergarten == nil)
             .fullScreenCover(item: sheetSelection) { kindergarten in
                 NavigationStack {
                     viewModel.makeDetailSheet(for: kindergarten)
+                        .comparisonControls(viewModel.comparisonActions)
                         .toast(
                             isPresented: Binding(get: { viewModel.toast != nil }, set: { if !$0 { viewModel.dismissToast() } }),
                             message: viewModel.toast?.message ?? "",

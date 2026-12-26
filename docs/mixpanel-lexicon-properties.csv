@@ -45,3 +45,5 @@ measurement_version,공유 계측 버전,string,event,공유 결과 판정 규�
 result,공유 결과,string,event,전송 완료 또는 인계 취소 실패 복사 미확인 구분.,unconfirmed
 failure_reason,실패 유형,string,event,정해진 오류 종류만 기록.,kakao_open_failed
 load_state,공시 상태,string,event,미공개와 결측을 구분한 표시 상태.,unavailable
+is_replacement,비교 교체,boolean,event,가득 찬 비교 목록에서 다른 후보를 교체해 추가했는지 표시.,false
+detail_seen_in_run,같은 원 상세 확인,boolean,event,같은 프로세스의 지난 24시간에 해당 원의 상세 노출이 있었는지 표시.,true

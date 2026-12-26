@@ -37,6 +37,15 @@ public struct CompareView: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
+                        if !viewModel.unresolvableIDs.isEmpty {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("현재 공시 목록에서 찾지 못한 원이 있어요. 다시 불러오거나 직접 빼 주세요.")
+                                Button("다시 불러오기") { Task { await viewModel.reloadCatalog() } }
+                                ForEach(Array(viewModel.unresolvableIDs.enumerated()), id: \.element) { position, id in
+                                    Button("미확인 원 \(position + 1) 빼기") { viewModel.removeMissing(id) }
+                                }
+                            }.font(.subheadline).nativeSectionPanel()
+                        }
                         if items.isEmpty && viewModel.hasStoredSelection && viewModel.isCatalogLoading {
                             ProgressView("담은 유치원을 불러오는 중")
                         } else if items.isEmpty && viewModel.hasStoredSelection && viewModel.catalogFailed {
@@ -78,6 +87,26 @@ public struct CompareView: View {
                                 }
                                 .buttonStyle(.plain)
                             }
+                            let candidates = viewModel.alternatives
+                            if !candidates.isEmpty {
+                                Text("근처에서 한 곳 더 골라보세요").font(.headline)
+                                Text("담은 원 반경 5km 안에서 공시 종료 시각 차이가 30분 이내인 곳을 먼저 보여드려요.")
+                                    .font(.footnote).foregroundStyle(slateBlue)
+                                ForEach(candidates) { candidate in
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        Text(candidate.school.name).font(.headline)
+                                        Text(candidate.school.address).font(.footnote)
+                                        Text(candidate.reason).font(.subheadline).foregroundStyle(jadeDeep)
+                                        Button {
+                                            viewModel.addAlternative(candidate)
+                                        } label: {
+                                            Label("비교에 담기", systemImage: "plus").frame(minHeight: 44)
+                                        }
+                                        .accessibilityLabel("\(candidate.school.name) 비교에 담기")
+                                    }
+                                    .frame(maxWidth: .infinity, alignment: .leading).nativeSectionPanel()
+                                }
+                            }
                         } else {
                             CompareMatrixView(
                                 items: items,
@@ -89,6 +118,14 @@ public struct CompareView: View {
                                 reviewLabels: items.map { viewModel.reviewLabel(for: $0.kindercode) },
                                 vacancyLabels: items.map { viewModel.vacancyLabel(for: $0.kindercode) }
                             )
+                            Button(items.count == 3 ? "다른 원 찾아 교체하기" : "한 곳 더 찾아보기") {
+                                viewModel.navigateToSearch()
+                            }
+                            .frame(minHeight: 44)
+                            if items.count == 3 {
+                                Text("새 원을 비교에 담으면 교체할 원을 고를 수 있어요.")
+                                    .font(.footnote).foregroundStyle(slateBlue)
+                            }
                         }
 
                     }
@@ -112,8 +149,9 @@ public struct CompareView: View {
                     .padding(.horizontal, 20).padding(.vertical, 8).background(.regularMaterial)
                 }
             }
-            .onAppear {
-                viewModel.trackCompareViewed()
+            .comparisonControls(viewModel.comparisonActions)
+            .onChange(of: viewModel.isCompareTabActive ? items.map(\.kindercode) : [], initial: true) { _, visible in
+                if visible.count >= 2 { viewModel.trackCompareViewed() }
             }
             .sheet(isPresented: $showsSharePreview) {
                 NavigationStack {
@@ -316,7 +354,7 @@ private struct CompareNameBar: View {
             HStack(alignment: .top, spacing: 8) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     VStack(alignment: .leading, spacing: 4) {
-                        Capsule().fill(nameBarDotColors[index]).frame(width: 18, height: 3)
+                        Capsule().fill(nameBarDotColors[index % nameBarDotColors.count]).frame(width: 18, height: 3)
                         Text(shortenKindergartenName(item.name)).font(.subheadline.bold())
                             .fixedSize(horizontal: false, vertical: true)
                     }

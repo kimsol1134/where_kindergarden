@@ -14,7 +14,10 @@ public struct SavedView: View {
     @State private var selectedKindergarten: Kindergarten?
     @AppStorage("native.hasSeenSwipeHint") private var hasSeenSwipeHint = false
 
-    public init(viewModel: SavedViewModel) {
+    private let origin: Coordinates?
+
+    public init(viewModel: SavedViewModel, origin: Coordinates? = nil) {
+        self.origin = origin
         self.viewModel = viewModel
     }
 
@@ -46,29 +49,49 @@ public struct SavedView: View {
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                         } else {
-                            let favoriteItems = viewModel.favoriteKindergartens
+                            let favoriteItems = viewModel.favoriteKindergartens(relativeTo: origin)
+                            Text("찜은 나중에 다시 볼 곳이에요. 지금 비교할 곳은 세 곳까지 담을 수 있어요.")
+                                .font(.footnote).foregroundStyle(slateBlue)
+                            if viewModel.compareCount > 0 {
+                                Button("담은 원 \(viewModel.compareCount)곳 비교하러 가기", action: viewModel.viewComparison)
+                                    .frame(minHeight: 44)
+                            }
+                            if favoriteItems.count < viewModel.favorites.count {
+                                Text("아직 공시 정보가 없는 찜 목록도 기기에 남아 있어요. 더보기에서 자료를 다시 불러올 수 있어요.")
+                                    .font(.footnote).foregroundStyle(slateBlue)
+                            }
                             ForEach(favoriteItems) { kindergarten in
                                 let isCompared = viewModel.isCompared(kindergarten)
-                                Button {
-                                    selectedKindergarten = kindergarten
-                                } label: {
-                                    FavoriteSavedCard(
-                                        kindergarten: kindergarten,
-                                        reviewCount: viewModel.reviews(for: kindergarten.kindercode).count,
-                                        onCall: kindergarten.phone.map { phone in
-                                            {
-                                                if let url = URL(string: "tel://\(phone.filter(\.isNumber))") {
-                                                    openURL(url)
-                                                }
-                                            }
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Button { selectedKindergarten = kindergarten } label: {
+                                        FavoriteSavedCard(
+                                            kindergarten: kindergarten,
+                                            reviewCount: viewModel.reviews(for: kindergarten.kindercode).count
+                                        )
+                                    }
+                                    .buttonStyle(PressableCardStyle())
+                                    .accessibilityLabel("\(kindergarten.name), \(kindergarten.type.label), 상세 열기")
+                                    HStack {
+                                        Button {
+                                            viewModel.toggleCompare(for: kindergarten)
+                                        } label: {
+                                            Label(isCompared ? "비교에서 빼기" : "지금 비교에 담기",
+                                                  systemImage: isCompared ? "checkmark.circle.fill" : "plus.circle")
+                                            .frame(minHeight: 44)
                                         }
-                                    )
+                                        .accessibilityLabel("\(kindergarten.name), \(isCompared ? "비교에서 빼기" : "비교에 담기")")
+                                        Spacer()
+                                        if let url = viewModel.phoneURL(for: kindergarten.kindercode) {
+                                            Link(destination: url) {
+                                                Image(systemName: "phone").frame(width: 44, height: 44)
+                                            }.accessibilityLabel("\(kindergarten.name) 전화하기")
+                                        }
+                                    }
+                                    .buttonStyle(.borderless).font(.subheadline.bold()).padding(.horizontal, 12)
                                 }
-                                .buttonStyle(PressableCardStyle())
                                 .listRowInsets(EdgeInsets(top: 4, leading: 20, bottom: 4, trailing: 20))
                                 .listRowBackground(Color.clear)
                                 .listRowSeparator(.hidden)
-                                .accessibilityLabel("\(kindergarten.name), \(kindergarten.type.label)")
                                 .overlay(alignment: .trailing) {
                                     if kindergarten.id == favoriteItems.first?.id, !hasSeenSwipeHint {
                                         SwipeHintBadge()
@@ -156,7 +179,7 @@ public struct SavedView: View {
                             EmptyStateView(
                                 icon: "clock.arrow.circlepath",
                                 title: "최근 찾은 곳이 없어요",
-                                message: "동네 이름이나 현재 위치로 찾으면 여기에 남아요.",
+                                message: "직접 고른 동네와 원이 여기에 남아요.",
                                 ctaLabel: "유치원 찾아보기",
                                 ctaAction: { viewModel.navigateToSearch() }
                             )
@@ -207,9 +230,11 @@ public struct SavedView: View {
                                                        set: { viewModel.showsConsultations = $0 })) { SavedConsultationsView(viewModel: viewModel) }
             .navigationTitle("찜한곳")
             .navigationBarTitleDisplayMode(.inline)
+            .comparisonControls(viewModel.comparisonActions, active: selectedKindergarten == nil)
             .sheet(item: $selectedKindergarten) { kindergarten in
                 viewModel.makeDetailSheet(for: kindergarten)
-                    .presentationDetents([.medium, .large])
+                    .comparisonControls(viewModel.comparisonActions)
+                    .presentationDetents([.large])
                     .presentationDragIndicator(.visible)
                     .toast(
                         isPresented: Binding(
@@ -332,7 +357,6 @@ private struct SavedSectionHeader: View {
 private struct FavoriteSavedCard: View {
     let kindergarten: Kindergarten
     let reviewCount: Int
-    let onCall: (() -> Void)?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -358,17 +382,6 @@ private struct FavoriteSavedCard: View {
                 Spacer(minLength: 12)
 
                 HStack(spacing: 12) {
-                    if let onCall {
-                        Button {
-                            onCall()
-                        } label: {
-                            Image(systemName: "phone.circle.fill")
-                                .font(.title3)
-                                .foregroundStyle(jadeGreen)
-                        }
-                        .buttonStyle(.plain)
-                    }
-
                     Image(systemName: "chevron.right")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(slateSoft.opacity(0.6))

@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import Models
 import Services
@@ -5,6 +6,15 @@ import Services
 @Observable
 @MainActor
 public final class AppRouter {
+    @ObservationIgnored private var openedSchools: [String: TimeInterval] = [:]
+
+    func noteDetail(_ code: String) { openedSchools[code] = ProcessInfo.processInfo.systemUptime }
+
+    func hasSeenDetail(_ code: String) -> Bool {
+        guard let at = openedSchools[code] else { return false }
+        return ProcessInfo.processInfo.systemUptime - at <= 86_400
+    }
+
     public var showsSchedulePlanner = false
     public var showsConsultations = false
     var consultationEntry: ConsultationStore.Entry = .saved

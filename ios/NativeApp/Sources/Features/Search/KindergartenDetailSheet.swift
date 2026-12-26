@@ -124,7 +124,7 @@ struct KindergartenDetailSheet: View {
     }
 
     private var distanceLabel: String {
-        kindergarten.distance >= 0 ? String(format: "%.1fkm", kindergarten.distance) : "거리 확인 전"
+        kindergarten.distance >= 0 ? String(format: "직선 %.1fkm", kindergarten.distance) : "거리 확인 전"
     }
 
     private var districtName: String {
@@ -161,11 +161,8 @@ struct KindergartenDetailSheet: View {
                 case .information:
                     DetailSectionCard(title: "운영 정보") {
                         VStack(alignment: .leading, spacing: 12) {
-                            Label("공시 운영시간  \(kindergarten.operationHours ?? "확인 필요")", systemImage: "clock")
                             Label(kindergarten.hasAfterSchool ? "방과후 운영" : "방과후 미운영", systemImage: "sun.max")
                             Label(kindergarten.hasBus ? "통학차량 운영 · \(kindergarten.busCount)대" : "통학차량 미운영", systemImage: "bus")
-                            Text("유치원알리미 · \(PublicDataManifest.dateLabel(catalogCheckedAt)) 확인")
-                                .font(.caption).foregroundStyle(slateSoft)
                             if catalogIsStale {
                                 Text("이전 공시 자료입니다. 최신 운영 조건은 원에 확인하세요.")
                                     .font(.footnote).foregroundStyle(slateBlue)
@@ -212,11 +209,18 @@ struct KindergartenDetailSheet: View {
                 }.accessibilityLabel("닫기")
                 Spacer()
                 Button(action: onToggleFavorite) {
-                    Image(systemName: isFavorite ? "heart.fill" : "heart").frame(width: 44, height: 44)
+                    Label(isFavorite ? "찜했어요" : "나중에 볼 원으로 찜", systemImage: isFavorite ? "heart.fill" : "heart")
+                        .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
                 }.accessibilityLabel(isFavorite ? "찜 취소" : "찜하기")
             }.buttonStyle(.plain).foregroundStyle(jadeDeep)
             Text(kindergarten.name).font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             Text("\(kindergarten.type.label) · \(contextualSubtitle)").font(.subheadline).foregroundStyle(slateBlue)
+            Label("공시 운영시간  \(kindergarten.operationHours ?? "확인 필요")", systemImage: "clock")
+                .font(.headline)
+            Text("유치원알리미 · \(PublicDataManifest.dateLabel(catalogCheckedAt)) 확인")
+                .font(.caption).foregroundStyle(slateBlue)
+            Text("찜하면 나중에 다시 보고, 비교에 담으면 지금 최대 세 곳의 차이를 볼 수 있어요.")
+                .font(.footnote).foregroundStyle(slateBlue)
         }
     }
 
@@ -229,12 +233,12 @@ struct KindergartenDetailSheet: View {
                 }.accessibilityLabel("유치원에 전화하기")
             }
             Button(action: onToggleCompare) {
-                Label(isCompared ? "비교에서 빼기" : "비교 담기", systemImage: isCompared ? "minus" : "plus")
+                Label(isCompared ? "비교에서 빼기" : (compareCount == 3 ? "한 곳 교체하기" : "이 원 비교에 담기"), systemImage: isCompared ? "minus" : "plus")
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .foregroundStyle(.white).background(jadeDeep, in: RoundedRectangle(cornerRadius: 14))
             }
-            if compareCount >= 2 {
-                Button("비교표 보기") { dismiss(); onNavigateToCompare() }.frame(minHeight: 44)
+            if compareCount >= 1 {
+                Button(compareCount == 1 ? "둘째 원 찾기" : "비교표 보기") { dismiss(); onNavigateToCompare() }.frame(minHeight: 44)
             }
         }.font(.subheadline.bold()).buttonStyle(.plain).foregroundStyle(jadeDeep)
             .padding(.horizontal, 20).padding(.vertical, 8).background(.regularMaterial)

@@ -14,6 +14,7 @@ public final class CompareViewModel {
         var id: UUID { attempt.id }
     }
 
+    let comparisonActions: ComparisonActions
     private let compareRepo: any CompareStoring
     private let kindergartenRepo: any KindergartenProviding
     private let reviewRepo: any ReviewProviding
@@ -37,6 +38,8 @@ public final class CompareViewModel {
         shareTracker: ShareTracker? = nil
     ) {
         self.compareRepo = compareRepo
+        self.comparisonActions = ComparisonActions(compare: compareRepo, catalog: kindergartenRepo,
+                                                   analytics: analytics, router: router)
         self.kindergartenRepo = kindergartenRepo
         self.reviewRepo = reviewRepo
         self.vacancyRepo = vacancyRepo
@@ -57,12 +60,35 @@ public final class CompareViewModel {
         }
     }
 
+    var isCompareTabActive: Bool { router.activeTab == .compare }
     var hasStoredSelection: Bool { !compareRepo.selection.ids.isEmpty }
     var isCatalogLoading: Bool { kindergartenRepo.isLoading }
     var catalogFailed: Bool { kindergartenRepo.error != nil }
     var hasKakaoKey: Bool { configuration.kakaoAppKey != nil }
 
     func reloadCatalog() async { await kindergartenRepo.load() }
+
+    var unresolvableIDs: [String] {
+        guard !kindergartenRepo.kindergartens.isEmpty else { return [] }
+        let lookup = kindergartenRepo.lookup
+        return compareRepo.selection.ids.filter { lookup[$0] == nil }
+    }
+
+    var alternatives: [ComparisonCandidate] {
+        guard compareRepo.selection.ids.count == 1, let first = comparedKindergartens.first else { return [] }
+        return compareUseCase.alternatives(to: first, catalog: kindergartenRepo.kindergartens)
+    }
+
+    func addAlternative(_ candidate: ComparisonCandidate) {
+        guard compareRepo.selection.ids.count == 1, !compareRepo.contains(candidate.id),
+              kindergartenRepo.lookup[candidate.id] != nil else { return }
+        comparisonActions.toggle(candidate.school, source: "recommended")
+    }
+
+    func removeMissing(_ code: String) {
+        guard unresolvableIDs.contains(code), let index = compareRepo.selection.ids.firstIndex(of: code) else { return }
+        remove(at: index)
+    }
 
     public var scores: [Int] {
         compareUseCase.calculateScores(for: comparedKindergartens)
