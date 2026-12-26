@@ -65,6 +65,7 @@ for configuration in Debug Release; do
   xcodebuild -project "$host/WhereKindergartenNative.xcodeproj" -scheme WhereKindergartenNative \
     -configuration "$configuration" -destination 'generic/platform=iOS Simulator' \
     -derivedDataPath "$work/host" CODE_SIGNING_ALLOWED=NO build | tee "$results/build-$configuration.log"
+  python3 "$root/scripts/check-ios-privacy.py" "$work/host/Build/Products/$configuration-iphonesimulator/WhereKindergartenNative.app"
 done
 did_run_package=false
 for device in "$small" "$large"; do

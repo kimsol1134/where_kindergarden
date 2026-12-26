@@ -124,6 +124,8 @@ function run() {
   if (stage !== 'preflight' && stage !== 'expand') throw new Error('stage');
   const status = execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' });
   const blockers = dataBlockers();
+  try { execFileSync('python3', ['scripts/check-ios-privacy.py'], { stdio: 'pipe' }); }
+  catch { blockers.push('privacyManifestUnavailableOrInvalid'); }
   if (status.trim()) blockers.push('uncommittedChanges');
   const evidence = filename ? JSON.parse(readFileSync(filename, 'utf8')) : null;
   const report = assessRelease(target, stage, evidence, blockers);

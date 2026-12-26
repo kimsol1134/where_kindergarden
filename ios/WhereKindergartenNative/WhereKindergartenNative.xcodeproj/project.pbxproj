@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6CCE3E600FDF4315B0C577F4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 56D0748E4ED04B10BFBF999C /* PrivacyInfo.xcprivacy */; };
 		11D731B33E9C7DE848589999 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D28F4DE09ADED88E19075522 /* Assets.xcassets */; };
 		2F8EFBCB22FF27C4B61449DB /* reviews.json in Resources */ = {isa = PBXBuildFile; fileRef = 43C2215E8F5BD484A2ACBDE8 /* reviews.json */; };
 		3B4A40E78AF3CD83AFB8BB53 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 7538DB491ADFAC279746DE1C /* LaunchScreen.storyboard */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		56D0748E4ED04B10BFBF999C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0D2C57622F53A73CECF46A59 /* NativeApp */ = {isa = PBXFileReference; lastKnownFileType = folder; name = NativeApp; path = ../NativeApp; sourceTree = SOURCE_ROOT; };
 		35428D688B8EE0590B8914FC /* kindergartens.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = kindergartens.json; path = ../../../public/data/kindergartens.json; sourceTree = "<group>"; };
 		3FCECE0A46E3B97EC9E75983 /* inject_kakao_keys.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = inject_kakao_keys.sh; sourceTree = "<group>"; };
@@ -80,6 +82,7 @@
 		5C1565DEF9AA12B1087CCEEE /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				56D0748E4ED04B10BFBF999C /* PrivacyInfo.xcprivacy */,
 				7538DB491ADFAC279746DE1C /* LaunchScreen.storyboard */,
 				EBC01A2A8E7CA59198A21B5F /* Data */,
 			);
@@ -212,6 +215,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				11D731B33E9C7DE848589999 /* Assets.xcassets in Resources */,
+				6CCE3E600FDF4315B0C577F4 /* PrivacyInfo.xcprivacy in Resources */,
 				3B4A40E78AF3CD83AFB8BB53 /* LaunchScreen.storyboard in Resources */,
 				C21BF0BD13CEF6E1687A5D87 /* kindergartens.json in Resources */,
 				2F8EFBCB22FF27C4B61449DB /* reviews.json in Resources */,
