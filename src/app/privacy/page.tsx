@@ -77,6 +77,12 @@ export default function PrivacyPage() {
                   서비스에 전달될 수 있습니다.
                 </li>
               </ul>
+              <p className="mb-4 text-[var(--brand-ink-soft)]">
+                웹에서 직접 후기를 제보하거나 정정을 요청하면 기관 코드, 링크·제목·출처 또는
+                대상 후기 코드와 사유, 선택적으로 입력한 이메일을 Supabase에 저장합니다.
+                제출 횟수 제한을 위해 IP 주소도 저장합니다. iOS에서 제보 양식을 열면
+                유치원 이름과 코드가 Google Forms에 전달됩니다.
+              </p>
               <h3 className="font-semibold text-[var(--brand-ink)] mb-2">
                 나. 자동 수집 항목 (분석)
               </h3>

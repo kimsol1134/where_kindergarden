@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase, checkRateLimit, getClientIp } from '@/lib/supabase';
 import type { ReviewSuggestion } from '@/types';
+import { isSafeReviewUrl } from '@/lib/review-presentation';
 
 // Admin email to receive notifications
 const ADMIN_EMAIL = 'kimsol1134@naver.com';
@@ -49,9 +50,7 @@ export async function POST(request: Request) {
       }
 
       // Validate URL format
-      try {
-        new URL(body.url);
-      } catch {
+      if (typeof body.url !== 'string' || !isSafeReviewUrl(body.url)) {
         return NextResponse.json(
           { error: '올바른 URL 형식이 아닙니다.' },
           { status: 400 }
@@ -97,7 +96,7 @@ export async function POST(request: Request) {
       .single();
 
     if (error) {
-      console.error('Supabase insert error:', error);
+      console.error('Review proposal storage failed');
       return NextResponse.json(
         { error: '제안 저장 중 오류가 발생했습니다.' },
         { status: 500 }
@@ -121,8 +120,8 @@ export async function POST(request: Request) {
         },
       }
     );
-  } catch (error) {
-    console.error('Review suggestion error:', error);
+  } catch {
+    console.error('Review proposal failed');
     return NextResponse.json(
       { error: '서버 오류가 발생했습니다.' },
       { status: 500 }

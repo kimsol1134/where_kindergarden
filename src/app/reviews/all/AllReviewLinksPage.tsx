@@ -1,3 +1,4 @@
+import { reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ExternalLink from 'lucide-react/dist/esm/icons/external-link';
@@ -54,7 +55,7 @@ function getEvidenceUrl(item: FlatReviewLinkItem): string | null {
   const evidenceSearchUrl = getStringField(review.evidence?.structuredFields?.searchUrl);
   const evidenceUrl = sourcePageUrl ?? structuredSearchUrl ?? evidenceSearchUrl;
 
-  if (!evidenceUrl || normalizeUrlForCompare(evidenceUrl) === normalizeUrlForCompare(review.url)) {
+  if (!evidenceUrl || !isWebReviewUrl(evidenceUrl) || normalizeUrlForCompare(evidenceUrl) === normalizeUrlForCompare(review.url)) {
     return null;
   }
 
@@ -251,7 +252,8 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReviewLinkItem; rowNumbe
         <div className="mt-0 truncate text-xs text-gray-500 md:mt-2" title={review.sourceName}>
           {review.sourceName || regionLabel}
         </div>
-        <div className="text-xs text-gray-400">{getReviewAccessLabel(review)}</div>
+        <div className="text-xs font-medium text-gray-700">{getReviewAccessLabel(review)} · {reviewEvidenceLabel(review)}</div>
+        <div className="text-xs text-gray-600">{reviewDateLabel(review)}</div>
       </div>
 
       <div className="flex flex-wrap justify-start gap-2 md:justify-end">

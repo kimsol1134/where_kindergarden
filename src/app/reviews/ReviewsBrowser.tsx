@@ -11,6 +11,8 @@ import RotateCcw from 'lucide-react/dist/esm/icons/rotate-ccw';
 import Search from 'lucide-react/dist/esm/icons/search';
 import Download from 'lucide-react/dist/esm/icons/download';
 import type { ReviewLink, ReviewsData } from '@/types/review';
+import { getReviewAccessLabel as getAccessLabel, isSafeReviewUrl as isWebUrl, presentReviews,
+  reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
 
 interface KindergartenLookupItem {
   kindercode: string;
@@ -119,7 +121,7 @@ function detectPlatform(review: ReviewLink): Exclude<PlatformKey, 'all'> {
 }
 
 function getTimeValue(review: ReviewLink): number {
-  const value = review.date ?? review.collectedAt;
+  const value = review.date ?? '';
   const timestamp = Date.parse(value);
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }
@@ -134,15 +136,6 @@ function getDisplayUrl(url: string): string {
     return `${parsedUrl.hostname.replace(/^www\./, '')}${parsedUrl.pathname}`;
   } catch {
     return url;
-  }
-}
-
-function isWebUrl(url: string): boolean {
-  try {
-    const parsedUrl = new URL(url);
-    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:';
-  } catch {
-    return false;
   }
 }
 
@@ -166,17 +159,11 @@ function getEvidenceUrl(review: ReviewLink): string | null {
   const evidenceSearchUrl = getStringField(review.evidence?.structuredFields?.searchUrl);
   const evidenceUrl = sourcePageUrl ?? structuredSearchUrl ?? evidenceSearchUrl;
 
-  if (!evidenceUrl || normalizeUrlForCompare(evidenceUrl) === normalizeUrlForCompare(review.url)) {
+  if (!evidenceUrl || !isWebUrl(evidenceUrl) || normalizeUrlForCompare(evidenceUrl) === normalizeUrlForCompare(review.url)) {
     return null;
   }
 
   return evidenceUrl;
-}
-
-function getAccessLabel(review: ReviewLink): string {
-  if (review.accessMode === 'login') return '로그인 필요';
-  if (review.accessMode === 'partner') return '제휴/권한';
-  return '공개 웹';
 }
 
 function escapeCsvCell(value: string | number | null | undefined): string {
@@ -244,7 +231,7 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
         ]);
 
         if (!cancelled) {
-          setReviewsData(nextReviewsData);
+          setReviewsData(presentReviews(nextReviewsData));
           setKindergartens(nextKindergartens);
           setError(null);
         }
@@ -649,7 +636,8 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: numbe
         <div className="mt-0 truncate text-xs text-gray-500 md:mt-2" title={review.sourceName}>
           {review.sourceName || regionLabel}
         </div>
-        <div className="text-xs text-gray-400">{getAccessLabel(review)}</div>
+        <div className="text-xs font-medium text-gray-700">{getAccessLabel(review)} · {reviewEvidenceLabel(review)}</div>
+        <div className="text-xs text-gray-600">{reviewDateLabel(review)}</div>
       </div>
 
       <div className="flex flex-wrap justify-start gap-2 md:justify-end">
@@ -703,9 +691,9 @@ function ReviewResultRow({ item }: { item: FlatReview }) {
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-600">
               {regionLabel}
             </span>
-            {review.date && (
-              <span className="text-xs text-gray-500">{review.date}</span>
-            )}
+            <span className="text-xs font-semibold text-gray-700">{getAccessLabel(review)}</span>
+            <span className="text-xs text-gray-600">{reviewEvidenceLabel(review)}</span>
+            <span className="text-xs text-gray-600">{reviewDateLabel(review)}</span>
           </div>
 
           {hasWebUrl ? (

@@ -127,7 +127,7 @@ export function ReviewSuggestionModal({
             <h3 className={`font-bold ${
               type === 'add' ? 'text-emerald-900' : 'text-amber-900'
             }`}>
-              {type === 'add' ? '후기 추가 제안' : '후기 삭제 제안'}
+              {type === 'add' ? '후기 추가 제안' : '후기 정정·삭제 요청'}
             </h3>
           </div>
           <button
@@ -198,17 +198,17 @@ export function ReviewSuggestionModal({
               ) : (
                 <>
                   <div className="p-3 bg-gray-50 rounded-lg">
-                    <p className="text-sm text-gray-600">삭제 제안 대상:</p>
+                    <p className="text-sm text-gray-600">정정·삭제 요청 대상</p>
                     <p className="font-medium text-gray-900 line-clamp-2">{reviewTitle}</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
-                      삭제 사유 <span className="text-red-500">*</span>
+                      정정 내용이나 삭제 사유 <span className="text-red-500">*</span>
                     </label>
                     <textarea
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      placeholder="삭제를 요청하는 이유를 입력하세요 (예: 링크가 만료됨, 잘못된 정보)"
+                      placeholder="예를 들어 다른 동네의 동명 유치원에 대한 글이라면 알려주세요."
                       required
                       rows={3}
                       className="w-full px-3 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
@@ -229,7 +229,8 @@ export function ReviewSuggestionModal({
                   className="w-full px-3 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent"
                 />
                 <p className="text-xs text-gray-400 mt-1">
-                  검토 결과를 받으실 경우 입력하세요
+                  답변을 원할 때만 입력하세요. 제출한 제안과 선택한 이메일은 운영자가 검토하며
+                  요청 횟수 제한을 위해 IP 주소를 함께 저장해요. 아이 이름이나 연락처는 본문에 쓰지 마세요.
                 </p>
               </div>
 

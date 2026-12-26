@@ -1,5 +1,7 @@
 'use client';
 
+import { visibleReviewLinks } from '@/lib/review-presentation';
+
 import { useEffect, useState } from 'react';
 import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
 import Plus from 'lucide-react/dist/esm/icons/plus';
@@ -62,16 +64,12 @@ export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
     );
   }
 
-  const sortedReviews = reviews.toSorted((a, b) => {
-    if (!a.date && !b.date) return 0;
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return b.date.localeCompare(a.date);
-  });
+  const sortedReviews = visibleReviewLinks(reviews, kindergartenId);
 
   return (
     <>
       <div className="space-y-3 p-4">
+        <p className="text-xs text-gray-600">공개 표시는 수집 당시 기준이에요. 원문 사이트에서 로그인을 요청할 수 있어요.</p>
         {sortedReviews.map((review) => (
           <ReviewLinkCard 
             key={review.id} 

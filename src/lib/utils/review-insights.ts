@@ -50,6 +50,8 @@ export function getReviewInsights(review: ReviewLink, now = new Date()): ReviewI
   const text = reviewText(review);
   const insights: ReviewInsight[] = [];
 
+  if (review.structuredFields?.snippetOnly === true) return [];
+
   if (isRecentReview(review.date, now)) {
     insights.push({ label: '최근 후기', tone: 'recent' });
   }
@@ -69,7 +71,7 @@ export function getReviewInsights(review: ReviewLink, now = new Date()): ReviewI
   const hasFirstHandSignal = hasAny(text, FIRST_HAND_PATTERNS);
   const hasAdlikeSignal = hasAny(text, ADLIKE_PATTERNS);
   if (hasFirstHandSignal && !hasAdlikeSignal) {
-    insights.push({ label: '광고성 낮음', tone: 'trust' });
+    insights.push({ label: '방문·상담 관련 표현', tone: 'trust' });
   }
 
   return insights.slice(0, 4);

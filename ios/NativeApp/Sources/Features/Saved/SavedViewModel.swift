@@ -117,6 +117,11 @@ public final class SavedViewModel {
             onReviewLinkTapped: { [weak self] review in
                 self?.trackReviewLinkTapped(review, for: kindergarten)
             },
+            onReviewViewerClosed: { [weak self] in
+                self?.analytics?.track(event: .reviewViewerClosed, properties: [
+                    "kindercode": .string(kindergarten.kindercode)
+                ])
+            },
             onSubmitReviewTapped: { [weak self] in
                 self?.trackReviewSubmitOpened(for: kindergarten)
             }
@@ -153,8 +158,8 @@ public final class SavedViewModel {
         analytics?.track(event: .reviewLinkTapped, properties: [
             "kindergarten_id": .string(kindergarten.kindercode),
             "kindercode": .string(kindergarten.kindercode),
-            "source": .string(review.source),
-            "source_name": .string(review.sourceName ?? review.source),
+            "source": .string(review.analyticsSource),
+            "access_mode": .string(review.access.rawValue),
             "review_count": .int(reviewRepo.reviews(for: kindergarten.kindercode).count),
         ])
     }

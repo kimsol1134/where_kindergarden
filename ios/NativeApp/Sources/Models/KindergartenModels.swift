@@ -375,6 +375,10 @@ public struct ReviewLink: Codable, Identifiable, Hashable, Sendable {
     public let date: String?
     public let collectedAt: String
     public let relevanceScore: Int?
+    public let accessMode: String?
+    public let evidenceType: String?
+    public let structuredFields: ReviewEvidenceFields?
+    public let approvalStatus: String?
 
     public init(
         id: String,
@@ -389,7 +393,11 @@ public struct ReviewLink: Codable, Identifiable, Hashable, Sendable {
         content: String?,
         date: String?,
         collectedAt: String,
-        relevanceScore: Int?
+        relevanceScore: Int?,
+        accessMode: String? = nil,
+        evidenceType: String? = nil,
+        structuredFields: ReviewEvidenceFields? = nil,
+        approvalStatus: String? = nil
     ) {
         self.id = id
         self.kindergartenId = kindergartenId
@@ -404,6 +412,10 @@ public struct ReviewLink: Codable, Identifiable, Hashable, Sendable {
         self.date = date
         self.collectedAt = collectedAt
         self.relevanceScore = relevanceScore
+        self.accessMode = accessMode
+        self.evidenceType = evidenceType
+        self.structuredFields = structuredFields
+        self.approvalStatus = approvalStatus
     }
 
     enum CodingKeys: String, CodingKey {
@@ -420,6 +432,10 @@ public struct ReviewLink: Codable, Identifiable, Hashable, Sendable {
         case date
         case collectedAt
         case relevanceScore
+        case accessMode
+        case evidenceType
+        case structuredFields
+        case approvalStatus
     }
 }
 

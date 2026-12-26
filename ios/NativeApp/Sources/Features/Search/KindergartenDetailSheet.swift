@@ -1,6 +1,9 @@
 import Domain
 import Models
 import SwiftUI
+#if canImport(SafariServices)
+import SafariServices
+#endif
 
 struct KindergartenDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -31,10 +34,14 @@ struct KindergartenDetailSheet: View {
     let onDetailPresented: () -> Void
     let onVacancyViewed: () -> Void
     let onReviewLinkTapped: (ReviewLink) -> Void
+    let onReviewViewerClosed: () -> Void
     let onSubmitReviewTapped: () -> Void
 
     @State private var hasTrackedDetailPresentation = false
     @State private var hasTrackedVacancyView = false
+    @State private var activeReview: ReviewLink?
+    @State private var lastViewedID: String?
+    @Environment(\.openURL) private var openURL
 
     // MARK: - Computed Properties
 
@@ -192,6 +199,13 @@ struct KindergartenDetailSheet: View {
             NativeScreenBackground(topTintOpacity: 0.14)
         }
         .safeAreaInset(edge: .bottom) { decisionActions }
+        #if canImport(SafariServices) && canImport(UIKit)
+        .sheet(item: $activeReview, onDismiss: onReviewViewerClosed) { review in
+            if let url = review.originalURL {
+                ReviewBrowser(url: url).ignoresSafeArea()
+            }
+        }
+        #endif
         .onAppear {
             guard !hasTrackedDetailPresentation else { return }
             hasTrackedDetailPresentation = true
@@ -339,17 +353,33 @@ struct KindergartenDetailSheet: View {
                 } else if reviews.isEmpty {
                     reviewEmptyState
                 } else {
+                    Text("공개 표시는 수집 당시 기준이에요. 원문 사이트에서 로그인을 요청할 수 있어요.")
+                        .font(.footnote).foregroundStyle(slateBlue)
+                    if let reviewError {
+                        Text(reviewError).font(.footnote).foregroundStyle(slateBlue)
+                    }
                     ForEach(showAllReviews ? reviews : Array(reviews.prefix(3))) { review in
-                        if let url = URL(string: review.url) {
-                            Link(destination: url) {
+                        if let url = review.originalURL {
+                            Button {
+                                onReviewLinkTapped(review)
+                                lastViewedID = review.id
+                                #if canImport(SafariServices) && canImport(UIKit)
+                                activeReview = review
+                                #else
+                                openURL(url)
+                                #endif
+                            } label: {
                                 ReviewCard(review: review)
                             }
                             .buttonStyle(.plain)
-                            .simultaneousGesture(TapGesture().onEnded {
-                                onReviewLinkTapped(review)
-                            })
-                        } else {
-                            ReviewCard(review: review)
+                            .accessibilityHint("외부 원문 열기")
+                            if lastViewedID == review.id {
+                                Button(action: onToggleFavorite) {
+                                    Label(isFavorite ? "이 원 찜 취소" : "이 원 찜하기",
+                                          systemImage: isFavorite ? "heart.fill" : "heart")
+                                        .frame(minHeight: 44)
+                                }.font(.subheadline.weight(.semibold))
+                            }
                         }
                     }
 
@@ -374,7 +404,7 @@ struct KindergartenDetailSheet: View {
                 }
 
                 if !reviews.isEmpty {
-                    submitReviewLink(title: "다른 후기를 알고 계신가요?")
+                    submitReviewLink(title: "잘못된 원문 정정 요청·후기 제보")
                 }
             }
         }
@@ -602,13 +632,15 @@ private struct ReviewCard: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(review.sourceName ?? review.source).foregroundStyle(jadeDeep)
-                if let date = review.date { Text(date).foregroundStyle(slateSoft) }
+                Text(review.access.label).foregroundStyle(inkBlack)
                 Spacer()
                 Image(systemName: "arrow.up.right.square").foregroundStyle(jadeDeep)
             }.font(.caption.weight(.semibold))
+            Text(review.evidenceLabel).font(.caption.weight(.semibold)).foregroundStyle(slateBlue)
             Text(review.title).font(.headline).foregroundStyle(inkBlack)
+            Text(review.dateLabel).font(.caption).foregroundStyle(slateBlue)
             if !review.snippet.isEmpty {
-                Text(review.snippet).font(.footnote).foregroundStyle(slateBlue).lineLimit(3)
+                Text("발췌·요약  " + review.snippet).font(.footnote).foregroundStyle(slateBlue).lineLimit(3)
             }
         }
         .padding(14)
@@ -616,3 +648,12 @@ private struct ReviewCard: View {
         .solidPanel(cornerRadius: CornerRadius.medium, tint: paperWhite)
     }
 }
+
+#if canImport(SafariServices) && canImport(UIKit)
+/// Keep the underlying school, expanded list and scroll position alive during navigation.
+private struct ReviewBrowser: UIViewControllerRepresentable {
+    let url: URL
+    func makeUIViewController(context: Context) -> SFSafariViewController { SFSafariViewController(url: url) }
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
+}
+#endif

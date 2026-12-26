@@ -15,7 +15,7 @@ const baseReview: ReviewLink = {
 };
 
 describe('getReviewInsights', () => {
-  it('detects recent, positive, check, and low-ad signals', () => {
+  it('detects recent, positive, check, and visit signals without asserting ad status', () => {
     const insights = getReviewInsights(
       {
         ...baseReview,
@@ -30,11 +30,11 @@ describe('getReviewInsights', () => {
       '최근 후기',
       '긍정 언급',
       '확인 필요',
-      '광고성 낮음',
+      '방문·상담 관련 표현',
     ]);
   });
 
-  it('does not mark adlike posts as low-ad', () => {
+  it('does not infer visits from adlike posts', () => {
     const insights = getReviewInsights({
       ...baseReview,
       title: '유치원 체험단 이벤트 후기',
@@ -42,6 +42,6 @@ describe('getReviewInsights', () => {
       date: '2026-02-01',
     });
 
-    expect(insights.map((insight) => insight.label)).not.toContain('광고성 낮음');
+    expect(insights.map((insight) => insight.label)).not.toContain('방문·상담 관련 표현');
   });
 });

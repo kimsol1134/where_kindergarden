@@ -42,8 +42,9 @@ public enum AnalyticsEvent: String, Sendable {
 
     // MARK: 후기 관련
 
-    /// 상세 화면에서 외부 후기 링크를 눌러 앱 밖으로 나간 시점.
+    /// 원문 열기 요청과 브라우저 시트 닫기를 구분한다. 완독을 의미하지 않는다.
     case reviewLinkTapped  = "Review Link Tapped"
+    case reviewViewerClosed = "Review Viewer Closed"
     /// 후기가 없는 유치원에서 제보 폼으로 이동한 시점.
     case reviewSubmitOpened = "Review Submit Opened"
     /// 앱스토어 리뷰 요청을 시스템에 호출한 시점. 실제 노출 여부는 iOS가 결정하므로 보장되지 않는다.

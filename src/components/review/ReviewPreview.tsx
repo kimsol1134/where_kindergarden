@@ -1,5 +1,7 @@
 'use client';
 
+import { getReviewAccessLabel, reviewDateLabel, reviewEvidenceLabel, visibleReviewLinks } from '@/lib/review-presentation';
+
 import Newspaper from 'lucide-react/dist/esm/icons/newspaper';
 import { useReviewStore } from '@/stores';
 import { getReviewInsights } from '@/lib/utils/review-insights';
@@ -20,16 +22,18 @@ function PreviewCard({ review }: { review: ReviewLink }) {
       rel="noopener noreferrer"
       className="block p-3.5 bg-white hover:bg-amber-50 rounded-xl border border-amber-100 hover:border-amber-200 transition-all group shadow-sm"
     >
+      <p className="mb-1 text-xs font-semibold text-emerald-800">{getReviewAccessLabel(review)} · {reviewEvidenceLabel(review)}</p>
       <h5 className="text-sm font-semibold text-gray-900 group-hover:text-amber-800 line-clamp-1 mb-1">
         {review.title}
       </h5>
+      <p className="mb-1 text-xs text-gray-600">{reviewDateLabel(review)}</p>
       {primaryInsight && (
         <span className="mb-1 inline-flex rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-amber-700">
           {primaryInsight.label}
         </span>
       )}
       {review.snippet && (
-        <p className="text-xs text-gray-500 line-clamp-1">{review.snippet}</p>
+        <p className="text-xs text-gray-600 line-clamp-1">발췌·요약  {review.snippet}</p>
       )}
     </a>
   );
@@ -42,12 +46,7 @@ export function ReviewPreview({ kindergartenId, onViewAll }: ReviewPreviewProps)
     return null;
   }
 
-  const sortedReviews = reviews.toSorted((a, b) => {
-    if (!a.date && !b.date) return 0;
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return b.date.localeCompare(a.date);
-  });
+  const sortedReviews = visibleReviewLinks(reviews, kindergartenId);
 
   const previewReviews = sortedReviews.slice(0, 2);
 
@@ -58,9 +57,9 @@ export function ReviewPreview({ kindergartenId, onViewAll }: ReviewPreviewProps)
           <div className="w-7 h-7 bg-amber-100 rounded-full flex items-center justify-center">
             <Newspaper className="w-4 h-4 text-amber-600" />
           </div>
-          학부모 후기
+          후기와 관련 글
           <span className="ml-auto text-xs font-bold text-white bg-amber-500 px-2.5 py-1 rounded-full shadow-sm">
-            {reviews.length}건
+            {sortedReviews.length}건
           </span>
         </h4>
 

@@ -1,3 +1,4 @@
+import { presentReviews } from '@/lib/review-presentation';
 import { create } from 'zustand';
 import type { ReviewLink, ReviewsData } from '@/types';
 
@@ -48,11 +49,10 @@ export const useReviewStore = create<ReviewState & ReviewActions>(
             const response = await fetch('https://where-kindergarden.vercel.app/data/reviews.json', {
               signal: controller.signal,
               cache: 'no-store', // Always get fresh data
-            });
-            clearTimeout(timeoutId);
+            }).finally(() => clearTimeout(timeoutId));
 
             if (response.ok) {
-              const data: ReviewsData = await response.json();
+              const data = presentReviews(await response.json());
               set({
                 data,
                 isLoaded: true,
@@ -73,7 +73,7 @@ export const useReviewStore = create<ReviewState & ReviewActions>(
             throw new Error(`후기 데이터 로드 실패: ${response.status}`);
           }
 
-          const data: ReviewsData = await response.json();
+          const data = presentReviews(await response.json());
 
           set({
             data,

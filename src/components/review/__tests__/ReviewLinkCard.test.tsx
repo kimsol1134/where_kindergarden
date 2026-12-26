@@ -29,12 +29,13 @@ describe('ReviewLinkCard', () => {
 
   it('should render date', () => {
     render(<ReviewLinkCard review={createMockReview()} />);
-    expect(screen.getByText('2025-09-15')).toBeInTheDocument();
+    expect(screen.getByText('작성 2025-09-15 · 수집 2026-01-24')).toBeInTheDocument();
   });
 
   it('should not render date when null', () => {
     render(<ReviewLinkCard review={createMockReview({ date: null })} />);
-    expect(screen.queryByText(/\d{4}-\d{2}-\d{2}/)).not.toBeInTheDocument();
+    expect(screen.getByText('시점 미상 · 수집 2026-01-24')).toBeInTheDocument();
+    expect(screen.queryByText(/작성 2026/)).not.toBeInTheDocument();
   });
 
   it('should render source badge for naver_blog', () => {

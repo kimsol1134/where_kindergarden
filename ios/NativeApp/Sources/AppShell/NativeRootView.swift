@@ -35,6 +35,8 @@ public struct NativeRootView: View {
                 .first?.appendingPathComponent("catalog-v1.json")
         )
         let reviewRepo = ReviewRepository(
+            cacheURL: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)
+                .first?.appendingPathComponent("reviews-v1.json"),
             remoteLoader: { try await remoteLoader.data(from: config.reviewsRemoteURL) },
             localLoader: { try bundledLoader.data(named: config.reviewsResourceName) }
         )

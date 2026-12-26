@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+import { getReviewAccessLabel, isSafeReviewUrl, presentReviews } from './review-presentation';
+
+export { getReviewAccessLabel };
 import path from 'node:path';
 import type { ReviewLink, ReviewsData } from '@/types/review';
 
@@ -93,14 +96,7 @@ export function detectReviewPlatform(review: ReviewLink): ReviewPlatformKey {
   return 'other';
 }
 
-export function isWebReviewUrl(url: string): boolean {
-  try {
-    const parsedUrl = new URL(url);
-    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
+export const isWebReviewUrl = isSafeReviewUrl;
 
 export function getReviewDisplayUrl(url: string): string {
   try {
@@ -111,14 +107,8 @@ export function getReviewDisplayUrl(url: string): string {
   }
 }
 
-export function getReviewAccessLabel(review: ReviewLink): string {
-  if (review.accessMode === 'login') return '로그인 필요';
-  if (review.accessMode === 'partner') return '제휴/권한';
-  return '공개 웹';
-}
-
 function getTimeValue(review: ReviewLink): number {
-  const value = review.date ?? review.collectedAt;
+  const value = review.date ?? '';
   const timestamp = Date.parse(value);
   return Number.isNaN(timestamp) ? 0 : timestamp;
 }
@@ -127,7 +117,7 @@ export function loadReviewLinkItems(): {
   items: FlatReviewLinkItem[];
   reviewsData: ReviewsData;
 } {
-  const reviewsData = JSON.parse(fs.readFileSync(REVIEWS_DATA_PATH, 'utf8')) as ReviewsData;
+  const reviewsData = presentReviews(JSON.parse(fs.readFileSync(REVIEWS_DATA_PATH, 'utf8')));
   const kindergartens = JSON.parse(
     fs.readFileSync(KINDERGARTENS_DATA_PATH, 'utf8')
   ) as KindergartenLookupItem[];

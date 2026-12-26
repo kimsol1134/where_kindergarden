@@ -1,5 +1,7 @@
 'use client';
 
+import { getReviewAccessLabel, isSafeReviewUrl, reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
+
 import ExternalLink from 'lucide-react/dist/esm/icons/external-link';
 import Trash2 from 'lucide-react/dist/esm/icons/trash-2';
 import { getReviewInsights, type ReviewInsightTone } from '@/lib/utils/review-insights';
@@ -34,6 +36,7 @@ interface ReviewLinkCardProps {
 }
 
 export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardProps) {
+  if (!isSafeReviewUrl(review.url)) return null;
   const sourceStyle = SOURCE_STYLES[review.source] ?? SOURCE_STYLES.other;
   const insights = getReviewInsights(review);
 
@@ -57,6 +60,10 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
               <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${sourceStyle.className}`}>
                 {sourceStyle.label}
               </span>
+              <span className="rounded bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-800">
+                {getReviewAccessLabel(review)}
+              </span>
+              <span className="text-xs text-gray-600">{reviewEvidenceLabel(review)}</span>
               {review.tags && review.tags.length > 0 && (
                 <div className="flex gap-1">
                   {review.tags.map((tag, i) => (
@@ -87,27 +94,18 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
             
             {review.summary ? (
               <p className="text-sm text-gray-600 font-medium mt-1 line-clamp-2 bg-emerald-50/50 p-2 rounded-md border border-emerald-100/50">
-                ✨ {review.summary}
+                요약  {review.summary}
               </p>
             ) : (
               review.snippet && (
-                <p className="text-xs text-gray-500 line-clamp-2">{review.snippet}</p>
+                <p className="text-xs text-gray-600 line-clamp-2"><span>발췌·요약  </span><span>{review.snippet}</span></p>
               )
             )}
             
-            <div className="flex items-center justify-between mt-2">
-              <div className="flex items-center gap-2">
-                {review.sourceName && (
-                  <span className="text-xs text-gray-400 truncate max-w-[100px]">{review.sourceName}</span>
-                )}
-                {review.date && (
-                  <>
-                    <span className="text-gray-300 text-[10px]">|</span>
-                    <span className="text-xs text-gray-400">{review.date}</span>
-                  </>
-                )}
-              </div>
-              
+            <div className="mt-2 space-y-1 pr-11 text-xs text-gray-600">
+              {review.sourceName && <p className="truncate">{review.sourceName}</p>}
+              <p>{reviewDateLabel(review)}</p>
+              <span className="font-semibold text-emerald-800">원문 확인</span>
             </div>
           </div>
           <ExternalLink className="w-4 h-4 text-gray-300 group-hover:text-emerald-500 flex-shrink-0 mt-1 transition-colors" />
@@ -119,6 +117,7 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
           onClick={handleDeleteClick}
           className="absolute bottom-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/80 backdrop-blur-sm border border-gray-200 opacity-100 md:opacity-0 md:group-hover/card:opacity-100 hover:bg-red-50 hover:border-red-200 transition-all"
           title="삭제 제안"
+          aria-label="잘못된 정보 정정·삭제 요청"
         >
           <Trash2 className="w-3.5 h-3.5 text-red-400 hover:text-red-500" />
         </button>
