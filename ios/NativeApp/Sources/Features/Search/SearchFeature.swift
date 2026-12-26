@@ -774,15 +774,7 @@ private struct SearchResultsSheetContainer: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if !viewModel.compareSelectionIDs.isEmpty {
-                CompareFloatingBar(
-                    count: viewModel.compareSelectionIDs.count,
-                    onNavigateToCompare: { viewModel.navigateToCompare() }
-                )
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 8)
-            }
+            CompareFloatingBar(viewModel: viewModel)
 
             ResultSheet(
                 viewModel: viewModel,

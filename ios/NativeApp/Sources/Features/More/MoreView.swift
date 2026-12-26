@@ -9,6 +9,9 @@ public struct MoreView: View {
     var viewModel: SearchViewModel
     @AppStorage(MixpanelAnalytics.enabledKey) private var analyticsEnabled = true
     @State private var confirmClearRecent = false
+    @Environment(ConsultationStore.self) private var consultations
+    @AppStorage("native.showResume") private var showResume = true
+    @State private var confirmClearChoices = false
     #if DEBUG
     @AppStorage("native.debugMode") private var isDebugModeActive = false
     #endif
@@ -113,6 +116,20 @@ public struct MoreView: View {
                         ))
                         .accessibilityIdentifier("more.analytics")
                     }
+                    Toggle("탐색에 이어보기 표시", isOn: $showResume)
+                        .accessibilityIdentifier("more.resume")
+                    Button("찜·비교·상담 질문 지우기", role: .destructive) { confirmClearChoices = true }
+                        .disabled(viewModel.favorites.isEmpty && viewModel.compareSelectionIDs.isEmpty && consultations.questions.isEmpty)
+                        .confirmationDialog("이 기기에 저장한 찜·비교·질문을 모두 지울까요?",
+                                            isPresented: $confirmClearChoices, titleVisibility: .visible) {
+                            Button("모두 지우기", role: .destructive) {
+                                viewModel.clearSavedChoices()
+                                consultations.deleteAll()
+                            }
+                            Button("취소", role: .cancel) {}
+                        } message: {
+                            Text("이 작업은 되돌릴 수 없어요. 최근 검색과 캘린더에 추가한 일정은 그대로 남아요.")
+                        }
                     Button("최근 검색 지우기", role: .destructive) { confirmClearRecent = true }
                         .disabled(viewModel.recentSearches.isEmpty)
                         .confirmationDialog("기기에 저장한 최근 검색을 모두 지울까요?", isPresented: $confirmClearRecent,

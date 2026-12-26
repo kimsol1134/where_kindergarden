@@ -1,29 +1,53 @@
 import Models
+import Services
 import SwiftUI
 
+/// One row on the result sheet. No extra copy of the user's saved state.
 struct CompareFloatingBar: View {
-    let count: Int
-    let onNavigateToCompare: () -> Void
+    let viewModel: SearchViewModel
+    @Environment(ConsultationStore.self) private var consultations
+    @AppStorage("native.showResume") private var showResume = true
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var isCtaEnabled: Bool { count >= 2 }
     var body: some View {
-        Group {
-            if isCtaEnabled {
-                Button(action: onNavigateToCompare) {
-                    Label("담은 \(count)곳 비교하기", systemImage: "rectangle.split.3x1")
-                        .font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 44)
-                        .foregroundStyle(.white)
-                        .background(jadeDeep, in: RoundedRectangle(cornerRadius: 14))
+        let count = viewModel.compareSelectionIDs.count
+        let favorites = viewModel.favorites.count
+        let pending = consultations.pendingCount
+        if showResume && (count > 0 || favorites > 0 || pending > 0) {
+            HStack(spacing: 4) {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        if pending > 0 {
+                            Button(action: viewModel.resumeQuestions) {
+                                Label("미확인 \(pending)개", systemImage: "checklist")
+                            }
+                            .accessibilityIdentifier("search.resumeQuestions")
+                        }
+                        if count > 0 {
+                            Button(action: viewModel.navigateToCompare) {
+                                Label(count == 1 ? "1곳 담김 · 후보 찾기" : "\(count)곳 비교", systemImage: "rectangle.split.3x1")
+                            }
+                            .accessibilityIdentifier("search.compareBar")
+                        }
+                        if favorites > 0 {
+                            Button(action: viewModel.resumeFavorites) {
+                                Label("찜 \(favorites)곳", systemImage: "heart")
+                            }
+                            .accessibilityIdentifier("search.resumeFavorites")
+                        }
+                    }
+                    .font(.subheadline.bold()).buttonStyle(.bordered).tint(jadeDeep)
+                    .frame(minHeight: 44)
                 }
-                .buttonStyle(.plain).accessibilityIdentifier("search.compareBar")
-            } else {
-                Label("1곳 담김 · 한 곳 더 담으면 비교할 수 있어요", systemImage: "checkmark.circle")
-                    .font(.footnote).foregroundStyle(jadeDeep)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                Button { showResume = false } label: {
+                    Image(systemName: "xmark").frame(width: 44, height: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("이어보기 숨기기")
+                .accessibilityHint("더보기에서 다시 켤 수 있어요. 저장한 목록은 유지돼요.")
             }
+            .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 4)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("이어보기")
         }
-        .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
     }
 }

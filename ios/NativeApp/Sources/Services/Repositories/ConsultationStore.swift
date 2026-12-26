@@ -5,10 +5,12 @@ import Observation
 @MainActor @Observable
 public final class ConsultationStore {
     public private(set) var questions: [ConsultationQuestion]
+    public let appointments: ConsultationAppointments
     private let storage: CodableStoredValue<[ConsultationQuestion]>
     private let analytics: AnalyticsTracking?
 
     public init(store: NativeAppDataStoring = UserDefaults.standard, analytics: AnalyticsTracking? = nil) {
+        appointments = ConsultationAppointments(store: store)
         storage = CodableStoredValue(key: .consultationQuestions, store: store)
         questions = storage.load(defaultValue: [])
         self.analytics = analytics
@@ -41,8 +43,16 @@ public final class ConsultationStore {
         ])
     }
 
+    public func deleteAll() {
+        appointments.forgetAll()
+        questions.removeAll()
+        storage.save(questions)
+    }
+
     public func delete(id: String) {
+        guard let schoolID = questions.first(where: { $0.id == id })?.schoolID else { return }
         questions.removeAll { $0.id == id }
+        if !questions.contains(where: { $0.schoolID == schoolID }) { appointments.forget(schoolID) }
         storage.save(questions)
     }
 

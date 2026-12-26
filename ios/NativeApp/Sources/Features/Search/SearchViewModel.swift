@@ -304,6 +304,19 @@ public final class SearchViewModel {
         selectedKindergarten = nil
         router.activeTab = .compare
     }
+    func resumeQuestions() { router.openConsultations(from: .resume) }
+
+    func resumeFavorites() {
+        router.showsConsultations = false
+        router.activeTab = .saved
+    }
+
+    func clearSavedChoices() {
+        comparisonActions.discardUndo()
+        compareRepo.replace(with: CompareSelection())
+        _ = favoriteRepo.delete(atOffsets: IndexSet(integersIn: favoriteRepo.favorites.indices))
+    }
+
     public func clearRecentSearches() { _ = recentSearchRepo.deleteAll() }
 
     // MARK: - Computed Properties

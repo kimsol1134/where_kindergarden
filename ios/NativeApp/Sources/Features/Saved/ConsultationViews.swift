@@ -121,6 +121,7 @@ struct SavedConsultationsView: View {
     @State private var filter = Filter.all
     @State private var recorded = false
     @State private var lastChangedID: String?
+    @State private var calendarSchool: ConsultationStore.Group?
 
     var body: some View {
         let total = store.questions.count
@@ -148,6 +149,13 @@ struct SavedConsultationsView: View {
                 let id = group.id
                 let questions = group.questions
                 Section {
+                    #if canImport(EventKitUI) && canImport(UIKit)
+                    Button { calendarSchool = group } label: {
+                        Label("상담 일정 캘린더에 추가", systemImage: "calendar.badge.plus")
+                            .font(.subheadline.bold()).frame(minHeight: 44)
+                    }
+                    .accessibilityLabel("\(questions.first?.schoolName ?? "") 상담 일정 캘린더에 추가")
+                    #endif
                     ForEach(questions) { question in
                         Button {
                             store.toggleDone(id: question.id)
@@ -194,6 +202,11 @@ struct SavedConsultationsView: View {
                 }.padding(.horizontal).background(.regularMaterial)
             }
         }
+        #if canImport(EventKitUI) && canImport(UIKit)
+        .sheet(item: $calendarSchool) { group in
+            ConsultationCalendar(schoolID: group.id, name: group.questions.first?.schoolName ?? "유치원")
+        }
+        #endif
         .navigationTitle("저장한 상담 질문")
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden).background { NativeScreenBackground() }
