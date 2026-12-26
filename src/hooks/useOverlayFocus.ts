@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useEffectEvent, type RefObject } from 'react';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -47,6 +47,11 @@ export function useOverlayFocus({
   onClose,
   trapFocus = true,
 }: UseOverlayFocusOptions): void {
+  // Refresh callback semantics without moving focus back to the first button
+  // when a parent receives search data or switches presentation at a breakpoint.
+  const dismiss = useEffectEvent(onClose);
+  const trapsKeyboard = useEffectEvent(() => trapFocus);
+
   useEffect(() => {
     if (!active) return;
 
@@ -82,11 +87,11 @@ export function useOverlayFocus({
         if (event.defaultPrevented || (event.target instanceof Element && event.target.closest('dialog[open]'))) return;
         if (event.key === 'Escape') {
           event.preventDefault();
-          onClose();
+          dismiss();
           return;
         }
 
-        if (!trapFocus || event.key !== 'Tab') return;
+        if (!trapsKeyboard() || event.key !== 'Tab') return;
 
         const focusable = getFocusableElements(container);
         if (focusable.length === 0) {
@@ -120,5 +125,5 @@ export function useOverlayFocus({
         previouslyFocused.focus();
       }
     };
-  }, [active, containerRef, initialFocusRef, onClose, trapFocus]);
+  }, [active, containerRef, initialFocusRef]);
 }

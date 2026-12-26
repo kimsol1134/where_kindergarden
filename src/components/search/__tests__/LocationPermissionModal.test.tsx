@@ -31,6 +31,22 @@ describe('LocationPermissionModal', () => {
     expect(dismissButton).toHaveFocus();
   });
 
+  it('keeps the active choice when a parent re-renders and uses the latest close handler', async () => {
+    const first = vi.fn();
+    const latest = vi.fn();
+    const { rerender } = render(<LocationPermissionModal isOpen onAllow={vi.fn()} onDismiss={first} />);
+    const allow = await screen.findByRole('button', { name: '위치 허용하기' });
+    const later = await screen.findByRole('button', { name: '나중에' });
+    await waitFor(() => expect(allow).toHaveFocus());
+    fireEvent.keyDown(allow, { key: 'Tab', shiftKey: true });
+    expect(later).toHaveFocus();
+    rerender(<LocationPermissionModal isOpen onAllow={vi.fn()} onDismiss={latest} />);
+    expect(later).toHaveFocus();
+    fireEvent.keyDown(later, { key: 'Escape' });
+    expect(first).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledOnce();
+  });
+
   it('closes on Escape and restores focus to the opener', async () => {
     const opener = document.createElement('button');
     document.body.appendChild(opener);

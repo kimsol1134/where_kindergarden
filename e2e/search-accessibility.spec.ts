@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 test('location permission dialog owns keyboard focus and closes with Escape', async ({ page }) => {
-  await page.goto('/search/?mode=location');
+  let finishCatalog!: () => void;
+  const delayed = new Promise<void>(resolve => { finishCatalog = resolve; });
+  await page.route('https://**', route => route.abort());
+  await page.route('**/data/kindergartens.json*', async route => {
+    await delayed;
+    await route.continue();
+  });
+  await page.goto('/search/?mode=location', { waitUntil: 'domcontentloaded' });
 
   const dialog = page.getByRole('dialog', { name: '주변 유치원을 찾기 위해' });
   const allowButton = page.getByRole('button', { name: '위치 허용하기' });
@@ -10,7 +17,11 @@ test('location permission dialog owns keyboard focus and closes with Escape', as
   await expect(allowButton).toBeFocused();
 
   await page.keyboard.press('Shift+Tab');
-  await expect(page.getByRole('button', { name: '나중에' })).toBeFocused();
+  const later = page.getByRole('button', { name: '나중에' });
+  await expect(later).toBeFocused();
+  finishCatalog();
+  await expect(page.getByRole('button', { name: '서울덕수초등학교병설유치원', exact: true }).first()).toBeAttached();
+  await expect(later).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });
