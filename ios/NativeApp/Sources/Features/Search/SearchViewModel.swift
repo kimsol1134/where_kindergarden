@@ -25,6 +25,7 @@ public final class SearchViewModel {
     private(set) var pendingMapCenter: Coordinates?
     private(set) var highlightedMarkerID: String?
     private(set) var areaWasExpanded = false
+    private var neighborhoodHint: String?
 
     public var filters: SearchFilters {
         didSet {
@@ -484,6 +485,7 @@ public final class SearchViewModel {
     }
 
     private func applyCatalog() {
+        updateNeighborhoodHint()
         refresh(trigger: deferredTrigger ?? .automatic)
         deferredTrigger = nil
         refreshSearchSuggestions()
@@ -579,6 +581,7 @@ public final class SearchViewModel {
         userLocation = coordinates
         locationLabel = label
         activeSearchType = searchType
+        updateNeighborhoodHint()
         locationError = nil
 
         guard recordRecents else {
@@ -626,7 +629,15 @@ public final class SearchViewModel {
         highlightedMarkerID = id
     }
 
+    private func updateNeighborhoodHint() {
+        let approximate = activeSearchType == .currentLocation || locationLabel == "지도에서 선택한 곳"
+        neighborhoodHint = approximate ? NeighborhoodHint.nearby(userLocation, schools: kindergartenRepo.kindergartens) : nil
+    }
+
     var displayArea: String {
+        if let neighborhoodHint {
+            return (activeSearchType == .currentLocation ? "현재 위치" : "지도") + " · " + neighborhoodHint
+        }
         if activeSearchType == nil && locationLabel == Self.defaultLocationLabel {
             return "기본 지역 · " + locationLabel
         }

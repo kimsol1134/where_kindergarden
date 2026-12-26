@@ -327,6 +327,28 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertEqual(last.properties["sigungu_code"], .string("11680"))
     }
 
+    func testNearbyHintIsCoarseOnlyWhenTwoNearbySchoolsAgree() throws {
+        let a = try makeKindergarten(kindercode: "A", name: "첫째")
+        let b = try makeKindergarten(kindercode: "B", name: "둘째")
+        let center = SearchViewModel.defaultCenter
+        XCTAssertNil(NeighborhoodHint.nearby(center, schools: [a]))
+        XCTAssertNil(NeighborhoodHint.nearby(Coordinates(lat: 35.1, lng: 129.1), schools: [a, b]))
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(b)) as? [String: Any])
+        json["sigungu_code"] = "11140"
+        let boundary = try JSONDecoder().decode(KindergartenRaw.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(NeighborhoodHint.nearby(center, schools: [a, boundary]))
+        XCTAssertEqual(NeighborhoodHint.district("경기도 수원시 영통구 도로명 2"), "수원시 영통구")
+        XCTAssertEqual(NeighborhoodHint.district("세종특별자치시 세종로 101"), "세종")
+        XCTAssertNil(NeighborhoodHint.district("상세 주소 1234"))
+        let model = makeViewModel(kindergartens: [a, b], analytics: MockAnalytics())
+        model.setLocation(center, label: "현재 위치", recordRecents: false, searchType: .currentLocation)
+        XCTAssertEqual(model.displayArea, "현재 위치 · 서울 중구 인근")
+        model.updateSearchText("없는 원")
+        XCTAssertEqual(model.displayArea, "현재 위치 · 서울 중구 인근")
+        model.setLocation(center, label: "직접 선택한 곳")
+        XCTAssertEqual(model.displayArea, "직접 선택한 곳")
+    }
+
     func testEmptyNearbySearchExpandsRadiusUntilResultsAppear() async throws {
         let analytics = MockAnalytics()
         let far = try makeKindergarten(kindercode: "FAR1", name: "먼유치원")

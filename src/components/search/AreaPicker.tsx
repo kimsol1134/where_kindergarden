@@ -6,7 +6,7 @@ import { useKindergartenStore, useSearchStore, useUIStore } from '@/stores';
 import { measureWeb } from '@/lib/web-milestones';
 import { filterSchools } from '@/lib/search/schools';
 import {
-  districtAnchor, districtHistoryKey as historyKey, groupByDistrict, readRecentDistricts as readRecent, rememberDistrict,
+  districtAnchor, nearbyDistrict, districtHistoryKey as historyKey, groupByDistrict, readRecentDistricts as readRecent, rememberDistrict,
 } from '@/lib/search/districts';
 
 const provinces = [...new Set(SIGUNGU_CODES.map(row => row.sidoName))];
@@ -25,8 +25,13 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
     return () => window.removeEventListener('storage', refresh);
   }, []);
   const [storageUnavailable, setStorageUnavailable] = useState(false);
-  const { address, filters, keyword, results, setLocation, setKeyword, beginLocationIntent } = useSearchStore();
+  const { address, location, filters, keyword, results, setLocation, setKeyword, beginLocationIntent } = useSearchStore();
   const catalog = useKindergartenStore(s => s.allData);
+  const areaLabel = useMemo(() => {
+    if (!location || (address !== '현재 위치' && address !== '지도에서 선택한 곳')) return address;
+    const hint = nearbyDistrict(location, catalog);
+    return hint ? (address === '현재 위치' ? '현재 위치' : '지도') + ' · ' + hint : address;
+  }, [location, address, catalog]);
   const groups = useMemo(() => groupByDistrict(catalog).expanded, [catalog]);
   const count = useMemo(() => filterSchools(results, filters, keyword).length,
     [results, filters, keyword]);
@@ -66,7 +71,7 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-[8px] border-t border-slate-100 bg-white px-[12px] text-xs md:px-6">
       <div className="flex min-w-0 flex-[1_1_7em] flex-wrap items-center gap-x-[8px] py-[4px]">
-        <span className="max-w-full truncate font-medium" title={address}>{address || '검색 지역 선택'}</span>
+        <span className="max-w-full truncate font-medium" title={areaLabel}>{areaLabel || '검색 지역 선택'}</span>
         <span className="shrink-0 font-bold text-emerald-800" role="status">{filters.radius}km · {count}곳</span>
       </div>
       <button aria-label="다른 동네 찾기" className="min-h-[44px] shrink-0 font-bold text-emerald-800"
