@@ -15,6 +15,11 @@ export async function getReviewFile(path: string, timeout = 15_000) {
 }
 
 export async function readReviewArchive() {
-  const raw = await getReviewFile('/data/reviews.json');
-  return presentReviews(raw);
+  // A legacy installed wrapper can have older bundled files. On the web, stay on this release's origin.
+  if (typeof window !== 'undefined' && window.location.protocol === 'capacitor:') {
+    try {
+      return presentReviews(await getReviewFile('https://where-kindergarden.vercel.app/data/reviews.json', 8_000));
+    } catch { /* Try its local snapshot once. */ }
+  }
+  return presentReviews(await getReviewFile('/data/reviews.json'));
 }

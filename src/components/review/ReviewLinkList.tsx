@@ -16,7 +16,8 @@ interface ReviewLinkListProps {
 }
 
 export function ReviewLinkList({ kindergartenId, schoolName }: ReviewLinkListProps) {
-  const { isLoaded, isLoading, error, loadData, getByKindergartenId } = useReviewStore();
+  const { isLoading, error, loadSchool, hasSchool, getByKindergartenId, index, data } = useReviewStore();
+  const ready = hasSchool(kindergartenId);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [deleteModal, setDeleteModal] = useState<{
     isOpen: boolean;
@@ -25,14 +26,14 @@ export function ReviewLinkList({ kindergartenId, schoolName }: ReviewLinkListPro
   }>({ isOpen: false, reviewId: '', reviewTitle: '' });
 
   useEffect(() => {
-    loadData();
-  }, [loadData]);
+    void loadSchool(kindergartenId);
+  }, [kindergartenId, loadSchool]);
 
   const handleDeleteSuggestion = (reviewId: string, reviewTitle: string) => {
     setDeleteModal({ isOpen: true, reviewId, reviewTitle });
   };
 
-  if (isLoading && !isLoaded) {
+  if (!ready && (isLoading || !error)) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <Loader2 className="w-6 h-6 animate-spin text-gray-300" />
@@ -41,10 +42,12 @@ export function ReviewLinkList({ kindergartenId, schoolName }: ReviewLinkListPro
     );
   }
 
-  if (error) {
+  if (!ready && error) {
     return (
       <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-        <p className="text-sm text-red-800">{error}</p>
+        <p role="alert" className="text-sm text-red-800">{error}</p>
+        <button type="button" className="mt-3 min-h-11 rounded-md border border-gray-300 px-4 text-sm"
+          onClick={() => void loadSchool(kindergartenId)}>다시 시도</button>
       </div>
     );
   }
@@ -60,7 +63,8 @@ export function ReviewLinkList({ kindergartenId, schoolName }: ReviewLinkListPro
   return (
     <>
       <div className="space-y-3 p-4">
-        <p className="text-xs text-gray-600">공개 표시는 수집 당시 기준이에요. 원문 사이트에서 로그인을 요청할 수 있어요.</p>
+        <p className="text-xs leading-5 text-gray-600">
+          목록 기준 {(data?.version ?? index?.version)?.slice(0, 10)} · 공개 표시는 수집 당시 기준이에요. 원문 사이트에서 로그인을 요청할 수 있어요.</p>
         {sortedReviews.map((review) => (
           <ReviewLinkCard 
             key={review.id} 

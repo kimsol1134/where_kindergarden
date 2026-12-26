@@ -2,6 +2,7 @@
 
 import { getReviewAccessLabel, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote, visibleReviewLinks } from '@/lib/review-presentation';
 
+import { useEffect } from 'react';
 import Newspaper from 'lucide-react/dist/esm/icons/newspaper';
 import { useReviewStore } from '@/stores';
 import { getReviewInsights } from '@/lib/utils/review-insights';
@@ -43,7 +44,9 @@ function PreviewCard({ review, schoolName }: { review: ReviewLink; schoolName?: 
 }
 
 export function ReviewPreview({ kindergartenId, schoolName, onViewAll }: ReviewPreviewProps) {
-  const reviews = useReviewStore((state) => state.data?.reviews[kindergartenId] ?? null) ?? [];
+  const reviews = useReviewStore(state => state.getByKindergartenId(kindergartenId));
+  const load = useReviewStore(state => state.loadSchool);
+  useEffect(() => { void load(kindergartenId); }, [kindergartenId, load]);
 
   if (reviews.length === 0) {
     return null;

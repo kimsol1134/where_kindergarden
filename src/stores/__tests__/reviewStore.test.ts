@@ -92,10 +92,6 @@ describe('useReviewStore', () => {
       vi.spyOn(globalThis, 'fetch')
         .mockResolvedValueOnce({
           ok: false,
-          status: 500,
-        } as Response)
-        .mockResolvedValueOnce({
-          ok: false,
           status: 404,
         } as Response);
 

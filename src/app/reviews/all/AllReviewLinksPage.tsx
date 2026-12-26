@@ -17,14 +17,16 @@ import {
 } from '@/lib/review-link-index';
 
 function getPageHref(pageNumber: number): string {
-  return pageNumber === 1 ? '/reviews/all' : `/reviews/all/page/${pageNumber}`;
+  return pageNumber === 1 ? '/reviews/all/' : `/reviews/all/page/${pageNumber}/`;
 }
 
 function PaginationLinks({ currentPage, totalPages }: { currentPage: number; totalPages: number }) {
   return (
-    <nav className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3">
-      <div className="flex items-center justify-between gap-3 text-sm">
+    <nav aria-label="후기 목록 페이지" className="flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <Link
+          prefetch={false}
+          tabIndex={currentPage === 1 ? -1 : 0}
           href={getPageHref(Math.max(1, currentPage - 1))}
           aria-disabled={currentPage === 1}
           className="inline-flex h-10 items-center justify-center rounded-lg border border-gray-200 px-3 font-semibold text-gray-700 aria-disabled:pointer-events-none aria-disabled:opacity-40"
@@ -35,6 +37,8 @@ function PaginationLinks({ currentPage, totalPages }: { currentPage: number; tot
           {currentPage} / {totalPages} 페이지
         </span>
         <Link
+          prefetch={false}
+          tabIndex={currentPage === totalPages ? -1 : 0}
           href={getPageHref(Math.min(totalPages, currentPage + 1))}
           aria-disabled={currentPage === totalPages}
           className="inline-flex h-10 items-center justify-center rounded-lg border border-gray-200 px-3 font-semibold text-gray-700 aria-disabled:pointer-events-none aria-disabled:opacity-40"
@@ -43,13 +47,18 @@ function PaginationLinks({ currentPage, totalPages }: { currentPage: number; tot
         </Link>
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+        {Array.from({ length: totalPages }, (_, index) => index + 1)
+          .filter(page => page === 1 || page === totalPages || Math.abs(page - currentPage) <= 2)
+          .map(pageNumber => (
           <Link
             key={pageNumber}
+            prefetch={false}
+            aria-current={pageNumber === currentPage ? 'page' : undefined}
+            aria-label={pageNumber + '페이지'}
             href={getPageHref(pageNumber)}
-            className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-xs font-bold ${
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-xs font-bold ${
               pageNumber === currentPage
-                ? 'bg-[var(--brand-leaf)] text-white'
+                ? 'bg-emerald-800 text-white'
                 : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
             }`}
           >

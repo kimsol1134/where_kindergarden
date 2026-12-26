@@ -77,7 +77,9 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
     toggleItem: toggleFavorite,
   } = useFavoriteStore();
 
-  const { loadData: loadReviews, getCountByKindergartenId } = useReviewStore();
+  const loadReviewCounts = useReviewStore(state => state.loadCounts);
+  const counts = useReviewStore(state => state.index?.counts);
+  const archive = useReviewStore(state => state.data);
   const {
     loadData: loadVacancyData,
     getCountByKindergartenId: getVacancyCountByKindergartenId,
@@ -103,13 +105,13 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
   const scrollPositionRef = useRef<number>(0);
   const hasScrolledRef = useRef(false);
 
-  // Load review data when results are available
+  // Results need counts only. Detail loads a small, anonymous group of schools.
   useEffect(() => {
     if (results.length > 0) {
-      loadReviews();
+      void loadReviewCounts();
       loadVacancyData();
     }
-  }, [results.length, loadReviews, loadVacancyData]);
+  }, [results.length, loadReviewCounts, loadVacancyData]);
 
   // Save scroll position when switching to map view
   useEffect(() => {
@@ -344,7 +346,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
                     isInCompare={isInCompare(kindergarten.kindercode)}
                     canAddToCompare={canAdd()}
                     isFavorite={isFavorite(kindergarten.kindercode)}
-                    reviewCount={getCountByKindergartenId(kindergarten.kindercode)}
+                    reviewCount={archive?.reviews[kindergarten.kindercode]?.length ?? counts?.[kindergarten.kindercode] ?? 0}
                     vacancyCount={getVacancyCountByKindergartenId(kindergarten.kindercode)}
                     onClick={() => setDetailId(kindergarten.kindercode)}
                     onCompareToggle={() => handleCompareToggle(kindergarten)}
