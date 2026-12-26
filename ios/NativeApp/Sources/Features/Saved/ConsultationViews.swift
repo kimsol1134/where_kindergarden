@@ -108,7 +108,7 @@ struct SavedConsultationsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollContentBackground(.hidden).background { NativeScreenBackground() }
         .onAppear {
-            if !recorded { store.opened(); recorded = true }
+            if !recorded { store.opened(from: viewModel.consultationEntry); recorded = true }
         }
     }
 }

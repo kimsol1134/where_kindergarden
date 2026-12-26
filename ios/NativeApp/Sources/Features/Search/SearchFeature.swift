@@ -367,12 +367,6 @@ private struct SearchChrome: View {
             || viewModel.isSearchSuggestionsLoading
     }
 
-    private var primarySuggestion: SearchSuggestion? {
-        viewModel.localSearchSuggestions.first
-            ?? viewModel.remoteSearchSuggestions.first
-            ?? viewModel.recentSearchSuggestions.first
-    }
-
     private var advancedFilterChipLabel: String {
         let count = viewModel.activeAdvancedFilterCount
         return count > 0 ? "필터 +\(count)" : "필터"
@@ -413,9 +407,8 @@ private struct SearchChrome: View {
                     .submitLabel(.search)
                     .onSubmit {
                         isSearchFieldFocused = false
-                        if let primarySuggestion, !trimmedSearchText.isEmpty {
-                            viewModel.selectSearchSuggestion(primarySuggestion)
-                        }
+                        isSuggestionPanelPresented = false
+                        viewModel.submitSearch()
                     }
 
                     if !viewModel.searchText.isEmpty {
@@ -761,7 +754,7 @@ private struct ResultSheet: View {
     let trimmedSearchQuery: String
 
     private var results: [Kindergarten] { viewModel.results }
-    private var isLoading: Bool { viewModel.isCatalogLoading || viewModel.isReviewsLoading }
+    private var isLoading: Bool { viewModel.isCatalogLoading }
     private var comparedIDs: Set<String> { Set(viewModel.compareSelectionIDs) }
     private var favoriteIDs: Set<String> { Set(viewModel.favorites.map(\.kindercode)) }
     private var recentSearchPreview: [RecentSearch] { Array(viewModel.recentSearches.prefix(3)) }
@@ -887,6 +880,9 @@ private struct ResultSheet: View {
                         .font(.footnote)
                         .foregroundStyle(slateBlue)
                         .accessibilityIdentifier("search.resultCountLabel")
+                        .onChange(of: viewModel.canPresentResults && viewModel.isSearchTabActive, initial: true) { _, ready in
+                            if ready { viewModel.resultsPresented() }
+                        }
                 }
                 Spacer()
             }

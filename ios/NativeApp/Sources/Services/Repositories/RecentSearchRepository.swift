@@ -10,15 +10,19 @@ public final class RecentSearchRepository: RecentSearchStoring, @unchecked Senda
     private let persistence: NativeAppPersistence
 
     public init(persistence: NativeAppPersistence) {
-        self.recentSearches = persistence.restore().recentSearches
+        let previous = persistence.restore().recentSearches
+        self.recentSearches = Array(previous.filter { $0.searchType != .currentLocation }.prefix(10))
         self.persistence = persistence
+        if previous.count != recentSearches.count { persistence.saveRecentSearches(recentSearches) }
     }
 
     public func record(_ search: RecentSearch) {
+        guard search.searchType != .currentLocation else { return }
         recentSearches.removeAll {
             $0.id == search.id || ($0.label == search.label && $0.coordinates == search.coordinates)
         }
         recentSearches.insert(search, at: 0)
+        if recentSearches.count > 10 { recentSearches.removeLast() }
         persistence.saveRecentSearches(recentSearches)
     }
 

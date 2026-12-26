@@ -21,7 +21,7 @@ public struct SavedView: View {
     public var body: some View {
         NavigationStack {
             List {
-                Button { viewModel.showsConsultations = true } label: {
+                Button { viewModel.openConsultations() } label: {
                     HStack {
                         Label("저장한 상담 질문", systemImage: "checklist").font(.headline)
                         Spacer()

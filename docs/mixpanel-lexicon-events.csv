@@ -1,6 +1,6 @@
 event_name,display_name,description,category
-App Launched,앱 실행,앱이 포그라운드로 진입하여 bootstrapIfNeeded()가 호출된 시점. 최초 설치 후 첫 실행 여부는 days_since_install로 판별.,Lifecycle
-Search Executed,검색 실행,사용자가 조건을 바꿔 결과 목록이 갱신된 시점. 반경/키워드/위치 변경 포함.,Search
+App Launched,앱 실행,새 프로세스 시작. 최초 실행은 is_first_launch로 구분.,Lifecycle
+Search Executed,검색 실행,결과 갱신. 직접 검색은 is_direct와 trigger를 사용.,Search
 Empty State Shown,빈 결과 화면 표시,검색 결과가 0건으로 전환된 시점. 직전에는 결과가 있었던 경우에만 발화.,Search
 Result Tapped,결과 탭,검색 결과 목록에서 유치원 카드를 탭한 시점.,Navigation
 Detail Opened,상세 화면 오픈,유치원 상세 시트가 표시된 시점. Result Tapped 직후 동반 발생.,Navigation
@@ -8,8 +8,8 @@ Favorite Added,즐겨찾기 추가,유치원을 즐겨찾기에 추가한 시점
 Favorite Removed,즐겨찾기 제거,유치원을 즐겨찾기에서 제거한 시점.,Engagement
 Comparison Added,비교 추가,유치원을 비교 목록에 추가한 시점.,Compare
 Comparison Removed,비교 제거,유치원을 비교 목록에서 제거한 시점.,Compare
-Compare Viewed,비교 탭 진입,비교 탭의 onAppear 시점. compare_count가 0일 수도 있음 (빈 상태 포함).,Compare
-Compare Shared,비교표 공유,비교표를 카카오톡 또는 시스템 공유시트로 전송한 시점.,Compare
+Compare Viewed,비교 탭 진입,비교표에 실제 원이 두 곳 이상 노출된 시점.,Compare
+Compare Shared,비교표 공유,시스템 완료 또는 카카오 인계 성공. 수신 확인과 구별.,Compare
 Filter Applied,필터 적용,반경/정렬 등 필터가 변경된 후 500ms debounce가 끝나 실제로 적용된 시점.,Search
 Tab Changed,탭 전환,하단 탭바에서 탭을 전환한 시점.,Navigation
 Review Link Tapped,후기 링크 열람,상세 화면에서 외부 후기 링크(블로그/카페)를 눌러 앱 밖으로 이동한 시점. 후기가 실제 의사결정에 쓰이는지 판단하는 지표.,Review
@@ -19,4 +19,13 @@ App Store Review Tapped,앱스토어 리뷰 링크 클릭,더보기 탭의 앱�
 Schedule Search Submitted,등하원 시간 검색 제출,등원과 하원 시각으로 새로운 검색을 실행한 시점.,Search
 Schedule Results Viewed,등하원 시간 결과 노출,해당 검색의 결과 화면이 처음 나타난 시점. 빈 결과도 포함.,Search
 Consultation Questions Saved,상담 질문 저장,새 원별 질문이 기기에 저장된 시점.,Engagement
-Consultation Questions Opened,저장한 상담 질문 열기,저장한 상담 질문 목록에 진입한 시점.,Engagement
+Consultation Questions Opened,저장한 상담 질문 열기,사용자가 저장한 질문을 직접 열었을 때.,Engagement
+Session Started,세션 시작,프로세스 시작 또는 30분 초과 복귀.,Lifecycle
+App Resumed,앱 복귀,같은 세션 안에서 백그라운드로부터 복귀.,Lifecycle
+Catalog Load Finished,목록 로드 종료,기관 목록 로딩 성공 또는 실패.,Search
+First Results Presented,첫 결과 표시,사용 가능한 목록이 실제 탐색 화면에 처음 표시됨.,Search
+Consultation Questions Shown After Save,저장 후 자동 이동,상담 질문을 저장한 직후 자동 화면 전환.,Engagement
+Consultation Status Changed,질문 확인 변경,질문 확인 완료 또는 취소.,Engagement
+Compare Share Initiated,공유 시작,한 번의 공유 시도를 시작함.,Compare
+Compare Share Result,공유 결과,해당 시도의 최종 결과 한 건.,Compare
+Vacancy Viewed,결원 표시,상세 화면의 결원 안내가 표시됨.,Engagement

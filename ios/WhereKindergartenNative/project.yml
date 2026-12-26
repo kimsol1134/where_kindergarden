@@ -56,7 +56,7 @@ targets:
         product: AppShell
     postBuildScripts:
       - name: Inject Kakao Keys
-        path: Scripts/inject_kakao_keys.sh
+        script: '/bin/sh "$SRCROOT/Scripts/inject_kakao_keys.sh"'
         shell: /bin/sh
         basedOnDependencyAnalysis: false
         showEnvVars: false

@@ -11,8 +11,6 @@ public struct DeviceInfo: Sendable {
     public let isTestFlight: Bool       // sandboxReceipt 여부
     public let daysSinceInstall: Int    // first_launch_at 기준 계산
 
-    private static let firstLaunchAtKey = "analytics.first_launch_at"
-
     @MainActor
     public static func current(bundle: Bundle = .main) -> DeviceInfo {
         let appVersion = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
@@ -21,7 +19,7 @@ public struct DeviceInfo: Sendable {
         let deviceModel = Self.resolveDeviceModel()
         let locale = Locale.current.identifier
         let isTestFlight = bundle.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
-        let daysSinceInstall = Self.resolveDaysSinceInstall()
+        let daysSinceInstall = SessionTracker.daysSinceInstall()
 
         return DeviceInfo(
             appVersion: appVersion,
@@ -43,16 +41,5 @@ public struct DeviceInfo: Sendable {
             return result + String(UnicodeScalar(UInt8(value)))
         }
         return identifier.isEmpty ? UIDevice.current.model : identifier
-    }
-
-    private static func resolveDaysSinceInstall() -> Int {
-        let defaults = UserDefaults.standard
-        let stored = defaults.double(forKey: firstLaunchAtKey)
-        if stored > 0 {
-            return Int((Date().timeIntervalSince1970 - stored) / 86400)
-        } else {
-            defaults.set(Date().timeIntervalSince1970, forKey: firstLaunchAtKey)
-            return 0
-        }
     }
 }

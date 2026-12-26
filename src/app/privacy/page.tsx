@@ -72,8 +72,9 @@ export default function PrivacyPage() {
                 <li>
                   <strong>위치 정보 (GPS 좌표)</strong>: 사용자 주변의 유치원을
                   검색하고 거리를 계산하기 위해 사용됩니다.
-                  <br />※ 위치 정보는 사용자 기기 내에서만 처리되며, 서버로
-                  전송되거나 저장되지 않습니다.
+                  <br />주변 거리 계산은 기기에서 이루어집니다. 주소 자동완성과 지도를
+                  제공하기 위해 입력한 검색어와 검색 기준 위치가 카카오 또는 Apple 지도
+                  서비스에 전달될 수 있습니다.
                 </li>
               </ul>
               <h3 className="font-semibold text-[var(--brand-ink)] mb-2">
@@ -81,8 +82,8 @@ export default function PrivacyPage() {
               </h3>
               <ul className="list-disc pl-6 text-[var(--brand-ink-soft)] space-y-2">
                 <li>
-                  <strong>익명 기기 식별자</strong>: 앱 이용 분석과 오류 개선을
-                  위해 개인을 식별할 수 없는 형태로 수집될 수 있습니다.
+                  앱 이용 분석과 오류 개선에 기기 식별자를 사용합니다.
+                  iOS에서는 아래의 분석 설정을 변경할 수 있습니다.
                 </li>
                 <li>
                   <strong>앱 이용 기록</strong>: 검색, 비교, 공유 등 앱 내
@@ -99,9 +100,15 @@ export default function PrivacyPage() {
               <div className="bg-[var(--brand-mist)] p-4 rounded-2xl border border-[rgba(203,188,174,0.12)]">
                 <ul className="list-disc pl-6 text-[var(--brand-ink-soft)] space-y-2 text-sm">
                   <li>
-                    <strong>수집 항목</strong>: 앱 사용 행동 데이터(화면 이동,
-                    검색, 비교 기능 사용 등), 기기 정보(iOS 버전, 앱 버전, 기기
-                    모델), 익명 식별자(IDFV — 앱 재설치 시 갱신되는 기기 고유 ID)
+                    iOS에서는 화면 이동, 검색 방식과 글자 수 구간, 결과 수, 시군구 코드,
+                    선택한 유치원 코드, 비교·공유 결과, 질문 개수와 확인 여부를 기록합니다.
+                    앱·기기 버전, 기기 모델, 세션 및 공급업체별 기기 식별자(IDFV)를 사용합니다.
+                    분석 설정이 있는 버전에서는 검색어 원문, 정확한 좌표, 질문 내용과
+                    전화번호를 분석 이벤트에 포함하지 않습니다.
+                  </li>
+                  <li>
+                    이전 iOS 버전에는 일부 숫자를 가린 검색어가 포함될 수 있습니다.
+                    기존 기록의 열람·삭제는 아래 문의처로 요청해 주세요.
                   </li>
                   <li>
                     <strong>수집 목적</strong>: 앱 사용성 개선 및 서비스 품질 향상
@@ -121,8 +128,8 @@ export default function PrivacyPage() {
                     </a>
                   </li>
                   <li>
-                    <strong>개인 식별 불가</strong>: 수집되는 식별자(IDFV)는
-                    실명/연락처와 연결되지 않습니다.
+                    기기 식별자를 실명이나 연락처와 연결하지 않습니다.
+                    IDFV는 동일한 공급업체의 앱 설치 상태에 따라 달라질 수 있습니다.
                   </li>
                 </ul>
               </div>
@@ -153,7 +160,10 @@ export default function PrivacyPage() {
               </p>
               <ul className="list-disc pl-6 text-[var(--brand-ink-soft)] space-y-2 mt-2">
                 <li>
-                  <strong>위치 정보</strong>: 앱 종료 시 즉시 파기 (서버 저장 안 함)
+                  iOS의 현재 GPS 좌표는 최근 검색에 저장하지 않습니다. 사용자가
+                  직접 선택한 지역·장소와 해당 좌표는 기기에 최근 10개까지 저장되며
+                  더보기에서 지울 수 있습니다. 찜·비교 목록과 상담 질문은 기기에서
+                  삭제할 때까지 보관합니다.
                 </li>
               </ul>
             </section>
@@ -163,9 +173,9 @@ export default function PrivacyPage() {
                 4. 개인정보의 제3자 제공
               </h2>
               <p className="text-[var(--brand-ink-soft)]">
-                서비스는 이용자의 동의 없이 개인정보를 외부에 제공하지 않습니다.
-                서비스 개선을 위한 통계 분석은 개인을 식별할 수 없는 형태로
-                처리됩니다.
+                검색·지도 및 사용 분석에 필요한 정보는 제1항에서 안내한 서비스에서
+                처리됩니다. 비교 링크에는 선택한 원의 코드가 포함됩니다.
+                받는 사람이 링크를 다른 사람과 공유할 수 있습니다.
               </p>
             </section>
 
@@ -183,7 +193,8 @@ export default function PrivacyPage() {
                   </h3>
                   <p className="text-[var(--brand-ink-soft)] text-sm">
                     설정 &gt; 개인정보 보호 및 보안 &gt; 위치 서비스에서 본 앱의
-                    위치 접근 권한 변경
+                    위치 접근 권한 변경. 더보기에서 앱 사용 분석 허용을 끄면
+                    이후의 사용 분석을 중단합니다. 이미 전송된 기록의 삭제는 별도로 요청할 수 있습니다.
                   </p>
                 </div>
                 <div>

@@ -205,11 +205,11 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         try await waitForDebounce()
 
         let last = try XCTUnwrap(analytics.events.last { $0.event == .searchExecuted })
-        XCTAssertEqual(
-            last.properties["search_query"],
-            .string("강남"),
-            "중간 조합 상태가 아니라 확정된 검색어가 기록되어야 한다"
-        )
+        XCTAssertNil(last.properties["search_query"])
+        XCTAssertNil(last.properties["query_length"])
+        XCTAssertEqual(last.properties["query_length_bucket"], .string("2-3"))
+        XCTAssertEqual(last.properties["trigger"], .string("typing"))
+        XCTAssertEqual(last.properties["is_direct"], .bool(false))
     }
 
     func testIncompleteJamoDoesNotProduceEmptyResults() async throws {
@@ -247,7 +247,8 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
             1,
             "결과 없는 검색어 하나는 1건만 보고되어야 하고, 조합 중 상태는 잡히면 안 된다"
         )
-        XCTAssertEqual(emptyStates.first?.properties["search_query"], .string("서초동"))
+        XCTAssertNil(emptyStates.first?.properties["search_query"])
+        XCTAssertEqual(emptyStates.first?.properties["query_length_bucket"], .string("2-3"))
     }
 
     func testSearchEventCarriesResultCountAndHasResults() async throws {
@@ -349,5 +350,47 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         let detailEvent = try XCTUnwrap(analytics.events.last { $0.event == .detailOpened })
         XCTAssertEqual(detailEvent.properties["kindercode"], .string("A001"))
         XCTAssertEqual(detailEvent.properties["source"], .string("result"))
+    }
+    func testPrivateSearchAndTapBeforeDebounce() async throws {
+        let analytics = MockAnalytics()
+        let vm = makeViewModel(kindergartens: [try makeKindergarten(kindercode: "A001", name: "강남유치원")], analytics: analytics)
+        for number in 1...30 {
+            vm.updateSearchText("예시보호자 집 123동 \(number)호 010-1234-5678")
+            vm.submitSearch()
+        }
+        XCTAssertEqual(analytics.events.filter { $0.properties["trigger"] == .string("submit") && $0.event == .searchExecuted }.count, 30)
+        for event in analytics.events {
+            XCTAssertNil(event.properties["search_query"])
+            XCTAssertNil(event.properties["query_length"])
+            for value in event.properties.values {
+                if case .string(let text) = value {
+                    XCTAssertFalse(text.contains("예시보호자") || text.contains("010-1234"))
+                }
+            }
+        }
+        vm.updateSearchText("강남")
+        let school = try XCTUnwrap(vm.results.first)
+        vm.select(kindergarten: school)
+        vm.makeDetailSheet(for: school).onDetailPresented()
+        try await waitForDebounce()
+        let last = analytics.events.suffix(3)
+        XCTAssertEqual(last.map(\.event), [.searchExecuted, .resultTapped, .detailOpened])
+        let id = try XCTUnwrap(last.first?.properties["search_id"])
+        XCTAssertTrue(last.allSatisfy { $0.properties["search_id"] == id })
+        vm.toggleBusFilter()
+        XCTAssertEqual(analytics.events.last { $0.event == .searchExecuted }?.properties["filter_count"], .int(1))
+    }
+
+    func testSubmitDoesNotMoveCenterOrSelectFirstSuggestion() throws {
+        let analytics = MockAnalytics()
+        let vm = makeViewModel(kindergartens: [try makeKindergarten(kindercode: "A001", name: "강남유치원")], analytics: analytics)
+        let origin = vm.userLocation
+        vm.updateSearchText("강남")
+        vm.submitSearch()
+        XCTAssertEqual(vm.userLocation, origin)
+        XCTAssertEqual(analytics.events.last?.properties["is_direct"], .bool(true))
+        vm.resultsPresented()
+        vm.resultsPresented()
+        XCTAssertEqual(analytics.events.filter { $0.event == .firstResultsPresented }.count, 1)
     }
 }

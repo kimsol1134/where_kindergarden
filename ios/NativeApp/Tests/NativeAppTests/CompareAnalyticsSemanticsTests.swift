@@ -65,35 +65,55 @@ final class CompareAnalyticsSemanticsTests: XCTestCase {
             analytics: analytics
         )
 
-        _ = try XCTUnwrap(viewModel.shareSystem())
+        let request = try XCTUnwrap(viewModel.beginShare(.system))
         XCTAssertEqual(analytics.events.filter { $0.event == .compareShareInitiated }.count, 1)
         XCTAssertTrue(analytics.events.filter { $0.event == .compareShared }.isEmpty)
 
-        viewModel.trackShareResult(method: "system", result: .cancelled)
+        viewModel.finishShare(request, .cancelled)
         XCTAssertEqual(analytics.events.filter { $0.event == .compareShareResult }.count, 1)
         XCTAssertTrue(analytics.events.filter { $0.event == .compareShared }.isEmpty)
 
-        viewModel.trackShareResult(method: "system", result: .completed)
+        XCTAssertFalse(viewModel.finishShare(request, .completed))
+        let next = try XCTUnwrap(viewModel.beginShare(.system))
+        viewModel.finishShare(next, .completed)
         XCTAssertEqual(analytics.events.filter { $0.event == .compareShareResult }.count, 2)
         XCTAssertEqual(analytics.events.filter { $0.event == .compareShared }.count, 1)
     }
 
-    func testShareFailureKeepsReasonAndDoesNotCountAsShared() async {
+    func testShareFailureKeepsReasonAndDoesNotCountAsShared() async throws {
         let analytics = MockAnalytics()
         let viewModel = await makeViewModel(
             selection: CompareSelection(ids: ["A001", "A002"]),
             analytics: analytics
         )
 
-        viewModel.trackShareResult(
-            method: "kakao",
-            result: .failed,
-            failureReason: "kakao_open_failed"
-        )
+        let request = try XCTUnwrap(viewModel.beginShare(.kakao))
+        viewModel.finishShare(request, .failed)
 
         let results = analytics.events.filter { $0.event == .compareShareResult }
         XCTAssertEqual(results.count, 1)
         XCTAssertEqual(results.first?.properties["failure_reason"], .string("kakao_open_failed"))
         XCTAssertTrue(analytics.events.filter { $0.event == .compareShared }.isEmpty)
+    }
+    func testThirtyAttemptsAndInterruptedRecoveryArePairedExactlyOnce() {
+        let analytics = MockAnalytics()
+        let persistence = InMemoryNativeAppStore()
+        let tracker = ShareTracker(analytics: analytics, store: persistence)
+        for index in 0..<30 {
+            let outcomes: [ShareTracker.Outcome] = [.completed, .cancelled, .failed, .handoffSucceeded, .copied]
+            let result = outcomes[index % outcomes.count]
+            let method: ShareTracker.Method = result == .copied ? .copy : result == .handoffSucceeded ? .kakao : .system
+            let request = tracker.begin(method, count: 2)
+            XCTAssertTrue(tracker.finish(request, result))
+            XCTAssertFalse(tracker.finish(request, result))
+        }
+        _ = tracker.begin(.system, count: 3)
+        _ = ShareTracker(analytics: analytics, store: persistence)
+        let initiated = analytics.events.filter { $0.event == .compareShareInitiated }
+        let results = analytics.events.filter { $0.event == .compareShareResult }
+        XCTAssertEqual(initiated.count, 31)
+        XCTAssertEqual(results.map { $0.properties["share_id"] }, initiated.map { $0.properties["share_id"] })
+        XCTAssertEqual(results.last?.properties["result"], .string("unconfirmed"))
+        XCTAssertEqual(analytics.events.filter { $0.event == .compareShared }.count, 12)
     }
 }

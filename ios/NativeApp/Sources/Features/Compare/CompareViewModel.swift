@@ -7,11 +7,11 @@ import Services
 @Observable
 @MainActor
 public final class CompareViewModel {
-    public enum ShareResult: String, Sendable, Equatable {
-        case completed
-        case cancelled
-        case failed
-        case handoffSucceeded = "handoff_succeeded"
+    private let shares: ShareTracker
+    struct ShareRequest: Identifiable {
+        let url: URL
+        let attempt: ShareTracker.Attempt
+        var id: UUID { attempt.id }
     }
 
     private let compareRepo: any CompareStoring
@@ -33,7 +33,8 @@ public final class CompareViewModel {
         analytics: AnalyticsTracking? = nil,
         router: AppRouter,
         configuration: NativeAppConfiguration,
-        reviewPrompt: ReviewPromptCoordinator? = nil
+        reviewPrompt: ReviewPromptCoordinator? = nil,
+        shareTracker: ShareTracker? = nil
     ) {
         self.compareRepo = compareRepo
         self.kindergartenRepo = kindergartenRepo
@@ -44,6 +45,7 @@ public final class CompareViewModel {
         self.router = router
         self.configuration = configuration
         self.reviewPrompt = reviewPrompt
+        self.shares = shareTracker ?? ShareTracker(analytics: analytics)
     }
 
     // MARK: - Computed Properties
@@ -95,7 +97,9 @@ public final class CompareViewModel {
     }
 
     public func shareURL() -> URL? {
-        compareUseCase.shareURL(ids: compareRepo.selection.ids, baseURL: configuration.compareShareBaseURL)
+        let ids = comparedKindergartens.map(\.kindercode)
+        guard ids.count >= 2, ids.count == compareRepo.selection.ids.count else { return nil }
+        return compareUseCase.shareURL(ids: ids, baseURL: configuration.compareShareBaseURL)
     }
 
     public func trackCompareViewed() {
@@ -106,56 +110,18 @@ public final class CompareViewModel {
         ])
     }
 
-    public func shareKakao(names: [String]) -> URL? {
-        _ = names
+    func beginShare(_ method: ShareTracker.Method) -> ShareRequest? {
         guard let url = shareURL() else { return nil }
-        trackShareInitiated(method: "kakao")
-        return url
+        return ShareRequest(url: url, attempt: shares.begin(method, count: compareRepo.selection.ids.count))
     }
 
-    public func shareSystem() -> URL? {
-        guard let url = shareURL() else { return nil }
-        trackSystemShareInitiated()
-        return url
-    }
-
-    public func trackSystemShareInitiated() {
-        trackShareInitiated(method: "system")
-    }
-
-    public func trackShareResult(
-        method: String,
-        result: ShareResult,
-        failureReason: String? = nil
-    ) {
-        var properties: AnalyticsProperties = [
-            "method": .string(method),
-            "compare_count": .int(comparedKindergartens.count),
-            "result": .string(result.rawValue),
-            "measurement_version": .string("completion_v2_2026-08-06"),
-        ]
-        if let failureReason {
-            properties["failure_reason"] = .string(failureReason)
+    @discardableResult
+    func finishShare(_ request: ShareRequest, _ outcome: ShareTracker.Outcome) -> Bool {
+        guard shares.finish(request.attempt, outcome) else { return false }
+        if outcome == .completed || outcome == .handoffSucceeded {
+            reviewPrompt?.requestReviewIfEligible(trigger: .compareShared, count: request.attempt.count)
         }
-        analytics?.track(event: .compareShareResult, properties: properties)
-
-        // 기존 대시보드와의 연결을 유지하되, 성공으로 판단할 수 있는 결과에만 기록한다.
-        if result == .completed || result == .handoffSucceeded {
-            analytics?.track(event: .compareShared, properties: properties)
-            // 공유가 끝난 뒤에만 리뷰를 물어 비교표 공유를 가로막지 않는다.
-            reviewPrompt?.requestReviewIfEligible(
-                trigger: .compareShared,
-                count: comparedKindergartens.count
-            )
-        }
-    }
-
-    private func trackShareInitiated(method: String) {
-        analytics?.track(event: .compareShareInitiated, properties: [
-            "method": .string(method),
-            "compare_count": .int(comparedKindergartens.count),
-            "measurement_version": .string("completion_v2_2026-08-06"),
-        ])
+        return true
     }
 
     public func reviews(for kindercode: String) -> [ReviewLink] {

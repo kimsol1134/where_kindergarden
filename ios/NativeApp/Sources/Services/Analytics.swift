@@ -14,8 +14,14 @@ public enum AnalyticsEvent: String, Sendable {
     case scheduleSearchSubmitted = "Schedule Search Submitted"
     case scheduleResultsViewed = "Schedule Results Viewed"
     case consultationQuestionsSaved = "Consultation Questions Saved"
+    case consultationAutoShown = "Consultation Questions Shown After Save"
+    case consultationStatusChanged = "Consultation Status Changed"
     case consultationQuestionsOpened = "Consultation Questions Opened"
+    case sessionStarted = "Session Started"
+    case appResumed = "App Resumed"
     case appLaunched       = "App Launched"
+    case catalogLoadFinished = "Catalog Load Finished"
+    case firstResultsPresented = "First Results Presented"
     case searchExecuted    = "Search Executed"
     case emptyStateShown   = "Empty State Shown"
     case resultTapped      = "Result Tapped"
@@ -71,7 +77,7 @@ public final class OSLogAnalytics: AnalyticsTracking {
             let propsString = properties
                 .map { "\($0.key)=\(Self.stringValue($0.value))" }
                 .joined(separator: ", ")
-            logger.info("[\(event.rawValue, privacy: .public)] \(propsString, privacy: .public)")
+            logger.info("[\(event.rawValue, privacy: .public)] \(propsString, privacy: .private)")
         }
     }
 
@@ -80,7 +86,7 @@ public final class OSLogAnalytics: AnalyticsTracking {
         let propsString = properties
             .map { "\($0.key)=\(Self.stringValue($0.value))" }
             .joined(separator: ", ")
-        logger.info("[super_properties] \(propsString, privacy: .public)")
+        logger.info("[super_properties] \(propsString, privacy: .private)")
     }
 
     private static func stringValue(_ value: AnalyticsValue) -> String {

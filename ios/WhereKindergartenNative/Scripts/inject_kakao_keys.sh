@@ -129,3 +129,38 @@ elif [ -n "$selected_source_label" ]; then
 else
     echo "warning: Kakao keys not found in worktree-local or shared-global config. Search uses the Apple Maps fallback."
 fi
+
+# Xcodegen runs this file via SRCROOT. Resolve the analytics token independently
+# of Kakao keys so a shared config cannot send Debug traffic to Release.
+case "${CONFIGURATION:-}" in
+    Release) token_key="WK_MIXPANEL_TOKEN_RELEASE" ;;
+    Debug) token_key="WK_MIXPANEL_TOKEN_DEBUG" ;;
+    *) exit 0 ;;
+esac
+token="$(read_plist_value ":MIXPANEL_TOKEN" || true)"
+if [ -z "$token" ]; then
+    for config in "$LOCAL_CONFIG" "$SHARED_CONFIG"; do
+        token="$(read_config_value "$config" "$token_key" || true)"
+        [ -z "$token" ] || break
+    done
+    if [ -n "$token" ]; then
+        set_plist_string ":MIXPANEL_TOKEN" "$token"
+    fi
+fi
+
+# Only a distribution archive must have a usable production token.
+if [ "$CONFIGURATION" = Release ] && [ "${ACTION:-}" = install ] && [ "${PLATFORM_NAME:-}" = iphoneos ]; then
+    installed="$(read_plist_value ":MIXPANEL_TOKEN" || true)"
+    case "$installed" in
+        ""|*[!a-zA-Z0-9_-]*|YOUR_*|REPLACE_*)
+            echo "error: Release archive is missing a valid WK_MIXPANEL_TOKEN_RELEASE." >&2
+            exit 1 ;;
+    esac
+    debug_token="${WK_MIXPANEL_TOKEN_DEBUG:-}"
+    for config in "$LOCAL_CONFIG" "$SHARED_CONFIG"; do
+        if [ "$installed" = "$debug_token" ] || [ "$installed" = "$(read_config_value "$config" WK_MIXPANEL_TOKEN_DEBUG || true)" ]; then
+            echo "error: Debug and Release analytics tokens must be different." >&2
+            exit 1
+        fi
+    done
+fi

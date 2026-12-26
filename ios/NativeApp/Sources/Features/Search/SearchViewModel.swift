@@ -24,11 +24,10 @@ public final class SearchViewModel {
 
     public var filters: SearchFilters {
         didSet {
-            if !isAutomaticallyExpandingRadius {
-                hasExplicitFilters = true
-                scheduleFilterAppliedTracking()
-            }
-            refresh()
+            guard !isAutomaticallyExpandingRadius, oldValue != filters else { return }
+            hasExplicitFilters = true
+            refresh(trigger: .filter)
+            scheduleFilterAppliedTracking()
         }
     }
 
@@ -87,6 +86,21 @@ public final class SearchViewModel {
     @ObservationIgnored nonisolated(unsafe) private var searchAnalyticsTask: Task<Void, Never>?
     /// 직전에 계측으로 보고한 검색이 결과를 가지고 있었는지. 빈 결과 화면 "전환"을 판정하는 데 쓴다.
     private var lastReportedSearchHadResults = false
+    private let startedAt = ProcessInfo.processInfo.systemUptime
+    private var didPresentFirstResults = false
+    private var pendingMeasurement: SearchMeasurement?
+    private var currentSearchID: String?
+    private var deferredTrigger: SearchTrigger?
+    var canPresentResults: Bool { !kindergartenRepo.kindergartens.isEmpty && !isCatalogLoading }
+
+    func resultsPresented() {
+        guard !didPresentFirstResults, canPresentResults, isSearchTabActive else { return }
+        didPresentFirstResults = true
+        analytics?.track(event: .firstResultsPresented, properties: [
+            "result_count": .int(results.count),
+            "elapsed_ms": .int(Int((ProcessInfo.processInfo.systemUptime - startedAt) * 1_000))
+        ])
+    }
     /// 빈 결과를 피하려고 반경을 코드가 넓히는 중이면 필터 적용 이벤트를 남기지 않는다.
     private var isAutomaticallyExpandingRadius = false
     private var hasExplicitFilters = false
@@ -188,8 +202,7 @@ public final class SearchViewModel {
     }
 
     func openSavedConsultations() {
-        router.showsConsultations = true
-        router.activeTab = .saved
+        router.openConsultations(from: .afterSave)
     }
 
     func nearbySchedules(center: Coordinates, radius: Double, hours: SchoolHours, flowID: String) -> [ScheduleCandidate] {
@@ -338,6 +351,7 @@ public final class SearchViewModel {
 
     public var activeAdvancedFilterCount: Int {
         var count = 0
+        if filters.hasBus == true { count += 1 }
         if filters.hasAfterSchool == true { count += 1 }
         if filters.hasVacancy == true { count += 1 }
         if filters.hasLargeSpace == true { count += 1 }
@@ -349,6 +363,7 @@ public final class SearchViewModel {
 
     public var activeAdvancedFilterDescriptions: [(label: String, reset: () -> Void)] {
         var result: [(label: String, reset: () -> Void)] = []
+        if filters.hasBus == true { result.append(("통학차량", { [self] in filters.hasBus = nil })) }
         if filters.hasAfterSchool == true { result.append(("방과후", { [self] in filters.hasAfterSchool = nil })) }
         if filters.hasVacancy == true { result.append(("여유정원", { [self] in filters.hasVacancy = nil })) }
         if filters.hasLargeSpace == true { result.append(("넓은공간", { [self] in filters.hasLargeSpace = nil })) }
@@ -363,7 +378,6 @@ public final class SearchViewModel {
     public func bootstrapIfNeeded() async {
         guard !hasBootstrapped else { return }
         hasBootstrapped = true
-        analytics?.track(event: .appLaunched)
 
         async let catalogTask: Void = loadCatalog()
         async let reviewsTask: Void = loadReviews()
@@ -377,7 +391,13 @@ public final class SearchViewModel {
         catalogError = nil
         defer { isCatalogLoading = false }
 
+        let start = ProcessInfo.processInfo.systemUptime
         await kindergartenRepo.load()
+        analytics?.track(event: .catalogLoadFinished, properties: [
+            "success": .bool(kindergartenRepo.error == nil && !kindergartenRepo.kindergartens.isEmpty),
+            "result_count": .int(kindergartenRepo.kindergartens.count),
+            "elapsed_ms": .int(Int((ProcessInfo.processInfo.systemUptime - start) * 1_000))
+        ])
 
         if let repoError = kindergartenRepo.error {
             catalogError = repoError
@@ -386,7 +406,8 @@ public final class SearchViewModel {
             kindergartenLookup = Dictionary(
                 uniqueKeysWithValues: kindergartenRepo.kindergartens.map { ($0.kindercode, $0) }
             )
-            refresh()
+            refresh(trigger: deferredTrigger ?? .automatic)
+            deferredTrigger = nil
             refreshSearchSuggestions()
 
             if let pendingSearchDeepLinkQuery {
@@ -429,14 +450,21 @@ public final class SearchViewModel {
         if !trimmedSearchText(text).isEmpty {
             dismissFirstLaunchIfNeeded()
         }
-        setSearchText(text, refreshSuggestions: true, applyAsResultQuery: true)
+        setSearchText(text, refreshSuggestions: true, applyAsResultQuery: true,
+                      trigger: trimmedSearchText(text).isEmpty ? .clear : .typing)
+    }
+
+    func submitSearch() {
+        clearSearchSuggestions()
+        guard !resultQuery.isEmpty else { return }
+        refresh(trigger: .submit)
     }
 
     public func clearSearchText() {
-        setSearchText("", refreshSuggestions: false, applyAsResultQuery: true)
+        setSearchText("", refreshSuggestions: false, applyAsResultQuery: true, trigger: .clear)
     }
 
-    public func selectSearchSuggestion(_ suggestion: SearchSuggestion) {
+    public func selectSearchSuggestion(_ suggestion: SearchSuggestion, trigger: SearchTrigger? = nil) {
         dismissFirstLaunchIfNeeded()
         let mappedType: SearchType? = {
             switch suggestion.kind {
@@ -449,7 +477,8 @@ public final class SearchViewModel {
         searchText = suggestion.kind == .kindergarten ? suggestion.title : ""
         resultQuery = SearchQueryPolicy.normalizedQuery(searchText)
         clearSearchSuggestions()
-        setLocation(suggestion.coordinates, label: suggestion.title, searchType: mappedType)
+        let source: SearchTrigger = suggestion.kind == .kindergarten ? .school : (suggestion.kind == .recent ? .recent : .area)
+        setLocation(suggestion.coordinates, label: suggestion.title, searchType: mappedType, trigger: trigger ?? source)
         router.activeTab = .search
     }
 
@@ -459,7 +488,8 @@ public final class SearchViewModel {
         _ coordinates: Coordinates,
         label: String,
         recordRecents: Bool = true,
-        searchType: SearchType? = nil
+        searchType: SearchType? = nil,
+        trigger: SearchTrigger = .area
     ) {
         dismissFirstLaunchIfNeeded()
         userLocation = coordinates
@@ -468,7 +498,7 @@ public final class SearchViewModel {
         locationError = nil
 
         guard recordRecents else {
-            refresh()
+            refresh(trigger: trigger)
             return
         }
 
@@ -480,7 +510,7 @@ public final class SearchViewModel {
             createdAt: Date()
         )
         recentSearchRepo.record(nextSearch)
-        refresh()
+        refresh(trigger: trigger)
     }
 
     public func primeCurrentDeviceLocationIfAuthorized() async {
@@ -555,6 +585,7 @@ public final class SearchViewModel {
         source: String = "result",
         rankPosition: Int? = nil
     ) {
+        flushSearchAnalytics()
         let properties = kindergartenAnalyticsProperties(
             for: kindergarten,
             source: source,
@@ -793,15 +824,18 @@ public final class SearchViewModel {
         searchText = ""
         resultQuery = ""
         clearSearchSuggestions()
-        setLocation(coordinates, label: search.label, searchType: search.searchType)
+        setLocation(coordinates, label: search.label, searchType: search.searchType, trigger: .recent)
         router.activeTab = .search
     }
 
     public func openKindergartenDetail(kindercode: String, recordRecents: Bool = false) {
         guard let raw = kindergartenLookup[kindercode] else { return }
         let kindergarten = makeKindergarten(from: raw)
-        setLocation(kindergarten.location, label: kindergarten.name, recordRecents: recordRecents)
-        setSearchText(kindergarten.name, refreshSuggestions: false, applyAsResultQuery: true)
+        searchText = kindergarten.name
+        resultQuery = SearchQueryPolicy.normalizedQuery(searchText)
+        clearSearchSuggestions()
+        setLocation(kindergarten.location, label: kindergarten.name, recordRecents: recordRecents,
+                    searchType: .kindergarten, trigger: .deepLink)
         router.activeTab = .search
         selectedKindergarten = kindergartenLookup[kindercode].map(makeKindergarten(from:))
     }
@@ -851,6 +885,8 @@ public final class SearchViewModel {
         filterAppliedTask?.cancel()
         let radius = Int(filters.radiusKM)
         let sort = filters.sort.rawValue
+        let bus = filters.hasBus == true
+        let count = activeAdvancedFilterCount
         filterAppliedTask = Task { [weak self] in
             do {
                 try await Task.sleep(for: .milliseconds(500))
@@ -863,19 +899,24 @@ public final class SearchViewModel {
                 self.analytics?.track(event: .filterApplied, properties: [
                     "radius": .int(radius),
                     "sort": .string(sort),
+                    "filter_count": .int(count),
+                    "bus_filter": .bool(bus),
                 ])
             }
         }
     }
 
-    private func refresh() {
+    private func refresh(trigger: SearchTrigger = .automatic) {
+        let start = ProcessInfo.processInfo.systemUptime
         let catalog = kindergartenRepo.kindergartens
         guard !catalog.isEmpty else {
+            deferredTrigger = trigger
             results = []
             refreshSelectedKindergarten()
             return
         }
 
+        let requestedRadius = filters.radiusKM
         var workingFilters = filters
         var workingResults = searchUseCase.search(
             catalog: catalog,
@@ -902,84 +943,51 @@ public final class SearchViewModel {
                 isAutomaticallyExpandingRadius = true
                 filters.radiusKM = workingFilters.radiusKM
                 isAutomaticallyExpandingRadius = false
-                return
             }
         }
 
         results = workingResults
-        scheduleSearchAnalytics()
+        scheduleSearchAnalytics(trigger: trigger, start: start, expanded: requestedRadius != filters.radiusKM)
         refreshSelectedKindergarten()
     }
 
-    /// 디바운스 대기 중 검색 조건이 또 바뀔 수 있으므로, 예약 시점의 값을 통째로 붙잡아 둔다.
-    private struct SearchAnalyticsSnapshot {
-        let resultCount: Int
-        let query: String
-        let radius: Int
-        let sort: String
-        let filterCount: Int
-        let sigunguCode: String?
-    }
-
-    /// 검색 계측을 디바운스한다.
-    ///
-    /// 검색창은 글자가 바뀔 때마다 `refresh()`를 부른다. 디바운스가 없으면 "강남"을 입력하는 동안
-    /// `강`, `강ㄴ`, `강나`, `강남`이 각각 별개의 검색 실행으로 기록되어 이벤트 수가 부풀고,
-    /// 중간 상태의 0건 결과가 검색 실패로 잡힌다. 입력이 멎은 뒤 최종 상태만 한 번 보낸다.
-    private func scheduleSearchAnalytics() {
+    private func scheduleSearchAnalytics(trigger: SearchTrigger, start: TimeInterval, expanded: Bool) {
+        guard analytics != nil else { return }
         searchAnalyticsTask?.cancel()
+        pendingMeasurement = nil
+        currentSearchID = nil
+        if trigger == .typing, let last = trimmedSearchText(searchText).last,
+           SearchQueryPolicy.isIncompleteHangulJamo(last) { return }
 
-        let snapshot = SearchAnalyticsSnapshot(
-            resultCount: results.count,
-            query: resultQuery,
-            radius: Int(filters.radiusKM),
-            sort: filters.sort.rawValue,
-            filterCount: activeAdvancedFilterCount,
-            sigunguCode: results.first?.sigunguCode
-                ?? searchUseCase.nearestSigunguCode(
-                    catalog: kindergartenRepo.kindergartens,
-                    location: userLocation
-                )
+        let snapshot = SearchMeasurement(
+            trigger: trigger, length: resultQuery.count, resultCount: results.count, filters: filters,
+            filterCount: activeAdvancedFilterCount, district: results.first?.sigunguCode,
+            elapsed: ProcessInfo.processInfo.systemUptime - start, expanded: expanded
         )
-        let debounce = searchAnalyticsDebounce
-
+        currentSearchID = snapshot.id
+        pendingMeasurement = snapshot
+        if trigger.isDirect || trigger == .deepLink {
+            flushSearchAnalytics()
+            return
+        }
+        let delay = searchAnalyticsDebounce
         searchAnalyticsTask = Task { [weak self] in
-            do {
-                try await Task.sleep(for: debounce)
-            } catch {
-                return
-            }
-            guard !Task.isCancelled else { return }
-            await MainActor.run {
-                self?.emitSearchAnalytics(snapshot)
-            }
+            do { try await Task.sleep(for: delay) } catch { return }
+            guard !Task.isCancelled, self?.pendingMeasurement?.id == snapshot.id else { return }
+            self?.flushSearchAnalytics()
         }
     }
 
-    private func emitSearchAnalytics(_ snapshot: SearchAnalyticsSnapshot) {
-        let hasResults = snapshot.resultCount > 0
-        let sharedProperties: AnalyticsProperties = [
-            "radius": .int(snapshot.radius),
-            "sort": .string(snapshot.sort),
-            "filter_count": .int(snapshot.filterCount),
-            "query_length": .int(snapshot.query.count),
-            "search_query": .string(Self.sanitizedSearchQuery(snapshot.query)),
-            "query_type": .string(snapshot.query.isEmpty ? "location" : "keyword"),
-        ]
-
-        var searchProperties = sharedProperties
-        searchProperties["result_count"] = .int(snapshot.resultCount)
-        searchProperties["has_results"] = .bool(hasResults)
-        if let sigunguCode = snapshot.sigunguCode, !sigunguCode.isEmpty {
-            searchProperties["sigungu_code"] = .string(sigunguCode)
+    /// A tap before the debounce must never precede or orphan its search.
+    private func flushSearchAnalytics() {
+        guard let snapshot = pendingMeasurement else { return }
+        pendingMeasurement = nil
+        searchAnalyticsTask?.cancel()
+        analytics?.track(event: .searchExecuted, properties: snapshot.fields)
+        if snapshot.resultCount == 0 && lastReportedSearchHadResults {
+            analytics?.track(event: .emptyStateShown, properties: snapshot.fields)
         }
-        analytics?.track(event: .searchExecuted, properties: searchProperties)
-
-        if !hasResults && lastReportedSearchHadResults {
-            analytics?.track(event: .emptyStateShown, properties: sharedProperties)
-        }
-
-        lastReportedSearchHadResults = hasResults
+        lastReportedSearchHadResults = snapshot.resultCount > 0
     }
 
     private func kindergartenAnalyticsProperties(
@@ -998,6 +1006,7 @@ public final class SearchViewModel {
             "review_count": .int(reviews(for: kindergarten.kindercode).count),
         ]
 
+        if let currentSearchID { properties["search_id"] = .string(currentSearchID) }
         if let record = vacancy(for: kindergarten.kindercode) {
             properties["has_vacancy"] = .bool(record.vacancyCount > 0)
         }
@@ -1016,28 +1025,16 @@ public final class SearchViewModel {
             ?? kindergartenLookup[selectedID].map(makeKindergarten(from:))
     }
 
-    /// 검색어를 분석용으로 정제: 앞뒤 공백 제거, 30자 제한, 숫자 연속 토큰(상세주소 가능성)을 ##로 마스킹.
-    static func sanitizedSearchQuery(_ raw: String) -> String {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return "" }
-        let masked = trimmed.replacingOccurrences(
-            of: #"\d{2,}(-\d+)?"#,
-            with: "##",
-            options: .regularExpression
-        )
-        return masked.count > 30 ? String(masked.prefix(30)) : masked
-    }
-
     private func makeKindergarten(from raw: KindergartenRaw) -> Kindergarten {
         searchUseCase.makeKindergarten(from: raw, relativeTo: userLocation)
     }
 
-    private func setSearchText(_ text: String, refreshSuggestions: Bool, applyAsResultQuery: Bool) {
+    private func setSearchText(_ text: String, refreshSuggestions: Bool, applyAsResultQuery: Bool, trigger: SearchTrigger = .deepLink) {
         searchText = text
         // 조합 중인 한글 자모(`강ㄴ`의 끝 `ㄴ`)를 떼고 검색한다. 떼지 않으면 타이핑 도중
         // 결과가 0건이 되어 빈 결과 화면이 깜빡인다.
         resultQuery = applyAsResultQuery ? SearchQueryPolicy.normalizedQuery(text) : ""
-        refresh()
+        refresh(trigger: trigger)
 
         if refreshSuggestions {
             refreshSearchSuggestions()
@@ -1056,8 +1053,10 @@ public final class SearchViewModel {
             currentLocationRecenterRequestID &+= 1
         }
 
-        setSearchText("", refreshSuggestions: false, applyAsResultQuery: false)
-        setLocation(coordinates, label: "현재 위치", searchType: .currentLocation)
+        searchText = ""
+        resultQuery = ""
+        clearSearchSuggestions()
+        setLocation(coordinates, label: "현재 위치", recordRecents: false, searchType: .currentLocation, trigger: .currentLocation)
     }
 
     private func resolveCurrentDeviceLocation() async throws -> Coordinates {
@@ -1194,7 +1193,7 @@ public final class SearchViewModel {
             guard !Task.isCancelled else { return }
 
             if let suggestion = result.suggestions.first {
-                self.selectSearchSuggestion(suggestion)
+                self.selectSearchSuggestion(suggestion, trigger: .deepLink)
             } else {
                 self.setSearchText(trimmedQuery, refreshSuggestions: false, applyAsResultQuery: true)
                 self.searchSuggestionMessage = result.message

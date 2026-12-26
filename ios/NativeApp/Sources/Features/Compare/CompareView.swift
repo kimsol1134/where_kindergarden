@@ -9,7 +9,8 @@ import UIKit
 public struct CompareView: View {
     var viewModel: CompareViewModel
     @State private var showsSharePreview = false
-    @State private var systemShareItem: SystemShareItem?
+    @State private var systemShareItem: CompareViewModel.ShareRequest?
+    @State private var shareMessage: String?
 
     let origin: Coordinates?
     let originLabel: String?
@@ -101,7 +102,7 @@ public struct CompareView: View {
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) {
                 if items.count >= 2 {
-                    Button { showsSharePreview = true } label: {
+                    Button { shareMessage = nil; showsSharePreview = true } label: {
                         Label("가족에게 비교표 보내기", systemImage: "square.and.arrow.up")
                             .font(.headline).frame(maxWidth: .infinity, minHeight: 48)
                             .foregroundStyle(.white).background(jadeDeep, in: RoundedRectangle(cornerRadius: 16))
@@ -125,6 +126,11 @@ public struct CompareView: View {
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading).nativeSectionPanel()
+                            Text("원 이름과 공개된 정보를 담은 링크만 보냅니다. 내 위치와 상담 질문은 포함되지 않아요.")
+                                .font(.footnote).foregroundStyle(slateBlue)
+                            if let shareMessage {
+                                Text(shareMessage).font(.subheadline).accessibilityIdentifier("compare.shareStatus")
+                            }
                             shareActions
                         }.padding(20)
                     }
@@ -135,7 +141,15 @@ public struct CompareView: View {
                 .presentationDetents([.medium, .large])
                 .sheet(item: $systemShareItem) { item in
                     SystemShareSheet(activityItems: [item.url, NativeAppConfiguration.shareDescription]) { result in
-                        viewModel.trackShareResult(method: "system", result: result)
+                        guard viewModel.finishShare(item, result) else { return }
+                        if result == .failed { shareMessage = "공유하지 못했어요. 다시 시도하거나 링크를 복사해 주세요." }
+                        systemShareItem = nil
+                    }
+                    .onDisappear {
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .seconds(1))
+                            viewModel.finishShare(item, .unconfirmed)
+                        }
                     }
                 }
             }
@@ -157,26 +171,13 @@ public struct CompareView: View {
                 #if canImport(KakaoSDKShare)
                 if offersKakaoShare {
                     Button {
-                        if let url = viewModel.shareKakao(names: items.map(\.name)) {
-                            KakaoShareService.shareCompare(
-                                names: items.map(\.name),
-                                shareURL: url
-                            ) { didOpenKakao in
-                                Task { @MainActor in
-                                    if didOpenKakao {
-                                        viewModel.trackShareResult(
-                                            method: "kakao",
-                                            result: .handoffSucceeded
-                                        )
-                                    } else {
-                                        viewModel.trackShareResult(
-                                            method: "kakao",
-                                            result: .failed,
-                                            failureReason: "kakao_open_failed"
-                                        )
-                                        viewModel.trackSystemShareInitiated()
-                                        systemShareItem = SystemShareItem(url: url)
-                                    }
+                        guard let request = viewModel.beginShare(.kakao) else { return }
+                        shareMessage = nil
+                        KakaoShareService.shareCompare(names: items.map(\.name), shareURL: request.url) { opened in
+                            Task { @MainActor in
+                                guard viewModel.finishShare(request, opened ? .handoffSucceeded : .failed) else { return }
+                                if !opened {
+                                    shareMessage = "카카오톡을 열지 못했어요. 다른 방법으로 공유하거나 링크를 복사해 주세요."
                                 }
                             }
                         }
@@ -194,9 +195,8 @@ public struct CompareView: View {
                 #endif
 
                 Button {
-                    if let shareURL = viewModel.shareSystem() {
-                        systemShareItem = SystemShareItem(url: shareURL)
-                    }
+                    shareMessage = nil
+                    systemShareItem = viewModel.beginShare(.system)
                 } label: {
                     Label(offersKakaoShare ? "다른 방법으로 공유" : "공유하기", systemImage: "square.and.arrow.up.fill")
                         .frame(maxWidth: .infinity)
@@ -207,6 +207,17 @@ public struct CompareView: View {
                 }
                 .accessibilityIdentifier("compare.systemShareButton")
                 .buttonStyle(.plain)
+                #if canImport(UIKit)
+                Button {
+                    guard let request = viewModel.beginShare(.copy) else { return }
+                    UIPasteboard.general.setItems([["public.utf8-plain-text": request.url.absoluteString]],
+                                                  options: [.localOnly: true, .expirationDate: Date().addingTimeInterval(3600)])
+                    viewModel.finishShare(request, .copied)
+                    shareMessage = "링크를 복사했어요. 한 시간 안에 원하는 곳에 붙여 넣으세요."
+                } label: {
+                    Label("비교 링크 복사", systemImage: "doc.on.doc").frame(minHeight: 44)
+                }.accessibilityIdentifier("compare.copyLink")
+                #endif
             }
         } else {
             Label(offersKakaoShare ? "다른 방법으로 공유" : "공유하기", systemImage: "square.and.arrow.up.fill")
@@ -216,17 +227,10 @@ public struct CompareView: View {
         }
     }
 
-// MARK: - CompareHeaderCard
-
-private struct SystemShareItem: Identifiable {
-    let id = UUID()
-    let url: URL
-}
-
 #if canImport(UIKit)
 private struct SystemShareSheet: UIViewControllerRepresentable {
     let activityItems: [Any]
-    let onResult: (CompareViewModel.ShareResult) -> Void
+    let onResult: (ShareTracker.Outcome) -> Void
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
         let controller = UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
@@ -245,7 +249,7 @@ private struct SystemShareSheet: UIViewControllerRepresentable {
 #else
 private struct SystemShareSheet: View {
     let activityItems: [Any]
-    let onResult: (CompareViewModel.ShareResult) -> Void
+    let onResult: (ShareTracker.Outcome) -> Void
 
     var body: some View {
         EmptyView()

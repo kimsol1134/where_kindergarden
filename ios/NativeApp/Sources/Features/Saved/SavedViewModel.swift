@@ -43,6 +43,9 @@ public final class SavedViewModel {
 
     // MARK: - Exposed Repo/Router State
 
+    var consultationEntry: ConsultationStore.Entry { router.consultationEntry }
+    func openConsultations() { router.openConsultations(from: .saved) }
+
     var showsConsultations: Bool {
         get { router.showsConsultations }
         set { router.showsConsultations = newValue }

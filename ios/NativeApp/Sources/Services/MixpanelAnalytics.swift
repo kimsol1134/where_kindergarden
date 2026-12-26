@@ -7,36 +7,57 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     public static let shared = MixpanelAnalytics()
 
     private let lock = NSLock()
+    public static let enabledKey = "analytics.collectionEnabled"
     private var isConfigured = false
-    private var sessionTracker: SessionTracker?
+    private var enabled = true
+    @MainActor private var tracker: SessionTracker?
 
     private init() {}
 
     @MainActor
     public func configure(token: String, sessionTracker: SessionTracker, deviceInfo: DeviceInfo) {
         lock.lock()
-        defer { lock.unlock() }
-        guard !isConfigured else { return }
+        guard !isConfigured else { lock.unlock(); return }
 
-        Mixpanel.initialize(token: token, trackAutomaticEvents: false)
-
-        let distinctId = UIDevice.current.identifierForVendor?.uuidString ?? UUID().uuidString
-        Mixpanel.mainInstance().identify(distinctId: distinctId)
-
-        let initialSuperProps = Self.superProperties(from: deviceInfo, sessionId: sessionTracker.currentSessionId)
-        Mixpanel.mainInstance().registerSuperProperties(initialSuperProps)
-
-        sessionTracker.onSessionChanged = { newSessionId in
-            Mixpanel.mainInstance().registerSuperProperties(["session_id": newSessionId])
+        tracker = sessionTracker
+        enabled = UserDefaults.standard.object(forKey: Self.enabledKey) as? Bool ?? true
+        let instance = Mixpanel.initialize(token: token, trackAutomaticEvents: false, optOutTrackingByDefault: !enabled)
+        instance.useIPAddressForGeoLocation = false
+        if enabled {
+            let distinctID = UIDevice.current.identifierForVendor?.uuidString ?? UUID().uuidString
+            if instance.hasOptedOutTracking() { instance.optInTracking(distinctId: distinctID) }
+            else { instance.identify(distinctId: distinctID) }
+            instance.registerSuperProperties(Self.superProperties(from: deviceInfo, sessionId: sessionTracker.currentSessionId))
+        } else if !instance.hasOptedOutTracking() {
+            instance.optOutTracking()
         }
 
-        self.sessionTracker = sessionTracker
-        self.isConfigured = true
+        isConfigured = true
+        lock.unlock()
+        sessionTracker.start(analytics: self)
+    }
+
+    @MainActor
+    public func setTrackingEnabled(_ value: Bool) {
+        UserDefaults.standard.set(value, forKey: Self.enabledKey)
+        lock.lock()
+        let changed = isConfigured && enabled != value
+        enabled = value
+        lock.unlock()
+        guard changed, let tracker else { return }
+        let instance = Mixpanel.mainInstance()
+        if value {
+            instance.optInTracking(distinctId: UIDevice.current.identifierForVendor?.uuidString)
+            instance.registerSuperProperties(Self.superProperties(from: .current(), sessionId: tracker.currentSessionId))
+            tracker.refreshInstallAge()
+        } else {
+            instance.optOutTracking()
+        }
     }
 
     public func track(event: AnalyticsEvent, properties: AnalyticsProperties) {
         lock.lock()
-        let configured = isConfigured
+        let configured = isConfigured && enabled
         lock.unlock()
         guard configured else { return }
 
@@ -48,7 +69,7 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
 
     public func updateSuperProperties(_ properties: AnalyticsProperties) {
         lock.lock()
-        let configured = isConfigured
+        let configured = isConfigured && enabled
         lock.unlock()
         guard configured, !properties.isEmpty else { return }
 

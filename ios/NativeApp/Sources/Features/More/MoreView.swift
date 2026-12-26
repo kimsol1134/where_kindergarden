@@ -6,6 +6,8 @@ import UIKit
 
 public struct MoreView: View {
     var viewModel: SearchViewModel
+    @AppStorage(MixpanelAnalytics.enabledKey) private var analyticsEnabled = true
+    @State private var confirmClearRecent = false
     #if DEBUG
     @AppStorage("native.debugMode") private var isDebugModeActive = false
     #endif
@@ -78,6 +80,26 @@ public struct MoreView: View {
                     }
                 } header: {
                     MoreSectionHeader(title: "권한 및 정보")
+                }
+
+                Section {
+                    if viewModel.configuration.mixpanelToken != nil {
+                        Toggle("앱 사용 분석 허용", isOn: Binding(
+                            get: { analyticsEnabled },
+                            set: { MixpanelAnalytics.shared.setTrackingEnabled($0) }
+                        ))
+                        .accessibilityIdentifier("more.analytics")
+                    }
+                    Button("최근 검색 지우기", role: .destructive) { confirmClearRecent = true }
+                        .disabled(viewModel.recentSearches.isEmpty)
+                        .confirmationDialog("기기에 저장한 최근 검색을 모두 지울까요?", isPresented: $confirmClearRecent,
+                                            titleVisibility: .visible) {
+                            Button("모두 지우기", role: .destructive) { viewModel.clearRecentSearches() }
+                        }
+                } header: {
+                    MoreSectionHeader(title: "개인정보 관리")
+                } footer: {
+                    Text("사용 분석에는 검색어 원문, 정확한 위치, 질문 내용을 보내지 않아요. 동네 검색에는 카카오 또는 Apple 지도 서비스가 사용돼요. 찜과 상담 질문은 찜한곳에서 삭제할 수 있어요.")
                 }
 
                 Section {

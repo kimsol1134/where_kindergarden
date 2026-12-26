@@ -92,7 +92,8 @@ public struct NativeRootView: View {
             analytics: analytics,
             router: router,
             configuration: config,
-            reviewPrompt: reviewPrompt
+            reviewPrompt: reviewPrompt,
+            shareTracker: ShareTracker(analytics: analytics, store: UserDefaults.standard)
         ))
         _savedVM = State(initialValue: SavedViewModel(
             favoriteRepo: favoriteRepo,
