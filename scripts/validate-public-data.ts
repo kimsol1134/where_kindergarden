@@ -326,12 +326,9 @@ function validateVacancy(vacancy: VacancyDataset, kindergartenIDs: Set<string>, 
   };
 }
 
-function main(): void {
-  const now = new Date();
-  const allowStale = process.argv.includes('--allow-stale');
-  const writeManifest = process.argv.includes('--write-manifest');
-  const freshnessFilter = parseFreshnessFilter(process.argv);
-
+export function validatePublicData({
+  now = new Date(), allowStale = false, freshnessFilter = null,
+}: { now?: Date; allowStale?: boolean; freshnessFilter?: Set<FreshnessSource> | null } = {}) {
   const kindergartens = readJson<KindergartenEntry[]>('kindergartens.json');
   const kindergartenMeta = readJson<KindergartenMetadata>('kindergartens.meta.json');
   const reviews = readJson<ReviewsData>('reviews.json');
@@ -667,7 +664,15 @@ function main(): void {
     },
   };
 
-  if (writeManifest) {
+  return manifest;
+}
+
+function main(): void {
+  const manifest = validatePublicData({
+    allowStale: process.argv.includes('--allow-stale'),
+    freshnessFilter: parseFreshnessFilter(process.argv),
+  });
+  if (process.argv.includes('--write-manifest')) {
     atomicWriteJson(path.join(DATA_DIR, 'freshness.json'), manifest);
   }
   process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`);

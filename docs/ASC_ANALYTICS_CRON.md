@@ -89,3 +89,5 @@ gh run download <RUN_ID> -n asc-analytics-<RUN_ID>
 ## 배포 이벤트 확인
 
 기존 예약 작업에서 선택적으로 scripts/check-ios-receipts.ts를 실행한다. 읽기 전용 Mixpanel 서비스 계정과 프로젝트 번호를 MIXPANEL_SERVICE_ACCOUNT, MIXPANEL_SERVICE_SECRET, MIXPANEL_PROJECT_ID로 주입한다. 계정이 없으면 경고를 남기고 생략한다. App Store Connect에 실제 배포된 버전과 빌드를 조회해 한국 시간 오늘과 직전 이틀에 수신한 이벤트 종류를 비교한다. 활동이 적은 앱에서는 비교 이벤트 부재가 장애의 증거가 되지 않는다. 배포 후보 검증은 QA_APP_VERSION과 QA_BUILD_NUMBER를 함께 설정하고 별도 TestFlight 시나리오 2개에서 순서와 세션을 직접 대조한다. 자동 검사는 종류별 2건 이상 수신만 보증한다.
+
+테스트 기기에서 연속된 두 실행과 검색·상세·비교 연결을 확인할 때는 [배포 검증 절차](RELEASE_CHECKS.md)를 따른다. 일별 이벤트 합계는 누락 경보용이다.

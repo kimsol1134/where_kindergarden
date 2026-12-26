@@ -27,6 +27,9 @@ platform :ios do
 
   desc "Build, upload metadata/binary, and submit a new App Store version for review (API Key)"
   lane :release_with_api_key do
+    # Only opt into a phased update after checking the rollout plan. Keep manual release.
+    phased = ENV.fetch("IOS_PHASED_RELEASE", "false")
+    UI.user_error!("IOS_PHASED_RELEASE must be true or false") unless %w[true false].include?(phased)
     api_key = app_store_connect_api_key(
       key_id: ENV["APP_STORE_CONNECT_API_KEY_ID"],
       issuer_id: ENV["APP_STORE_CONNECT_API_ISSUER_ID"],
@@ -60,7 +63,7 @@ platform :ios do
         force: true,
         submit_for_review: true,
         automatic_release: false,
-        phased_release: false,
+        phased_release: phased == "true",
         precheck_include_in_app_purchases: false,
         precheck_default_rule_level: :warn,
         submission_information: {
