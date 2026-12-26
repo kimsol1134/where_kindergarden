@@ -929,9 +929,11 @@ public final class SearchViewModel {
 
         switch destination {
         case let .compare(ids):
-            compareRepo.replace(with: CompareSelection(ids: ids))
+            beginManualSearch()
+            selectedKindergarten = nil
+            router.showsSchedulePlanner = false
+            router.sharedComparison = ids.isEmpty ? nil : CompareSelection(ids: ids)
             router.activeTab = .compare
-            refreshSelectedKindergarten()
         case let .search(query):
             router.activeTab = .search
             applySearchDeepLink(query: query)

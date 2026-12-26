@@ -1,21 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import type { Kindergarten } from '@/types';
 import ArrowLeft from 'lucide-react/dist/esm/icons/arrow-left';
-import Check from 'lucide-react/dist/esm/icons/check';
 import Link2 from 'lucide-react/dist/esm/icons/link-2';
 import MessageCircle from 'lucide-react/dist/esm/icons/message-circle';
 import Share2 from 'lucide-react/dist/esm/icons/share-2';
 import { useRouter } from 'next/navigation';
 import { BrandMark } from '@/components/common/BrandMark';
-import { copyShareUrl, shareComparison } from '@/lib/share/kakaoShare';
+import { copyShareUrl, generateCompareShareUrl, shareToKakao } from '@/lib/share/kakaoShare';
 import { useCompareStore } from '@/stores';
 
-export function CompareHeader() {
+interface CompareHeaderProps {
+  items: Kindergarten[];
+  readOnly: boolean;
+  canShare: boolean;
+}
+
+export function CompareHeader({ items, readOnly, canShare }: CompareHeaderProps) {
   const router = useRouter();
-  const { items, clearAll } = useCompareStore();
-  const [showShareMenu, setShowShareMenu] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { clearAll } = useCompareStore();
+  const preview = useRef<HTMLDialogElement>(null);
+  const [status, setStatus] = useState('');
 
   const handleClearAll = () => {
     if (!confirm('비교 목록을 모두 삭제할까요?')) return;
@@ -25,23 +31,30 @@ export function CompareHeader() {
 
   const kindercodes = items.map((item) => item.kindercode);
 
-  const handleKakaoShare = async () => {
-    const names = items.map((item) => item.name).join(' vs ');
-    await shareComparison({
-      title: `${names} 비교 결과`,
-      description: '교육비, 교사 비율, 시설 등 한눈에 비교해봤어요!',
-      compareIds: kindercodes,
-    });
-    setShowShareMenu(false);
+  const title = items.map(item => item.name).join(' · ') + ' 비교표';
+  const handleKakaoShare = () => {
+    const handedOff = shareToKakao({ title, description: '공시 운영시간과 통학차량 등 공개된 정보를 비교해 보세요.', compareIds: kindercodes });
+    setStatus(handedOff ? '카카오톡으로 전달을 요청했어요. 전송 여부는 카카오톡에서 확인하세요.'
+      : '카카오톡을 열 수 없어요. 다시 시도하거나 링크를 복사해 주세요.');
+  };
+
+  const handleSystemShare = async () => {
+    if (!navigator.share) {
+      setStatus('이 환경은 기기 공유를 지원하지 않아요. 아래 링크 복사를 이용해 주세요.');
+      return;
+    }
+    try {
+      await navigator.share({ title, url: generateCompareShareUrl(kindercodes) });
+      setStatus('기기 공유 절차를 마쳤어요.');
+    } catch (error) {
+      setStatus(error instanceof Error && error.name === 'AbortError'
+        ? '공유를 취소했어요.' : '공유를 열 수 없어요. 다시 시도하거나 링크를 복사해 주세요.');
+    }
   };
 
   const handleCopyLink = async () => {
     const success = await copyShareUrl(kindercodes);
-    if (success) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-    setShowShareMenu(false);
+    setStatus(success ? '링크를 복사했어요.' : '자동 복사가 안 돼요. 아래 링크를 길게 눌러 복사해 주세요.');
   };
 
   return (
@@ -66,59 +79,55 @@ export function CompareHeader() {
             <span className="whitespace-nowrap text-sm text-[var(--brand-ink-soft)]">
               총 <span className="font-bold text-[var(--brand-leaf)]">{items.length}</span>개 비교 중
             </span>
-            {items.length > 0 ? (
-              <>
-                <div className="relative">
-                  <button
-                    onClick={() => setShowShareMenu(!showShareMenu)}
-                    className="rounded-full bg-white/80 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--brand-ink-soft)] transition-colors hover:bg-white hover:text-[var(--brand-ink)]"
-                    aria-label="공유하기"
-                  >
-                    <Share2 className="h-5 w-5" />
-                  </button>
-                  {showShareMenu ? (
-                    <div className="brand-card absolute right-0 top-full z-50 mt-2 min-w-[180px] rounded-[1.25rem] py-2">
-                      <button
-                        onClick={handleKakaoShare}
-                        className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm text-[var(--brand-ink)] hover:bg-white/80"
-                      >
-                        <MessageCircle className="h-4 w-4 text-[var(--brand-sun)]" />
-                        카카오톡 공유
-                      </button>
-                      <button
-                        onClick={handleCopyLink}
-                        className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm text-[var(--brand-ink)] hover:bg-white/80"
-                      >
-                        {copied ? (
-                          <>
-                            <Check className="h-4 w-4 text-[var(--brand-leaf)]" />
-                            복사 완료!
-                          </>
-                        ) : (
-                          <>
-                            <Link2 className="h-4 w-4 text-[var(--brand-ink-soft)]" />
-                            링크 복사
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
-                <button
-                  onClick={handleClearAll}
-                  className="whitespace-nowrap rounded-full border border-[rgba(203,188,174,0.32)] bg-white/70 px-3 py-2 text-xs font-semibold text-[var(--brand-ink-soft)] transition-colors hover:bg-white"
-                >
-                  전체 삭제
-                </button>
-              </>
-            ) : null}
+            {items.length >= 2 && canShare && (
+              <button onClick={() => { setStatus(''); preview.current?.showModal(); }}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-emerald-800 text-white"
+                aria-label="공유하기" aria-haspopup="dialog">
+                <Share2 className="h-5 w-5" />
+              </button>
+            )}
+            {!readOnly && items.length > 0 && (
+              <button onClick={handleClearAll}
+                className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-3 text-xs font-semibold">
+                전체 삭제
+              </button>
+            )}
           </div>
         </div>
       </header>
 
-      {showShareMenu ? (
-        <div className="fixed inset-0 z-20" onClick={() => setShowShareMenu(false)} />
-      ) : null}
+      {items.length >= 2 && canShare && (
+        <dialog ref={preview} aria-labelledby="share-preview-title"
+          className="m-auto max-h-[90dvh] w-[min(92vw,28rem)] overflow-y-auto rounded-3xl bg-white p-5 shadow-xl backdrop:bg-slate-900/40">
+          <div className="flex items-center justify-between">
+            <h2 id="share-preview-title" className="text-lg font-bold">공유할 비교표 미리보기</h2>
+            <button onClick={() => preview.current?.close()} className="min-h-11 px-3 text-sm">닫기</button>
+          </div>
+          <ol className="my-3 space-y-3 rounded-2xl bg-slate-50 p-4">
+            {items.map(school => (
+              <li key={school.kindercode}>
+                <p className="font-semibold">{school.name}</p>
+                <p className="text-sm text-slate-600">{school.operationHours || '시간 확인 필요'} · 통학차량 {school.hasBus ? '운영' : '미운영'}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm leading-relaxed text-slate-700">링크에는 원 코드만 담겨요. 위치와 개인 메모는 포함되지 않아요. 받은 사람은 로그인 없이 최신 공개 자료를 볼 수 있어요.</p>
+          <div className="my-4 grid gap-2">
+            <button onClick={handleSystemShare} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-800 text-white">
+              <Share2 className="h-4 w-4" />기기 공유
+            </button>
+            <button onClick={handleKakaoShare} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-yellow-300 text-slate-900">
+              <MessageCircle className="h-4 w-4" />카카오톡 공유
+            </button>
+            <button onClick={handleCopyLink} className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300">
+              <Link2 className="h-4 w-4" />링크 복사
+            </button>
+          </div>
+          <p role="status" className="mb-2 text-sm text-slate-700">{status}</p>
+          <input readOnly value={generateCompareShareUrl(kindercodes)} onFocus={event => event.target.select()}
+            aria-label="공유할 비교 링크" className="w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs" />
+        </dialog>
+      )}
     </>
   );
 }

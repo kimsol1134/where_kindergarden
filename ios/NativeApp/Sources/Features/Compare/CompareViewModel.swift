@@ -53,15 +53,29 @@ public final class CompareViewModel {
 
     // MARK: - Computed Properties
 
+    private var visibleIDs: [String] { router.sharedComparison?.ids ?? compareRepo.selection.ids }
+    var isShared: Bool { router.sharedComparison != nil }
+    var canImportShared: Bool { isShared && !visibleIDs.isEmpty && visibleIDs.count == comparedKindergartens.count }
+    var hasPersonalSelection: Bool { !compareRepo.selection.ids.isEmpty }
+
+    func closeShared() { router.sharedComparison = nil }
+
+    func importShared() {
+        guard canImportShared, let selection = router.sharedComparison else { return }
+        compareRepo.replace(with: selection)
+        closeShared()
+        router.showToast(.success("내 비교 목록에 담았어요"))
+    }
+
     public var comparedKindergartens: [Kindergarten] {
         let lookup = kindergartenRepo.lookup
-        return compareRepo.selection.ids.compactMap { id in
+        return visibleIDs.compactMap { id in
             lookup[id].map { Kindergarten(raw: $0, distance: -1) }
         }
     }
 
     var isCompareTabActive: Bool { router.activeTab == .compare }
-    var hasStoredSelection: Bool { !compareRepo.selection.ids.isEmpty }
+    var hasStoredSelection: Bool { !visibleIDs.isEmpty }
     var isCatalogLoading: Bool { kindergartenRepo.isLoading }
     var catalogFailed: Bool { kindergartenRepo.error != nil }
     var hasKakaoKey: Bool { configuration.kakaoAppKey != nil }
@@ -71,22 +85,22 @@ public final class CompareViewModel {
     var unresolvableIDs: [String] {
         guard !kindergartenRepo.kindergartens.isEmpty else { return [] }
         let lookup = kindergartenRepo.lookup
-        return compareRepo.selection.ids.filter { lookup[$0] == nil }
+        return visibleIDs.filter { lookup[$0] == nil }
     }
 
     var alternatives: [ComparisonCandidate] {
-        guard compareRepo.selection.ids.count == 1, let first = comparedKindergartens.first else { return [] }
+        guard !isShared, compareRepo.selection.ids.count == 1, let first = comparedKindergartens.first else { return [] }
         return compareUseCase.alternatives(to: first, catalog: kindergartenRepo.kindergartens)
     }
 
     func addAlternative(_ candidate: ComparisonCandidate) {
-        guard compareRepo.selection.ids.count == 1, !compareRepo.contains(candidate.id),
+        guard !isShared, compareRepo.selection.ids.count == 1, !compareRepo.contains(candidate.id),
               kindergartenRepo.lookup[candidate.id] != nil else { return }
         comparisonActions.toggle(candidate.school, source: "recommended")
     }
 
     func removeMissing(_ code: String) {
-        guard unresolvableIDs.contains(code), let index = compareRepo.selection.ids.firstIndex(of: code) else { return }
+        guard !isShared, unresolvableIDs.contains(code), let index = compareRepo.selection.ids.firstIndex(of: code) else { return }
         remove(at: index)
     }
 
@@ -111,7 +125,7 @@ public final class CompareViewModel {
 
     public func remove(at index: Int) {
         let ids = compareRepo.selection.ids
-        guard ids.indices.contains(index) else { return }
+        guard !isShared, ids.indices.contains(index) else { return }
         let id = ids[index]
         compareRepo.remove(at: index)
         analytics?.track(event: .comparisonRemoved, properties: [
@@ -124,7 +138,7 @@ public final class CompareViewModel {
 
     public func shareURL() -> URL? {
         let ids = comparedKindergartens.map(\.kindercode)
-        guard ids.count >= 2, ids.count == compareRepo.selection.ids.count else { return nil }
+        guard ids.count >= 2, ids.count == visibleIDs.count else { return nil }
         return compareUseCase.shareURL(ids: ids, baseURL: configuration.compareShareBaseURL)
     }
 
@@ -133,12 +147,13 @@ public final class CompareViewModel {
         guard count >= 2 else { return }
         analytics?.track(event: .compareViewed, properties: [
             "compare_count": .int(count),
+            "source": .string(isShared ? "shared" : "personal"),
         ])
     }
 
     func beginShare(_ method: ShareTracker.Method) -> ShareRequest? {
         guard let url = shareURL() else { return nil }
-        return ShareRequest(url: url, attempt: shares.begin(method, count: compareRepo.selection.ids.count))
+        return ShareRequest(url: url, attempt: shares.begin(method, count: visibleIDs.count))
     }
 
     @discardableResult

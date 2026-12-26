@@ -51,7 +51,10 @@ public final class AppRouter {
         showsConsultations = true
         activeTab = .saved
     }
-    public var activeTab: NativeTab = .search
+    var sharedComparison: CompareSelection?
+    public var activeTab: NativeTab = .search {
+        didSet { if oldValue == .compare && activeTab != .compare { sharedComparison = nil } }
+    }
     public var pendingDeepLink: DeepLinkDestination?
     public var toast: CompareToast?
 

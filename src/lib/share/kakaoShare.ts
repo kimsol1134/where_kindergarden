@@ -3,6 +3,7 @@
  */
 import type { KakaoShareFeedOptions } from '@/types/kakao.d';
 import { SITE_URL, OG_IMAGE } from '@/lib/constants';
+import { comparisonUrl, validComparison } from './comparisonLink';
 
 interface ShareToKakaoParams {
   title: string;
@@ -14,7 +15,7 @@ interface ShareToKakaoParams {
  * 비교표 공유 URL 생성
  */
 export function generateCompareShareUrl(kindercodes: string[]): string {
-  return `${SITE_URL}/compare?ids=${kindercodes.join(',')}`;
+  return comparisonUrl(kindercodes);
 }
 
 /**
@@ -29,8 +30,7 @@ export function shareToKakao({
     return false;
   }
 
-  if (!window.Kakao?.Share) {
-    alert('카카오톡 공유를 사용할 수 없습니다.');
+  if (!window.Kakao?.Share || !validComparison(compareIds)) {
     return false;
   }
 
@@ -61,23 +61,12 @@ export function shareToKakao({
     ],
   };
 
-  window.Kakao.Share.sendDefault(options);
-  return true;
-}
-
-/**
- * 비교표 공유 (카카오톡 또는 클립보드 복사)
- */
-export async function shareComparison({
-  title,
-  description,
-  compareIds,
-}: ShareToKakaoParams): Promise<boolean> {
-  const kakaoSuccess = shareToKakao({ title, description, compareIds });
-  if (!kakaoSuccess) {
-    return copyShareUrl(compareIds);
+  try {
+    window.Kakao.Share.sendDefault(options);
+    return true;
+  } catch {
+    return false;
   }
-  return kakaoSuccess;
 }
 
 /**
@@ -88,6 +77,7 @@ export async function copyShareUrl(kindercodes: string[]): Promise<boolean> {
     return false;
   }
 
+  if (!validComparison(kindercodes)) return false;
   const url = generateCompareShareUrl(kindercodes);
 
   try {
@@ -102,8 +92,7 @@ export async function copyShareUrl(kindercodes: string[]): Promise<boolean> {
     document.body.appendChild(textArea);
     textArea.select();
     try {
-      document.execCommand('copy');
-      return true;
+      return document.execCommand('copy');
     } catch {
       return false;
     } finally {

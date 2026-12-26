@@ -66,7 +66,7 @@ describe('compare insights', () => {
       }),
     ]);
 
-    expect(insights[0].reasons).toContain('도보권에 가까움');
+    expect(insights[0].reasons).toContain('직선거리 1km 이내');
     expect(insights[1].reasons).toContain('1인당 면적 가장 넓음');
     expect(insights[1].cautions).toContain('통학차량 미운영');
   });
@@ -75,6 +75,6 @@ describe('compare insights', () => {
     const questions = getConsultationQuestions([makeKindergarten({})]);
 
     expect(questions).toContain('우리 주소 기준 통학차량 노선과 승하차 시간을 확인하세요.');
-    expect(questions).toContain('2026학년도 현재 결원과 추가모집 가능 여부를 전화로 확인하세요.');
+    expect(questions).toContain('희망 연령의 현재 결원과 추가모집 가능 여부를 전화로 확인하세요.');
   });
 });

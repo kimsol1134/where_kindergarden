@@ -8,7 +8,8 @@ import XCTest
 final class CompareAnalyticsSemanticsTests: XCTestCase {
     private func makeViewModel(
         selection: CompareSelection,
-        analytics: MockAnalytics
+        analytics: MockAnalytics,
+        sharedRouter: AppRouter? = nil
     ) async -> CompareViewModel {
         let kindergartenRepository = KindergartenRepository(
             loader: { try JSONEncoder().encode(NativePreviewFixtures.kindergartens) }
@@ -32,7 +33,7 @@ final class CompareAnalyticsSemanticsTests: XCTestCase {
             reviewRepo: reviewRepository,
             vacancyRepo: VacancyRepository.empty,
             analytics: analytics,
-            router: AppRouter(),
+            router: sharedRouter ?? AppRouter(),
             configuration: NativeAppConfiguration(kakaoAppKey: nil)
         )
     }
@@ -197,5 +198,36 @@ final class CompareAnalyticsSemanticsTests: XCTestCase {
         let data = Data(#"{"ids":["","A","A","B","C","D"]}"#.utf8)
         let decoded = try JSONDecoder().decode(CompareSelection.self, from: data)
         XCTAssertEqual(decoded.ids, ["A", "B", "C"])
+    }
+
+    func testSharedComparisonIsReadOnlyUntilImportedAndNeverSendsExtraFields() async throws {
+        let router = AppRouter()
+        let analytics = MockAnalytics()
+        let vm = await makeViewModel(selection: CompareSelection(ids: ["A001"]),
+                                     analytics: analytics, sharedRouter: router)
+        let parser = DeepLinkParser()
+        let orders = [["A003", "A002"], ["A001", "A002", "A003"], ["A002", "A001"], ["A002", "A003", "A001"]]
+        for i in 0..<20 {
+            let ids = orders[i % orders.count]
+            let prefix = i.isMultiple(of: 2) ? "https://where-kindergarden.vercel.app/" : "wherekindergarten://"
+            let url = try XCTUnwrap(URL(string: prefix + "compare?ids=" + ids.joined(separator: i % 3 == 0 ? "%2C" : ",") + "&memo=secret"))
+            guard case let .compare(incoming) = parser.destination(for: url) else { return XCTFail("Bad comparison") }
+            router.sharedComparison = CompareSelection(ids: incoming)
+            XCTAssertEqual(vm.comparedKindergartens.map(\.kindercode), ids)
+            XCTAssertTrue(vm.canImportShared)
+            vm.remove(at: 0)
+            let link = try XCTUnwrap(vm.shareURL())
+            XCTAssertEqual(link.query, "ids=" + ids.joined(separator: ","))
+            vm.closeShared()
+            XCTAssertEqual(vm.comparedKindergartens.map(\.kindercode), ["A001"])
+        }
+        router.sharedComparison = CompareSelection(ids: ["A001", "missing"])
+        XCTAssertFalse(vm.canImportShared)
+        vm.importShared()
+        XCTAssertTrue(vm.isShared)
+        router.sharedComparison = CompareSelection(ids: orders[0])
+        vm.importShared()
+        XCTAssertFalse(vm.isShared)
+        XCTAssertEqual(vm.comparedKindergartens.map(\.kindercode), orders[0])
     }
 }

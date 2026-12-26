@@ -21,21 +21,22 @@ const TYPE_STYLES: Record<InstitutionType, { label: string; className: string }>
 const MEAL_TYPE_LABELS: Record<MealType, string> = {
   direct: '직영급식',
   outsourced: '위탁급식',
-  none: '급식 없음',
+  none: '확인 필요',
 };
 
 interface CompareGridProps {
   items: Kindergarten[];
+  readOnly?: boolean;
 }
 
-export function CompareGrid({ items }: CompareGridProps) {
+export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
   const { removeItem } = useCompareStore();
   const { data: vacancy, loadData, isLoading, error } = useVacancyStore();
   useEffect(() => { void loadData(); }, [loadData]);
 
   // 동적 그리드 컬럼 클래스 (2개 vs 3개) - minmax로 최소 너비 보장
   const gridCols =
-    items.length === 3
+    items.length === 1 ? 'grid-cols-[100px_1fr]' : items.length === 3
       ? 'grid-cols-[100px_repeat(3,minmax(100px,1fr))] sm:grid-cols-[140px_repeat(3,minmax(130px,1fr))]'
       : 'grid-cols-[100px_repeat(2,minmax(110px,1fr))] sm:grid-cols-[140px_repeat(2,minmax(150px,1fr))]';
 
@@ -67,7 +68,7 @@ export function CompareGrid({ items }: CompareGridProps) {
                 </ul>
                 {insight.cautions.length > 0 && (
                   <p className="mt-2 line-clamp-2 text-[11px] text-amber-700">
-                    확인: {insight.cautions.join(', ')}
+                    확인 필요 · {insight.cautions.join(', ')}
                   </p>
                 )}
               </div>
@@ -90,8 +91,8 @@ export function CompareGrid({ items }: CompareGridProps) {
         </section>
       </div>
 
-      <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-      <div className="min-w-[360px]">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="기관별 비교표. 좌우로 스크롤할 수 있어요">
+      <div className={items.length === 3 ? "min-w-[420px]" : "min-w-[310px]"}>
         {/* 헤더: 기관 카드들 */}
         <div className="sticky-header bg-white border-b border-[rgba(203,188,174,0.12)] shadow-[0_8px_20px_rgba(129,136,97,0.06)]">
           <div className={`grid ${gridCols}`}>
@@ -119,17 +120,17 @@ export function CompareGrid({ items }: CompareGridProps) {
                     {item.name}
                   </h3>
                   <div className="mt-2 text-[11px] text-[var(--brand-ink-soft)]">
-                    {item.distance.toFixed(1)}km
+                    {readOnly ? '위치 비공유' : item.distance >= 0 ? '직선 ' + item.distance.toFixed(1) + 'km' : '거리 확인 필요'}
                   </div>
                 </div>
 
-                <button
+                {!readOnly && <button
                   onClick={() => removeItem(item.kindercode)}
                   className="absolute top-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--brand-ink-soft)]/60 hover:text-[var(--brand-ink-soft)] hover:bg-[var(--brand-mist)] rounded-full transition-colors"
                   aria-label={`${item.name} 제거`}
                 >
                   <XCircle className="w-5 h-5" />
-                </button>
+                </button>}
               </div>
             );
           })}
@@ -267,7 +268,7 @@ export function CompareGrid({ items }: CompareGridProps) {
       </div>
 
         <div className="mt-4 px-4 text-center">
-          <p className="mt-4 text-center text-xs text-[var(--brand-ink-soft)]">초록 강조 = 비교 항목 중 가장 좋은 조건</p>
+          <p className="mt-4 text-center text-xs text-[var(--brand-ink-soft)]">강조된 항목은 수치가 크거나 운영하는 항목이에요. 실제 이용 조건은 원에 확인하세요.</p>
         </div>
         <div className="mt-4 px-4 text-center">
           <p className="text-xs text-[var(--brand-ink-soft)]/60">

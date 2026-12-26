@@ -8,6 +8,7 @@ import UIKit
 
 public struct CompareView: View {
     var viewModel: CompareViewModel
+    @State private var confirmImport = false
     @State private var showsSharePreview = false
     @State private var systemShareItem: CompareViewModel.ShareRequest?
     @State private var shareMessage: String?
@@ -30,19 +31,22 @@ public struct CompareView: View {
             VStack(spacing: 0) {
                 if items.count >= 2 {
                     CompareNameBar(
-                        items: items,
+                        items: items, readOnly: viewModel.isShared,
                         onRemove: { item in viewModel.removeKindergarten(item) }
                     )
                 }
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
+                        if viewModel.isShared { sharedPreview }
                         if !viewModel.unresolvableIDs.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("현재 공시 목록에서 찾지 못한 원이 있어요. 다시 불러오거나 직접 빼 주세요.")
+                                Text("현재 공시 목록에서 찾지 못한 원이 있어요. 자료를 다시 확인해 주세요.")
                                 Button("다시 불러오기") { Task { await viewModel.reloadCatalog() } }
-                                ForEach(Array(viewModel.unresolvableIDs.enumerated()), id: \.element) { position, id in
-                                    Button("미확인 원 \(position + 1) 빼기") { viewModel.removeMissing(id) }
+                                if !viewModel.isShared {
+                                    ForEach(Array(viewModel.unresolvableIDs.enumerated()), id: \.element) { position, id in
+                                        Button("미확인 원 \(position + 1) 빼기") { viewModel.removeMissing(id) }
+                                    }
                                 }
                             }.font(.subheadline).nativeSectionPanel()
                         }
@@ -61,6 +65,9 @@ public struct CompareView: View {
                                 ctaAction: { viewModel.navigateToSearch() }
                             )
                             .accessibilityIdentifier("compare.emptyState")
+                        } else if items.count == 1 && viewModel.isShared {
+                            Text(items[0].name).font(.headline)
+                            Text(items[0].address).font(.subheadline)
                         } else if items.count == 1 {
                             HStack(spacing: 8) {
                                 CompareHeaderCard(item: items[0]) {
@@ -111,21 +118,24 @@ public struct CompareView: View {
                             CompareMatrixView(
                                 items: items,
                                 distanceLabels: items.map { school in
+                                    guard !viewModel.isShared else { return "위치 비공유" }
                                     guard let origin else { return "위치 확인 필요" }
                                     return String(format: "%.1fkm", DistanceCalculator().kilometers(from: origin, to: school.location))
                                 },
-                                distanceOrigin: originLabel,
+                                distanceOrigin: viewModel.isShared ? nil : originLabel,
                                 reviewLabels: items.map { viewModel.reviewLabel(for: $0.kindercode) },
                                 vacancyLabels: items.map { viewModel.vacancyLabel(for: $0.kindercode) }
                             )
                             ConsultationPickerButton(schools: items, source: .compare, onOpen: viewModel.openQuestions)
-                            Button(items.count == 3 ? "다른 원 찾아 교체하기" : "한 곳 더 찾아보기") {
-                                viewModel.navigateToSearch()
-                            }
-                            .frame(minHeight: 44)
-                            if items.count == 3 {
-                                Text("새 원을 비교에 담으면 교체할 원을 고를 수 있어요.")
-                                    .font(.footnote).foregroundStyle(slateBlue)
+                            if !viewModel.isShared {
+                                Button(items.count == 3 ? "다른 원 찾아 교체하기" : "한 곳 더 찾아보기") {
+                                    viewModel.navigateToSearch()
+                                }
+                                .frame(minHeight: 44)
+                                if items.count == 3 {
+                                    Text("새 원을 비교에 담으면 교체할 원을 고를 수 있어요.")
+                                        .font(.footnote).foregroundStyle(slateBlue)
+                                }
                             }
                         }
 
@@ -150,7 +160,7 @@ public struct CompareView: View {
                     .padding(.horizontal, 20).padding(.vertical, 8).background(.regularMaterial)
                 }
             }
-            .comparisonControls(viewModel.comparisonActions)
+            .comparisonControls(viewModel.comparisonActions, active: !viewModel.isShared)
             .onChange(of: viewModel.isCompareTabActive ? items.map(\.kindercode) : [], initial: true) { _, visible in
                 if visible.count >= 2 { viewModel.trackCompareViewed() }
             }
@@ -161,7 +171,11 @@ public struct CompareView: View {
                             Text("함께 보낼 유치원 \(items.count)곳").font(.headline)
                             VStack(alignment: .leading, spacing: 12) {
                                 ForEach(items) { school in
-                                    Label(school.name, systemImage: "building.2")
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Label(school.name, systemImage: "building.2").font(.headline)
+                                        Text("공시 \(school.operationHours ?? "시간 확인 필요") · \(school.hasBus ? "통학차량 운영" : "통학차량 미운영")")
+                                            .font(.footnote).foregroundStyle(slateBlue)
+                                    }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading).nativeSectionPanel()
@@ -193,6 +207,25 @@ public struct CompareView: View {
                 }
             }
         }
+    }
+
+    private var sharedPreview: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("공유받은 비교표", systemImage: "person.2").font(.headline)
+            Text("받은 기관 순서대로 현재 공시 자료를 보여드려요. 위치와 상담 질문은 공유되지 않아요.")
+                .font(.footnote).foregroundStyle(slateBlue)
+            Button("내 비교 목록으로 가져오기") {
+                if viewModel.hasPersonalSelection { confirmImport = true }
+                else { viewModel.importShared() }
+            }
+            .disabled(!viewModel.canImportShared)
+            .confirmationDialog("기존 비교 목록을 받은 목록으로 바꿀까요?", isPresented: $confirmImport,
+                                titleVisibility: .visible) {
+                Button("목록 바꾸기", role: .destructive) { viewModel.importShared() }
+                Button("취소", role: .cancel) {}
+            }
+            Button("받은 비교표 닫기", action: viewModel.closeShared)
+        }.frame(maxWidth: .infinity, alignment: .leading).nativeSectionPanel()
     }
 
     private var offersKakaoShare: Bool {
@@ -339,6 +372,7 @@ private let nameBarDotColors: [Color] = [jadeDeep, amberOrange, slateBlue]
 
 private struct CompareNameBar: View {
     let items: [Kindergarten]
+    let readOnly: Bool
     let onRemove: (Kindergarten) -> Void
 
     var body: some View {
@@ -346,11 +380,13 @@ private struct CompareNameBar: View {
             HStack {
                 Text("선택한 \(items.count)곳").font(.subheadline.bold())
                 Spacer()
-                Menu("원 편집", systemImage: "ellipsis.circle") {
-                    ForEach(items) { school in
-                        Button("\(school.name) 빼기") { onRemove(school) }
-                    }
-                }.frame(minHeight: 44)
+                if !readOnly {
+                    Menu("원 편집", systemImage: "ellipsis.circle") {
+                        ForEach(items) { school in
+                            Button("\(school.name) 빼기") { onRemove(school) }
+                        }
+                    }.frame(minHeight: 44)
+                }
             }
             HStack(alignment: .top, spacing: 8) {
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in

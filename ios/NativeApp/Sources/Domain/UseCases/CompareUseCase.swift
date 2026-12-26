@@ -71,9 +71,10 @@ public struct CompareUseCase: Sendable {
 
     /// 비교 공유 URL 생성
     public func shareURL(ids: [String], baseURL: URL) -> URL? {
-        guard !ids.isEmpty,
+        guard SchoolLinkID.validSelection(ids),
               var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false)
         else { return nil }
+        components.fragment = nil
         components.queryItems = [URLQueryItem(name: "ids", value: ids.joined(separator: ","))]
         return components.url
     }

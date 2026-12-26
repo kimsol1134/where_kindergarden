@@ -29,4 +29,13 @@ struct DeepLinkUseCaseTests {
 
         #expect(destination == nil)
     }
+
+    @Test func rejectInvalidOrAmbiguousSharedIDs() throws {
+        for query in ["ids=", "ids=a,b,c,d", "ids=a,a", "ids=a,,c", "ids=one&ids=two",
+                      "ids=A%26memo%3Dprivate", "ids=A,123.45", "ids=../../test"] {
+            let url = try #require(URL(string: "https://where-kindergarden.vercel.app/compare?" + query))
+            #expect(sut.resolve(url) == nil)
+        }
+        #expect(DeepLinkBuilder().compareURL(ids: ["ok", "other&memo=x"]) == nil)
+    }
 }
