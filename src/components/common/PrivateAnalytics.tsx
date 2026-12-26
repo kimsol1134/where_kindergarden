@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { clearWebMeasurement } from '@/lib/web-milestones';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Analytics } from '@vercel/analytics/next';
 import { privateEvent, preferenceChange, setWebAnalyticsEnabled, webAnalyticsEnabled } from '@/lib/web-privacy';
 
@@ -19,6 +20,9 @@ function usePreference() {
 
 export function PrivateAnalytics() {
   const enabled = usePreference();
+  useEffect(() => {
+    if (!enabled) clearWebMeasurement();
+  }, [enabled]);
   return enabled ? <Analytics beforeSend={privateEvent} /> : null;
 }
 
