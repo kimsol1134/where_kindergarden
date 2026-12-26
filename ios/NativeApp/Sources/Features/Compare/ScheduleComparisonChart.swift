@@ -28,10 +28,13 @@ struct ScheduleComparisonChart: View {
                         Spacer()
                         if canReplace {
                             Button("원 교체") { onReplace(candidate.id) }
-                                .font(.caption.weight(.semibold))
+                                .font(.caption.weight(.semibold)).frame(minHeight: 44)
                                 .accessibilityLabel("\(candidate.school.name) 대신 비교할 원 선택")
                         }
                     }
+                    Text(candidate.hours.fitDescription(for: requested))
+                        .font(.footnote).foregroundStyle(slateBlue)
+                        .fixedSize(horizontal: false, vertical: true)
                     GeometryReader { geo in
                         let unit = geo.size.width / CGFloat(lastMinute - firstMinute)
                         ZStack(alignment: .leading) {

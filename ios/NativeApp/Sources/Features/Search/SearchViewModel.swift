@@ -222,12 +222,36 @@ public final class SearchViewModel {
         set { router.showsSchedulePlanner = newValue }
     }
 
+    var scheduleAnchor: Kindergarten? { router.scheduleAnchor }
+    func startScheduleSearch() { router.openSchedule(from: .search) }
+    func detailDidDismiss() { router.finishDetail() }
+
+    func trackScheduleEntry() {
+        analytics?.track(event: .scheduleEntryShown, properties: ["source": .string("search")])
+    }
+
+    func trackSchedulePlanner(flowID: String) {
+        analytics?.track(event: .schedulePlannerViewed, properties: [
+            "flow_id": .string(flowID), "source": .string(router.scheduleEntry.rawValue)
+        ])
+    }
+
+    func previewScheduleChanges(near center: Coordinates, radius: Double, hours: SchoolHours) -> ScheduleRecovery {
+        searchUseCase.scheduleRecovery(catalog: kindergartenRepo.kindergartens, near: center, radius: radius, hours: hours)
+    }
+
     func openSavedConsultations() {
         router.openConsultations(from: .afterSave)
     }
 
-    func nearbySchedules(center: Coordinates, radius: Double, hours: SchoolHours, flowID: String) -> [ScheduleCandidate] {
-        analytics?.track(event: .scheduleSearchSubmitted, properties: ["flow_id": .string(flowID)])
+    enum ScheduleAction: String { case submit, adjust, expand }
+
+    func nearbySchedules(center: Coordinates, radius: Double, hours: SchoolHours,
+                         flowID: String, action: ScheduleAction = .submit) -> [ScheduleCandidate] {
+        analytics?.track(event: .scheduleSearchSubmitted, properties: [
+            "flow_id": .string(flowID), "source": .string(router.scheduleEntry.rawValue),
+            "trigger": .string(action.rawValue)
+        ])
         return searchUseCase.scheduleCandidates(catalog: kindergartenRepo.kindergartens, near: center, radius: radius, hours: hours)
     }
 
@@ -730,6 +754,11 @@ public final class SearchViewModel {
                 kindercode: kindergarten.kindercode
             ),
             onToggleCompare: { [weak self] in self?.toggleCompare(for: kindergarten, source: "detail") },
+            onScheduleEntry: { [weak self] in
+                self?.analytics?.track(event: .scheduleEntryShown, properties: ["source": .string("detail")])
+            },
+            onFindBySchedule: { [weak self] in self?.router.afterDetailSchedule(kindergarten) },
+            onOpenQuestions: { [weak self] in self?.router.afterDetailQuestions() },
             onToggleFavorite: { [weak self] in self?.toggleFavorite(for: kindergarten, source: "detail") },
             onNavigateToCompare: { [weak self] in self?.navigateFromDetailToCompare() },
             onDetailPresented: { [weak self] in

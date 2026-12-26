@@ -231,7 +231,7 @@ public struct SavedView: View {
             .navigationTitle("찜한곳")
             .navigationBarTitleDisplayMode(.inline)
             .comparisonControls(viewModel.comparisonActions, active: selectedKindergarten == nil)
-            .sheet(item: $selectedKindergarten) { kindergarten in
+            .sheet(item: $selectedKindergarten, onDismiss: viewModel.detailDidDismiss) { kindergarten in
                 viewModel.makeDetailSheet(for: kindergarten)
                     .comparisonControls(viewModel.comparisonActions)
                     .presentationDetents([.large])

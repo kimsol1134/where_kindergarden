@@ -15,6 +15,33 @@ public final class AppRouter {
         return ProcessInfo.processInfo.systemUptime - at <= 86_400
     }
 
+    enum ScheduleEntry: String { case search, detail, saved }
+    var scheduleEntry: ScheduleEntry = .search
+    var scheduleAnchor: Kindergarten?
+    private var pendingScheduleAnchor: Kindergarten?
+    private var wantsSavedQuestions = false
+
+    // Present the next screen only after a detail sheet has actually closed.
+    func afterDetailSchedule(_ school: Kindergarten) { pendingScheduleAnchor = school }
+    func afterDetailQuestions() { wantsSavedQuestions = true }
+    func finishDetail() {
+        if let school = pendingScheduleAnchor {
+            pendingScheduleAnchor = nil
+            openSchedule(from: .detail, anchor: school)
+        } else if wantsSavedQuestions {
+            wantsSavedQuestions = false
+            openConsultations(from: .detail)
+        }
+    }
+
+    func openSchedule(from source: ScheduleEntry, anchor: Kindergarten? = nil) {
+        showsConsultations = false
+        scheduleEntry = source
+        scheduleAnchor = anchor
+        activeTab = .search
+        showsSchedulePlanner = true
+    }
+
     public var showsSchedulePlanner = false
     public var showsConsultations = false
     var consultationEntry: ConsultationStore.Entry = .saved

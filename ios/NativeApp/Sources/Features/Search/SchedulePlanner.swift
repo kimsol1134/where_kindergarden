@@ -1,3 +1,4 @@
+import Domain
 import Models
 import Services
 import SwiftUI
@@ -11,15 +12,18 @@ private final class ScheduleComparison: Hashable {
     let hours: SchoolHours
     let location: String
     let radius: Double
+    let recovery: ScheduleRecovery?
     var selected: [ScheduleCandidate]
     var didReport = false
 
-    init(flowID: String, candidates: [ScheduleCandidate], hours: SchoolHours, location: String, radius: Double) {
+    init(flowID: String, candidates: [ScheduleCandidate], hours: SchoolHours, location: String, radius: Double,
+         recovery: ScheduleRecovery?) {
         self.flowID = flowID
         self.candidates = candidates
         self.hours = hours
         self.location = location
         self.radius = radius
+        self.recovery = recovery
         selected = Array(candidates.prefix(CompareSelection.limit))
     }
 
@@ -51,12 +55,14 @@ struct SchedulePlanner: View {
     @State private var radius: Double
     @State private var arrival = 510
     @State private var departure = 1110
+    @State private var nextFlowID = UUID().uuidString
+    @State private var reportedEntry = false
     @State private var selectedQuestions: Set<String> = []
 
     init(viewModel: SearchViewModel) {
         self.viewModel = viewModel
-        _center = State(initialValue: viewModel.userLocation)
-        _location = State(initialValue: viewModel.locationLabel)
+        _center = State(initialValue: viewModel.scheduleAnchor?.location ?? viewModel.userLocation)
+        _location = State(initialValue: viewModel.scheduleAnchor?.name ?? viewModel.locationLabel)
         _radius = State(initialValue: viewModel.filters.radiusKM)
     }
 
@@ -80,6 +86,11 @@ struct SchedulePlanner: View {
                 }
         }
         .tint(jadeDeep)
+        .onAppear {
+            guard !reportedEntry else { return }
+            reportedEntry = true
+            viewModel.trackSchedulePlanner(flowID: nextFlowID)
+        }
         .sheet(item: $sheet) { choice in
             switch choice {
             case .place:
@@ -154,7 +165,7 @@ struct SchedulePlanner: View {
                 Image("ScheduleDay", bundle: .main).resizable().scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: 18))
                     .accessibilityHidden(true)
-                Text("공시 운영시간을 기준으로 찾아요. 실제 등·하원과 돌봄 이용 조건은 원에 확인해 주세요.")
+                Text("공시 운영시간에 희망 시간대가 포함되는 원을 찾아요. 실제 돌봄 자격·별도 신청과 통학차량 시각은 원에 확인해 주세요.")
                     .font(.subheadline).foregroundStyle(slateSoft)
                 if !viewModel.hasScheduleCatalog {
                     if let message = viewModel.catalogError {
@@ -184,13 +195,54 @@ struct SchedulePlanner: View {
         .accessibilityLabel("\(label) 시각 \(SchoolHours.clock(minute))")
     }
 
-    private func search() {
+    private func search(_ action: SearchViewModel.ScheduleAction = .submit) {
         guard let hours, viewModel.hasScheduleCatalog else { return }
-        let flowID = UUID().uuidString
-        let candidates = viewModel.nearbySchedules(center: center, radius: radius, hours: hours, flowID: flowID)
+        let flowID = nextFlowID
+        nextFlowID = UUID().uuidString
+        let candidates = viewModel.nearbySchedules(center: center, radius: radius, hours: hours,
+                                                   flowID: flowID, action: action)
+        let preview = candidates.isEmpty
+            ? viewModel.previewScheduleChanges(near: center, radius: radius, hours: hours) : nil
         selectedQuestions.removeAll()
         steps = [.compare(ScheduleComparison(flowID: flowID, candidates: candidates, hours: hours,
-                                             location: location, radius: radius))]
+                                             location: location, radius: radius, recovery: preview))]
+    }
+
+    private func adjustments(_ preview: ScheduleRecovery) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if preview.unknownCount > 0 {
+                Text("운영시간을 확인할 수 없는 \(preview.unknownCount)곳은 후보 수에서 제외했어요.")
+                    .font(.footnote).foregroundStyle(slateBlue)
+            }
+            if let wider = preview.widerRadius {
+                Button("반경 \(Int(wider))km로 넓히기 · \(preview.widerCount)곳") {
+                    radius = wider
+                    search(.expand)
+                }.frame(minHeight: 44)
+            }
+            Text("시각을 조정하면").font(.headline)
+            Text("선택한 경우에만 아래 시각으로 다시 검색해요.")
+                .font(.footnote).foregroundStyle(slateBlue)
+            ForEach(preview.adjustments) { option in
+                Button {
+                    arrival = option.hours.start
+                    departure = option.hours.end
+                    search(.adjust)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(option.label).font(.subheadline.bold())
+                            Text(option.hours.label).font(.footnote).monospacedDigit()
+                        }
+                        Spacer()
+                        Text("\(option.count)곳").bold()
+                        Image(systemName: "chevron.right").accessibilityHidden(true)
+                    }.frame(minHeight: 48).contentShape(Rectangle())
+                }
+                .disabled(option.count == 0)
+            }
+        }
+        .nativeSectionPanel()
     }
 
     private func compareScreen(_ result: ScheduleComparison) -> some View {
@@ -212,13 +264,14 @@ struct SchedulePlanner: View {
                         .font(.subheadline).frame(minHeight: 44)
                 }
                 if result.selected.isEmpty {
-                    ContentUnavailableView("맞는 원을 찾지 못했어요", systemImage: "clock.badge.questionmark",
-                                           description: Text("시간을 바꾸거나 검색 반경을 넓혀 보세요."))
-                    if let larger = [2.0, 3, 5, 10].first(where: { $0 > result.radius }) {
-                        Button("반경 \(Int(larger))km로 넓히기") { radius = larger; search() }
-                            .buttonStyle(.bordered)
-                    }
+                    Label("공시 시간에 맞는 원을 찾지 못했어요.", systemImage: "clock.badge.questionmark")
+                        .font(.headline)
+                    if let preview = result.recovery { adjustments(preview) }
                 } else {
+                    Text("공시 기준 \(result.candidates.count)곳 중 \(result.selected.count)곳을 비교해요.")
+                        .font(.headline)
+                    Text("실제 아침·연장 돌봄 대상과 통학차량 시각은 원에 확인하세요.")
+                        .font(.footnote).foregroundStyle(slateBlue)
                     ScheduleComparisonChart(candidates: result.selected, requested: result.hours,
                                             canReplace: result.candidates.count > result.selected.count,
                                             onReplace: { sheet = .replace($0, result) })
@@ -240,9 +293,7 @@ struct SchedulePlanner: View {
     }
 
     private func options(for candidate: ScheduleCandidate, hours: SchoolHours) -> [ConsultationQuestion] {
-        let kinds: [ConsultationQuestion.Kind] = candidate.hours.end == hours.end
-            ? [.departure, .arrival, .vacation] : [.arrival, .departure, .vacation]
-        return kinds.map { ConsultationQuestion(schoolID: candidate.id, schoolName: candidate.school.name, kind: $0, hours: hours) }
+        ConsultationQuestion.choices(for: candidate.school, requested: hours)
     }
 
     private func questionsScreen(_ result: ScheduleComparison) -> some View {
@@ -264,7 +315,7 @@ struct SchedulePlanner: View {
         .safeAreaInset(edge: .bottom) {
             primary("질문 \(selectedQuestions.count)개 저장", enabled: !selectedQuestions.isEmpty) {
                 let chosen = result.selected.flatMap { options(for: $0, hours: result.hours) }.filter { selectedQuestions.contains($0.id) }
-                store.save(chosen, flowID: result.flowID)
+                guard store.save(chosen, flowID: result.flowID) > 0 else { return }
                 dismiss()
                 viewModel.openSavedConsultations()
             }

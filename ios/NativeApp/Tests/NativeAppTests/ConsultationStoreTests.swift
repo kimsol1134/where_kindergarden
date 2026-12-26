@@ -37,4 +37,29 @@ final class ConsultationStoreTests: XCTestCase {
         restored.delete(id: second.id)
         XCTAssertEqual(ConsultationStore(store: defaults).questions.map(\.id), [first.id, third.id])
     }
+
+    func testQuestionsAcrossEntryPointsAreDistinctBySchoolAndPendingGoesFirst() throws {
+        let events = MockAnalytics()
+        let store = ConsultationStore(store: InMemoryNativeAppStore(), analytics: events)
+        let a = ConsultationQuestion(schoolID: "A", schoolName: "가", kind: .arrival)
+        let b = ConsultationQuestion(schoolID: "B", schoolName: "나", kind: .care)
+        let c = ConsultationQuestion(schoolID: "B", schoolName: "나", kind: .transport)
+        let timed = ConsultationQuestion(schoolID: "A", schoolName: "가", kind: .arrival,
+                                         hours: try XCTUnwrap(SchoolHours(start: 510, end: 1110)))
+        XCTAssertEqual(store.save([a], flowID: "1", source: .detail), 1)
+        XCTAssertEqual(store.save([a, b, c], flowID: "2", source: .compare), 2)
+        XCTAssertEqual(store.save([a, b], flowID: "3", source: .compare), 0)
+        XCTAssertEqual(store.save([timed], flowID: "4"), 1)
+        XCTAssertEqual(events.events.map { $0.properties["source"] }, [.string("detail"), .string("compare"), .string("schedule")])
+        store.toggleDone(id: a.id)
+        store.toggleDone(id: timed.id)
+        store.toggleDone(id: b.id)
+        XCTAssertEqual(store.groups().map(\.id), ["B", "A"])
+        XCTAssertEqual(store.groups().first?.questions.map(\.id), [c.id, b.id])
+        XCTAssertEqual(store.groups(completed: false).map(\.id), ["B"])
+        XCTAssertEqual(store.groups(completed: true).count, 2)
+        store.toggleDone(id: b.id)
+        XCTAssertEqual(store.pendingCount, 2)
+        XCTAssertFalse(String(describing: events.events).contains("08:30"))
+    }
 }

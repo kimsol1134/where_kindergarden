@@ -250,7 +250,7 @@ public struct SearchHomeView: View {
                 }
             }
             .comparisonControls(viewModel.comparisonActions, active: viewModel.selectedKindergarten == nil)
-            .fullScreenCover(item: sheetSelection) { kindergarten in
+            .fullScreenCover(item: sheetSelection, onDismiss: viewModel.detailDidDismiss) { kindergarten in
                 NavigationStack {
                     viewModel.makeDetailSheet(for: kindergarten)
                         .comparisonControls(viewModel.comparisonActions)
@@ -512,9 +512,10 @@ private struct SearchChrome: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         Button {
-                            viewModel.showsSchedulePlanner = true
+                            viewModel.startScheduleSearch()
                         } label: {
-                            Label("등·하원 시간", systemImage: "clock")
+                            Label("우리 집 시간으로 찾기", systemImage: "clock")
+                                .onAppear(perform: viewModel.trackScheduleEntry)
                                 .font(.subheadline.weight(.semibold))
                                 .padding(.horizontal, 12).padding(.vertical, 9)
                                 .background(paperWhite, in: Capsule())

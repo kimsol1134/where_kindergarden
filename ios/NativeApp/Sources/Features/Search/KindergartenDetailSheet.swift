@@ -1,4 +1,5 @@
 import Domain
+import Services
 import Models
 import SwiftUI
 #if canImport(SafariServices)
@@ -29,6 +30,9 @@ struct KindergartenDetailSheet: View {
     /// 후기 제보 폼 주소. 폼이 아직 설정되지 않았으면 `nil`이고 제보 진입점은 숨긴다.
     let reviewSubmissionURL: URL?
     let onToggleCompare: () -> Void
+    let onScheduleEntry: () -> Void
+    let onFindBySchedule: () -> Void
+    let onOpenQuestions: () -> Void
     let onToggleFavorite: () -> Void
     let onNavigateToCompare: () -> Void
     let onDetailPresented: () -> Void
@@ -170,12 +174,15 @@ struct KindergartenDetailSheet: View {
                         VStack(alignment: .leading, spacing: 12) {
                             Label(kindergarten.hasAfterSchool ? "방과후 운영" : "방과후 미운영", systemImage: "sun.max")
                             Label(kindergarten.hasBus ? "통학차량 운영 · \(kindergarten.busCount)대" : "통학차량 미운영", systemImage: "bus")
+                            Text("공시 운영시간은 실제 돌봄 자격과 차량 운행 시각을 보장하지 않아요.")
+                                .font(.footnote).foregroundStyle(slateBlue)
                             if catalogIsStale {
                                 Text("이전 공시 자료입니다. 최신 운영 조건은 원에 확인하세요.")
                                     .font(.footnote).foregroundStyle(slateBlue)
                             }
                         }.font(.subheadline)
                     }
+                    consultationPicker
                     sectionVacancy
                     if hasContactInfo { sectionLinks }
                     sectionDetails
@@ -233,8 +240,24 @@ struct KindergartenDetailSheet: View {
                 .font(.headline)
             Text("유치원알리미 · \(PublicDataManifest.dateLabel(catalogCheckedAt)) 확인")
                 .font(.caption).foregroundStyle(slateBlue)
+            Button {
+                onFindBySchedule()
+                dismiss()
+            } label: {
+                Label("우리 집 시간으로 찾기", systemImage: "clock.badge.checkmark")
+                    .font(.subheadline.bold()).frame(minHeight: 44)
+            }
+            .accessibilityHint("이 유치원 주변에서 희망 등원과 하원 시각을 지정해요.")
+            .onAppear(perform: onScheduleEntry)
             Text("찜하면 나중에 다시 보고, 비교에 담으면 지금 최대 세 곳의 차이를 볼 수 있어요.")
                 .font(.footnote).foregroundStyle(slateBlue)
+        }
+    }
+
+    private var consultationPicker: some View {
+        ConsultationPickerButton(schools: [kindergarten], source: .detail) {
+            onOpenQuestions()
+            dismiss()
         }
     }
 
@@ -374,6 +397,7 @@ struct KindergartenDetailSheet: View {
                             .buttonStyle(.plain)
                             .accessibilityHint("외부 원문 열기")
                             if lastViewedID == review.id {
+                                consultationPicker
                                 Button(action: onToggleFavorite) {
                                     Label(isFavorite ? "이 원 찜 취소" : "이 원 찜하기",
                                           systemImage: isFavorite ? "heart.fill" : "heart")

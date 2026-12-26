@@ -118,6 +118,7 @@ public struct CompareView: View {
                                 reviewLabels: items.map { viewModel.reviewLabel(for: $0.kindercode) },
                                 vacancyLabels: items.map { viewModel.vacancyLabel(for: $0.kindercode) }
                             )
+                            ConsultationPickerButton(schools: items, source: .compare, onOpen: viewModel.openQuestions)
                             Button(items.count == 3 ? "다른 원 찾아 교체하기" : "한 곳 더 찾아보기") {
                                 viewModel.navigateToSearch()
                             }

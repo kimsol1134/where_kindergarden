@@ -60,9 +60,14 @@ public final class SavedViewModel {
 
     public func dismissToast() { router.dismissToast() }
     func startScheduleSearch() {
-        router.showsConsultations = false
-        router.activeTab = .search
-        router.showsSchedulePlanner = true
+        router.openSchedule(from: .saved)
+    }
+
+    func detailDidDismiss() { router.finishDetail() }
+
+    func phone(for schoolID: String) -> String? {
+        guard phoneURL(for: schoolID) != nil else { return nil }
+        return kindergartenRepo.lookup[schoolID]?.phone
     }
 
     func phoneURL(for schoolID: String) -> URL? {
@@ -106,6 +111,11 @@ public final class SavedViewModel {
                 kindercode: kindergarten.kindercode
             ),
             onToggleCompare: { [weak self] in self?.toggleCompare(for: kindergarten) },
+            onScheduleEntry: { [weak self] in
+                self?.analytics?.track(event: .scheduleEntryShown, properties: ["source": .string("detail")])
+            },
+            onFindBySchedule: { [weak self] in self?.router.afterDetailSchedule(kindergarten) },
+            onOpenQuestions: { [weak self] in self?.router.afterDetailQuestions() },
             onToggleFavorite: { [weak self] in self?.toggleFavorite(for: kindergarten) },
             onNavigateToCompare: { [weak self] in self?.navigateFromDetailToCompare() },
             onDetailPresented: { [weak self] in

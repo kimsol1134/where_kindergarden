@@ -12,6 +12,8 @@
 - 검색 길이는 0, 1, 2–3, 4–7, 8자 이상으로만 보낸다. 입력 원문, 좌표, 휴대전화 번호, 상담 문장, 시간표, 외부 URL이나 자유 형식 오류는 보내지 않는다. 지역 코드는 첫 결과의 시군구를 나타낸다. 빈 결과에서는 생략한다.
 - `Comparison Added`의 `detail_seen_in_run`은 같은 앱 실행 중 최근 24시간의 같은 원 상세 열람을 확인한다. 재실행을 포함하는 1일 전환 분석은 두 이벤트의 기관 ID를 대조한다. 추천 추가는 `recommended`, 교체 실행 취소는 `replace_undo`이며 실행 취소는 신규 추가 전환에서 뺀다.
 - `Compare Viewed`는 원이 두 곳 이상 표시될 때다. `Compare Share Initiated`와 `Compare Share Result`는 `share_id`로 묶는다. 시스템 완료와 카카오 인계만 기존 `Compare Shared`에 포함하며 취소, 실패, 복사, 결과 미확인은 따로 집계한다. 재시도는 새 ID를 쓴다. 수신자 열람은 측정하지 않는다.
+- `Review Link Tapped`는 접근 조건별 원문 열기 요청이다. `Review Viewer Closed`는 브라우저 시트를 닫았다는 뜻이다. 이후 동일한 원에서 찜 또는 비교를 이어가는지 확인하며 완독이나 로그인 성공은 추정하지 않는다.
+- `Schedule Entry Shown`은 탐색·상세 버튼 표시, `Schedule Planner Viewed`는 입력 화면 열기, `Schedule Search Submitted`는 사용자가 확정한 검색이다. 첫 제출은 입력 화면과 같은 `flow_id`를 사용한다. 조건 재검색은 새 ID를 발급하며 `trigger`는 직접 실행, 시간 조정, 반경 확대에 따라 `submit`, `adjust`, `expand`로 구분한다. 미리보기를 위해 센 후보 수와 희망 시각은 기록하지 않는다.
 - `Consultation Questions Saved`는 새로 저장된 개수만 기록한다. 저장 직후 전환은 `Consultation Questions Shown After Save`다. 수동 열람은 `Consultation Questions Opened`다. 새 세션 재열람은 최초 저장의 세션과 대조한다. `Consultation Status Changed`에서 완료와 취소는 `is_done`으로 나뉜다.
 
 이벤트·속성 사전은 [이벤트 CSV](mixpanel-lexicon-events.csv), [속성 CSV](mixpanel-lexicon-properties.csv), [속성 연결표](../scripts/generate-mixpanel-lexicon.ts)를 함께 관리한다. `pnpm gen:mixpanel-lexicon`은 로컬 파일만 생성한다.

@@ -15,7 +15,7 @@ public final class ConsultationStore {
     }
 
     public enum Source: String { case schedule, detail, compare }
-    public enum Entry: String { case saved, resume, afterSave = "after_save" }
+    public enum Entry: String { case saved, resume, detail, compare, afterSave = "after_save" }
 
     @discardableResult
     public func save(_ selected: [ConsultationQuestion], flowID: String, source: Source = .schedule) -> Int {
@@ -44,6 +44,25 @@ public final class ConsultationStore {
     public func delete(id: String) {
         questions.removeAll { $0.id == id }
         storage.save(questions)
+    }
+
+    public struct Group: Identifiable {
+        public let id: String
+        public let questions: [ConsultationQuestion]
+        public var pending: Int { questions.filter { !$0.isDone }.count }
+    }
+
+    public func groups(completed: Bool? = nil) -> [Group] {
+        let visible = questions.filter { completed == nil || completed == $0.isDone }
+        let grouped = Dictionary(grouping: visible, by: \.schoolID)
+        return grouped.map { id, items in
+            Group(id: id, questions: items.sorted { !$0.isDone && $1.isDone })
+        }.sorted { a, b in
+            if (a.pending > 0) != (b.pending > 0) { return a.pending > 0 }
+            let left = a.questions.first?.schoolName ?? ""
+            let right = b.questions.first?.schoolName ?? ""
+            return left == right ? a.id < b.id : left < right
+        }
     }
 
     public var pendingCount: Int { questions.filter { !$0.isDone }.count }

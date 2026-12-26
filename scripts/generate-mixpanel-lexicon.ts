@@ -54,7 +54,9 @@ const SEARCH = ["search_id", "trigger", "is_direct", "query_length_bucket", "que
 const SHARE = ["share_id", "compare_count", "method", "measurement_version"];
 const DETAIL = ["search_id", "kindercode", "kindergarten_type", "source", "rank_position", "review_count"];
 const EVENT_PROPERTIES: Record<string, readonly string[]> = {
-  "Schedule Search Submitted": ["flow_id"],
+  "Schedule Entry Shown": ["source"],
+  "Schedule Planner Viewed": ["flow_id", "source"],
+  "Schedule Search Submitted": ["flow_id", "source", "trigger"],
   "Schedule Results Viewed": ["flow_id", "result_count"],
   "Consultation Questions Saved": ["flow_id", "question_count", "source"],
   "Consultation Questions Opened": ["question_count", "pending_count", "source"],

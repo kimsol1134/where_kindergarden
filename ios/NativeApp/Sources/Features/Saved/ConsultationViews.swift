@@ -36,6 +36,82 @@ struct ScheduleQuestionCard: View {
     }
 }
 
+/// Shared by the detail, review return and comparison surfaces.
+struct ConsultationPickerButton: View {
+    let schools: [Kindergarten]
+    let source: ConsultationStore.Source
+    let onOpen: () -> Void
+    @Environment(ConsultationStore.self) private var store
+    @State private var showPicker = false
+    @State private var savedCount = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                showPicker = true
+            } label: {
+                Label("상담 질문 고르기", systemImage: "checklist")
+                    .font(.subheadline.bold()).frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered).tint(jadeDeep)
+            .accessibilityIdentifier("questions.pick." + source.rawValue)
+            if savedCount > 0 {
+                Text("새 질문 \(savedCount)개를 찜한곳에 저장했어요.").font(.footnote)
+            }
+            if store.questions.contains(where: { question in schools.contains { $0.kindercode == question.schoolID } }) {
+                Button("저장한 상담 질문 열기", action: onOpen)
+                    .font(.subheadline.bold()).frame(minHeight: 44)
+            }
+        }
+        .sheet(isPresented: $showPicker) {
+            ConsultationPicker(schools: schools, source: source) { savedCount = $0 }
+        }
+    }
+}
+
+private struct ConsultationPicker: View {
+    let schools: [Kindergarten]
+    let source: ConsultationStore.Source
+    let onSaved: (Int) -> Void
+    @Environment(ConsultationStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
+    @State private var chosen = Set<String>()
+    @State private var flowID = UUID().uuidString
+
+    var body: some View {
+        let saved = Set(store.questions.map(\.id))
+        let selected = chosen.subtracting(saved)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("각 원에 확인할 질문을 골라 주세요. 이미 저장한 질문은 한 번만 표시해요.")
+                        .font(.subheadline).foregroundStyle(slateBlue)
+                    ForEach(schools) { school in
+                        ScheduleQuestionCard(name: school.name, options: ConsultationQuestion.choices(for: school),
+                                             savedIDs: saved, selected: $chosen)
+                    }
+                }
+                .padding(20)
+            }
+            .navigationTitle("상담 준비").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("취소") { dismiss() } }
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button("질문 \(selected.count)개 저장") {
+                    let items = schools.flatMap { ConsultationQuestion.choices(for: $0) }
+                        .filter { selected.contains($0.id) }
+                    let count = store.save(items, flowID: flowID, source: source)
+                    if count > 0 { onSaved(count); dismiss() }
+                }
+                .buttonStyle(.borderedProminent).tint(jadeDeep).disabled(selected.isEmpty)
+                .frame(maxWidth: .infinity, minHeight: 50).padding(8).background(.regularMaterial)
+                .accessibilityIdentifier("questions.save")
+            }
+        }
+    }
+}
+
 struct SavedConsultationsView: View {
     @Environment(ConsultationStore.self) private var store
     private enum Filter: String, CaseIterable {
@@ -44,17 +120,12 @@ struct SavedConsultationsView: View {
     let viewModel: SavedViewModel
     @State private var filter = Filter.all
     @State private var recorded = false
+    @State private var lastChangedID: String?
 
     var body: some View {
         let total = store.questions.count
         let done = store.questions.filter(\.isDone).count
-        let shown = store.questions.filter { filter == .all || $0.isDone == (filter == .completed) }
-        let groups = Dictionary(grouping: shown, by: \.schoolID)
-        let ids = groups.keys.sorted {
-            let left = groups[$0]?.first?.schoolName ?? ""
-            let right = groups[$1]?.first?.schoolName ?? ""
-            return left == right ? $0 < $1 : left < right
-        }
+        let groups = store.groups(completed: filter == .all ? nil : filter == .completed)
         List {
             if total > 0 {
                 VStack(alignment: .leading, spacing: 10) {
@@ -64,7 +135,7 @@ struct SavedConsultationsView: View {
                         ForEach(Filter.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                     }.pickerStyle(.segmented)
                 }.padding(.vertical, 4)
-                if ids.isEmpty {
+                if groups.isEmpty {
                     Text(filter == .pending ? "남은 질문을 모두 확인했어요." : "아직 확인 완료한 질문이 없어요.")
                 }
             } else {
@@ -73,11 +144,15 @@ struct SavedConsultationsView: View {
                     .listRowBackground(Color.clear)
                 Button("등·하원 시간으로 원 찾기") { viewModel.startScheduleSearch() }
             }
-            ForEach(ids, id: \.self) { id in
-                let questions = groups[id] ?? []
+            ForEach(groups) { group in
+                let id = group.id
+                let questions = group.questions
                 Section {
                     ForEach(questions) { question in
-                        Button { store.toggleDone(id: question.id) } label: {
+                        Button {
+                            store.toggleDone(id: question.id)
+                            lastChangedID = question.id
+                        } label: {
                             HStack(spacing: 12) {
                                 Image(systemName: question.isDone ? "checkmark.circle.fill" : "circle")
                                     .foregroundStyle(question.isDone ? jadeDeep : slateSoft)
@@ -95,13 +170,28 @@ struct SavedConsultationsView: View {
                     HStack {
                         Text(questions.first?.schoolName ?? "").font(.headline).foregroundStyle(inkBlack)
                         Spacer()
-                        if let url = viewModel.phoneURL(for: id) {
+                        if let url = viewModel.phoneURL(for: id), let number = viewModel.phone(for: id) {
                             Link(destination: url) {
-                                Label("전화", systemImage: "phone").font(.footnote.bold()).frame(minHeight: 44)
-                            }.accessibilityLabel("\(questions.first?.schoolName ?? "")에 전화하기")
+                                Label(number, systemImage: "phone").font(.footnote.bold()).frame(minHeight: 44)
+                            }.accessibilityLabel("\(questions.first?.schoolName ?? ""), \(number) 전화 앱 열기")
                         }
                     }
                 }
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            if let lastChangedID, let changed = store.questions.first(where: { $0.id == lastChangedID }) {
+                HStack {
+                    Text(changed.isDone ? "확인 완료로 표시했어요." : "미확인으로 되돌렸어요.")
+                    Spacer()
+                    Button("실행 취소") {
+                        store.toggleDone(id: lastChangedID)
+                        self.lastChangedID = nil
+                    }.frame(minHeight: 44)
+                    Button { self.lastChangedID = nil } label: {
+                        Image(systemName: "xmark").frame(width: 44, height: 44)
+                    }.accessibilityLabel("안내 닫기")
+                }.padding(.horizontal).background(.regularMaterial)
             }
         }
         .navigationTitle("저장한 상담 질문")

@@ -488,4 +488,32 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
         XCTAssertEqual(vm.resultQuery, "푸른")
         XCTAssertEqual(vm.filters, original)
     }
+
+    func testScheduleEntryFromDetailWaitsForDismissalAndPreviewIsNotSubmission() throws {
+        let tracking = MockAnalytics()
+        let model = makeViewModel(kindergartens: [try makeKindergarten(kindercode: "A", name: "푸른유치원")],
+                                  analytics: tracking)
+        let school = try XCTUnwrap(model.results.first)
+        let detail = model.makeDetailSheet(for: school)
+        let original = model.userLocation
+        detail.onScheduleEntry()
+        detail.onFindBySchedule()
+        XCTAssertFalse(model.showsSchedulePlanner)
+        model.detailDidDismiss()
+        XCTAssertTrue(model.showsSchedulePlanner)
+        XCTAssertEqual(model.scheduleAnchor?.kindercode, school.kindercode)
+        let hours = try XCTUnwrap(SchoolHours(start: 510, end: 1110))
+        model.trackSchedulePlanner(flowID: "flow")
+        _ = model.previewScheduleChanges(near: original, radius: 2, hours: hours)
+        XCTAssertFalse(tracking.events.contains { $0.event == .scheduleSearchSubmitted })
+        let results = model.nearbySchedules(center: original, radius: 2, hours: hours, flowID: "flow", action: .adjust)
+        model.trackScheduleResults(count: results.count, flowID: "flow")
+        XCTAssertEqual(model.userLocation, original)
+        XCTAssertEqual(tracking.events.filter { $0.properties["flow_id"] == .string("flow") }.map(\.event),
+                       [.schedulePlannerViewed, .scheduleSearchSubmitted, .scheduleResultsViewed])
+        let search = try XCTUnwrap(tracking.events.first { $0.event == .scheduleSearchSubmitted })
+        XCTAssertEqual(search.properties["source"], .string("detail"))
+        XCTAssertEqual(search.properties["trigger"], .string("adjust"))
+        XCTAssertEqual(Set(search.properties.keys), ["source", "trigger", "flow_id"])
+    }
 }

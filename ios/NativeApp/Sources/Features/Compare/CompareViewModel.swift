@@ -98,6 +98,8 @@ public final class CompareViewModel {
         compareUseCase.winnerSummary(items: comparedKindergartens, scores: scores)
     }
 
+    func openQuestions() { router.openConsultations(from: .compare) }
+
     public func navigateToSearch() { router.activeTab = .search }
 
     // MARK: - Actions
