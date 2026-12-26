@@ -13,6 +13,12 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     private var assignment: ParentExperiment?
     private var didShowExperiment = false
 
+    public var isCollectionEnabled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return isConfigured && enabled
+    }
+
     public var experiment: ParentExperiment? {
         lock.lock()
         defer { lock.unlock() }
@@ -55,6 +61,7 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
         if !value {
             ComparisonAttribution.eraseSavedReceipts(in: .standard)
             ParentExperiment.erase(in: .standard)
+            ShareTracker.discardReceipt(in: UserDefaults.standard)
         }
         lock.lock()
         let changed = isConfigured && enabled != value
@@ -83,7 +90,7 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
         let current = assignment
         lock.unlock()
 
-        let fields = ParentExperiment.tagging(properties, with: current)
+        let fields = ParentExperiment.tagging(AnalyticsPayload.event(event, properties), with: current)
         let mixpanelProps = fields.isEmpty
             ? nil
             : fields.mapValues { Self.analyticsValueToMixpanel($0) }
@@ -91,10 +98,8 @@ public final class MixpanelAnalytics: AnalyticsTracking, @unchecked Sendable {
     }
 
     public func updateSuperProperties(_ properties: AnalyticsProperties) {
-        lock.lock()
-        let configured = isConfigured && enabled
-        lock.unlock()
-        guard configured, !properties.isEmpty else { return }
+        let properties = AnalyticsPayload.session(properties)
+        guard isCollectionEnabled, !properties.isEmpty else { return }
 
         let mixpanelProps = properties.mapValues { Self.analyticsValueToMixpanel($0) }
         Mixpanel.mainInstance().registerSuperProperties(mixpanelProps)

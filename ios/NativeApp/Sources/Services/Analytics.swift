@@ -10,7 +10,7 @@ public enum AnalyticsValue: Sendable, Equatable {
 
 public typealias AnalyticsProperties = [String: AnalyticsValue]
 
-public enum AnalyticsEvent: String, Sendable {
+public enum AnalyticsEvent: String, Sendable, CaseIterable {
     case experimentViewed = "Experiment Viewed"
     case areaCorrectionReported = "Area Correction Reported"
     case scheduleEntryShown = "Schedule Entry Shown"
@@ -59,11 +59,13 @@ public enum AnalyticsEvent: String, Sendable {
 
 public protocol AnalyticsTracking: AnyObject {
     var experiment: ParentExperiment? { get }
+    var isCollectionEnabled: Bool { get }
     func track(event: AnalyticsEvent, properties: AnalyticsProperties)
     func updateSuperProperties(_ properties: AnalyticsProperties)
 }
 
 extension AnalyticsTracking {
+    public var isCollectionEnabled: Bool { true }
     public func track(event: AnalyticsEvent) {
         track(event: event, properties: [:])
     }
@@ -76,7 +78,13 @@ public final class OSLogAnalytics: AnalyticsTracking {
         self.logger = Logger(subsystem: subsystem, category: category)
     }
 
+    public var isCollectionEnabled: Bool {
+        UserDefaults.standard.object(forKey: ComparisonAttribution.preference) as? Bool ?? true
+    }
+
     public func track(event: AnalyticsEvent, properties: AnalyticsProperties) {
+        guard isCollectionEnabled else { return }
+        let properties = AnalyticsPayload.event(event, properties)
         if properties.isEmpty {
             logger.info("[\(event.rawValue, privacy: .public)]")
         } else {
@@ -88,6 +96,8 @@ public final class OSLogAnalytics: AnalyticsTracking {
     }
 
     public func updateSuperProperties(_ properties: AnalyticsProperties) {
+        guard isCollectionEnabled else { return }
+        let properties = AnalyticsPayload.session(properties)
         guard !properties.isEmpty else { return }
         let propsString = properties
             .map { "\($0.key)=\(Self.stringValue($0.value))" }

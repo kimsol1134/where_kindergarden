@@ -1,3 +1,4 @@
+import Foundation
 import Domain
 import Features
 import Models
@@ -6,6 +7,7 @@ import SwiftUI
 
 @MainActor
 public struct NativeRootView: View {
+    private static let shareProcess = UUID()
     @State private var router: AppRouter
     @State private var searchVM: SearchViewModel
     @State private var compareVM: CompareViewModel
@@ -105,7 +107,7 @@ public struct NativeRootView: View {
             router: router,
             configuration: config,
             reviewPrompt: reviewPrompt,
-            shareTracker: ShareTracker(analytics: analytics, store: UserDefaults.standard)
+            shareTracker: ShareTracker(analytics: analytics, store: UserDefaults.standard, process: Self.shareProcess)
         ))
         _savedVM = State(initialValue: SavedViewModel(
             favoriteRepo: favoriteRepo,

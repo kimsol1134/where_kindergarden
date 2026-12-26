@@ -16,6 +16,12 @@
 - `Schedule Entry Shown`은 탐색·상세 버튼 표시, `Schedule Planner Viewed`는 입력 화면 열기, `Schedule Search Submitted`는 사용자가 확정한 검색이다. 첫 제출은 입력 화면과 같은 `flow_id`를 사용한다. 조건 재검색은 새 ID를 발급하며 `trigger`는 직접 실행, 시간 조정, 반경 확대에 따라 `submit`, `adjust`, `expand`로 구분한다. 미리보기를 위해 센 후보 수와 희망 시각은 기록하지 않는다.
 - `Consultation Questions Saved`는 새로 저장된 개수만 기록한다. 저장 직후 전환은 `Consultation Questions Shown After Save`다. 수동 열람은 `Consultation Questions Opened`다. 새 세션 재열람은 최초 저장의 세션과 대조한다. `Consultation Status Changed`에서 완료와 취소는 `is_done`으로 나뉜다.
 
+### 전송 경계
+
+- 앱에서 직접 구성한 이벤트 속성은 [AnalyticsPayload](../ios/NativeApp/Sources/Services/AnalyticsPayload.swift)가 Mixpanel과 로컬 로그 직전에 검사한다. 이벤트별 등록 필드와 값 형식을 모두 통과한 항목만 남는다. 검색어·질문·공유 URL·소수 좌표를 제외하고 기관·흐름 식별자는 UUID, 지역은 다섯 자리 시군구 코드, 출처는 정해진 값만 허용한다. 기존 보고서용 `kindergarten_id`는 `kindercode`와 일치할 때만 남긴다. 공통 속성의 중간 갱신은 세션 ID, 설치 경과일, 분석 스키마만 가능하다.
+- 분석을 끄면 대기 중인 공유의 결과 연결 기록과 기기의 비교 귀속·실험 배정을 삭제한다. 분석을 다시 켜도 도중에 끝난 공유를 재전송하지 않는다. 공유 자체와 개인 비교표·질문은 유지한다. SDK가 자동으로 붙이는 값과 이미 서버에 전송된 데이터는 별도의 실기기·보존 정책 확인 대상이다.
+- 필드 추가 시 아래 사전과 값 검사 규칙을 함께 수정한다. `pnpm exec tsx scripts/generate-mixpanel-lexicon.ts --write-swift`로 소스 목록을 다시 만들고 변경 내용을 검토한다. 일반 실행은 목록 불일치 시 중단한다. 실제 외부 사전 업로드는 하지 않는다.
+
 이벤트·속성 사전은 [이벤트 CSV](mixpanel-lexicon-events.csv), [속성 CSV](mixpanel-lexicon-properties.csv), [속성 연결표](../scripts/generate-mixpanel-lexicon.ts)를 함께 관리한다. `pnpm gen:mixpanel-lexicon`은 로컬 파일만 생성한다.
 
 [iOS 화면 실험](PARENT_EXPERIMENTS.md)은 빌드에서 한 단계만 명시하면 사용할 수 있다. 그룹 배정과 화면 노출은 구분한다. 배정이 없는 빌드에서는 동네 정정률을 계산하지 않는다.

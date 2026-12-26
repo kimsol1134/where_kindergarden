@@ -54,3 +54,9 @@ change_id,질문 상태 변경 식별자,string,event,질문을 확인하거나 
 is_undo,실행 취소,boolean,event,직전 상태 변경에 대한 실행 취소인지 표시.,false
 experiment_id,활성 화면 실험,string,event,명시적으로 활성화된 빌드의 실험명. 한 번에 하나만 허용.,area_v1
 experiment_arm,실험 그룹,string,event,기기에서 무작위 배정된 두 그룹 중 하나. 실험과 분석이 활성화된 경우만 전송.,A
+kindergarten_id,기관 코드 호환 필드,string,event,같은 이벤트의 kindercode와 동일한 기관 코드만 허용. 기존 집계용.,UUID
+favorite_count,찜 개수,number,event,변경 뒤의 찜 목록 길이.,2
+has_reviews,후기 링크 유무,boolean,event,해당 시점에 불러온 링크가 있는지 표시.,true
+has_vacancy,공식 결원 양수 여부,boolean,event,공식 결원 건수를 확인한 경우에만 표시.,true
+vacancy_count,공식 결원 수,number,event,유효한 공식 결원 응답에서 확인한 인원.,3
+data_version,결원 자료 기준,string,event,자료의 ISO 시각 또는 unknown.,2026-01-01T00:00:00Z
