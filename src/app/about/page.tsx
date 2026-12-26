@@ -122,7 +122,7 @@ export default function AboutPage() {
                     >
                       유치원 알리미
                     </a>{' '}
-                    공공데이터를 활용합니다. 정확하고 공식적인 정보를 제공합니다.
+                    공공데이터를 활용하는 민간 서비스입니다.
                   </p>
                 </div>
               </div>
@@ -133,8 +133,8 @@ export default function AboutPage() {
                 <div>
                   <h3 className="font-bold text-[var(--brand-ink)] mb-2">업데이트 주기</h3>
                   <p className="text-sm text-[var(--brand-ink-soft)]">
-                    데이터는 <strong>학기별</strong>로 정기 업데이트되어 최신
-                    정보를 반영합니다.
+                    기관 정보와 결원 자료는 공시 시기와 확인일이 다릅니다.
+                    상세 화면에서 자료별 기준일을 확인해 주세요.
                   </p>
                 </div>
               </div>

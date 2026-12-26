@@ -124,10 +124,10 @@ export function Footer() {
                 . All rights reserved.
               </p>
               <p className="text-[var(--brand-ink-soft)]/60">
-                데이터 기준: {DATA_VERSION.label} · {DATA_VERSION.updatedAt}
+                민간 서비스 · {DATA_VERSION.label} 공시 · {DATA_VERSION.updatedAt} 확인
               </p>
               <p className="text-[var(--brand-ink-soft)]/60">
-                데이터 출처:{' '}
+                공시 출처{' '}
                 <a
                   href="https://e-childschoolinfo.moe.go.kr"
                   target="_blank"

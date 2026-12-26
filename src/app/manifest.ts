@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: '우리동네 유치원',
     short_name: '우리동네 유치원',
     description:
-      '교육부 유치원 알리미 데이터와 학부모 후기를 광고 없이 확인하고, 내 주변 유치원을 비교하세요.',
+      '내 주변 유치원의 공시 운영시간과 통학차량을 비교하고, 원별 상담 질문을 정리해 보세요.',
     id: '/',
     scope: '/',
     lang: 'ko',

@@ -1,3 +1,4 @@
+import { koreanDay } from './vacancy/presentation';
 import kindergartenMetadata from '../../public/data/kindergartens.meta.json';
 import regionMetadata from '../../public/data/region-codes.meta.json';
 
@@ -20,7 +21,7 @@ export const OG_IMAGE = {
 /** 데이터 버전 정보 */
 export const DATA_VERSION = {
   label: kindergartenMetadata.sourceLabel,
-  updatedAt: kindergartenMetadata.collectedAt.slice(0, 10),
+  updatedAt: koreanDay(new Date(kindergartenMetadata.collectedAt)),
   year: kindergartenMetadata.sourceVersion.slice(0, 4),
 } as const;
 

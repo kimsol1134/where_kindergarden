@@ -29,7 +29,7 @@ public struct NativeAppConfiguration: Sendable {
     public static let defaultVacancyRemoteURL = URL(string: "https://where-kindergarden.vercel.app/data/vacancy.json")!
     public static let defaultCompareShareBaseURL = URL(string: "https://where-kindergarden.vercel.app/compare")!
     public static let defaultShareImageURL = URL(string: "https://where-kindergarden.vercel.app/og-image.png")!
-    public static let shareDescription = "교육비, 교사 비율, 시설 등 한눈에 비교해봤어요!"
+    public static let shareDescription = "우리동네 유치원에서 공시 운영시간과 통학차량을 함께 확인해 보세요."
 
     public let kakaoAppKey: String?
     public let kakaoRESTAPIKey: String?
