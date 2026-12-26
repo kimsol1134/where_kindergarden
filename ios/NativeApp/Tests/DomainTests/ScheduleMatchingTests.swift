@@ -47,6 +47,23 @@ final class ScheduleMatchingTests: XCTestCase {
         XCTAssertTrue(try XCTUnwrap(SchoolHours(disclosed: "08:00~19:00")).fitDescription(for: requested).contains("종료 30분 전"))
     }
 
+    func testHourComparisonRequiresEveryDisclosureAndExplainsTies() {
+        let request = SchoolHours(disclosed: "08:30~18:30")
+        let early = SchoolHours(disclosed: "08:00~18:30")
+        let late = SchoolHours(disclosed: "08:30~19:15")
+        XCTAssertNil(SchoolHours.comparisonSummary([request]))
+        XCTAssertEqual(SchoolHours.comparisonSummary([request, SchoolHours(disclosed: "8:30 - 18:30")]),
+                       "모두 공시 운영시간이 같아요. 08:30–18:30")
+        XCTAssertEqual(SchoolHours.comparisonSummary([request, late]),
+                       "공시 시작 시각은 같고 종료 시각은 최대 45분 차이예요.")
+        XCTAssertEqual(SchoolHours.comparisonSummary([request, early]),
+                       "공시 종료 시각은 같고 시작 시각은 최대 30분 차이예요.")
+        XCTAssertEqual(SchoolHours.comparisonSummary([late, request, early]),
+                       "공시 시작 시각은 최대 30분, 종료 시각은 최대 45분 차이예요.")
+        XCTAssertEqual(SchoolHours.comparisonSummary([request, request, nil]), "1곳의 공시 운영시간을 확인할 수 없어요.")
+        XCTAssertEqual(SchoolHours.comparisonSummary([nil, nil]), "2곳의 공시 운영시간을 확인할 수 없어요.")
+    }
+
     func testScheduleRecoveryNeverChangesTheInputAndAllPreviewsMatchTheSearch() throws {
         let center = Coordinates(lat: 37.5, lng: 127)
         let catalog = [

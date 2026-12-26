@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { covers, fitNote, parseHours, timeSuggestions } from '@/lib/search/hours';
+import { covers, fitNote, hoursComparison, parseHours, timeSuggestions } from '@/lib/search/hours';
 import { localCollections } from '@/lib/local-collections';
 import { bySchool, questionsFor, useConsultationStore } from '@/stores/consultationStore';
 import type { Kindergarten } from '@/types';
@@ -15,6 +15,18 @@ describe('공시 운영시간', () => {
     ['07:00-18:30', true], ['07:00~18:31', true],
   ] as const)('공시 %s의 전체 시간 포함 여부가 %s', (text, expected) => {
     expect(covers(parseHours(text), desired)).toBe(expected);
+  });
+
+  it('explains identical, mixed and missing operating hours across the whole selection', () => {
+    const early = { start: 480, end: 1110 };
+    const late = { start: 510, end: 1155 };
+    expect(hoursComparison([desired])).toBeNull();
+    expect(hoursComparison([desired, parseHours('8:30 - 18:30')])).toBe('모두 공시 운영시간이 같아요. 08:30–18:30');
+    expect(hoursComparison([desired, late])).toBe('공시 시작 시각은 같고 종료 시각은 최대 45분 차이예요.');
+    expect(hoursComparison([desired, early])).toBe('공시 종료 시각은 같고 시작 시각은 최대 30분 차이예요.');
+    expect(hoursComparison([late, desired, early])).toBe('공시 시작 시각은 최대 30분, 종료 시각은 최대 45분 차이예요.');
+    expect(hoursComparison([desired, desired, null])).toBe('1곳의 공시 운영시간을 확인할 수 없어요.');
+    expect(hoursComparison([null, null])).toBe('2곳의 공시 운영시간을 확인할 수 없어요.');
   });
 
   it('flags exact boundaries and previews each of six valid alternatives without applying any of them', () => {

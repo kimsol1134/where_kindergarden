@@ -25,9 +25,13 @@ struct CompareMatrixView: View {
         }
     }
 
+    private var hours: [SchoolHours?] {
+        items.map { SchoolHours(disclosed: $0.operationHours) }
+    }
+
     private var rows: [Row] {
         var list = [
-            Row("공시 운영시간", items.map { $0.operationHours ?? "확인 필요" }, pinned: true),
+            Row("공시 운영시간", hours.map { $0?.label ?? "확인 필요" }, pinned: true),
             Row("직선거리", distanceLabels, pinned: true),
             Row("기관 유형", items.map { $0.type.label }),
             Row("통학차량", items.map(\.busLabel), pinned: true),
@@ -63,7 +67,10 @@ struct CompareMatrixView: View {
                 Label("시간·거리·차량·결원은 같은 값도 표시해요.", systemImage: "pin")
                     .font(.footnote).foregroundStyle(slateBlue)
             }
-            Text("공시 결원과 정원은 등록 당시 기준이에요. 현재 모집 여부는 원에 확인하세요.")
+            if let summary = SchoolHours.comparisonSummary(hours) {
+                Text(summary).font(.subheadline.bold()).accessibilityIdentifier("compare.hours")
+            }
+            Text("공시 시간과 실제 돌봄 자격, 차량 시간은 다를 수 있어요. 현재 모집 여부는 원에 확인하세요.")
                 .font(.footnote).foregroundStyle(slateBlue)
             if let distanceOrigin {
                 Text("직선거리는 \(distanceOrigin) 기준이에요.").font(.footnote).foregroundStyle(slateBlue)

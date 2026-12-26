@@ -28,6 +28,21 @@ export function intervalLabel(hours: SchoolHours) {
   return timeLabel(hours.start) + '–' + timeLabel(hours.end);
 }
 
+/** Compare a complete set only. A missing time must never count as a match. */
+export function hoursComparison(hours: (SchoolHours | null)[]): string | null {
+  if (hours.length < 2) return null;
+  const known = hours.filter((value): value is SchoolHours => value !== null);
+  const missing = hours.length - known.length;
+  if (missing) return `${missing}곳의 공시 운영시간을 확인할 수 없어요.`;
+  const spread = (values: number[]) => Math.max(...values) - Math.min(...values);
+  const start = spread(known.map(hour => hour.start));
+  const end = spread(known.map(hour => hour.end));
+  if (!start && !end) return `모두 공시 운영시간이 같아요. ${intervalLabel(known[0])}`;
+  if (!start) return `공시 시작 시각은 같고 종료 시각은 최대 ${end}분 차이예요.`;
+  if (!end) return `공시 종료 시각은 같고 시작 시각은 최대 ${start}분 차이예요.`;
+  return `공시 시작 시각은 최대 ${start}분, 종료 시각은 최대 ${end}분 차이예요.`;
+}
+
 export const covers = (disclosure: SchoolHours | null, requested: SchoolHours) =>
   disclosure !== null && disclosure.start <= requested.start && disclosure.end >= requested.end;
 

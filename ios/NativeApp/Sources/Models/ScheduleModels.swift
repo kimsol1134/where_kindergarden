@@ -32,6 +32,23 @@ public struct SchoolHours: Equatable, Sendable {
 
     public var label: String { "\(Self.clock(start))~\(Self.clock(end))" }
 
+    public static func comparisonSummary(_ hours: [SchoolHours?]) -> String? {
+        guard hours.count >= 2 else { return nil }
+        let known = hours.compactMap { $0 }
+        guard known.count == hours.count, let first = known.first else {
+            return "\(hours.count - known.count)곳의 공시 운영시간을 확인할 수 없어요."
+        }
+        func spread(_ values: [Int]) -> Int { (values.max() ?? 0) - (values.min() ?? 0) }
+        let start = spread(known.map(\.start))
+        let end = spread(known.map(\.end))
+        switch (start, end) {
+        case (0, 0): return "모두 공시 운영시간이 같아요. \(clock(first.start))–\(clock(first.end))"
+        case (0, _): return "공시 시작 시각은 같고 종료 시각은 최대 \(end)분 차이예요."
+        case (_, 0): return "공시 종료 시각은 같고 시작 시각은 최대 \(start)분 차이예요."
+        default: return "공시 시작 시각은 최대 \(start)분, 종료 시각은 최대 \(end)분 차이예요."
+        }
+    }
+
     public func fitDescription(for request: SchoolHours) -> String {
         guard includes(request) else { return "희망 시간대를 모두 포함하지 않아요." }
         if start == request.start && end == request.end {

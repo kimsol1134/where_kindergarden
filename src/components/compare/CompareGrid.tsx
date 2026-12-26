@@ -6,7 +6,7 @@ import { measureWeb } from '@/lib/web-milestones';
 import { useEffect, useState } from 'react';
 import { ConsultationButton } from '@/components/search/Consultation';
 import { UndoComparison } from './ReplacementDialog';
-import { parseHours, timeLabel } from '@/lib/search/hours';
+import { hoursComparison, parseHours, timeLabel } from '@/lib/search/hours';
 import { DataSourceNote } from '@/components/DataSourceNote';
 import { publicationLabel } from '@/lib/vacancy/presentation';
 import { useVacancyStore } from '@/stores/vacancyStore';
@@ -50,8 +50,7 @@ export function CompareGrid({ items, readOnly = false, example = false }: Compar
   const [differences, setDifferences] = useState(false);
   const [compact, setCompact] = useState(false);
   const hours = items.map(item => parseHours(item.operationHours));
-  const starts = hours.flatMap(value => value ? [value.start] : []);
-  const ends = hours.flatMap(value => value ? [value.end] : []);
+  const summary = hoursComparison(hours);
   const showDifferences = differences && items.length > 1;
 
   const rows: { label: string; values: string[]; pinned?: boolean }[] = [
@@ -90,12 +89,7 @@ export function CompareGrid({ items, readOnly = false, example = false }: Compar
             </label>
           )}
         </div>
-        {hours.length >= 2 && ends.length === hours.length ? (
-          <p className="font-semibold text-emerald-800">
-            공시 시작 시각은 최대 {Math.max(...starts) - Math.min(...starts)}분,
-            종료 시각은 최대 {Math.max(...ends) - Math.min(...ends)}분 차이예요.
-          </p>
-        ) : ends.length !== hours.length ? <p>운영시간을 확인할 수 없는 원이 있어요.</p> : null}
+        {summary && <p className="font-semibold text-emerald-800">{summary}</p>}
         <p className="leading-relaxed text-slate-700">
           공시 시간과 실제 돌봄 자격, 차량 시간은 다를 수 있어요. 실제 모집 여부는 원에 확인하세요.
         </p>
