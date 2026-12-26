@@ -1,7 +1,9 @@
 'use client';
 
 import XCircle from 'lucide-react/dist/esm/icons/x-circle';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { UndoComparison } from './ReplacementDialog';
+import { parseHours, timeLabel } from '@/lib/search/hours';
 import { DataSourceNote } from '@/components/DataSourceNote';
 import { publicationLabel } from '@/lib/vacancy/presentation';
 import { useVacancyStore } from '@/stores/vacancyStore';
@@ -34,29 +36,128 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
   const { data: vacancy, loadData, isLoading, error } = useVacancyStore();
   useEffect(() => { void loadData(); }, [loadData]);
 
-  // 동적 그리드 컬럼 클래스 (2개 vs 3개) - minmax로 최소 너비 보장
-  const gridCols =
-    items.length === 1 ? 'grid-cols-[100px_1fr]' : items.length === 3
-      ? 'grid-cols-[100px_repeat(3,minmax(100px,1fr))] sm:grid-cols-[140px_repeat(3,minmax(130px,1fr))]'
-      : 'grid-cols-[100px_repeat(2,minmax(110px,1fr))] sm:grid-cols-[140px_repeat(2,minmax(150px,1fr))]';
+  const [differences, setDifferences] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const hours = items.map(item => parseHours(item.operationHours));
+  const starts = hours.flatMap(value => value ? [value.start] : []);
+  const ends = hours.flatMap(value => value ? [value.end] : []);
+  const showDifferences = differences && items.length > 1;
 
-  // 베스트 조건 계산
-  const maxArea = Math.max(...items.map((i) => i.areaPerChild));
-  const maxBusCount = Math.max(...items.map((i) => (i.hasBus ? i.busCount : 0)));
+  const rows: { label: string; values: string[]; pinned?: boolean }[] = [
+    { label: '공시 운영시간', pinned: true, values: hours.map(value =>
+      value ? timeLabel(value.start) + ' ~ ' + timeLabel(value.end) : '확인 필요') },
+    { label: '통학차량', pinned: true, values: items.map(row => row.hasBus === true
+      ? (row.busCount > 0 ? '운영 ' + row.busCount + '대' : '운영 · 대수 확인 필요') : row.hasBus === false ? '미운영' : '확인 필요') },
+    { label: '공식 결원', pinned: true, values: items.map(row => isLoading ? '확인 중'
+      : error ? '확인 필요' : publicationLabel(vacancy, row.kindercode)) },
+    { label: '방과후 과정', values: items.map(row => row.hasAfterSchool ? '운영' : '미운영') },
+    { label: '주소', values: items.map(row => row.address || '확인 필요') },
+    { label: '정원 / 현원', values: items.map(row => row.capacity > 0
+      ? row.capacity + ' / ' + row.currentCount + '명 (' + Math.round(row.currentCount / row.capacity * 100) + '%)' : '확인 필요') },
+    { label: '1인당 면적', values: items.map(row => row.areaPerChild > 0 ? row.areaPerChild.toFixed(1) + '㎡' : '확인 필요') },
+    { label: '실외놀이터', values: items.map(row => row.outdoorPlaygroundArea > 0 ? row.outdoorPlaygroundArea + '㎡' : '확인 필요') },
+    { label: '급식 정보', values: items.map(row => MEAL_TYPE_LABELS[row.mealType] ?? '확인 필요') },
+    { label: '전화번호', values: items.map(row => row.phone || '확인 필요') },
+  ];
+  const visible = rows.filter(row => row.pinned || !showDifferences || new Set(row.values).size > 1);
   const candidateInsights = getCompareCandidateInsights(items);
   const consultationQuestions = getConsultationQuestions(items);
 
-  const highlightClass = 'bg-[rgba(78,169,109,0.12)] text-[var(--brand-leaf-deep)] font-bold';
-
   return (
     <div className="relative">
+      <section className="m-4 space-y-3 rounded-2xl border border-slate-100 bg-white p-4 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold">선택한 {items.length}곳 비교</h2>
+          {!readOnly && <UndoComparison />}
+          {items.length > 1 && (
+            <label className="flex min-h-11 items-center gap-2 font-semibold">
+              <input type="checkbox" checked={differences} className="size-5 accent-emerald-700"
+                onChange={event => setDifferences(event.target.checked)} />
+              차이만 보기
+            </label>
+          )}
+        </div>
+        {hours.length >= 2 && ends.length === hours.length ? (
+          <p className="font-semibold text-emerald-800">
+            공시 시작 시각은 최대 {Math.max(...starts) - Math.min(...starts)}분,
+            종료 시각은 최대 {Math.max(...ends) - Math.min(...ends)}분 차이예요.
+          </p>
+        ) : ends.length !== hours.length ? <p>운영시간을 확인할 수 없는 원이 있어요.</p> : null}
+        <p className="leading-relaxed text-slate-700">
+          공시 시간과 실제 돌봄 자격, 차량 시간은 다를 수 있어요. 실제 모집 여부는 원에 확인하세요.
+        </p>
+        {showDifferences && <p role="status" className="text-emerald-900">거리·시간·통학차량·결원은 계속 표시해요. 같은 항목 {rows.length - visible.length}개를 숨겼어요.</p>}
+        <DataSourceNote />
+        <button aria-pressed={compact} onClick={() => setCompact(value => !value)} className="min-h-11 font-bold text-emerald-800 underline">
+          {compact ? '표로 보기' : '원별로 읽기'}
+        </button>
+      </section>
+
+      {compact ? (
+        <section className="mx-4 space-y-3" aria-label="원별 비교 정보">
+          {items.map((item, index) => (
+            <article key={item.kindercode} className="rounded-2xl bg-white p-4">
+              <h3 className="font-bold">{item.name}</h3>
+              <p className="my-2 text-sm">{TYPE_STYLES[item.type].label} · {distanceLabel(item, readOnly)}</p>
+              <dl className="divide-y divide-slate-100">
+                {visible.map(row => <div key={row.label} className="flex flex-wrap justify-between gap-2 py-2 text-sm">
+                  <dt className="font-semibold">{row.label}</dt><dd>{row.values[index]}</dd>
+                </div>)}
+              </dl>
+              {!readOnly && <button onClick={() => removeItem(item.kindercode)} className="min-h-11 underline">{item.name} 제거</button>}
+            </article>
+          ))}
+        </section>
+      ) : (
+        <div className="mx-4 max-h-[68dvh] overflow-auto rounded-2xl bg-white focus-visible:ring-2 focus-visible:ring-emerald-800"
+          tabIndex={0} role="region" aria-label="기관별 비교표. 좌우로 스크롤할 수 있어요">
+          <table className="w-full table-fixed border-separate border-spacing-0 text-center text-sm"
+            style={{ minWidth: 96 + 134 * items.length }}>
+            <caption className="sr-only">선택한 유치원의 공시 정보 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col" className="sticky left-0 top-0 z-30 w-24 border-b border-slate-200 bg-slate-50 p-3 text-left">비교 항목</th>
+                {items.map(item => (
+                  <th key={item.kindercode} scope="col" className="sticky top-0 z-20 border-b border-slate-200 bg-white p-3 align-top">
+                    <div className="flex min-h-11 items-center justify-center gap-1">
+                      <span className={'rounded-full px-2 py-1 text-xs ' + TYPE_STYLES[item.type].className}>{TYPE_STYLES[item.type].label}</span>
+                      {!readOnly && (
+                        <button onClick={() => removeItem(item.kindercode)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-slate-600"
+                          aria-label={item.name + ' 제거'}><XCircle className="size-5" /></button>
+                      )}
+                    </div>
+                    <h3 className="break-words font-bold">{item.name}</h3>
+                    <p className="mt-2 text-xs font-medium text-slate-700">{distanceLabel(item, readOnly)}</p>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map(row => {
+                const different = new Set(row.values).size > 1;
+                return (
+                  <tr key={row.label}>
+                    <th scope="row" className="sticky left-0 z-10 border-b border-slate-100 bg-slate-50 p-3 text-left font-semibold">
+                      {row.label}
+                      {different && <span className="mt-1 block text-xs font-medium text-emerald-800">차이 있음</span>}
+                    </th>
+                    {row.values.map((value, column) => (
+                      <td key={items[column].kindercode} className="break-words border-b border-slate-100 p-3">{value}</td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
       <div className="mx-4 mb-4 mt-4 grid gap-3 md:grid-cols-[1fr_0.8fr]">
         <section className="rounded-2xl border border-[rgba(203,188,174,0.2)] bg-white p-4 shadow-[0_12px_30px_rgba(129,136,97,0.06)]">
           <h2 className="text-sm font-bold text-[var(--brand-ink)]">먼저 볼 판단 포인트</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {candidateInsights.map((insight) => (
               <div key={insight.kindercode} className="rounded-xl bg-[var(--brand-mist)]/35 p-3">
-                <h3 className="line-clamp-1 text-sm font-bold text-[var(--brand-ink)]" title={insight.name}>
+                <h3 className="text-sm font-bold text-[var(--brand-ink)]" title={insight.name}>
                   {insight.name}
                 </h3>
                 <ul className="mt-2 space-y-1">
@@ -67,7 +168,7 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
                   ))}
                 </ul>
                 {insight.cautions.length > 0 && (
-                  <p className="mt-2 line-clamp-2 text-[11px] text-amber-700">
+                  <p className="mt-2 text-xs text-amber-700">
                     확인 필요 · {insight.cautions.join(', ')}
                   </p>
                 )}
@@ -91,227 +192,11 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
         </section>
       </div>
 
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="기관별 비교표. 좌우로 스크롤할 수 있어요">
-      <div className={items.length === 3 ? "min-w-[420px]" : "min-w-[310px]"}>
-        {/* 헤더: 기관 카드들 */}
-        <div className="sticky-header bg-white border-b border-[rgba(203,188,174,0.12)] shadow-[0_8px_20px_rgba(129,136,97,0.06)]">
-          <div className={`grid ${gridCols}`}>
-          {/* 항목 비교 라벨 */}
-          <div className="bg-white flex flex-col items-center justify-center px-3 py-4 border-r border-[rgba(203,188,174,0.12)]">
-            <span className="text-sm text-[var(--brand-ink-soft)]/60 font-medium">항목 비교</span>
-          </div>
-
-          {/* 기관 카드들 */}
-          {items.map((item) => {
-            const typeStyle = TYPE_STYLES[item.type];
-            return (
-              <div
-                key={item.kindercode}
-                className="p-4 border-r border-[rgba(203,188,174,0.12)] last:border-r-0 relative group text-center flex flex-col items-center justify-between min-h-[140px]"
-              >
-                <div className="flex flex-col items-center w-full pt-4">
-                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-2 ${typeStyle.className}`}>
-                    {typeStyle.label}
-                  </span>
-                  <h3
-                    className="text-xs sm:text-sm font-bold leading-snug break-keep w-full px-0.5 line-clamp-3"
-                    title={item.name}
-                  >
-                    {item.name}
-                  </h3>
-                  <div className="mt-2 text-[11px] text-[var(--brand-ink-soft)]">
-                    {readOnly ? '위치 비공유' : item.distance >= 0 ? '직선 ' + item.distance.toFixed(1) + 'km' : '거리 확인 필요'}
-                  </div>
-                </div>
-
-                {!readOnly && <button
-                  onClick={() => removeItem(item.kindercode)}
-                  className="absolute top-2 right-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-[var(--brand-ink-soft)]/60 hover:text-[var(--brand-ink-soft)] hover:bg-[var(--brand-mist)] rounded-full transition-colors"
-                  aria-label={`${item.name} 제거`}
-                >
-                  <XCircle className="w-5 h-5" />
-                </button>}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 비교 내용 */}
-      <div className="bg-white">
-        <div className="p-3"><DataSourceNote /></div>
-        <p className="px-4 pb-3 text-xs">공시 결원과 현원은 등록 기준이며, 실제 모집 여부는 각 원에 확인하세요.</p>
-        {/* Section: 기본 정보 */}
-        <CompareSection title="기본 정보">
-          <CompareRow label="주소" gridCols={gridCols}>
-            {items.map((item) => (
-              <div
-                key={item.kindercode}
-                className="p-3 sm:p-4 text-xs sm:text-sm text-center text-[var(--brand-ink-soft)] line-clamp-2 break-keep"
-                title={item.address}
-              >
-                {item.address}
-              </div>
-            ))}
-          </CompareRow>
-
-          <CompareRow label="공시 운영시간" gridCols={gridCols}>
-            {items.map(item => <div key={item.kindercode} className="p-3 text-sm text-center">{item.operationHours || '확인 필요'}</div>)}
-          </CompareRow>
-          <CompareRow label="공식 결원" gridCols={gridCols}>
-            {items.map(item => (
-              <div key={item.kindercode} className="p-3 text-sm text-center">
-                {isLoading ? '확인 중' : error ? '확인 필요' : publicationLabel(vacancy, item.kindercode)}
-              </div>
-            ))}
-          </CompareRow>
-          <CompareRow label="정원 / 현원" gridCols={gridCols}>
-            {items.map((item) => {
-              const fillRate = item.capacity > 0 ? Math.round((item.currentCount / item.capacity) * 100) : 0;
-              return (
-                <div key={item.kindercode} className="p-3 sm:p-4 text-sm text-center">
-                  <div className="font-bold text-[var(--brand-leaf)] text-xs sm:text-sm whitespace-nowrap">
-                    {item.capacity} / {item.currentCount}명
-                  </div>
-                  <div className="text-[10px] text-[var(--brand-ink-soft)]/60 mt-1">정원 대비 {fillRate}%</div>
-                </div>
-              );
-            })}
-          </CompareRow>
-
-          <CompareRow label="1인당 면적" gridCols={gridCols}>
-            {items.map((item) => (
-              <div
-                key={item.kindercode}
-                className={`p-4 text-sm text-center flex items-center justify-center ${
-                  item.areaPerChild === maxArea && item.areaPerChild > 0 ? highlightClass : ''
-                }`}
-              >
-                {item.areaPerChild > 0 ? `${item.areaPerChild.toFixed(1)}㎡` : '-'}
-              </div>
-            ))}
-          </CompareRow>
-        </CompareSection>
-
-        {/* Section: 교육 및 활동 */}
-        <CompareSection title="교육 및 활동">
-          <CompareRow label="방과후 과정" gridCols={gridCols}>
-            {items.map((item) => (
-              <div
-                key={item.kindercode}
-                className={`p-4 text-sm text-center flex items-center justify-center ${
-                  item.hasAfterSchool ? highlightClass : ''
-                }`}
-              >
-                {item.hasAfterSchool ? (
-                  <span>운영</span>
-                ) : (
-                  <span className="text-[var(--brand-ink-soft)]/60 font-normal">미운영</span>
-                )}
-              </div>
-            ))}
-          </CompareRow>
-        </CompareSection>
-
-        {/* Section: 시설 및 안전 */}
-        <CompareSection title="시설 및 안전">
-          <CompareRow label="통학차량" gridCols={gridCols}>
-            {items.map((item) => {
-              const isBestBus = item.hasBus && (maxBusCount > 0 ? item.busCount === maxBusCount : true);
-              return (
-                <div
-                  key={item.kindercode}
-                  className={`p-4 text-sm text-center flex items-center justify-center ${
-                    isBestBus ? highlightClass : ''
-                  }`}
-                >
-                  {item.hasBus ? (
-                    <span>{item.busCount}대 운영</span>
-                  ) : (
-                    <span className="text-[var(--brand-ink-soft)]/60 font-normal">미운영</span>
-                  )}
-                </div>
-              );
-            })}
-          </CompareRow>
-
-          <CompareRow label="실외놀이터" gridCols={gridCols}>
-            {items.map((item) => (
-              <div
-                key={item.kindercode}
-                className={`p-4 text-sm text-center flex items-center justify-center ${
-                  item.hasPlayground ? highlightClass : ''
-                }`}
-              >
-                {item.hasPlayground ? (
-                  <span>있음</span>
-                ) : (
-                  <span className="text-[var(--brand-ink-soft)]/60 font-normal">없음</span>
-                )}
-              </div>
-            ))}
-          </CompareRow>
-
-          <CompareRow label="급식 정보" gridCols={gridCols}>
-            {items.map((item) => (
-              <div
-                key={item.kindercode}
-                className={`p-4 text-sm text-center flex items-center justify-center ${
-                  item.mealType === 'direct' ? highlightClass : ''
-                }`}
-              >
-                {MEAL_TYPE_LABELS[item.mealType]}
-              </div>
-            ))}
-          </CompareRow>
-        </CompareSection>
-      </div>
-
-        <div className="mt-4 px-4 text-center">
-          <p className="mt-4 text-center text-xs text-[var(--brand-ink-soft)]">강조된 항목은 수치가 크거나 운영하는 항목이에요. 실제 이용 조건은 원에 확인하세요.</p>
-        </div>
-        <div className="mt-4 px-4 text-center">
-          <p className="text-xs text-[var(--brand-ink-soft)]/60">
-            * 위 정보는 유치원 알리미 공개 데이터 기준이며, 실제 현황과 다를 수 있습니다.
-          </p>
-        </div>
-      </div>
-    </div>
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white/80 to-transparent sm:hidden" />
     </div>
   );
 }
 
-function CompareSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="border-b border-[rgba(203,188,174,0.12)]">
-      <div className="px-4 py-6 bg-white text-lg font-bold text-[var(--brand-ink)] border-b border-[rgba(203,188,174,0.08)]">
-        {title}
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function CompareRow({
-  label,
-  gridCols,
-  children,
-}: {
-  label: string;
-  gridCols: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className={`grid ${gridCols} border-b border-[rgba(203,188,174,0.06)]`}>
-      <div className="px-3 py-4 bg-[var(--brand-mist)]/30 text-xs text-[var(--brand-ink-soft)] font-medium whitespace-nowrap">{label}</div>
-      {children}
-    </div>
-  );
+function distanceLabel(row: Kindergarten, shared: boolean): string {
+  if (shared) return '위치 비공유';
+  return row.distance >= 0 ? '직선 ' + row.distance.toFixed(1) + 'km' : '거리 확인 필요';
 }

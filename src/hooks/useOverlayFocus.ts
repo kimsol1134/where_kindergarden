@@ -78,6 +78,8 @@ export function useOverlayFocus({
       focusInitialElement();
 
       const handleKeyDown = (event: KeyboardEvent) => {
+        // A native modal opened from this overlay owns Escape and the Tab loop.
+        if (event.defaultPrevented || (event.target instanceof Element && event.target.closest('dialog[open]'))) return;
         if (event.key === 'Escape') {
           event.preventDefault();
           onClose();

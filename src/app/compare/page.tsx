@@ -7,6 +7,7 @@ import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CatalogNotice } from '@/components/common/CatalogNotice';
 import { CompareHeader } from '@/components/compare/CompareHeader';
+import { SimilarSchools } from '@/components/compare/SimilarSchools';
 import { CompareGrid } from '@/components/compare/CompareGrid';
 import { useCompareStore, useKindergartenStore, useSearchStore } from '@/stores';
 import type { Kindergarten } from '@/types';
@@ -87,12 +88,12 @@ function CompareContent() {
     );
   }
 
-  if (isShared && !isLoaded) {
+  if (!isLoaded) {
     if (!loadTimedOut && !error) return <CompareLoading />;
     return (
       <ComparePageShell readOnly>
         <CenteredMessage>
-          <p role="alert">받은 기관 정보를 불러오지 못했어요. 연결을 확인해 주세요.</p>
+          <p role="alert">기관 정보를 불러오지 못했어요. 연결을 확인해 주세요.</p>
           <button onClick={() => window.location.reload()} className="mt-4 rounded-full bg-emerald-800 px-5 py-3 text-white">
             다시 불러오기
           </button>
@@ -102,7 +103,6 @@ function CompareContent() {
   }
 
   const items = ids ? sharedComparison(ids, getByKindercode) : saved.flatMap(item => {
-    if (!isLoaded) return [item];
     const current = getByKindercode(item.kindercode);
     return current ? [transformToKindergarten(current, location ?? undefined)] : [];
   });
@@ -110,7 +110,7 @@ function CompareContent() {
   const importSelection = () => {
     if (!ids || missing || !items.length) return;
     if (saved.length && !window.confirm('기존 비교 목록을 받은 목록으로 바꿀까요?')) return;
-    setItems(items);
+    setItems(items, true);
     router.replace('/compare');
   };
 
@@ -172,17 +172,7 @@ function CompareContent() {
   return (
     <ComparePageShell items={items} canShare={isLoaded}>
       <main className="max-w-5xl mx-auto pb-24">
-        {items.length === 1 && (
-          <div className="mx-4 mt-4 flex items-center justify-between gap-3 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3">
-            <p className="text-sm text-amber-700">비교할 유치원을 더 추가해보세요</p>
-            <Link
-              href="/search"
-              className="flex-shrink-0 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-white hover:bg-amber-600 transition-colors"
-            >
-              검색으로
-            </Link>
-          </div>
-        )}
+        {items.length === 1 && <SimilarSchools first={items[0]} />}
         <CompareGrid items={items} />
       </main>
     </ComparePageShell>

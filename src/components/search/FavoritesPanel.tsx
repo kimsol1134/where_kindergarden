@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef } from 'react';
+import { useOverlayFocus } from '@/hooks/useOverlayFocus';
 import { useRouter } from 'next/navigation';
 import Heart from 'lucide-react/dist/esm/icons/heart';
 import X from 'lucide-react/dist/esm/icons/x';
@@ -20,6 +21,7 @@ import {
   MAX_COMPARE_ITEMS,
   type FavoriteItem,
 } from '@/stores';
+import { UndoComparison } from '@/components/compare/ReplacementDialog';
 import { useFavoriteKindergartens, useFavoriteKindergarten } from '@/hooks';
 import { transformToKindergarten } from '@/lib/transforms';
 import { KindergartenDetailPanel } from './KindergartenDetailPanel';
@@ -42,9 +44,11 @@ interface FavoritesPanelProps {
 
 export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
   const router = useRouter();
+  const panel = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const { items, removeItem, clearAll } = useFavoriteStore();
   const showToast = useUIStore((state) => state.showToast);
-  const { addItem: addToCompare, removeItem: removeFromCompare, setItems, isInCompare, canAdd: canAddToCompare } = useCompareStore();
+  const { requestAdd: addToCompare, removeItem: removeFromCompare, setItems, isInCompare, canAdd: canAddToCompare } = useCompareStore();
 
   // 상세보기 상태
   const [detailKindercode, setDetailKindercode] = useState<string | null>(null);
@@ -62,6 +66,10 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
 
   // 상세보기용 유치원 데이터
   const { kindergarten: detailKindergarten } = useFavoriteKindergarten(detailKindercode);
+
+  useOverlayFocus({
+    active: isOpen && !detailKindergarten, containerRef: panel, initialFocusRef: closeButton, onClose,
+  });
 
   // 정렬된 아이템
   const sortedItems = useMemo(() => {
@@ -106,7 +114,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
   const handleCardClick = (kindercode: string) => {
     if (isSelectMode) {
       handleToggleSelect(kindercode);
-    } else {
+    } else if (kindergartensMap.has(kindercode)) {
       setDetailKindercode(kindercode);
     }
   };
@@ -119,6 +127,8 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
     const kindergarten = kindergartensMap.get(kindercode);
     if (kindergarten) {
       addToCompare(kindergarten);
+    } else {
+      showToast('기관 자료를 확인할 수 없어요. 목록을 갱신해 주세요.', 'error');
     }
   };
 
@@ -168,14 +178,20 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
       }
     });
 
-    // 비교함을 선택한 항목으로 교체 (기존 항목 대체)
-    setItems(kindergartens);
+    if (!kindergartens.length || kindergartens.length !== selectedItems.size) {
+      showToast('현재 공시에서 확인할 수 없는 원이 있어 목록을 유지했어요.', 'error');
+      return;
+    }
+    const previous = useCompareStore.getState().items;
+    const removed = previous.filter(item => !selectedItems.has(item.kindercode));
+    if (removed.length && !window.confirm('비교 목록에서 ' + removed.map(item => item.name).join(', ') + '을 빼고 선택한 원으로 바꿀까요?')) return;
+    setItems(kindergartens, true);
 
     setSelectedItems(new Set());
     setIsSelectMode(false);
     onClose();
     router.push('/compare');
-  }, [selectedItems, setItems, onClose, router]);
+  }, [selectedItems, setItems, onClose, router, showToast]);
 
   // 선택 취소
   const handleCancelSelect = () => {
@@ -214,7 +230,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
       />
 
       {/* Panel */}
-      <div className="fixed safe-inset-y right-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col animate-slide-in-right">
+      <div ref={panel} role="dialog" aria-modal="true" aria-label="찜한 목록" className="fixed safe-inset-y right-0 w-full max-w-md bg-white shadow-2xl z-50 flex flex-col animate-slide-in-right">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-white/80 backdrop-blur-md sticky top-0 z-10">
           <div className="flex items-center gap-2">
@@ -230,13 +246,18 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
           </div>
           <button
             onClick={onClose}
+            ref={closeButton}
+            aria-label="찜한 목록 닫기"
             className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Toolbar - 정렬 + 선택 모드 */}
+        <div className="flex items-center justify-between gap-2 px-5 py-2 text-xs leading-relaxed text-slate-700">
+          <p>찜은 나중에 다시 볼 곳, 비교는 지금 차이를 볼 세 곳까지 담아요.</p>
+          <UndoComparison />
+        </div>
         {items.length > 0 ? (
           <div className="px-5 py-3 border-b border-gray-100 bg-white flex items-center justify-between">
             {isSelectMode ? (
@@ -458,6 +479,9 @@ function FavoriteItemCard({
         {isSelectMode ? (
           <button
             onClick={handleSelectClick}
+            aria-label={item.name + " 선택"}
+            aria-pressed={isSelected}
+            disabled={!canSelect}
             className={`flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors ${
               isSelected
                 ? 'text-emerald-500'
@@ -488,7 +512,11 @@ function FavoriteItemCard({
             ) : null}
           </div>
           <h3 className="font-bold text-gray-900 text-base line-clamp-2">
-            {item.name}
+            {isSelectMode ? item.name : (
+              <button className="min-h-11 text-left" onClick={event => { event.stopPropagation(); onClick(item.kindercode); }}>
+                {item.name}
+              </button>
+            )}
           </h3>
           <p className="text-xs text-gray-400 mt-1 line-clamp-2">
             {item.address}
@@ -498,17 +526,16 @@ function FavoriteItemCard({
           {!isSelectMode ? (
             <button
               onClick={handleCompareClick}
-              disabled={!isInCompare && !canAddToCompare}
               className={`mt-3 text-xs font-medium px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 ${
                 isInCompare
                   ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
                   : canAddToCompare
                   ? 'bg-gray-100 text-gray-600 hover:bg-emerald-50 hover:text-emerald-600'
-                  : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                  : 'bg-emerald-50 text-emerald-800'
               }`}
               title={
                 !canAddToCompare && !isInCompare
-                  ? '비교 목록이 가득 찼어요 (최대 3개)'
+                  ? '비교할 원 교체하기'
                   : undefined
               }
             >
@@ -520,7 +547,7 @@ function FavoriteItemCard({
               ) : (
                 <>
                   <Plus className="w-3 h-3" />
-                  비교하기
+                  {canAddToCompare ? '비교하기' : '교체하기'}
                 </>
               )}
             </button>

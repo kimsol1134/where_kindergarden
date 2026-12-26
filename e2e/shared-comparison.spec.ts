@@ -62,3 +62,45 @@ test('invalid, absent and stale school links never overwrite the personal compar
   await expect(page.getByRole('button', { name: '공유하기' })).toHaveCount(0);
   expect(await storedIDs(page)).toEqual([saved.kindercode]);
 });
+
+test('full comparison in detail supports cancel, explicit replacement in place and undo', async ({ page }) => {
+  await page.goto('/search/?lat=35.2377227705893&lng=129.015079597986');
+  await page.evaluate(items => localStorage.setItem('kindergarten-compare', JSON.stringify({ state: { items }, version: 0 })),
+    received.map(row => ({ kindercode: row.kindercode, name: row.name })));
+  await page.goto('/search/?lat=35.2377227705893&lng=129.015079597986');
+  const first = schools.find(row => row.name === '21세기유치원' && row.address.includes('부산광역시 북구'))!;
+  await page.getByRole('button', { name: first.name, exact: true }).first().click();
+  const detail = page.getByRole('dialog', { name: first.name + ' 상세 정보' });
+  await detail.getByRole('button', { name: '비교할 원 교체하기' }).click();
+  const swap = page.getByRole('dialog', { name: '교체할 원을 선택해 주세요' });
+  await expect(swap).toBeVisible();
+  await expect(swap.getByRole('button', { name: '교체하기' })).toBeDisabled();
+  await page.keyboard.press('Escape');
+  await expect(swap).toBeHidden();
+  await expect(detail).toBeVisible();
+  expect(await storedIDs(page)).toEqual(ids);
+  await detail.getByRole('button', { name: '비교할 원 교체하기' }).click();
+  await swap.getByRole('radio').nth(1).check();
+  await swap.getByRole('button', { name: '교체하기' }).click();
+  expect(await storedIDs(page)).toEqual([ids[0], first.kindercode, ids[2]]);
+  await detail.getByRole('button', { name: '교체 취소' }).click();
+  expect(await storedIDs(page)).toEqual(ids);
+  await page.keyboard.press('Escape');
+  await expect(detail).toBeHidden();
+});
+
+test('one school recommends a second explicitly, then permits an accessible difference view', async ({ page }) => {
+  await page.goto('/compare/');
+  const suggestions = page.getByRole('region', { name: '둘째 원 찾기' });
+  await expect(suggestions.getByText(/담은 원에서 직선/).first()).toBeVisible();
+  expect(await storedIDs(page)).toEqual([saved.kindercode]);
+  await suggestions.getByRole('button', { name: /비교에 담기/ }).first().click();
+  await expect(suggestions).toBeHidden();
+  expect(await storedIDs(page)).toHaveLength(2);
+  await page.getByLabel('차이만 보기').check();
+  for (const metric of ['공시 운영시간', '통학차량', '공식 결원']) {
+    await expect(page.getByRole('rowheader', { name: new RegExp(metric) })).toBeVisible();
+  }
+  await page.getByRole('button', { name: '원별로 읽기' }).click();
+  await expect(page.getByRole('region', { name: '원별 비교 정보' }).getByRole('article')).toHaveCount(2);
+});

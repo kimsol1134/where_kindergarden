@@ -65,7 +65,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
   } = useSearchStore();
 
   const {
-    addItem,
+    requestAdd,
     removeItem,
     isInCompare,
     canAdd,
@@ -168,12 +168,11 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
       if (isInCompare(kindergarten.kindercode)) {
         removeItem(kindergarten.kindercode);
         showToast('비교 목록에서 뺐어요', 'success');
-      } else {
-        addItem(kindergarten);
+      } else if (requestAdd(kindergarten) === 'added') {
         showToast(`비교 목록에 추가했어요 (${compareItemCount + 1}/3)`, 'success');
       }
     },
-    [isInCompare, removeItem, addItem, showToast, compareItemCount]
+    [isInCompare, removeItem, requestAdd, showToast, compareItemCount]
   );
 
   // 상세 패널 닫기 핸들러
@@ -489,17 +488,17 @@ function KindergartenCard({
               e.stopPropagation();
               onCompareToggle();
             }}
-            disabled={!isInCompare && !canAddToCompare}
-            aria-label={isInCompare ? '비교 목록에서 빼기' : canAddToCompare ? '비교 목록에 추가' : '비교 목록이 가득 찼어요'}
+            aria-label={kindergarten.name + (isInCompare ? ' 비교 목록에서 빼기' : canAddToCompare ? ' 비교 목록에 추가' : ' 비교 교체')}
+            aria-pressed={isInCompare}
             className={`relative z-10 flex-shrink-0 text-xs font-bold px-3 py-2 min-h-[44px] rounded-lg transition-all active:scale-95 border ${
               isInCompare
                 ? 'bg-[rgba(78,169,109,0.06)] text-[var(--brand-leaf-deep)] border-[rgba(78,169,109,0.18)] hover:bg-[rgba(78,169,109,0.12)]'
                 : canAddToCompare
                 ? 'bg-[var(--brand-mist)] text-[var(--brand-ink-soft)] border-[rgba(203,188,174,0.18)] hover:bg-[var(--brand-mist-strong)] hover:text-[var(--brand-ink)]'
-                : 'bg-white text-[var(--brand-ink-soft)]/60 border-[rgba(203,188,174,0.12)] cursor-not-allowed'
+                : 'bg-white text-emerald-800 border-emerald-200'
             }`}
           >
-            {isInCompare ? '비교중' : '+ 비교'}
+            {isInCompare ? '비교 중' : canAddToCompare ? '+ 비교' : '교체'}
           </button>
         </div>
       </div>

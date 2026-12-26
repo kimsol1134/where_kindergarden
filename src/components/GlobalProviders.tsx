@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { ReplacementDialog } from '@/components/compare/ReplacementDialog';
 import { EmailAuthModal } from '@/components/auth/EmailAuthModal';
 import { useAuthStore } from '@/stores/authStore';
 
@@ -18,6 +19,7 @@ export function GlobalProviders({ children }: { children: React.ReactNode }) {
   return (
     <>
       <EmailAuthModal />
+      <ReplacementDialog />
       {children}
     </>
   );

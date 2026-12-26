@@ -1,5 +1,6 @@
 'use client';
 
+import { UndoComparison } from '@/components/compare/ReplacementDialog';
 import { useRef, useEffect } from 'react';
 import ArrowRight from 'lucide-react/dist/esm/icons/arrow-right';
 import Link from 'next/link';
@@ -64,12 +65,13 @@ export function CompareFloatingBar() {
             </span>
           </div>
 
+          <UndoComparison />
           {/* 우: 비교하기 CTA */}
           <Link
             href="/compare"
             className="bg-[var(--brand-leaf)] hover:bg-[var(--brand-leaf-deep)] text-white px-5 py-2 rounded-lg font-bold text-sm shadow-[0_8px_20px_rgba(129,136,97,0.06)] transition-colors flex items-center gap-1.5"
           >
-            비교하기
+            {items.length === 1 ? '둘째 원 찾기' : '비교하기'}
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

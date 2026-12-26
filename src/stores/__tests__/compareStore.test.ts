@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { similarSchools } from '@/lib/search/comparison';
+import type { KindergartenRaw } from '@/stores/kindergartenStore';
 import { useCompareStore } from '../compareStore';
 import type { Kindergarten } from '@/types';
 
@@ -53,6 +55,47 @@ describe('useCompareStore', () => {
   beforeEach(() => {
     // 매 테스트 전 스토어 초기화
     useCompareStore.getState().clearAll();
+  });
+
+  it('preserves order through full-list replacement, cancellation, undo and further edits', () => {
+    const rows = ['A', 'B', 'C', 'D'].map(id => createMockKindergarten(id, id));
+    const state = useCompareStore.getState;
+    state().setItems([rows[0], rows[0], rows[1], rows[2]]);
+    const ids = () => state().items.map(item => item.kindercode).join('');
+    expect(ids()).toBe('ABC');
+    expect(state().requestAdd(rows[0])).toBe('duplicate');
+    expect(state().requestAdd(rows[3])).toBe('choose');
+    expect(ids()).toBe('ABC');
+    state().cancelReplacement();
+    expect(state().replaceItem('A')).toBe(false);
+    expect(state().requestAdd(rows[3])).toBe('choose');
+    expect(state().replaceItem('B')).toBe(true);
+    expect(ids()).toBe('ADC');
+    expect(state().undoReplacement()).toBe(true);
+    expect(ids()).toBe('ABC');
+    expect(state().undoReplacement()).toBe(false);
+    state().requestAdd(rows[3]);
+    state().removeItem('A');
+    expect(state().replaceItem('B')).toBe(false);
+    state().setItems([rows[3]], true);
+    state().clearAll();
+    expect(state().undoReplacement()).toBe(false);
+    expect(ids()).toBe('');
+  });
+
+  it('explains recommendations from the saved school, ranks missing hours last and never adds automatically', () => {
+    const first = createMockKindergarten('K001', '첫 원');
+    useCompareStore.getState().addItem(first);
+    const candidate = (kindercode: string, lat: number, operation_hours: string | null) =>
+      ({ kindercode, lat, lng: first.lng, operation_hours }) as KindergartenRaw;
+    const options = similarSchools(first, [
+      candidate(first.kindercode, first.lat, first.operationHours), candidate('far', 38, '09:00~18:00'),
+      candidate('unknown', 37.501, null), candidate('longer', 37.502, '09:00~19:00'),
+      candidate('near', 37.51, '09:00~17:30'), candidate('same', 37.52, first.operationHours),
+    ], 4);
+    expect(options.map(o => o.row.kindercode)).toEqual(['near', 'same', 'longer', 'unknown']);
+    expect(options[0].reason).toContain('30분 차이');
+    expect(useCompareStore.getState().items).toEqual([first]);
   });
 
   describe('addItem', () => {

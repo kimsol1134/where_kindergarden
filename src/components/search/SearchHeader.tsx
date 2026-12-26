@@ -194,6 +194,8 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
     return TYPE_OPTIONS.find(o => o.value === type)?.label ?? '전체';
   }
 
+  const closeFavorites = useCallback(() => setFavoritesPanelOpen(false), [setFavoritesPanelOpen]);
+
   return (
     <header className="relative z-50 flex-none safe-area-top">
       <div className="mx-auto max-w-[1920px] px-4 pt-3">
@@ -616,7 +618,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
       {/* 찜한 목록 패널 */}
       <FavoritesPanel
         isOpen={isFavoritesPanelOpen}
-        onClose={() => setFavoritesPanelOpen(false)}
+        onClose={closeFavorites}
       />
     </header>
   );

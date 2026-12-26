@@ -1,5 +1,6 @@
 'use client';
 
+import { UndoComparison } from '@/components/compare/ReplacementDialog';
 import { DataSourceNote } from '@/components/DataSourceNote';
 import { isExpired, koreanDay } from '@/lib/vacancy/presentation';
 import { useEffect, useRef, useState } from 'react';
@@ -330,7 +331,7 @@ export function KindergartenDetailPanel({
               <span className={`text-xs font-bold px-2 py-1 rounded ${typeStyle.className}`}>
                 {typeStyle.label}
               </span>
-              <span className="text-xs text-[var(--brand-ink-soft)]">{kindergarten.distance.toFixed(1)}km</span>
+              <span className="text-xs text-[var(--brand-ink-soft)]">{kindergarten.distance >= 0 ? '직선 ' + kindergarten.distance.toFixed(1) + 'km' : '거리 확인 필요'}</span>
             </div>
             <h3 className="text-2xl font-bold text-[var(--brand-ink)] mb-4">{kindergarten.name}</h3>
 
@@ -371,12 +372,10 @@ export function KindergartenDetailPanel({
                   <Calendar className="w-3.5 h-3.5" />
                   설립일: {formatEstablishDate(kindergarten.establishDate)}
                 </div>
-                {kindergarten.operationHours && (
-                  <div className="flex items-center gap-2 text-xs text-[var(--brand-ink-soft)] bg-[var(--brand-mist)] px-2 py-1 rounded">
-                    <Clock className="w-3.5 h-3.5" />
-                    {kindergarten.operationHours}
-                  </div>
-                )}
+                <div className="flex items-center gap-2 rounded bg-emerald-50 px-2 py-1 text-sm text-emerald-900">
+                  <Clock className="h-3.5 w-3.5" />
+                  공시 운영시간 {kindergarten.operationHours || '확인 필요'}
+                </div>
               </div>
             </div>
           </div>
@@ -798,19 +797,19 @@ export function KindergartenDetailPanel({
               <Heart className={`w-5 h-5 ${isFav ? 'fill-red-500' : ''}`} />
             </button>
 
+            <UndoComparison />
             {/* 비교함 담기 버튼 */}
             <button
               onClick={onCompareToggle}
-              disabled={!isInCompare && !canAddToCompare}
               className={`flex-1 py-3 rounded-xl font-bold text-sm transition-all active:scale-[0.98] ${
                 isInCompare
                   ? 'bg-[rgba(78,169,109,0.12)] text-[var(--brand-leaf-deep)] hover:bg-[rgba(78,169,109,0.18)]'
                   : canAddToCompare
                   ? 'bg-[var(--brand-leaf)] text-white hover:bg-[var(--brand-leaf-deep)]'
-                  : 'bg-[rgba(203,188,174,0.18)] text-[var(--brand-ink-soft)]/60 cursor-not-allowed'
+                  : 'bg-emerald-800 text-white'
               }`}
             >
-              {isInCompare ? '✓ 비교 목록에서 빼기' : '+ 비교 목록에 추가'}
+              {isInCompare ? '✓ 비교 목록에서 빼기' : canAddToCompare ? '이 원 비교에 담기' : '비교할 원 교체하기'}
             </button>
           </div>
         </div>
