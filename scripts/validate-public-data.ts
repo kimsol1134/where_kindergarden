@@ -633,6 +633,7 @@ function main(): void {
         checkedAt: kindergartenMeta.collectedAt,
         maxAgeHours: MAX_AGE_HOURS.kindergartens,
         totalCount: kindergartens.length,
+        checksumSha256: kindergartenMeta.checksumSha256,
         registryJoinCoverage: kindergartenMeta.registryJoinCoverage,
       },
       reviews: {

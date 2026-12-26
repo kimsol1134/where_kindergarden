@@ -69,3 +69,32 @@ test('single filter preview and undo keep the search area and show the predicted
   await expect(bus).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('기본 지역 · 서울시청')).toBeVisible();
 });
+
+test('same-size corruption cannot replace a verified public snapshot and retry restores online mode', async ({ page }) => {
+  await page.goto('/search/');
+  await expect(page.getByRole('heading', { name: /주변 유치원 [1-9]/ })).toBeVisible();
+  await expect.poll(() => page.evaluate(async () =>
+    !!(await (await caches.open('where-kindergarten-public-v1')).match('/data/kindergartens.json')))).toBe(true);
+  await page.route('**/data/kindergartens.json', async route => {
+    const response = await route.fetch();
+    const text = await response.text();
+    await route.fulfill({ response, body: text.replace('21세기유치원', '22세기유치원') });
+  });
+  await page.reload();
+  await expect(page.getByText(/저장한 기관 자료를 보여드려요/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /주변 유치원 [1-9]/ })).toBeVisible();
+  await page.unroute('**/data/kindergartens.json');
+  await page.getByRole('button', { name: '다시 확인', exact: true }).click();
+  await expect(page.getByText(/저장한 기관 자료를 보여드려요/)).toBeHidden();
+});
+
+test('a first failed fetch shows explicit retry and does not enter a retry loop', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/data/kindergartens.json', route => { ++requests; return route.abort(); });
+  await page.goto('/search/');
+  await expect(page.getByRole('button', { name: '기관 자료 다시 확인' })).toBeVisible();
+  expect(requests).toBe(1);
+  await page.unroute('**/data/kindergartens.json');
+  await page.getByRole('button', { name: '기관 자료 다시 확인' }).click();
+  await expect(page.getByRole('heading', { name: /주변 유치원 [1-9]/ })).toBeVisible();
+});

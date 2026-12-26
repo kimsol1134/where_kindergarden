@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CryptoKit)
+import CryptoKit
+#endif
 import Observation
 import Models
 import Domain
@@ -122,6 +125,13 @@ public final class KindergartenRepository: KindergartenProviding {
                   let date = PublicDataManifest.timestamp(source.checkedAt),
                   date <= Date().addingTimeInterval(300), date >= (previous ?? Date.distantPast)
             else { throw ValidationError.invalid }
+            #if canImport(CryptoKit)
+            // Older releases did not publish a digest. Enforce it as soon as it is supplied.
+            if let expected = source.checksumSha256 {
+                let actual = SHA256.hash(data: payload.data).map { String(format: "%02x", $0) }.joined()
+                guard expected == actual else { throw ValidationError.invalid }
+            }
+            #endif
         }
         return Catalog(rows: rows, lookup: index, searchIndex: SchoolSearchIndex(catalog: rows),
                        metadata: payload.manifest, origin: origin)

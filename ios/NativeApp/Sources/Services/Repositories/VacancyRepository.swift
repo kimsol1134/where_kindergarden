@@ -16,7 +16,7 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
         guard let data = vacancyData, data.availability == nil, !data.items.isEmpty else { return false }
         guard let observationDate else { return true }
         let age = now().timeIntervalSince(observationDate)
-        return age < -300 || age > 72 * 3_600
+        return age < -300 || age > 72 * 3_600 || String(PublicDataManifest.koreanDate(now()).prefix(4)) != data.aidYear
     }
 
     private let cacheURL: URL?

@@ -81,7 +81,9 @@ export function visibleReviewLinks(links: ReviewLink[], school: string): ReviewL
 
 /** Check the unfiltered totals first. UI counters count distinct, safe destinations per school. */
 export function presentReviews(raw: ReviewsData): ReviewsData {
-  if (!raw?.reviews || !day(raw.version) || Object.keys(raw.reviews).length !== raw.kindergartenCount) {
+  if (!raw?.reviews || !day(raw.version) || !Number.isFinite(Date.parse(raw.version)) ||
+      Date.parse(raw.version) > Date.now() + (raw.version.length === 10 ? 9 * 3600_000 : 300_000) ||
+      Object.keys(raw.reviews).length !== raw.kindergartenCount) {
     throw new Error('후기 파일의 기준일이나 기관 수가 맞지 않습니다.');
   }
   let sourceTotal = 0;

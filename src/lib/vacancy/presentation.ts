@@ -15,8 +15,9 @@ export function validateVacancySnapshot(data: VacancyDataset): VacancyDataset {
   const items = Object.entries(data.items);
   const q = data.quality;
   if (data.totalCount !== items.length || !Number.isFinite(Date.parse(data.version)) ||
+      Date.parse(data.version) > Date.now() + 300_000 ||
       items.filter(([, v]) => v.vacancyCount > 0).length !== data.positiveCount ||
-      (q && (q.status !== 'complete' || q.completedAt !== data.version || q.regionsFailed > 0 || q.detailFailed > 0)) ||
+      (q && (q.status !== 'complete' || q.completedAt !== data.version || q.regionsFailed !== 0 || q.detailFailed !== 0)) ||
       (data.availability ? data.availability.status !== 'outside_publication_period' || items.length > 0 :
         !items.length || items.some(([key, v]) => key !== v.kindercode || v.aidYear !== data.aidYear ||
           !Number.isInteger(v.vacancyCount) || v.vacancyCount < 0 || !Array.isArray(v.detail) ||

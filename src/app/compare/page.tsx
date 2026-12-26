@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Search from 'lucide-react/dist/esm/icons/search';
 import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { CatalogNotice } from '@/components/common/CatalogNotice';
 import { CompareHeader } from '@/components/compare/CompareHeader';
 import { CompareGrid } from '@/components/compare/CompareGrid';
 import { useCompareStore, useKindergartenStore, useSearchStore } from '@/stores';
@@ -22,6 +23,7 @@ function ComparePageShell({ children, items = [], readOnly = false, canShare = t
   return (
     <div className="min-h-screen safe-area-top text-[var(--brand-ink)]">
       <CompareHeader items={items} readOnly={readOnly} canShare={canShare} />
+      <CatalogNotice />
       {children}
     </div>
   );

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { readCatalog } from '@/lib/catalog';
 
 /**
  * JSON 파일에서 로드되는 유치원 원시 데이터 타입
@@ -53,6 +54,7 @@ export interface KindergartenRaw {
 interface KindergartenState {
   allData: KindergartenRaw[];
   isLoaded: boolean;
+  usingCache: boolean;
   isLoading: boolean;
   error: string | null;
   loadPromise: Promise<void> | null;
@@ -60,7 +62,7 @@ interface KindergartenState {
 
 /** 유치원 데이터 스토어 액션 */
 interface KindergartenActions {
-  loadData: () => Promise<void>;
+  loadData: (force?: boolean) => Promise<void>;
   getAll: () => KindergartenRaw[];
   getByKindercode: (code: string) => KindergartenRaw | undefined;
 }
@@ -68,6 +70,7 @@ interface KindergartenActions {
 const initialState: KindergartenState = {
   allData: [],
   isLoaded: false,
+  usingCache: false,
   isLoading: false,
   error: null,
   loadPromise: null,
@@ -82,11 +85,11 @@ export const useKindergartenStore = create<KindergartenState & KindergartenActio
      * 앱 시작 시 한 번만 호출되어야 함
      * 여러 호출자가 동시에 호출해도 하나의 로드만 수행되고 모두 대기
      */
-    loadData: async () => {
+    loadData: async (force = false) => {
       const { isLoaded, isLoading, loadPromise } = get();
 
       // 이미 로드됨
-      if (isLoaded) {
+      if (isLoaded && !force) {
         return;
       }
 
@@ -98,16 +101,10 @@ export const useKindergartenStore = create<KindergartenState & KindergartenActio
       // 새 로드 시작
       const promise = (async () => {
         try {
-          const response = await fetch('/data/kindergartens.json', { cache: 'no-store' });
-
-          if (!response.ok) {
-            throw new Error(`데이터 로드 실패: ${response.status}`);
-          }
-
-          const data: KindergartenRaw[] = await response.json();
-
+          const { rows, cached } = await readCatalog();
           set({
-            allData: data,
+            allData: rows,
+            usingCache: cached,
             isLoaded: true,
             isLoading: false,
             error: null,

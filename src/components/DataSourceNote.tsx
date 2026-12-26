@@ -19,7 +19,7 @@ export function DataSourceNote() {
   const { kindergartens, regionCodes, reviews, vacancy } = manifest.sources;
   const age = (time: string, limit: number) => now && (now - Date.parse(time)) > limit * 3_600_000;
   const stale = age(kindergartens.checkedAt, kindergartens.maxAgeHours) ||
-    age(regionCodes.checkedAt, regionCodes.maxAgeHours);
+    age(regionCodes.checkedAt, regionCodes.maxAgeHours) || age(reviews.catalogReconciledAt, reviews.catalogMaxAgeHours);
   const incompleteRound = (kindergartens as { latestMissingCodes?: string[] }).latestMissingCodes?.length;
   const snapshot = vacancy as { lastCollectedAt?: string; sourceVersion?: string; status: string };
   return (

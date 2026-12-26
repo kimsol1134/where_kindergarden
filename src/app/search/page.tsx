@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef, Suspense } from 'react';
 import X from 'lucide-react/dist/esm/icons/x';
+import { CatalogNotice } from '@/components/common/CatalogNotice';
 import { SearchHeader } from '@/components/search/SearchHeader';
 import { KindergartenList } from '@/components/search/KindergartenList';
 import { MapView } from '@/components/search/MapView';
@@ -133,6 +134,7 @@ function SearchPageContent() {
   return (
     <div className="flex h-screen flex-col text-[var(--brand-ink)]">
       <SearchHeader onLocate={requestLocation} locating={isGeoLoading} />
+      <CatalogNotice />
       <main className="flex-1 flex overflow-hidden relative">
         <KindergartenList
           mobileView={mobileView}
@@ -198,6 +200,7 @@ function SearchPageSkeleton() {
           <div className="h-8 w-20 rounded-full bg-[rgba(255,255,255,0.82)] animate-pulse" />
         </div>
       </header>
+      <CatalogNotice />
       <main className="flex-1 flex overflow-hidden relative">
         <aside className="z-20 flex w-full flex-col border-r border-white/70 bg-white/72 md:w-[450px] lg:w-[500px]">
           <div className="border-b border-[rgba(203,188,174,0.18)] px-5 py-4">

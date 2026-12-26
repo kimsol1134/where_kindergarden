@@ -170,4 +170,23 @@ final class CatalogReliabilityTests: XCTestCase {
         XCTAssertTrue(persistence.restore().favorites.isEmpty)
         XCTAssertNil(store.data(forKey: "native.favorites.mirror"))
     }
+
+    #if canImport(CryptoKit)
+    func testMismatchedCatalogDigestDoesNotReplaceTheBundledRows() async throws {
+        let initial = try JSONEncoder().encode(Array(NativePreviewFixtures.kindergartens.prefix(1)))
+        let candidate = try JSONEncoder().encode(Array(NativePreviewFixtures.kindergartens.suffix(1)))
+        let checked = metadata(count: 1, day: "2025-12-01")
+        let invalid = Data("""
+        {"sources":{"kindergartens":{"status":"complete","checkedAt":"2025-12-02T00:00:00Z",
+         "totalCount":1,"checksumSha256":"\(String(repeating: "0", count: 64))"}}}
+        """.utf8)
+        let repo = KindergartenRepository(remoteLoader: { candidate }, localLoader: { initial },
+            localManifest: { checked }, remoteManifest: { invalid })
+        await repo.loadInitial()
+        await repo.load()
+        XCTAssertTrue(repo.refreshFailed)
+        XCTAssertEqual(repo.origin, .bundled)
+        XCTAssertEqual(repo.lookup.count, 1)
+    }
+    #endif
 }

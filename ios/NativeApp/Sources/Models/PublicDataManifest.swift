@@ -21,6 +21,7 @@ public struct PublicDataManifest: Codable, Sendable, Equatable {
         public let sourceLabel: String?
         public let latestMissingCodes: [String]?
         public let totalCount: Int?
+        public let checksumSha256: String?
         public let checkedAt: String?
         public let maxAgeHours: Int?
         public let catalogReconciledAt: String?

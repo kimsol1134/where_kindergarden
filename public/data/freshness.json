@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T08:24:26.026Z",
+  "generatedAt": "2026-12-26T03:23:09.101Z",
   "overallStatus": "stale",
   "staleSources": [
     "kindergartens",
+    "reviews",
     "regionCodes"
   ],
   "attentionSources": [],
@@ -15,6 +16,7 @@
       "checkedAt": "2026-10-25T23:21:24.941Z",
       "maxAgeHours": 336,
       "totalCount": 7149,
+      "checksumSha256": "0c69e2212b389b8df79791d8be65778c82aca08f8c6a539b2623aed7a395e85f",
       "registryJoinCoverage": 0.9995805369127517
     },
     "reviews": {
@@ -24,7 +26,7 @@
       "catalogMaxAgeHours": 336,
       "contentLatestCollectedAt": "2026-12-01T07:57:20Z",
       "contentTargetAgeHours": 720,
-      "contentAgeHours": 0.4516738888888889,
+      "contentAgeHours": 595.4303058333334,
       "contentStatus": "within_target",
       "totalCount": 10891,
       "kindergartenCount": 6293,
