@@ -10,160 +10,22 @@ import Loader2 from 'lucide-react/dist/esm/icons/loader-2';
 import RotateCcw from 'lucide-react/dist/esm/icons/rotate-ccw';
 import Search from 'lucide-react/dist/esm/icons/search';
 import Download from 'lucide-react/dist/esm/icons/download';
-import type { ReviewLink, ReviewsData } from '@/types/review';
-import { getReviewAccessLabel as getAccessLabel, isSafeReviewUrl as isWebUrl, presentReviews,
-  reviewDates, reviewDateLabel, reviewEvidenceLabel, reviewIdentityNote } from '@/lib/review-presentation';
+import { readCatalog } from '@/lib/catalog';
+import { readReviewArchive } from '@/lib/review-catalog';
+import type { ReviewsData } from '@/types/review';
+import { getReviewAccessLabel as getAccessLabel, isSafeReviewUrl as isWebUrl,
+  reviewDateLabel, reviewEvidenceLabel } from '@/lib/review-presentation';
+import {
+  compareDirectory, getEvidenceUrl, getReviewDisplayUrl as getDisplayUrl, matchesAccess, PLATFORM_CLASSES,
+  REVIEW_LINK_PAGE_SIZE as PAGE_SIZE, REVIEW_PLATFORM_LABELS as PLATFORM_LABELS, reviewDirectory, SIDO_LABELS,
+  type AccessFilter, type FlatReviewLinkItem as FlatReview, type KindergartenLookupItem, type ReviewSort as SortKey,
+  type ReviewPlatformKey,
+} from '@/lib/review-directory';
 
-interface KindergartenLookupItem {
-  kindercode: string;
-  name: string;
-  address: string;
-  sido_code: string;
-  sigungu_code: string;
-}
-
-type PlatformKey =
-  | 'all'
-  | 'instagram'
-  | 'threads'
-  | 'x'
-  | 'facebook'
-  | 'naver_blog'
-  | 'naver_cafe'
-  | 'naver_place'
-  | 'google'
-  | 'learns'
-  | 'studyholic'
-  | 'starteacher'
-  | 'other';
-
-type SortKey = 'newest' | 'oldest' | 'kindergarten';
-
-interface FlatReview {
-  review: ReviewLink;
-  kindergarten: KindergartenLookupItem | null;
-  platform: Exclude<PlatformKey, 'all'>;
-}
-
-const PAGE_SIZE = 100;
-
-const SIDO_LABELS: Record<string, string> = {
-  '11': '서울',
-  '12': '전남광주',
-  '26': '부산',
-  '27': '대구',
-  '28': '인천',
-  '29': '광주',
-  '30': '대전',
-  '31': '울산',
-  '36': '세종',
-  '41': '경기',
-  '43': '충북',
-  '44': '충남',
-  '46': '전남',
-  '47': '경북',
-  '48': '경남',
-  '50': '제주',
-  '51': '강원',
-  '52': '전북',
-};
-
-const PLATFORM_LABELS: Record<Exclude<PlatformKey, 'all'>, string> = {
-  instagram: 'Instagram',
-  threads: 'Threads',
-  x: 'X',
-  facebook: 'Facebook',
-  naver_blog: '네이버 블로그',
-  naver_cafe: '네이버 카페',
-  naver_place: '네이버 플레이스',
-  google: 'Google',
-  learns: '런즈',
-  studyholic: '스터디홀릭',
-  starteacher: '별별선생',
-  other: '기타 웹',
-};
-
-const PLATFORM_CLASSES: Record<Exclude<PlatformKey, 'all'>, string> = {
-  instagram: 'bg-pink-50 text-pink-700 border-pink-100',
-  threads: 'bg-neutral-100 text-neutral-800 border-neutral-200',
-  x: 'bg-slate-100 text-slate-800 border-slate-200',
-  facebook: 'bg-blue-50 text-blue-700 border-blue-100',
-  naver_blog: 'bg-green-50 text-green-700 border-green-100',
-  naver_cafe: 'bg-sky-50 text-sky-700 border-sky-100',
-  naver_place: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-  google: 'bg-amber-50 text-amber-700 border-amber-100',
-  learns: 'bg-violet-50 text-violet-700 border-violet-100',
-  studyholic: 'bg-cyan-50 text-cyan-700 border-cyan-100',
-  starteacher: 'bg-purple-50 text-purple-700 border-purple-100',
-  other: 'bg-gray-100 text-gray-700 border-gray-200',
-};
-
-function detectPlatform(review: ReviewLink): Exclude<PlatformKey, 'all'> {
-  if (review.source !== 'other') {
-    return review.source;
-  }
-
-  try {
-    const host = new URL(review.url).hostname.toLowerCase();
-    if (host.includes('instagram.com')) return 'instagram';
-    if (host.includes('threads.net') || host.includes('threads.com')) return 'threads';
-    if (host === 'x.com' || host.endsWith('.x.com') || host.includes('twitter.com')) return 'x';
-    if (host.includes('facebook.com')) return 'facebook';
-    if (host.includes('blog.naver.com')) return 'naver_blog';
-    if (host.includes('cafe.naver.com')) return 'naver_cafe';
-    if (host.includes('map.naver.com') || host.includes('place.naver.com')) return 'naver_place';
-    if (host.includes('google.')) return 'google';
-  } catch {
-    return 'other';
-  }
-
-  return 'other';
-}
-
-function getTimeValue(review: ReviewLink): number {
-  const value = reviewDates(review).written ?? '';
-  const timestamp = Date.parse(value);
-  return Number.isNaN(timestamp) ? 0 : timestamp;
-}
+type PlatformKey = 'all' | ReviewPlatformKey;
 
 function includesText(value: string | null | undefined, needle: string) {
   return value?.toLowerCase().includes(needle) ?? false;
-}
-
-function getDisplayUrl(url: string): string {
-  try {
-    const parsedUrl = new URL(url);
-    return `${parsedUrl.hostname.replace(/^www\./, '')}${parsedUrl.pathname}`;
-  } catch {
-    return url;
-  }
-}
-
-function getStringField(value: unknown): string | null {
-  return typeof value === 'string' && value.trim().length > 0 ? value : null;
-}
-
-function normalizeUrlForCompare(url: string | null): string | null {
-  if (!url) return null;
-  try {
-    const parsedUrl = new URL(url);
-    return `${parsedUrl.hostname.replace(/^www\./, '')}${parsedUrl.pathname}`.replace(/\/$/, '').toLowerCase();
-  } catch {
-    return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '').toLowerCase();
-  }
-}
-
-function getEvidenceUrl(review: ReviewLink): string | null {
-  const sourcePageUrl = getStringField(review.evidence?.sourcePageUrl);
-  const structuredSearchUrl = getStringField(review.structuredFields?.searchUrl);
-  const evidenceSearchUrl = getStringField(review.evidence?.structuredFields?.searchUrl);
-  const evidenceUrl = sourcePageUrl ?? structuredSearchUrl ?? evidenceSearchUrl;
-
-  if (!evidenceUrl || !isWebUrl(evidenceUrl) || normalizeUrlForCompare(evidenceUrl) === normalizeUrlForCompare(review.url)) {
-    return null;
-  }
-
-  return evidenceUrl;
 }
 
 function escapeCsvCell(value: string | number | null | undefined): string {
@@ -188,7 +50,7 @@ function buildReviewLinksCsv(items: FlatReview[]): string {
       getEvidenceUrl(item.review) ?? '',
       getAccessLabel(item.review),
       reviewDateLabel(item.review),
-      reviewIdentityNote(item.review, item.kindergarten?.name) ?? '',
+      item.identityNote ?? '',
     ]),
   ];
 
@@ -204,8 +66,10 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
   const [kindergartens, setKindergartens] = useState<KindergartenLookupItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retry, setRetry] = useState(0);
   const [query, setQuery] = useState('');
   const [platform, setPlatform] = useState<PlatformKey>('all');
+  const [access, setAccess] = useState<AccessFilter>('all');
   const [region, setRegion] = useState('all');
   const [sort, setSort] = useState<SortKey>('newest');
   const [page, setPage] = useState(1);
@@ -215,31 +79,16 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
 
     async function loadData() {
       try {
-        const [reviewsResponse, kindergartensResponse] = await Promise.all([
-          fetch('/data/reviews.json', { cache: 'no-store' }),
-          fetch('/data/kindergartens.json', { cache: 'force-cache' }),
-        ]);
-
-        if (!reviewsResponse.ok) {
-          throw new Error(`후기 데이터 로드 실패: ${reviewsResponse.status}`);
-        }
-        if (!kindergartensResponse.ok) {
-          throw new Error(`유치원 데이터 로드 실패: ${kindergartensResponse.status}`);
-        }
-
-        const [nextReviewsData, nextKindergartens] = await Promise.all([
-          reviewsResponse.json() as Promise<ReviewsData>,
-          kindergartensResponse.json() as Promise<KindergartenLookupItem[]>,
-        ]);
-
+        const [archive, catalog] = await Promise.all([readReviewArchive(), readCatalog()]);
         if (!cancelled) {
-          setReviewsData(presentReviews(nextReviewsData));
-          setKindergartens(nextKindergartens);
+          setReviewsData(archive);
+          setKindergartens(catalog.rows);
           setError(null);
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : '데이터를 불러오지 못했습니다.');
+          setError(err instanceof Error && err.message.startsWith('기관 자료') ? err.message :
+            '후기 목록을 확인할 수 없어요. 연결을 확인한 뒤 다시 시도해 주세요.');
         }
       } finally {
         if (!cancelled) {
@@ -253,23 +102,10 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [retry]);
 
-  const kindergartenMap = useMemo(() => {
-    return new Map(kindergartens.map((item) => [item.kindercode, item]));
-  }, [kindergartens]);
-
-  const flatReviews = useMemo<FlatReview[]>(() => {
-    if (!reviewsData) return [];
-
-    return Object.values(reviewsData.reviews)
-      .flat()
-      .map((review) => ({
-        review,
-        kindergarten: kindergartenMap.get(review.kindergartenId) ?? null,
-        platform: detectPlatform(review),
-      }));
-  }, [reviewsData, kindergartenMap]);
+  const flatReviews = useMemo(() => reviewsData ? reviewDirectory(reviewsData, kindergartens) : [],
+    [reviewsData, kindergartens]);
 
   const platformCounts = useMemo(() => {
     const counts = new Map<Exclude<PlatformKey, 'all'>, number>();
@@ -280,8 +116,8 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
   }, [flatReviews]);
 
   const totalReviewCount = flatReviews.length || reviewsData?.totalCount || 0;
-  const webReviewCount = useMemo(() => {
-    return flatReviews.filter((item) => isWebUrl(item.review.url)).length;
+  const publicCount = useMemo(() => {
+    return flatReviews.filter((item) => item.review.accessMode === 'public').length;
   }, [flatReviews]);
 
   const regionOptions = useMemo(() => {
@@ -302,6 +138,7 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
     const nextItems = flatReviews.filter((item) => {
       const { review, kindergarten } = item;
 
+      if (!matchesAccess(review, access)) return false;
       if (platform !== 'all' && item.platform !== platform) {
         return false;
       }
@@ -314,7 +151,7 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
 
       return (
         includesText(review.title, trimmedQuery) ||
-        includesText(review.snippet, trimmedQuery) ||
+        (!item.identityNote && includesText(review.snippet, trimmedQuery)) ||
         includesText(review.sourceName, trimmedQuery) ||
         includesText(review.url, trimmedQuery) ||
         includesText(review.kindergartenId, trimmedQuery) ||
@@ -323,27 +160,16 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
       );
     });
 
-    return nextItems.toSorted((left, right) => {
-      if (sort === 'kindergarten') {
-        const leftName = left.kindergarten?.name ?? left.review.kindergartenId;
-        const rightName = right.kindergarten?.name ?? right.review.kindergartenId;
-        return leftName.localeCompare(rightName, 'ko') || getTimeValue(right.review) - getTimeValue(left.review);
-      }
-
-      const direction = sort === 'newest' ? -1 : 1;
-      return direction * (getTimeValue(left.review) - getTimeValue(right.review));
-    });
-  }, [flatReviews, platform, query, region, sort]);
+    return nextItems.sort((left, right) => compareDirectory(left, right, sort));
+  }, [flatReviews, access, platform, query, region, sort]);
 
   const totalPages = Math.max(1, Math.ceil(filteredReviews.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const pageItems = filteredReviews.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  useEffect(() => {
-    setPage(1);
-  }, [query, platform, region, sort]);
-
   const resetFilters = () => {
+    setPage(1);
+    setAccess('all');
     setQuery('');
     setPlatform('all');
     setRegion('all');
@@ -364,13 +190,13 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[var(--brand-page)] px-4 py-6 text-[var(--brand-ink)] sm:px-6 lg:px-8">
+    <main className="min-h-screen [overflow-wrap:anywhere] bg-[var(--brand-page)] px-4 py-6 text-[var(--brand-ink)] sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-5">
         <header className="flex flex-col gap-4 border-b border-[rgba(203,188,174,0.45)] pb-5 md:flex-row md:items-end md:justify-between">
           <div>
             <Link
               href="/"
-              className="mb-4 inline-flex text-sm font-semibold text-[var(--brand-leaf)] hover:text-[var(--brand-leaf-deep)]"
+              className="mb-4 inline-flex text-sm font-semibold text-emerald-800 hover:text-[var(--brand-leaf-deep)]"
             >
               우리동네 유치원
             </Link>
@@ -420,11 +246,11 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
           <div className="grid grid-cols-2 gap-2 text-center sm:min-w-96 sm:grid-cols-4">
             <div className="rounded-lg border border-[rgba(203,188,174,0.45)] bg-white/80 px-3 py-2">
               <div className="text-lg font-bold">{totalReviewCount ? totalReviewCount.toLocaleString() : '-'}</div>
-              <div className="text-xs text-[var(--brand-ink-soft)]">전체 후기</div>
+              <div className="text-xs text-[var(--brand-ink-soft)]">전체 링크</div>
             </div>
             <div className="rounded-lg border border-[rgba(203,188,174,0.45)] bg-white/80 px-3 py-2">
-              <div className="text-lg font-bold">{webReviewCount ? webReviewCount.toLocaleString() : '-'}</div>
-              <div className="text-xs text-[var(--brand-ink-soft)]">웹 확인</div>
+              <div className="text-lg font-bold">{reviewsData ? publicCount.toLocaleString() : '-'}</div>
+              <div className="text-xs text-[var(--brand-ink-soft)]">공개 표시</div>
             </div>
             <div className="rounded-lg border border-[rgba(203,188,174,0.45)] bg-white/80 px-3 py-2">
               <div className="text-lg font-bold">{reviewsData?.kindergartenCount.toLocaleString() ?? '-'}</div>
@@ -437,13 +263,13 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
           </div>
         </header>
 
-        <section className="grid gap-3 rounded-lg border border-[rgba(203,188,174,0.45)] bg-white/85 p-3 shadow-sm md:grid-cols-[minmax(0,1fr)_180px_150px_150px_auto]">
+        <section className="grid gap-3 rounded-lg border border-[rgba(203,188,174,0.45)] bg-white/85 p-3 shadow-sm sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_160px_136px_130px_140px_auto]">
           <label className="relative block">
             <span className="sr-only">후기 검색</span>
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-600" />
             <input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => { setQuery(event.target.value); setPage(1); }}
               placeholder="유치원명, 지역, 제목, URL 검색"
               className="h-11 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-3 text-sm outline-none transition focus:border-[var(--brand-leaf)] focus:ring-2 focus:ring-[rgba(78,169,109,0.16)]"
             />
@@ -453,7 +279,7 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
             <span className="sr-only">출처 필터</span>
             <select
               value={platform}
-              onChange={(event) => setPlatform(event.target.value as PlatformKey)}
+              onChange={(event) => { setPlatform(event.target.value as PlatformKey); setPage(1); }}
               className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-[var(--brand-leaf)]"
             >
               <option value="all">모든 출처</option>
@@ -469,7 +295,7 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
             <span className="sr-only">지역 필터</span>
             <select
               value={region}
-              onChange={(event) => setRegion(event.target.value)}
+              onChange={(event) => { setRegion(event.target.value); setPage(1); }}
               className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-[var(--brand-leaf)]"
             >
               <option value="all">모든 지역</option>
@@ -482,14 +308,27 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
           </label>
 
           <label>
+            <span className="sr-only">접근 조건</span>
+            <select value={access}
+              onChange={(event) => { setAccess(event.target.value as AccessFilter); setPage(1); }}
+              className="min-h-11 w-full rounded-lg border border-gray-200 bg-white px-2 py-2 text-sm">
+              <option value="all">모든 접근 조건</option>
+              <option value="public">공개 표시만</option>
+              <option value="login">로그인 필요</option>
+              <option value="partner">별도 권한 필요</option>
+              <option value="unknown">조건 미확인</option>
+            </select>
+          </label>
+
+          <label>
             <span className="sr-only">정렬</span>
             <select
               value={sort}
-              onChange={(event) => setSort(event.target.value as SortKey)}
+              onChange={(event) => { setSort(event.target.value as SortKey); setPage(1); }}
               className="h-11 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm outline-none focus:border-[var(--brand-leaf)]"
             >
-              <option value="newest">최신순</option>
-              <option value="oldest">오래된순</option>
+              <option value="newest">작성일 최신순</option>
+              <option value="oldest">작성일 과거순</option>
               <option value="kindergarten">유치원명순</option>
             </select>
           </label>
@@ -504,19 +343,27 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
           </button>
         </section>
 
+        <p className="text-sm text-gray-700">
+          {reviewsData && <>목록 기준 {reviewsData.version.slice(0, 10)} · </>}
+          공개 표시는 수집 당시 기준으로, 지금은 로그인이 필요할 수 있어요. 작성일이 불확실한 글은 뒤에 표시해요.
+        </p>
         {isLoading ? (
           <div className="flex min-h-80 flex-col items-center justify-center rounded-lg border border-dashed border-gray-200 bg-white/75">
-            <Loader2 className="h-6 w-6 animate-spin text-[var(--brand-leaf)]" />
+            <Loader2 className="h-6 w-6 animate-spin text-emerald-800" />
             <p className="mt-3 text-sm text-[var(--brand-ink-soft)]">후기 데이터를 불러오는 중입니다.</p>
           </div>
         ) : error ? (
           <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
-            {error}
+            <p role="alert">{error}</p>
+            <button type="button" className="mt-3 min-h-11 rounded-md border border-red-300 px-4"
+              onClick={() => { setIsLoading(true); setRetry(count => count + 1); }}>
+              다시 시도
+            </button>
           </div>
         ) : (
           <>
             <div className="flex flex-col gap-2 text-sm text-[var(--brand-ink-soft)] sm:flex-row sm:items-center sm:justify-between">
-              <span>
+              <span role="status">
                 {filteredReviews.length.toLocaleString()}건 중 {pageItems.length.toLocaleString()}건 표시
               </span>
               <span>
@@ -570,12 +417,12 @@ export function ReviewsBrowser({ variant = 'search' }: ReviewsBrowserProps) {
 function ReviewLinksTable({ items, startIndex }: { items: FlatReview[]; startIndex: number }) {
   return (
     <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-      <div className="hidden grid-cols-[72px_minmax(180px,1fr)_minmax(260px,1.5fr)_170px_190px] border-b border-gray-200 bg-gray-50 px-4 py-3 text-xs font-bold text-gray-500 md:grid">
+      <div className="hidden grid-cols-[60px_minmax(150px,1fr)_minmax(180px,1.5fr)_195px_182px] border-b border-gray-200 bg-gray-50 px-4 py-3 text-xs font-bold text-gray-600 xl:grid">
         <div>번호</div>
         <div>유치원</div>
         <div>후기</div>
         <div>출처</div>
-        <div className="text-right">웹 확인</div>
+        <div className="text-right">원문 열기</div>
       </div>
       <div className="divide-y divide-gray-100">
         {items.map((item, index) => (
@@ -592,23 +439,29 @@ function ReviewLinksTable({ items, startIndex }: { items: FlatReview[]; startInd
 
 function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: number }) {
   const { review, kindergarten, platform } = item;
-  const note = reviewIdentityNote(review, kindergarten?.name);
+  const note = item.identityNote;
   const evidenceUrl = getEvidenceUrl(review);
   const hasWebUrl = isWebUrl(review.url);
   const regionLabel = kindergarten?.sido_code ? SIDO_LABELS[kindergarten.sido_code] ?? kindergarten.sido_code : '지역 미상';
 
   return (
-    <article className="grid gap-3 px-4 py-4 md:grid-cols-[72px_minmax(180px,1fr)_minmax(260px,1.5fr)_170px_190px] md:items-center">
-      <div className="flex items-center gap-2 text-xs font-semibold text-gray-400 md:block">
-        <span className="md:hidden">번호</span>
+    <article className="grid gap-3 px-4 py-4 xl:grid-cols-[60px_minmax(150px,1fr)_minmax(180px,1.5fr)_195px_182px] xl:items-center">
+      <div className="flex items-center gap-2 text-xs font-semibold text-gray-600 xl:block">
+        <span className="xl:hidden">번호</span>
         <span>{rowNumber.toLocaleString()}</span>
       </div>
 
       <div className="min-w-0">
         <div className="truncate text-sm font-bold text-gray-950" title={kindergarten?.name ?? review.kindergartenId}>
-          {kindergarten?.name ?? '유치원 정보 없음'}
+          {kindergarten ? (
+            <Link prefetch={false} className="text-emerald-800 underline underline-offset-2"
+              href={'/search/?school=' + encodeURIComponent(kindergarten.kindercode)}
+              aria-label={kindergarten.name + ' 상세 정보 보기'}>
+              {kindergarten.name}
+            </Link>
+          ) : '유치원 정보 없음'}
         </div>
-        <div className="mt-1 line-clamp-2 text-xs leading-5 text-gray-500">
+        <div className="mt-1 line-clamp-2 text-xs leading-5 text-gray-600">
           {kindergarten?.address ?? review.kindergartenId}
         </div>
       </div>
@@ -622,21 +475,21 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: numbe
             className="group inline-flex max-w-full items-start gap-2 text-sm font-semibold text-gray-900 hover:text-[var(--brand-leaf-deep)]"
           >
             <span className="line-clamp-2">{review.title}</span>
-            <ExternalLink className="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-300 group-hover:text-[var(--brand-leaf)]" />
+            <ExternalLink className="mt-0.5 h-4 w-4 flex-shrink-0 text-gray-300 group-hover:text-emerald-800" />
           </a>
         ) : (
           <div className="line-clamp-2 text-sm font-semibold text-gray-900">{review.title}</div>
         )}
-        <div className="mt-1 truncate text-xs text-gray-400" title={review.url}>
+        <div className="mt-1 truncate text-xs text-gray-600" title={review.url}>
           {getDisplayUrl(review.url)}
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-wrap items-center gap-2 md:block">
+      <div className="flex min-w-0 flex-wrap items-center gap-2 xl:block">
         <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-bold ${PLATFORM_CLASSES[platform]}`}>
           {PLATFORM_LABELS[platform]}
         </span>
-        <div className="mt-0 truncate text-xs text-gray-500 md:mt-2" title={review.sourceName}>
+        <div className="mt-0 truncate text-xs text-gray-600 md:mt-2" title={review.sourceName}>
           {review.sourceName || regionLabel}
         </div>
         <div className="text-xs font-medium text-gray-700">{getAccessLabel(review)} · {reviewEvidenceLabel(review)}</div>
@@ -680,7 +533,7 @@ function ReviewLinkRow({ item, rowNumber }: { item: FlatReview; rowNumber: numbe
 
 function ReviewResultRow({ item }: { item: FlatReview }) {
   const { review, kindergarten, platform } = item;
-  const note = reviewIdentityNote(review, kindergarten?.name);
+  const note = item.identityNote;
   const regionLabel = kindergarten?.sido_code ? SIDO_LABELS[kindergarten.sido_code] ?? kindergarten.sido_code : '지역 미상';
   const evidenceUrl = getEvidenceUrl(review);
   const hasWebUrl = isWebUrl(review.url);
@@ -709,7 +562,7 @@ function ReviewResultRow({ item }: { item: FlatReview }) {
               className="group/title inline-flex max-w-full items-start gap-2 text-base font-bold text-gray-950 hover:text-[var(--brand-leaf-deep)]"
             >
               <span className="line-clamp-2">{review.title}</span>
-              <ExternalLink className="mt-1 h-4 w-4 flex-shrink-0 text-gray-400 group-hover/title:text-[var(--brand-leaf)]" />
+              <ExternalLink className="mt-1 h-4 w-4 flex-shrink-0 text-gray-600 group-hover/title:text-emerald-800" />
             </a>
           ) : (
             <div className="line-clamp-2 text-base font-bold text-gray-950">{review.title}</div>
@@ -751,11 +604,17 @@ function ReviewResultRow({ item }: { item: FlatReview }) {
         </div>
 
         <div className="md:w-72 md:text-right">
-          <div className="font-semibold text-gray-900">{kindergarten?.name ?? '유치원 정보 없음'}</div>
-          <div className="mt-1 text-xs leading-5 text-gray-500">
+          <div className="font-semibold text-gray-900">{kindergarten ? (
+            <Link prefetch={false} className="text-emerald-800 underline underline-offset-2"
+              href={'/search/?school=' + encodeURIComponent(kindergarten.kindercode)}
+              aria-label={kindergarten.name + ' 상세 정보 보기'}>
+              {kindergarten.name}
+            </Link>
+          ) : '유치원 정보 없음'}</div>
+          <div className="mt-1 text-xs leading-5 text-gray-600">
             {kindergarten?.address ?? review.kindergartenId}
           </div>
-          <div className="mt-2 truncate text-xs text-gray-400" title={review.sourceName}>
+          <div className="mt-2 truncate text-xs text-gray-600" title={review.sourceName}>
             {review.sourceName || review.url}
           </div>
           {hasWebUrl ? (
