@@ -63,3 +63,10 @@ The vacancy source currently omits an intermediate TLS certificate. The sync
 script downloads that issuer certificate, verifies its pinned SHA-256 fingerprint,
 subject and validity window, and adds it to Node's normal trusted CA set for this
 host; it never disables TLS verification globally.
+
+## Review checks before publishing
+
+- Run `pnpm type-check` for the app and `pnpm type-check:tools` for the active collection, validation and reporting scripts. Frozen experiment snapshots are archival, outside the second check.
+- Use `pnpm exec tsx scripts/merge-sigungu-to-region.ts --dry-run` before a regional merge. Explicitly rejected or pending content, unsafe URLs, unsupported access modes and mismatched institution IDs should interrupt publication. Older records can omit access and approval metadata. Omission never establishes public access or the author's identity.
+- Use `pnpm exec tsx scripts/audit-review-access.ts "$PRIVATE_OUTPUT"` in a new, private directory. The CSVs are blank work queues for access coverage, identity conflicts and a reproducible sample of 100 links. Re-running with the same path overwrites those files. Verify the actual institution, address, date and logged-out access manually before recording the results. A shared URL or changed name is a reason to verify the source, not grounds for automatic removal.
+- The static web export includes a count file and 64 small groups spread across regions. They use the same validated review index as the public directory. Search loads counts, details fetch a group, and the full archive remains available on errors. Group checks verify dates, counts and, if Web Crypto is available, the exported digest. Use `pnpm exec tsx scripts/verify-review-export.ts` and `pnpm exec tsx scripts/verify-school-pages.ts` after `pnpm build` to verify the actual files in `out/`. These checks do not establish live access or crawlability.

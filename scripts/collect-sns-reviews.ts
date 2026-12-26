@@ -17,6 +17,7 @@ import {
   canonicalizeKnownReviewUrl,
 } from '../src/lib/utils/review-acquisition';
 import { buildTextExcerpt } from '../src/lib/utils/review-html';
+import type { ReviewsData } from '../src/types/review';
 import { stripHtml } from '../src/lib/utils/review-utils';
 import {
   collectGlobalNormalizedUrls,
@@ -457,7 +458,7 @@ function loadExistingUrls(): Set<string> {
   if (!fs.existsSync(dataPath)) {
     return new Set();
   }
-  return collectGlobalNormalizedUrls(readJsonFile(dataPath).reviews);
+  return collectGlobalNormalizedUrls(readJsonFile<ReviewsData>(dataPath).reviews);
 }
 
 function buildRawReview(

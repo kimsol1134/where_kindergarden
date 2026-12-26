@@ -107,7 +107,7 @@ export function buildKindergartenMap(
 }
 
 export function buildCoreNameFrequencyMap(
-  kindergartens: KindergartenEntry[]
+  kindergartens: readonly KindergartenEntry[]
 ): Map<string, number> {
   const frequencies = new Map<string, number>();
 

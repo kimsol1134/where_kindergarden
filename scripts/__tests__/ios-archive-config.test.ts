@@ -23,7 +23,7 @@ it('requires a distinct Release token for device archives and keeps tokens out o
     function run(value: string, platform = 'iphoneos', configuration = 'Release') {
       writeFileSync(join(dir, 'token'), value);
       const result = spawnSync('sh', [script], { encoding: 'utf8', env: {
-        PATH: process.env.PATH, TARGET_BUILD_DIR: dir, INFOPLIST_PATH: 'token', ACTION: 'install',
+        NODE_ENV: 'test', PATH: process.env.PATH, TARGET_BUILD_DIR: dir, INFOPLIST_PATH: 'token', ACTION: 'install',
         HOME: dir, PLATFORM_NAME: platform, CONFIGURATION: configuration, WK_MIXPANEL_TOKEN_DEBUG: 'debugFixture',
       } });
       expect(result.stdout + result.stderr).not.toMatch(/debugFixture|releaseFixture/);

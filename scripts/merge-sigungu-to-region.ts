@@ -18,53 +18,12 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { pathToFileURL } from 'node:url';
+import type { ReviewLink, ReviewsData as Archive } from '../src/types/review';
+import type { RawReviewLink as RawReview } from './lib/review-curation';
+import { assertPublicLink, regionalLink } from './lib/review-publication';
 
-// ============================================================================
-// 타입 정의
-// ============================================================================
-
-interface ReviewLink {
-  id: string;
-  kindergartenId: string;
-  title: string;
-  url: string;
-  source: 'naver_blog' | 'naver_cafe' | 'google' | 'other';
-  sourceName: string;
-  snippet: string;
-  summary?: string;
-  tags?: string[];
-  date: string | null;
-  collectedAt: string;
-}
-
-interface ReviewsData {
-  version: string;
-  totalCount: number;
-  kindergartenCount: number;
-  lastCuratedAt?: string;
-  reviews: Record<string, ReviewLink[]>;
-}
-
-interface RawReview {
-  id: string;
-  kindergartenId: string;
-  title: string;
-  url: string;
-  source: string;
-  sourceName?: string;
-  snippet: string;
-  summary?: string;
-  tags?: string[];
-  date: string | null;
-  collectedAt: string;
-  kindergartenName?: string;
-  relevanceScore?: number;
-  pros?: string[];
-  cons?: string[];
-  sentiment?: string;
-  content?: string;
-  [key: string]: unknown;
-}
+type ReviewsData = Archive & { lastCuratedAt?: string };
 
 interface Kindergarten {
   kindercode: string;
@@ -73,36 +32,14 @@ interface Kindergarten {
 }
 
 // ============================================================================
-// 필드 정규화
-// ============================================================================
-
-const ALLOWED_FIELDS = new Set([
-  'id', 'kindergartenId', 'title', 'url', 'source', 'sourceName',
-  'snippet', 'date', 'collectedAt', 'summary', 'tags',
-]);
-
-function normalizeReview(raw: RawReview): ReviewLink {
-  const normalized: Record<string, unknown> = {};
-  for (const key of ALLOWED_FIELDS) {
-    if (key in raw && raw[key] !== undefined) {
-      normalized[key] = raw[key];
-    }
-  }
-  if (!normalized.sourceName) {
-    normalized.sourceName = '';
-  }
-  return normalized as ReviewLink;
-}
-
-// ============================================================================
 // 병합 로직
 // ============================================================================
 
-function mergeReviews(
+export function mergeReviews(
   existing: Record<string, ReviewLink[]>,
   incoming: Record<string, RawReview[]>,
 ): { merged: Record<string, ReviewLink[]>; added: number; dupes: number } {
-  const merged: Record<string, ReviewLink[]> = {};
+  const merged: Record<string, ReviewLink[]> = Object.create(null);
   let added = 0;
   let dupes = 0;
 
@@ -112,6 +49,7 @@ function mergeReviews(
     const seenUrlsForKid = new Set<string>();
     merged[kid] = [];
     for (const review of reviews) {
+      assertPublicLink(review, kid);
       const normalizedUrl = review.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (!seenUrlsForKid.has(normalizedUrl)) {
         seenUrlsForKid.add(normalizedUrl);
@@ -131,10 +69,11 @@ function mergeReviews(
       merged[kid].map(r => r.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))
     );
     for (const raw of reviews) {
+      assertPublicLink(raw, kid);
       const normalizedUrl = raw.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
       if (!existingUrls.has(normalizedUrl)) {
         existingUrls.add(normalizedUrl);
-        merged[kid].push(normalizeReview(raw));
+        merged[kid].push(regionalLink(raw, kid));
         added++;
       } else {
         dupes++;
@@ -315,7 +254,7 @@ function main() {
     if (subFiles.length === 0) continue;
 
     // 시군구 파일들 읽기
-    const incoming: Record<string, RawReview[]> = {};
+    const incoming: Record<string, RawReview[]> = Object.create(null);
     let sigunguTotal = 0;
 
     for (const subFile of subFiles) {
@@ -385,4 +324,4 @@ function main() {
   }
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();

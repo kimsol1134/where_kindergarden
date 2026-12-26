@@ -546,10 +546,8 @@ function finalizeBodyDecision(
   llmDecision: LlmReviewValidationDecision | undefined,
   llmThreshold: number,
   context: ReturnType<typeof createVerificationContext>
-): Pick<
-  FinalizedReviewRecord,
-  'bodyResult' | 'finalStatus' | 'finalConfidence' | 'finalReasons'
-> {
+): Pick<FinalizedReviewRecord, 'bodyResult'> &
+   Required<Pick<FinalizedReviewRecord, 'finalStatus' | 'finalConfidence' | 'finalReasons'>> {
   let finalStatus: ReviewVerificationStatus;
   let finalConfidence: number;
   let finalReasons: string[];

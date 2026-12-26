@@ -93,7 +93,7 @@ async function scrapeNaverPlaceReviews(
       }> = [];
 
       // 네이버 플레이스 모바일 리뷰: li.place_apply_pui 또는 pui__ 접두사 클래스의 li
-      const reviewElements = document.querySelectorAll(
+      const reviewElements = document.querySelectorAll<HTMLElement>(
         'li.place_apply_pui, li[class*="EjjAW"]'
       );
 
@@ -316,7 +316,6 @@ async function main(): Promise<void> {
 
   // offset / limit 적용
   if (offset > 0 || limit > 0) {
-    const end = limit > 0 ? offset + limit : targets.length;
     targets.splice(0, offset);
     targets.splice(limit > 0 ? limit : targets.length);
     writeLine(`범위: offset ${offset}, limit ${limit || '전체'} → ${targets.length}개`);

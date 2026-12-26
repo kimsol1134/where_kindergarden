@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { SIGUNGU_CODES } from './data/sigungu-codes';
 import { koreanDate, vacancyClosure } from './data/vacancy-publication-periods';
+import { assertPublicLink } from './lib/review-publication';
 import type { ReviewLink, ReviewsData } from '../src/types/review';
 import type { VacancyDataset } from '../src/types/vacancy';
 
@@ -475,7 +476,7 @@ export function validatePublicData({
       reviewIDs.add(review.id);
       assert(review.kindergartenId === kindercode, `Review kindergartenId mismatch: ${review.id}`);
       assert(review.title.trim().length > 0, `Review has no title: ${review.id}`);
-      assert(validWebURL(review), `Review has an invalid URL: ${review.id}`);
+      assertPublicLink(review, kindercode);
       assert(ageHours(review.collectedAt, now) >= 0, `Review collectedAt is in the future: ${review.id}`);
     }
   }

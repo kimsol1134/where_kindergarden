@@ -13,6 +13,7 @@
  */
 
 import { config } from 'dotenv';
+import { reviewDistrict, samePost } from './lib/review-publication';
 import * as fs from 'fs';
 import * as path from 'path';
 import {
@@ -91,6 +92,7 @@ interface KindergartenEntry {
   name: string;
   address: string;
   sigungu_code: string;
+  sido_code: string;
 }
 
 // ============================================================================
@@ -100,17 +102,6 @@ interface KindergartenEntry {
 const NAVER_CLIENT_ID = process.env.NAVER_CLIENT_ID;
 const NAVER_CLIENT_SECRET = process.env.NAVER_CLIENT_SECRET;
 const API_DELAY_MS = 300;
-
-// 시도 코드별 시군구 매핑 (서울)
-const SEOUL_SIGUNGU_MAP: Record<string, string> = {
-  '종로구': '11110', '중구': '11140', '용산구': '11170', '성동구': '11200',
-  '광진구': '11215', '동대문구': '11230', '중랑구': '11260', '성북구': '11290',
-  '강북구': '11305', '도봉구': '11320', '노원구': '11350', '은평구': '11380',
-  '서대문구': '11410', '마포구': '11440', '양천구': '11470', '강서구': '11500',
-  '구로구': '11530', '금천구': '11545', '영등포구': '11560', '동작구': '11590',
-  '관악구': '11620', '서초구': '11650', '강남구': '11680', '송파구': '11710',
-  '강동구': '11740',
-};
 
 // ============================================================================
 // 유틸리티 함수
@@ -216,16 +207,6 @@ function extractKindergartenFromSearchResult(item: NaverSearchItem): string | nu
   return null;
 }
 
-function normalizeUrl(url: string): string {
-  // URL 정규화 (비교용)
-  try {
-    const u = new URL(url);
-    return u.hostname + u.pathname;
-  } catch {
-    return url;
-  }
-}
-
 // ============================================================================
 // API 호출 함수
 // ============================================================================
@@ -288,15 +269,13 @@ async function searchNaverCafe(query: string): Promise<NaverSearchItem[]> {
 
 async function enrichUrl(
   item: ChromeCollectedUrl,
-  kindergartenDb: Map<string, KindergartenEntry>
+  kindergartenDb: readonly KindergartenEntry[],
+  sidoCode: string
 ): Promise<{ review: EnrichedReview | null; skipReason: string | null }> {
   const { url, query, district, source } = item;
 
   // 유치원명 추출 (query에서 먼저 시도)
   let kindergartenName = extractKindergartenName(query);
-
-  // query에서 추출 실패해도 일단 검색 진행 (검색 결과에서 추출 시도)
-  const needsNameFromSearch = !kindergartenName;
 
   // 네이버 API 검색
   // 유치원명이 있으면 "유치원명 지역", 없으면 query 그대로 사용
@@ -317,41 +296,13 @@ async function enrichUrl(
     return { review: null, skipReason: `API 오류: ${error}` };
   }
 
-  // URL 매칭 시도
-  const normalizedTargetUrl = normalizeUrl(url);
-  let matchedItem = searchResults.find(
-    (r) => normalizeUrl(r.link) === normalizedTargetUrl
-  );
-
-  // 정확한 매칭이 안 되면 첫 번째 관련 결과 사용
-  if (!matchedItem && searchResults.length > 0) {
-    // 유치원명이 있으면 제목에서 찾기
-    if (kindergartenName) {
-      matchedItem = searchResults.find((r) =>
-        stripHtml(r.title).includes(kindergartenName)
-      );
-    }
-
-    // 그래도 없으면 첫 번째 결과 사용 (단, 스팸이 아닌 경우)
-    if (!matchedItem) {
-      const nonSpam = searchResults.find((r) => !isSpamTitle(stripHtml(r.title)));
-      if (nonSpam) {
-        matchedItem = nonSpam;
-      }
-    }
-  }
-
-  if (!matchedItem) {
-    return { review: null, skipReason: '검색 결과 없음' };
-  }
-
-  // 검색 결과에서 유치원명 추출 (query에서 못 찾은 경우)
-  if (needsNameFromSearch) {
-    kindergartenName = extractKindergartenFromSearchResult(matchedItem);
-    if (!kindergartenName) {
-      return { review: null, skipReason: '유치원명 추출 실패 (검색결과에서도)' };
-    }
-  }
+  // Matching just a title can substitute a different article or a same-named school.
+  const matchedItem = searchResults.find(row => samePost(url, row.link));
+  if (!matchedItem) return { review: null, skipReason: '일치하는 원문 주소 없음' };
+  kindergartenName ??= extractKindergartenFromSearchResult(matchedItem);
+  if (!kindergartenName) return { review: null, skipReason: '유치원 이름 확인 필요' };
+  const sigunguCode = reviewDistrict(kindergartenDb, kindergartenName, sidoCode, district);
+  if (!sigunguCode) return { review: null, skipReason: '기관 이름과 지역 일치 여부 확인 필요' };
 
   const title = stripHtml(matchedItem.title || '') || '';
   const snippet = stripHtml(matchedItem.description || '') || '';
@@ -375,16 +326,9 @@ async function enrichUrl(
     };
   }
 
-  // DB 매칭 시도
-  let sigunguCode = SEOUL_SIGUNGU_MAP[district];
-  const dbEntry = kindergartenDb.get(kindergartenName);
-  if (dbEntry) {
-    sigunguCode = dbEntry.sigungu_code;
-  }
-
   const enrichedReview: EnrichedReview = {
     kindergartenName,
-    sidoCode: '11',
+    sidoCode,
     sigunguCode,
     title,
     url: matchedItem.link || url,
@@ -439,14 +383,14 @@ async function main() {
     process.cwd(),
     'public/data/kindergartens.json'
   );
-  let kindergartenDb = new Map<string, KindergartenEntry>();
+  let kindergartenDb: KindergartenEntry[] = [];
 
   if (fs.existsSync(kindergartenDbPath)) {
     const dbData: KindergartenEntry[] = JSON.parse(
       fs.readFileSync(kindergartenDbPath, 'utf-8')
     );
-    kindergartenDb = new Map(dbData.map((k) => [k.name, k]));
-    console.log(`유치원 DB: ${kindergartenDb.size}개 로드`);
+    kindergartenDb = dbData;
+    console.log(`유치원 DB: ${kindergartenDb.length}개 로드`);
   }
   console.log();
 
@@ -486,14 +430,14 @@ async function main() {
     }
 
     // API 호출 및 보강
-    const { review, skipReason } = await enrichUrl(item, kindergartenDb);
+    const { review, skipReason } = await enrichUrl(item, kindergartenDb, sidoCode);
 
     if (review) {
       result.reviews.push(review);
       result.stats.enriched++;
     } else if (skipReason) {
       result.skipped.push({ url: item.url, reason: skipReason });
-      if (skipReason.includes('검색 결과 없음')) {
+      if (skipReason === '일치하는 원문 주소 없음') {
         result.stats.notFound++;
       } else {
         result.stats.skipped++;
