@@ -94,7 +94,7 @@ export function Footer() {
               height={40}
               className="h-auto w-16"
             />
-            <p className="text-xs leading-relaxed text-[var(--brand-ink-soft)]/60">
+            <p className="text-xs leading-relaxed text-[var(--brand-ink-soft)]">
               본 저작물은 &apos;교육부&apos;에서 &apos;{DATA_VERSION.year}년&apos; 작성하여 공공누리 제1유형으로 개방한
               &apos;전국유치원표준데이터&apos;를 이용하였으며, 해당 저작물은{' '}
               <a
@@ -123,16 +123,16 @@ export function Footer() {
                 </a>
                 . All rights reserved.
               </p>
-              <p className="text-[var(--brand-ink-soft)]/60">
+              <p className="text-[var(--brand-ink-soft)]">
                 민간 서비스 · {DATA_VERSION.label} 공시 · {DATA_VERSION.updatedAt} 확인
               </p>
-              <p className="text-[var(--brand-ink-soft)]/60">
+              <p className="text-[var(--brand-ink-soft)]">
                 공시 출처{' '}
                 <a
                   href="https://e-childschoolinfo.moe.go.kr"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[var(--brand-leaf)]"
+                  className="underline transition-colors hover:text-[var(--brand-leaf)]"
                 >
                   유치원 알리미
                 </a>

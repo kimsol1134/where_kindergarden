@@ -28,7 +28,7 @@ export function DonutChart({
   // 데이터가 없는 경우 처리
   if (totalValue === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full min-h-[200px] text-gray-400">
+      <div className="flex flex-col items-center justify-center h-full min-h-[200px] text-gray-600">
         <div className="text-sm">데이터가 없습니다</div>
       </div>
     );
@@ -65,10 +65,10 @@ export function DonutChart({
         
         {/* Center Text */}
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
-          <div className="text-xs text-gray-500 font-medium">{totalLabel}</div>
+          <div className="text-xs text-gray-600 font-medium">{totalLabel}</div>
           <div className="text-lg font-bold text-gray-900">
             {totalValue}
-            <span className="text-sm font-normal text-gray-500 ml-0.5">{totalUnit}</span>
+            <span className="text-sm font-normal text-gray-600 ml-0.5">{totalUnit}</span>
           </div>
         </div>
       </div>
@@ -76,7 +76,7 @@ export function DonutChart({
       {/* Legend */}
       <div className="mt-4 space-y-2">
         {data.map((item, index) => (
-          <div key={index} className="flex items-center justify-between text-sm">
+          <div key={index} className="flex flex-wrap items-center justify-between gap-1 text-sm">
             <div className="flex items-center gap-2">
               <div 
                 className="w-2.5 h-2.5 rounded-full" 
@@ -88,7 +88,7 @@ export function DonutChart({
               <span className="font-medium text-gray-900">
                 {item.value}{valueUnit}
               </span>
-              <span className="text-gray-400 w-12 text-right">
+              <span className="text-gray-600 w-12 text-right">
                 {((item.value / totalValue) * 100).toFixed(1)}%
               </span>
             </div>

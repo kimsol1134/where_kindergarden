@@ -56,8 +56,8 @@
   --brand-page: #fbfaf7;
   --brand-mist: #f6f5ef;
   --brand-mist-strong: #ece8df;
-  --brand-leaf: #4ea96d;
-  --brand-leaf-deep: #3c8757;
+  --brand-leaf: #237246;
+  --brand-leaf-deep: #155a35;
   --brand-sun: #f4d86a;
   --brand-sand: #cbbcae;
   --brand-ink: #1f241d;
@@ -311,3 +311,34 @@ input[type="search"]::-webkit-search-cancel-button {
     animation: none !important;
   }
 }
+
+/* Keep touch targets usable without doubling empty space when the user enlarges text. */
+.search-controls input[type="search"]::-webkit-search-cancel-button { display: none; }
+#listPanel { container: results / inline-size; }
+.school-results {
+  padding-bottom: calc(var(--total-bottom-offset, 0px) + var(--compare-bar-height, 0px) + 16px);
+  scroll-padding-bottom: calc(var(--total-bottom-offset, 0px) + var(--compare-bar-height, 0px) + 16px);
+}
+@container results (width < 18rem) {
+  /* The district row already shows the count. Keep the list heading for screen readers. */
+  .school-result-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (width < 768px) {
+  .search-filters > button {
+    min-height: 44px;
+    padding: 5px 12px;
+  }
+  .school-drawer [role="tabpanel"] > div {
+    padding-inline: 14px;
+    overflow-wrap: anywhere;
+  }
+}
+
+dialog[open] { max-width: calc(100vw - 20px); overflow-wrap: anywhere; }
+dialog :where(button, a, label) { scroll-margin-block: 5rem 1rem; }

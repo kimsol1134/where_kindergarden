@@ -55,10 +55,10 @@ export function ReviewPreview({ kindergartenId, onViewAll }: ReviewPreviewProps)
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5">
         <h4 className="text-sm font-bold text-amber-900 mb-3 flex items-center gap-2">
           <div className="w-7 h-7 bg-amber-100 rounded-full flex items-center justify-center">
-            <Newspaper className="w-4 h-4 text-amber-600" />
+            <Newspaper className="w-4 h-4 text-amber-800" />
           </div>
           후기와 관련 글
-          <span className="ml-auto text-xs font-bold text-white bg-amber-500 px-2.5 py-1 rounded-full shadow-sm">
+          <span className="ml-auto text-xs font-bold text-white bg-amber-800 px-2.5 py-1 rounded-full shadow-sm">
             {sortedReviews.length}건
           </span>
         </h4>
@@ -71,7 +71,7 @@ export function ReviewPreview({ kindergartenId, onViewAll }: ReviewPreviewProps)
 
         <button
           onClick={onViewAll}
-          className="mt-3 w-full text-center text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 py-2.5 rounded-xl transition-colors shadow-sm"
+          className="mt-3 w-full text-center text-sm font-bold text-white bg-amber-800 hover:bg-amber-900 py-2.5 rounded-xl transition-colors shadow-sm"
         >
           후기 전체보기 →
         </button>

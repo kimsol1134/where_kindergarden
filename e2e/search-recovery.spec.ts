@@ -98,3 +98,20 @@ test('a first failed fetch shows explicit retry and does not enter a retry loop'
   await page.getByRole('button', { name: '기관 자료 다시 확인' }).click();
   await expect(page.getByRole('heading', { name: /주변 유치원 [1-9]/ })).toBeVisible();
 });
+
+test('choosing a district from the initial prompt never requests GPS', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'geolocation', { get: () => ({
+      getCurrentPosition: () => { sessionStorage.setItem('position-requested', 'true'); },
+    }) });
+  });
+  await page.goto('/search/?mode=location');
+  await page.addStyleTag({ content: 'html{font-size:200%!important}' });
+  await page.getByRole('button', { name: '위치 없이 동네 선택' }).click();
+  const dialog = page.getByRole('dialog', { name: '다른 동네 찾기' });
+  await dialog.getByRole('button', { name: /^강남구 \d+곳/ }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText(/^서울특별시 강남구 · .* 부근$/)).toBeVisible();
+  expect(await page.evaluate(() => sessionStorage.getItem('position-requested'))).toBeNull();
+});

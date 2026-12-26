@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { SIGUNGU_CODES } from '../../../scripts/data/sigungu-codes';
-import { useKindergartenStore, useSearchStore } from '@/stores';
+import { useKindergartenStore, useSearchStore, useUIStore } from '@/stores';
 import { filterSchools } from '@/lib/search/schools';
 import { calculateDistance } from '@/lib/geo';
 
@@ -18,8 +18,17 @@ function readRecent(): string[] {
 
 export function AreaPicker({ onPick }: { onPick: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const open = useUIStore(s => s.isAreaPickerOpen);
+  const setOpen = useUIStore(s => s.setAreaPickerOpen);
   const [province, setProvince] = useState(provinces[0]);
-  const [recent, setRecent] = useState<string[]>([]);
+  const [recent, setRecent] = useState<string[]>(readRecent);
+  useEffect(() => {
+    const refresh = (event: StorageEvent) => {
+      if (!event.key || event.key === historyKey) setRecent(readRecent());
+    };
+    window.addEventListener('storage', refresh);
+    return () => window.removeEventListener('storage', refresh);
+  }, []);
   const [storageUnavailable, setStorageUnavailable] = useState(false);
   const { address, filters, keyword, results, setLocation, setKeyword, beginLocationIntent } = useSearchStore();
   const catalog = useKindergartenStore(s => s.allData);
@@ -33,6 +42,13 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
   }, [catalog]);
   const count = useMemo(() => filterSchools(results, filters, keyword).length,
     [results, filters, keyword]);
+
+  useEffect(() => {
+    const picker = dialog.current;
+    if (!open || !picker) return;
+    picker.showModal();
+    return () => { picker.close(); };
+  }, [open]);
 
   function remember(codes: string[]) {
     setRecent(codes);
@@ -55,25 +71,25 @@ export function AreaPicker({ onPick }: { onPick: () => void }) {
     if (keyword) setKeyword(keyword);
     remember([code, ...recent.filter(id => id !== code)].slice(0, 10));
     onPick();
-    dialog.current?.close();
+    setOpen(false);
   }
 
   return (
-    <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-white px-4 text-xs md:px-6">
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="truncate font-medium" title={address}>{address || '검색 지역 선택'}</span>
+    <div className="flex flex-wrap items-center justify-between gap-x-[8px] border-t border-slate-100 bg-white px-[12px] text-xs md:px-6">
+      <div className="flex min-w-0 flex-[1_1_7em] flex-wrap items-center gap-x-[8px] py-[4px]">
+        <span className="max-w-full truncate font-medium" title={address}>{address || '검색 지역 선택'}</span>
         <span className="shrink-0 font-bold text-emerald-800" role="status">{filters.radius}km · {count}곳</span>
       </div>
-      <button className="min-h-11 shrink-0 font-bold text-emerald-800"
-        onClick={() => { beginLocationIntent(); setRecent(readRecent()); dialog.current?.showModal(); }}>다른 동네 찾기</button>
-      <dialog ref={dialog} aria-labelledby="area-heading"
-        className="m-auto max-h-[82dvh] w-[min(92vw,30rem)] overflow-y-auto rounded-3xl bg-white p-5 text-sm text-slate-800 backdrop:bg-black/40">
+      <button aria-label="다른 동네 찾기" className="min-h-[44px] shrink-0 font-bold text-emerald-800"
+        onClick={() => { beginLocationIntent(); setOpen(true); }}><span className="max-md:hidden">다른 동네 찾기</span><span className="md:hidden">동네 변경</span></button>
+      <dialog ref={dialog} onCancel={event => { event.preventDefault(); setOpen(false); }} aria-labelledby="area-heading"
+        className="m-auto max-h-[82dvh] w-[min(92vw,30rem)] overflow-y-auto rounded-3xl bg-white p-[14px] sm:p-5 text-sm text-slate-800 backdrop:bg-black/40">
         <div className="flex items-center justify-between">
           <h2 id="area-heading" className="text-lg font-bold">다른 동네 찾기</h2>
-          <button className="min-h-11 min-w-11" onClick={() => dialog.current?.close()}>닫기</button>
+          <button className="min-h-11 min-w-11" onClick={() => setOpen(false)}>닫기</button>
         </div>
         <p className="my-3 text-slate-600">위치 권한 없이 고를 수 있어요. 지역 내 유치원이 모인 중심에 가까운 원을 거리 기준으로 사용해요.</p>
-        {recent.length > 0 && (
+        {open && recent.length > 0 && (
           <div className="mb-2 border-b border-slate-200 pb-2">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold">최근 선택한 지역</h3>

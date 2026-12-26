@@ -9,9 +9,10 @@ interface Props {
   isOpen: boolean;
   onAllow: () => void;
   onDismiss: () => void;
+  onSelectDistrict?: () => void;
 }
 
-export function LocationPermissionModal({ isOpen, onAllow, onDismiss }: Props) {
+export function LocationPermissionModal({ isOpen, onAllow, onDismiss, onSelectDistrict }: Props) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const allowButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -48,10 +49,10 @@ export function LocationPermissionModal({ isOpen, onAllow, onDismiss }: Props) {
         aria-labelledby="location-permission-title"
         aria-describedby="location-permission-description"
         tabIndex={-1}
-        className="fixed inset-x-4 top-1/2 -translate-y-1/2 mx-auto max-w-sm bg-white rounded-2xl shadow-xl z-[61] p-6 text-center"
+        className="fixed inset-x-[12px] top-1/2 -translate-y-1/2 mx-auto max-h-[90dvh] max-w-sm overflow-y-auto overscroll-contain bg-white rounded-2xl shadow-xl z-[61] p-[16px] text-center sm:p-6"
       >
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[rgba(78,169,109,0.12)]">
-          <MapPin className="h-8 w-8 text-[var(--brand-leaf)]" />
+        <div className="mx-auto mb-[10px] flex size-[52px] items-center justify-center rounded-full bg-[rgba(78,169,109,0.12)]">
+          <MapPin className="size-[26px] text-[var(--brand-leaf)]" />
         </div>
 
         <h3
@@ -64,8 +65,8 @@ export function LocationPermissionModal({ isOpen, onAllow, onDismiss }: Props) {
           id="location-permission-description"
           className="text-sm text-[var(--brand-ink-soft)] mb-6 leading-relaxed"
         >
-          현재 위치가 필요해요.<br />
-          위치 정보는 검색에만 사용되며 저장되지 않아요.
+          주변 검색과 거리 계산에 현재 위치를 쓸 수 있어요. GPS 좌표는 이 기기에 저장하지 않아요.
+          지도와 주소 검색에는 카카오가 위치를 처리할 수 있어요. 권한 없이도 동네를 직접 고를 수 있어요.
         </p>
 
         <div className="flex flex-col gap-2">
@@ -76,6 +77,10 @@ export function LocationPermissionModal({ isOpen, onAllow, onDismiss }: Props) {
           >
             위치 허용하기
           </button>
+          {onSelectDistrict && <button onClick={onSelectDistrict}
+            className="min-h-[44px] w-full rounded-xl border border-emerald-800 px-3 py-2 text-sm font-bold text-emerald-900">
+            위치 없이 동네 선택
+          </button>}
           <button
             onClick={onDismiss}
             className="w-full rounded-xl py-3 text-sm font-medium text-[var(--brand-ink-soft)] hover:bg-gray-50 transition-colors"

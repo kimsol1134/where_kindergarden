@@ -59,8 +59,8 @@ export function CompareHeader({ items, readOnly, canShare }: CompareHeaderProps)
 
   return (
     <>
-      <header className="sticky safe-top-offset z-30 px-4 pt-3">
-        <div className="brand-shell mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-[2rem] px-4 py-3">
+      <header className="safe-top-offset z-30 px-[8px] pt-[8px] sm:sticky sm:px-4 sm:pt-3">
+        <div className="brand-shell mx-auto flex max-w-5xl items-center justify-between gap-[6px] rounded-[2rem] px-[8px] py-[6px] sm:gap-4 sm:px-4 sm:py-3">
           <div className="flex min-w-0 items-center gap-3">
             <button
               onClick={() => router.back()}
@@ -69,26 +69,26 @@ export function CompareHeader({ items, readOnly, canShare }: CompareHeaderProps)
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <div className="min-w-0">
+            <div className="hidden min-w-0 sm:block">
               <BrandMark compact labelClassName="hidden sm:block text-base" />
               <p className="mt-1 whitespace-nowrap text-xs text-[var(--brand-ink-soft)]">최대 3곳 비교 및 공유</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="whitespace-nowrap text-sm text-[var(--brand-ink-soft)]">
-              총 <span className="font-bold text-[var(--brand-leaf)]">{items.length}</span>개 비교 중
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-[6px] sm:gap-2">
+            <span className="text-xs sm:text-sm text-[var(--brand-ink-soft)]">
+              <span className="font-bold text-emerald-800">{items.length}</span> / 3곳<span className="max-sm:sr-only"> 비교 중</span>
             </span>
             {items.length >= 2 && canShare && (
               <button onClick={() => { setStatus(''); preview.current?.showModal(); }}
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-emerald-800 text-white"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-emerald-800 text-white"
                 aria-label="공유하기" aria-haspopup="dialog">
-                <Share2 className="h-5 w-5" />
+                <Share2 className="size-[20px]" />
               </button>
             )}
             {!readOnly && items.length > 0 && (
               <button onClick={handleClearAll}
-                className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-3 text-xs font-semibold">
+                className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-[10px] py-[6px] min-h-[44px] text-xs font-semibold">
                 전체 삭제
               </button>
             )}
@@ -98,10 +98,10 @@ export function CompareHeader({ items, readOnly, canShare }: CompareHeaderProps)
 
       {items.length >= 2 && canShare && (
         <dialog ref={preview} aria-labelledby="share-preview-title"
-          className="m-auto max-h-[90dvh] w-[min(92vw,28rem)] overflow-y-auto rounded-3xl bg-white p-5 shadow-xl backdrop:bg-slate-900/40">
+          className="m-auto max-h-[90dvh] w-[min(92vw,28rem)] overflow-y-auto rounded-3xl bg-white p-[14px] sm:p-5 shadow-xl backdrop:bg-slate-900/40">
           <div className="flex items-center justify-between">
             <h2 id="share-preview-title" className="text-lg font-bold">공유할 비교표 미리보기</h2>
-            <button onClick={() => preview.current?.close()} className="min-h-11 px-3 text-sm">닫기</button>
+            <button onClick={() => preview.current?.close()} className="min-h-[44px] min-w-[44px] shrink-0 px-[4px] text-sm">닫기</button>
           </div>
           <ol className="my-3 space-y-3 rounded-2xl bg-slate-50 p-4">
             {items.map(school => (

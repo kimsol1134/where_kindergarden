@@ -54,7 +54,7 @@ function TimeOptions({ onClose, onApplied }: { onClose: () => void; onApplied?: 
   return (
     <ActionDialog title="우리 집 시간으로 찾기" onClose={onClose}>
       <p>{address || '현재 검색 지역'} · 반경 {filters.radius}km<br />입력한 시간은 검색과 질문 준비에만 쓰며, 기존 검색어와 다른 조건을 유지해요.</p>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10em),1fr))] gap-3">
         <label className="font-bold">등원 시각
           <input type="time" value={arrival} onChange={e => setArrival(e.target.value)}
             className="mt-1 block min-h-12 w-full min-w-0 rounded-xl border border-slate-300 p-2 text-base" />

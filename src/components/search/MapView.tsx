@@ -158,7 +158,7 @@ export function MapView({ mobileView, onToggleMobileView, onLocate, locating: is
         {isError && (
           <div className="absolute inset-0 flex items-center justify-center bg-[var(--brand-mist-strong)]/80">
             <div className="bg-white rounded-xl shadow-[0_12px_28px_rgba(129,136,97,0.08)] p-5 mx-4 max-w-xs text-center">
-              <MapPin className="w-8 h-8 text-[var(--brand-ink-soft)]/60 mx-auto mb-2" />
+              <MapPin className="w-8 h-8 text-[var(--brand-ink-soft)] mx-auto mb-2" />
               <p className="text-sm font-medium text-[var(--brand-ink)] mb-1">지도를 불러올 수 없습니다</p>
               <p className="text-xs text-[var(--brand-ink-soft)] mb-3">{errorMessage}</p>
               <button

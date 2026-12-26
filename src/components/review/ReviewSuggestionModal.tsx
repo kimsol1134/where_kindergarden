@@ -149,10 +149,10 @@ function ServerSuggestion({
         {success ? (
           <div role="status" className="py-8 text-center">
             <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-3">
-              <Send className="w-6 h-6 text-emerald-600" />
+              <Send className="w-6 h-6 text-emerald-800" />
             </div>
             <p className="font-semibold text-gray-900">제안이 접수되었습니다!</p>
-            <p className="text-sm text-gray-500 mt-1">검토 후 반영됩니다.</p>
+            <p className="text-sm text-gray-600 mt-1">검토 후 반영됩니다.</p>
           </div>
         ) : (
           <>
@@ -160,7 +160,7 @@ function ServerSuggestion({
               <>
                 <div>
                   <label htmlFor="proposal-url" className="block text-sm font-medium text-gray-700 mb-1">
-                    후기 URL <span className="text-red-500">*</span>
+                    후기 URL <span className="text-red-800">*</span>
                   </label>
                   <input
                     type="url"
@@ -175,7 +175,7 @@ function ServerSuggestion({
                 </div>
                 <div>
                   <label htmlFor="proposal-title" className="block text-sm font-medium text-gray-700 mb-1">
-                    후기 제목 <span className="text-red-500">*</span>
+                    후기 제목 <span className="text-red-800">*</span>
                   </label>
                   <input
                     type="text"
@@ -190,7 +190,7 @@ function ServerSuggestion({
                 </div>
                 <div>
                   <label htmlFor="proposal-source" className="block text-sm font-medium text-gray-700 mb-1">
-                    출처 <span className="text-red-500">*</span>
+                    출처 <span className="text-red-800">*</span>
                   </label>
                   <select
                     id="proposal-source"
@@ -214,7 +214,7 @@ function ServerSuggestion({
                 </div>
                 <div>
                   <label htmlFor="proposal-reason" className="block text-sm font-medium text-gray-700 mb-1">
-                    정정 내용이나 삭제 사유 <span className="text-red-500">*</span>
+                    정정 내용이나 삭제 사유 <span className="text-red-800">*</span>
                   </label>
                   <textarea
                     maxLength={1000}
@@ -243,7 +243,7 @@ function ServerSuggestion({
                 placeholder="답변받을 이메일 주소"
                 className="w-full px-3 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent"
               />
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 답변을 원할 때만 입력하세요. 제출한 제안과 선택한 이메일은 운영자가 검토하며
                 횟수 제한에는 IP 주소로 만든 시간대별 임시 코드를 써요. 아이 이름이나 연락처는 본문에 쓰지 마세요.
               </p>
@@ -251,7 +251,7 @@ function ServerSuggestion({
 
             {error && (
               <div role="alert" className="p-3 bg-red-50 rounded-lg">
-                <p className="text-sm text-red-600">{error}</p>
+                <p className="text-sm text-red-800">{error}</p>
               </div>
             )}
 
@@ -260,8 +260,8 @@ function ServerSuggestion({
               disabled={isSubmitting}
               className={`w-full py-3 rounded-xl font-bold text-white transition-colors flex items-center justify-center gap-2 ${
                 type === 'add'
-                  ? 'bg-emerald-500 hover:bg-emerald-600 disabled:bg-emerald-300'
-                  : 'bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300'
+                  ? 'bg-emerald-800 hover:bg-emerald-900 disabled:bg-emerald-300'
+                  : 'bg-amber-800 hover:bg-amber-900 disabled:bg-amber-300'
               }`}
             >
               {isSubmitting ? (

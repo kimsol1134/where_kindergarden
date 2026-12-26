@@ -22,6 +22,7 @@ import { RADIUS_MIN, RADIUS_MAX } from '@/types';
 import { ResumeRow } from './ResumeRow';
 import { ChecklistButton } from './Consultation';
 import { SchedulePicker } from './SchedulePicker';
+import { ActionDialog } from '@/components/common/ActionDialog';
 import { AreaPicker } from './AreaPicker';
 import { FavoritesPanel } from './FavoritesPanel';
 
@@ -49,17 +50,12 @@ type ToggleFilterKey = (typeof TOGGLE_FILTERS)[number]['key'];
 
 export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: () => Promise<boolean>; locating: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const radiusButtonRef = useRef<HTMLButtonElement>(null);
-  const typeButtonRef = useRef<HTMLButtonElement>(null);
-  const [isRadiusOpen, setIsRadiusOpen] = useState(false);
+  const [radiusDraft, setRadiusDraft] = useState<number | null>(null);
   const [isTypeOpen, setIsTypeOpen] = useState(false);
-  const [radiusDropdownPos, setRadiusDropdownPos] = useState({ top: 0, left: 0 });
-  const [typeDropdownPos, setTypeDropdownPos] = useState({ top: 0, left: 0 });
   const [hasMounted, setHasMounted] = useState(false);
 
   const favoriteCount = useFavoriteStore(state => state.getItemCount());
 
-  const setBottomSheetOpen = useUIStore(state => state.setBottomSheetOpen);
   const isFavoritesPanelOpen = useUIStore(state => state.isFavoritesPanelOpen);
   const setFavoritesPanelOpen = useUIStore(state => state.setFavoritesPanelOpen);
 
@@ -67,21 +63,6 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
   useEffect(() => {
     setHasMounted(true);
   }, []);
-
-  // 드롭다운 위치 계산
-  useEffect(() => {
-    if (isRadiusOpen && radiusButtonRef.current) {
-      const rect = radiusButtonRef.current.getBoundingClientRect();
-      setRadiusDropdownPos({ top: rect.bottom + 8, left: rect.left });
-    }
-  }, [isRadiusOpen]);
-
-  useEffect(() => {
-    if (isTypeOpen && typeButtonRef.current) {
-      const rect = typeButtonRef.current.getBoundingClientRect();
-      setTypeDropdownPos({ top: rect.bottom + 4, left: rect.left });
-    }
-  }, [isTypeOpen]);
 
   const {
     keyword,
@@ -113,6 +94,22 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
   } = useAddressSearch();
 
   const editing = useRef(false);
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input || !isOpen) return;
+    const update = () => {
+      const bottom = input.getBoundingClientRect().bottom + 6;
+      input.parentElement?.style.setProperty('--search-input-bottom', bottom + 'px');
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(input);
+    window.addEventListener('scroll', update, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', update);
+    };
+  }, [isOpen]);
 
   const { setDetailId } = useSearchStore();
 
@@ -155,22 +152,6 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
     inputRef.current?.blur();
   }, [query, setKeyword, setOpen]);
 
-  const handleRadiusChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      setRadius(Number(e.target.value));
-    },
-    [setRadius]
-  );
-
-  const handleTypeChange = useCallback(
-    (type: InstitutionFilter) => {
-      setType(type);
-      setIsTypeOpen(false);
-      setBottomSheetOpen(false);
-    },
-    [setType, setBottomSheetOpen]
-  );
-
   const handleToggleFilter = useCallback(
     (key: ToggleFilterKey) => {
       const setter = filterSetters[key];
@@ -186,12 +167,6 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
     inputRef.current?.focus();
   }, [clearSelection, setKeyword]);
 
-  const handleCloseDropdowns = useCallback(() => {
-    setIsRadiusOpen(false);
-    setIsTypeOpen(false);
-    setBottomSheetOpen(false);
-  }, [setBottomSheetOpen]);
-
   /** 기관 유형 필터 라벨 */
   function getTypeLabel(type: InstitutionFilter): string {
     return TYPE_OPTIONS.find(o => o.value === type)?.label ?? '전체';
@@ -200,18 +175,18 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
   const closeFavorites = useCallback(() => setFavoritesPanelOpen(false), [setFavoritesPanelOpen]);
 
   return (
-    <header className="relative z-50 flex-none safe-area-top">
-      <div className="mx-auto max-w-[1920px] px-4 pt-3">
+    <header className="search-controls relative z-50 flex-none safe-area-top">
+      <div className="mx-auto max-w-[1920px] px-[8px] pt-[6px] md:px-4 md:pt-3">
         <div className="relative z-50 bg-white/95 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.06)] md:brand-shell">
-      <div className="h-14 flex items-center justify-between gap-3 px-3 md:h-16 md:gap-4 md:px-5">
+      <div className="flex min-h-[52px] items-center justify-between gap-[4px] md:min-h-16 md:gap-4 md:px-5">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-          <BrandMark compact labelClassName="hidden md:block text-lg" />
+        <Link href="/" aria-label="우리동네 유치원 홈" className="flex min-h-[44px] shrink-0 items-center justify-center max-md:w-[44px] max-md:overflow-hidden">
+          <BrandMark compact iconClassName="max-md:!size-[36px] max-md:shrink-0" labelClassName="hidden md:block text-lg" />
         </Link>
 
         {/* Search Input */}
-        <div className="flex-1 max-w-xl md:max-w-2xl relative group">
-          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--brand-sand)] group-focus-within:text-[var(--brand-leaf)] transition-colors">
+        <div className="min-w-0 flex-1 max-w-xl md:max-w-2xl relative group">
+          <div className="absolute left-3 top-1/2 max-md:hidden -translate-y-1/2 text-[var(--brand-sand)] group-focus-within:text-[var(--brand-leaf)] transition-colors">
             <Search className="w-5 h-5" />
           </div>
           <input
@@ -235,18 +210,18 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
               if (e.key === 'Enter' && !e.nativeEvent.isComposing) submitKeyword();
             }}
             onFocus={() => { if (query.trim().length >= 2) setOpen(true); }}
-            className="w-full rounded-full border border-white/80 bg-white/78 py-2.5 pl-10 pr-24 text-sm text-[var(--brand-ink)] outline-none transition-all placeholder:text-[var(--brand-ink-soft)] shadow-[0_14px_28px_rgba(125,132,96,0.08)] hover:bg-white/92 focus:border-[rgba(78,169,109,0.35)] focus:bg-white"
-            placeholder="유치원, 주소 검색"
+            className={`min-h-[44px] w-full min-w-0 rounded-full border border-slate-200 bg-slate-50 py-[6px] pl-[12px] md:py-2.5 md:pl-10 ` + (query || keyword ? 'pr-[98px] md:pr-28' : 'pr-[50px] md:pr-16') + ` text-base md:text-sm text-[var(--brand-ink)] outline-none transition-all placeholder:text-[var(--brand-ink-soft)] shadow-[0_14px_28px_rgba(125,132,96,0.08)] hover:bg-white/92 focus:border-[rgba(78,169,109,0.35)] focus:bg-white`}
+            placeholder="원명·주소"
           />
-          <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
+          <div className="absolute right-[2px] top-1/2 -translate-y-1/2 flex items-center md:right-3 md:gap-1">
             {(query || keyword) && (
               <>
                 <button
                   onClick={handleClear}
-                  className="min-h-[44px] min-w-[44px] rounded-full p-2.5 text-[var(--brand-ink-soft)] hover:bg-[rgba(203,188,174,0.18)] flex items-center justify-center"
+                  className="min-h-[44px] min-w-[44px] rounded-full md:p-2.5 text-[var(--brand-ink-soft)] hover:bg-[rgba(203,188,174,0.18)] flex items-center justify-center"
                   title="지우기"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="size-[20px]" />
                 </button>
                 <div className="h-3 w-px bg-[rgba(203,188,174,0.4)]" />
               </>
@@ -259,13 +234,13 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
               }`}
               title="내 위치 찾기"
             >
-              <Crosshair className="w-4 h-4" />
+              <Crosshair className="size-[20px]" />
             </button>
           </div>
 
           {/* Autocomplete Dropdown */}
           {isOpen && (
-            <div className="fixed top-[var(--search-header-height,116px)] left-0 right-0 bottom-0 z-50 overflow-y-auto border-t border-white/70 bg-[var(--brand-page)] md:absolute md:top-full md:left-0 md:right-0 md:bottom-auto md:mt-2 md:max-h-[65dvh] md:overflow-y-auto md:rounded-[1.6rem] md:border md:bg-white/95 md:shadow-[0_28px_60px_rgba(121,128,92,0.14)]">
+            <div className="fixed top-[var(--search-input-bottom,68px)] left-0 right-0 bottom-0 z-50 overflow-y-auto border-t border-white/70 bg-[var(--brand-page)] md:absolute md:top-full md:left-0 md:right-0 md:bottom-auto md:mt-2 md:max-h-[65dvh] md:overflow-y-auto md:rounded-[1.6rem] md:border md:bg-white/95 md:shadow-[0_28px_60px_rgba(121,128,92,0.14)]">
               {/* 모바일 검색 결과 헤더 */}
               <div className="md:hidden sticky top-0 flex items-center justify-between border-b border-[rgba(203,188,174,0.24)] bg-[var(--brand-page)] px-4 py-3">
                 <span className="text-sm font-medium text-[var(--brand-ink-soft)]">검색 결과</span>
@@ -322,7 +297,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
                                 <KindergartenIcon className={`w-4 h-4 ${
                                   kindergarten.type === 'public'
                                     ? 'text-[var(--brand-leaf)]'
-                                    : 'text-indigo-600'
+                                    : 'text-indigo-800'
                                 }`} />
                               </div>
                               <div className="flex-1 min-w-0">
@@ -397,22 +372,14 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
         </div>
 
         {/* Header Actions - 모바일 */}
-        <Link
-          href="/reviews/all"
-          className="flex-shrink-0 rounded-2xl p-2 text-[var(--brand-ink-soft)] hover:bg-white/60 hover:text-[var(--brand-ink)] md:hidden"
-          aria-label="후기 원문 전체 확인"
-          title="후기 원문 전체 확인"
-        >
-          <ExternalLink className="w-5 h-5" />
-        </Link>
         <button
           onClick={() => setFavoritesPanelOpen(true)}
           aria-label="찜한 유치원"
-          className="relative flex-shrink-0 rounded-2xl p-2 text-[var(--brand-ink-soft)] hover:bg-white/60 hover:text-[var(--brand-ink)] md:hidden"
+          className="relative flex size-[44px] shrink-0 items-center justify-center rounded-2xl text-[var(--brand-ink-soft)] hover:bg-white/60 hover:text-[var(--brand-ink)] md:hidden"
         >
-          <Heart className="w-5 h-5" />
+          <Heart className="size-[22px]" />
           {hasMounted && favoriteCount > 0 ? (
-            <span className="absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[10px] min-w-4 h-4 rounded-full flex items-center justify-center font-bold px-1">
+            <span className="absolute -top-0.5 -right-0.5 bg-red-800 text-white text-[10px] min-w-4 h-4 rounded-full flex items-center justify-center font-bold px-1">
               {favoriteCount > 99 ? '99+' : favoriteCount}
             </span>
           ) : null}
@@ -434,7 +401,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
             <Heart className="w-4 h-4" />
             찜한 목록
             {hasMounted && favoriteCount > 0 ? (
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] min-w-5 h-5 rounded-full flex items-center justify-center font-bold px-1">
+              <span className="absolute -top-1 -right-1 bg-red-800 text-white text-[10px] min-w-5 h-5 rounded-full flex items-center justify-center font-bold px-1">
                 {favoriteCount > 99 ? '99+' : favoriteCount}
               </span>
           ) : null}
@@ -443,35 +410,29 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
       </div>
 
       {/* Filters (Scrollable) */}
-      <div className="relative z-50 flex gap-2 overflow-x-auto overflow-y-visible border-t border-white/70 bg-white/44 px-4 py-3 hide-scrollbar md:px-5">
+      <div className="search-filters relative flex gap-2 overflow-x-auto border-t border-white/70 bg-white/44 px-[6px] py-[4px] hide-scrollbar md:px-5 md:py-3">
         <SchedulePicker />
         <ChecklistButton />
+        <Link href="/reviews/all" aria-label="후기 원문 전체 확인"
+          className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3 text-xs font-medium md:hidden">
+          <ExternalLink className="size-4" /> 후기 원문
+        </Link>
         {/* 반경 필터 버튼 */}
         <button
-          ref={radiusButtonRef}
-          onClick={() => {
-            const newState = !isRadiusOpen;
-            setIsRadiusOpen(newState);
-            setIsTypeOpen(false);
-            setBottomSheetOpen(newState);
-          }}
-          aria-haspopup="listbox"
-          aria-expanded={isRadiusOpen}
+          onClick={() => setRadiusDraft(filters.radius)}
+          aria-haspopup="dialog"
+          aria-label={'검색 반경 ' + filters.radius + 'km'}
+          aria-expanded={radiusDraft !== null}
           className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-2 min-h-[44px] text-xs font-bold ${CHIP_ACTIVE}`}
         >
-          {filters.radius}km <ChevronDown className={`w-3 h-3 transition-transform ${isRadiusOpen ? 'rotate-180' : ''}`} />
+          {filters.radius}km <ChevronDown className={`w-3 h-3 transition-transform ${radiusDraft !== null ? 'rotate-180' : ''}`} />
         </button>
 
         {/* 기관 유형 필터 버튼 */}
         <button
-          ref={typeButtonRef}
-          onClick={() => {
-            const newState = !isTypeOpen;
-            setIsTypeOpen(newState);
-            setIsRadiusOpen(false);
-            setBottomSheetOpen(newState);
-          }}
-          aria-haspopup="listbox"
+          onClick={() => setIsTypeOpen(true)}
+          aria-haspopup="dialog"
+          aria-label={'설립 유형 ' + getTypeLabel(filters.type)}
           aria-expanded={isTypeOpen}
           className={`flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border text-xs font-medium whitespace-nowrap ${
             filters.type !== 'all'
@@ -511,114 +472,31 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
         />
       )}
 
-      {/* Backdrop for filter dropdowns - positioned below header */}
-      {(isRadiusOpen || isTypeOpen) && (
-        <div
-          className="fixed inset-x-0 top-[120px] bottom-0 z-40"
-          onClick={handleCloseDropdowns}
-        />
+      {radiusDraft !== null && (
+        <ActionDialog title="검색 반경" onClose={() => setRadiusDraft(null)}>
+          <label className="block font-bold">검색 중심에서 {radiusDraft}km까지
+            <input type="range" min={RADIUS_MIN} max={RADIUS_MAX} step={1}
+              aria-label="검색 반경" aria-valuetext={radiusDraft + '킬로미터'} value={radiusDraft}
+              onChange={e => setRadiusDraft(Number(e.target.value))}
+              className="block min-h-[44px] w-full accent-emerald-800" />
+          </label>
+          <div className="flex justify-between text-slate-700"><span>{RADIUS_MIN}km</span><span>{RADIUS_MAX}km</span></div>
+          <button onClick={() => { setRadius(radiusDraft); setRadiusDraft(null); }}
+            className="min-h-[48px] w-full rounded-xl bg-emerald-800 px-3 py-[8px] font-bold text-white">
+            {radiusDraft}km 적용
+          </button>
+        </ActionDialog>
       )}
-
-      {/* 반경 필터 드롭다운 */}
-      {isRadiusOpen && (
-        <>
-          {/* 모바일: 하단 시트 스타일 */}
-          <div className="md:hidden fixed inset-x-0 bottom-0 bg-white rounded-t-2xl shadow-xl border-t border-[rgba(203,188,174,0.18)] z-50 p-5 animate-slide-in-bottom">
-            <div className="w-12 h-1 bg-[rgba(203,188,174,0.36)] rounded-full mx-auto mb-4" />
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-sm font-medium text-[var(--brand-ink)]">반경 설정</span>
-              <span className="text-lg font-bold text-[var(--brand-leaf)]">{filters.radius}km</span>
-            </div>
-            <input
-              type="range"
-              min={RADIUS_MIN}
-              max={RADIUS_MAX}
-              step={1}
-              value={filters.radius}
-              onChange={handleRadiusChange}
-              className="w-full h-3 bg-[rgba(203,188,174,0.18)] rounded-lg appearance-none cursor-pointer accent-[var(--brand-leaf)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--brand-leaf)] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-md"
-            />
-            <div className="flex justify-between mt-2 text-xs text-[var(--brand-ink-soft)]/60">
-              <span>{RADIUS_MIN}km</span>
-              <span>{RADIUS_MAX}km</span>
-            </div>
-            <button
-              onClick={handleCloseDropdowns}
-              className="w-full mt-4 py-3 bg-[var(--brand-leaf)] text-white rounded-xl font-bold text-sm"
-            >
-              적용
-            </button>
-          </div>
-          {/* 데스크톱: 기존 드롭다운 */}
-          <div
-            className="hidden md:block fixed bg-white rounded-xl shadow-xl border border-[rgba(203,188,174,0.18)] z-50 p-4 min-w-[200px]"
-            style={{ top: radiusDropdownPos.top, left: radiusDropdownPos.left }}
-          >
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-xs text-[var(--brand-ink-soft)]">반경 설정</span>
-              <span className="text-sm font-bold text-[var(--brand-leaf)]">{filters.radius}km</span>
-            </div>
-            <input
-              type="range"
-              min={RADIUS_MIN}
-              max={RADIUS_MAX}
-              step={1}
-              value={filters.radius}
-              onChange={handleRadiusChange}
-              className="w-full h-2 bg-[rgba(203,188,174,0.18)] rounded-lg appearance-none cursor-pointer accent-[var(--brand-leaf)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--brand-leaf)] [&::-webkit-slider-thumb]:cursor-pointer [&::-webkit-slider-thumb]:shadow-md"
-            />
-            <div className="flex justify-between mt-2 text-xs text-[var(--brand-ink-soft)]/60">
-              <span>{RADIUS_MIN}km</span>
-              <span>{RADIUS_MAX}km</span>
-            </div>
-          </div>
-        </>
-      )}
-
-      {/* 기관 유형 필터 드롭다운 */}
       {isTypeOpen && (
-        <>
-          {/* 모바일: 하단 시트 스타일 */}
-          <div className="md:hidden fixed inset-x-0 bottom-0 bg-white rounded-t-2xl shadow-xl border-t border-[rgba(203,188,174,0.18)] z-50 p-5 pb-10 animate-slide-in-bottom">
-            <div className="w-12 h-1 bg-[rgba(203,188,174,0.36)] rounded-full mx-auto mb-4" />
-            <div className="text-sm font-medium text-[var(--brand-ink)] mb-3">유치원 종류</div>
-            <p className="text-sm text-[var(--brand-ink-soft)] mb-3">
-              <span className="font-bold text-[var(--brand-leaf)]">{getTypeLabel(filters.type)}</span>
-            </p>
-            <div className="space-y-2">
-              {TYPE_OPTIONS.map((option) => (
-                <button
-                  key={option.value}
-                  onClick={() => handleTypeChange(option.value)}
-                  className={`w-full py-3 px-4 rounded-xl text-left text-sm font-medium transition-colors ${
-                    filters.type === option.value
-                      ? 'bg-[rgba(78,169,109,0.06)] text-[var(--brand-leaf-deep)] border-2 border-[var(--brand-leaf)]'
-                      : 'bg-[var(--brand-mist)] text-[var(--brand-ink)] border-2 border-transparent'
-                  }`}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          {/* 데스크톱: 기존 드롭다운 */}
-          <div
-            className="hidden md:block fixed bg-white rounded-lg shadow-xl border border-[rgba(203,188,174,0.18)] z-50 min-w-[100px]"
-            style={{ top: typeDropdownPos.top, left: typeDropdownPos.left }}
-          >
-            {TYPE_OPTIONS.map((option) => (
-              <button
-                key={option.value}
-                onClick={() => handleTypeChange(option.value)}
-                className={`block w-full px-4 py-2 text-left text-sm hover:bg-[var(--brand-mist)] ${
-                  filters.type === option.value ? 'text-[var(--brand-leaf)] font-bold' : 'text-[var(--brand-ink)]'
-                }`}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </>
+        <ActionDialog title="설립 유형" onClose={() => setIsTypeOpen(false)}>
+          {TYPE_OPTIONS.map(option => (
+            <button key={option.value} aria-pressed={filters.type === option.value}
+              onClick={() => { setType(option.value); setIsTypeOpen(false); }}
+              className="block min-h-[48px] w-full rounded-xl bg-slate-100 px-3 py-[8px] font-bold aria-pressed:bg-emerald-800 aria-pressed:text-white">
+              {option.label}
+            </button>
+          ))}
+        </ActionDialog>
       )}
 
       {/* 찜한 목록 패널 */}

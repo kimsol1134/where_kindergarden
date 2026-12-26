@@ -27,7 +27,7 @@ function CustomTooltip({ active, payload }: CustomTooltipProps) {
     return (
       <div className="bg-white p-2 rounded-lg shadow-lg border border-gray-100 text-xs">
         <div className="font-bold text-gray-900 mb-1">{item.name}</div>
-        <div className="text-emerald-600 font-medium">
+        <div className="text-emerald-800 font-medium">
           {item.description}: {item.value}{item.unit}
         </div>
       </div>
@@ -93,7 +93,7 @@ export function RatioBarChart({ data, title }: RatioBarChartProps) {
             </div>
             <div className="text-sm font-bold text-gray-900">
               {item.value}
-              <span className="font-normal text-gray-500 ml-0.5">{item.unit}</span>
+              <span className="font-normal text-gray-600 ml-0.5">{item.unit}</span>
             </div>
           </div>
         ))}

@@ -138,7 +138,7 @@ export default function PrivacyPage() {
                       href="https://mixpanel.com/legal/privacy-policy/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[var(--brand-leaf)] hover:underline ml-1"
+                      className="text-[var(--brand-leaf)] underline ml-1"
                     >
                       Mixpanel 개인정보처리방침
                     </a>
@@ -264,7 +264,7 @@ export default function PrivacyPage() {
                 7. 개인정보처리방침 변경
               </h2>
               <p className="text-[var(--brand-ink-soft)]">
-                이 개인정보처리방침은 2026년 1월 27일부터 적용됩니다.
+                최초 시행일은 2026년 1월 27일입니다. 이 안내는 이용 중인 앱과 웹의 버전 및 설정에 따라 달라질 수 있습니다.
               </p>
               <p className="text-[var(--brand-ink-soft)] text-sm mt-2">
                 공고일자: 2026년 1월 27일<br />

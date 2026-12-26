@@ -90,7 +90,7 @@ export function PanelResizer({
           isDragging ? 'bg-emerald-400' : ''
         }`}
       >
-        <GripVertical className="w-3 h-3 text-gray-400 group-hover:text-emerald-600" />
+        <GripVertical className="w-3 h-3 text-gray-600 group-hover:text-emerald-800" />
       </div>
     </div>
   );

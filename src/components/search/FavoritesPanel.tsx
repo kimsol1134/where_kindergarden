@@ -234,11 +234,11 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-white/80 backdrop-blur-md sticky top-0 z-10">
           <div className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-red-500 fill-red-500" />
+            <Heart className="w-5 h-5 text-red-800 fill-red-500" />
             <h2 className="text-lg font-bold text-gray-900">
               찜한 목록
               {items.length > 0 ? (
-                <span className="ml-2 text-sm font-normal text-gray-500">
+                <span className="ml-2 text-sm font-normal text-gray-600">
                   {items.length}개
                 </span>
               ) : null}
@@ -248,7 +248,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
             onClick={onClose}
             ref={closeButton}
             aria-label="찜한 목록 닫기"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-600 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -268,7 +268,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
                 </span>
                 <button
                   onClick={handleCancelSelect}
-                  className="text-sm text-gray-500 hover:text-gray-700"
+                  className="text-sm text-gray-600 hover:text-gray-700"
                 >
                   선택 취소
                 </button>
@@ -303,7 +303,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
                               }}
                               className={`w-full px-3 py-2 text-sm text-left hover:bg-gray-50 first:rounded-t-lg last:rounded-b-lg ${
                                 sortOption === key
-                                  ? 'text-emerald-600 font-medium'
+                                  ? 'text-emerald-800 font-medium'
                                   : 'text-gray-700'
                               }`}
                             >
@@ -319,7 +319,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
                 {/* 선택 모드 버튼 */}
                 <button
                   onClick={handleToggleSelectMode}
-                  className="flex items-center gap-1.5 text-sm text-emerald-600 hover:text-emerald-700 px-3 py-1.5 rounded-lg hover:bg-emerald-50 transition-colors"
+                  className="flex items-center gap-1.5 text-sm text-emerald-800 hover:text-emerald-700 px-3 py-1.5 rounded-lg hover:bg-emerald-50 transition-colors"
                 >
                   <CheckSquare className="w-4 h-4" />
                   선택하여 비교
@@ -337,8 +337,8 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
                 <Heart className="w-8 h-8 text-gray-300" />
               </div>
-              <p className="text-gray-500 font-medium mb-2">아직 찜한 유치원이 없어요</p>
-              <p className="text-sm text-gray-400 mb-6 leading-relaxed">
+              <p className="text-gray-600 font-medium mb-2">아직 찜한 유치원이 없어요</p>
+              <p className="text-sm text-gray-600 mb-6 leading-relaxed">
                 검색 결과에서 유치원 카드 오른쪽의 ♡를 눌러<br />저장하세요
               </p>
               <button
@@ -389,8 +389,8 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
                 disabled={selectedItems.size === 0}
                 className={`w-full py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${
                   selectedItems.size > 0
-                    ? 'bg-emerald-500 text-white hover:bg-emerald-600'
-                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                    ? 'bg-emerald-800 text-white hover:bg-emerald-900'
+                    : 'bg-gray-200 text-gray-600 cursor-not-allowed'
                 }`}
               >
                 <Plus className="w-4 h-4" />
@@ -400,7 +400,7 @@ export function FavoritesPanel({ isOpen, onClose }: FavoritesPanelProps) {
               // 기본 모드: 모두 삭제 버튼
               <button
                 onClick={handleClearAll}
-                className="w-full py-3 rounded-xl font-medium text-sm text-red-500 bg-red-50 hover:bg-red-100 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3 rounded-xl font-medium text-sm text-red-800 bg-red-50 hover:bg-red-100 transition-colors flex items-center justify-center gap-2"
               >
                 <Trash2 className="w-4 h-4" />
                 모두 삭제
@@ -484,9 +484,9 @@ function FavoriteItemCard({
             disabled={!canSelect}
             className={`flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors ${
               isSelected
-                ? 'text-emerald-500'
+                ? 'text-emerald-800'
                 : canSelect
-                ? 'text-gray-300 hover:text-emerald-400'
+                ? 'text-gray-300 hover:text-emerald-800'
                 : 'text-gray-200 cursor-not-allowed'
             }`}
           >
@@ -506,7 +506,7 @@ function FavoriteItemCard({
             </span>
             {/* 거리 표시 */}
             {kindergarten && kindergarten.distance >= 0 ? (
-              <span className="text-[11px] text-gray-400">
+              <span className="text-[11px] text-gray-600">
                 {kindergarten.distance.toFixed(1)}km
               </span>
             ) : null}
@@ -518,7 +518,7 @@ function FavoriteItemCard({
               </button>
             )}
           </h3>
-          <p className="text-xs text-gray-400 mt-1 line-clamp-2">
+          <p className="text-xs text-gray-600 mt-1 line-clamp-2">
             {item.address}
           </p>
 
@@ -530,7 +530,7 @@ function FavoriteItemCard({
                 isInCompare
                   ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
                   : canAddToCompare
-                  ? 'bg-gray-100 text-gray-600 hover:bg-emerald-50 hover:text-emerald-600'
+                  ? 'bg-gray-100 text-gray-600 hover:bg-emerald-50 hover:text-emerald-800'
                   : 'bg-emerald-50 text-emerald-800'
               }`}
               title={
@@ -557,7 +557,7 @@ function FavoriteItemCard({
         {/* 찜 해제 버튼 */}
         <button
           onClick={handleRemoveClick}
-          className="flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-red-50 text-red-500 transition-colors"
+          className="flex-shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-red-50 text-red-800 transition-colors"
           title="찜 해제"
         >
           <Heart className="w-5 h-5 fill-red-500" />

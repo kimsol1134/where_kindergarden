@@ -35,7 +35,7 @@ export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
     return (
       <div className="flex flex-col items-center justify-center py-12">
         <Loader2 className="w-6 h-6 animate-spin text-gray-300" />
-        <span className="text-xs text-gray-400 mt-2">후기 로딩 중...</span>
+        <span className="text-xs text-gray-600 mt-2">후기 로딩 중...</span>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
-        <p className="text-sm text-red-500">{error}</p>
+        <p className="text-sm text-red-800">{error}</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function ReviewLinkList({ kindergartenId }: ReviewLinkListProps) {
         {/* Add Suggestion Button */}
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="w-full py-3 px-4 border-2 border-dashed border-emerald-200 hover:border-emerald-400 rounded-xl text-emerald-600 hover:text-emerald-700 font-medium text-sm flex items-center justify-center gap-2 transition-colors bg-emerald-50/50 hover:bg-emerald-50"
+          className="w-full py-3 px-4 border-2 border-dashed border-emerald-200 hover:border-emerald-400 rounded-xl text-emerald-800 hover:text-emerald-700 font-medium text-sm flex items-center justify-center gap-2 transition-colors bg-emerald-50/50 hover:bg-emerald-50"
         >
           <Plus className="w-4 h-4" />
           후기 추가 제안하기

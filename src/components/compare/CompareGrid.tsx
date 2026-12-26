@@ -18,7 +18,7 @@ import type { Kindergarten, InstitutionType, MealType } from '@/types';
 
 const TYPE_STYLES: Record<InstitutionType, { label: string; className: string }> = {
   public: { label: '국공립', className: 'text-[var(--brand-leaf)] bg-[rgba(78,169,109,0.06)]' },
-  private: { label: '사립', className: 'text-indigo-600 bg-indigo-50' },
+  private: { label: '사립', className: 'text-indigo-800 bg-indigo-50' },
   home: { label: '가정', className: 'text-[var(--brand-ink-soft)] bg-[var(--brand-mist-strong)]' },
 };
 
@@ -74,7 +74,7 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
 
   return (
     <div className="relative">
-      <section className="m-4 space-y-3 rounded-2xl border border-slate-100 bg-white p-4 text-sm">
+      <section className="m-[10px] space-y-3 rounded-2xl border border-slate-100 bg-white p-[14px] text-sm sm:m-4 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold">선택한 {items.length}곳 비교</h2>
           {!readOnly && <UndoComparison />}
@@ -103,9 +103,9 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
       </section>
 
       {compact ? (
-        <section className="mx-4 space-y-3" aria-label="원별 비교 정보">
+        <section className="mx-[10px] space-y-3 sm:mx-4" aria-label="원별 비교 정보">
           {items.map((item, index) => (
-            <article key={item.kindercode} className="rounded-2xl bg-white p-4">
+            <article key={item.kindercode} className="rounded-2xl bg-white p-[14px] sm:p-4">
               <h3 className="font-bold">{item.name}</h3>
               <p className="my-2 text-sm">{TYPE_STYLES[item.type].label} · {distanceLabel(item, readOnly)}</p>
               <dl className="divide-y divide-slate-100">
@@ -118,14 +118,14 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
           ))}
         </section>
       ) : (
-        <div className="mx-4 max-h-[68dvh] overflow-auto rounded-2xl bg-white focus-visible:ring-2 focus-visible:ring-emerald-800"
+        <div className="mx-[10px] sm:mx-4 max-h-[68dvh] overflow-auto rounded-2xl bg-white focus-visible:ring-2 focus-visible:ring-emerald-800"
           tabIndex={0} role="region" aria-label="기관별 비교표. 좌우로 스크롤할 수 있어요">
           <table className="w-full table-fixed border-separate border-spacing-0 text-center text-sm"
-            style={{ minWidth: 96 + 134 * items.length }}>
+            style={{ minWidth: `calc(96px + ` + 9 * items.length + `rem)` }}>
             <caption className="sr-only">선택한 유치원의 공시 정보 비교</caption>
             <thead>
               <tr>
-                <th scope="col" className="sticky left-0 top-0 z-30 w-24 border-b border-slate-200 bg-slate-50 p-3 text-left">비교 항목</th>
+                <th scope="col" className="sticky left-0 top-0 z-30 w-[96px] border-b border-slate-200 bg-slate-50 p-[8px] text-left">비교 항목</th>
                 {items.map(item => (
                   <th key={item.kindercode} scope="col" className="sticky top-0 z-20 border-b border-slate-200 bg-white p-3 align-top">
                     <div className="flex min-h-11 items-center justify-center gap-1">
@@ -146,7 +146,7 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
                 const different = new Set(row.values).size > 1;
                 return (
                   <tr key={row.label}>
-                    <th scope="row" className="sticky left-0 z-10 border-b border-slate-100 bg-slate-50 p-3 text-left font-semibold">
+                    <th scope="row" className="sticky left-0 z-10 border-b border-slate-100 bg-slate-50 p-[8px] text-left font-semibold">
                       {row.label}
                       {different && <span className="mt-1 block text-xs font-medium text-emerald-800">차이 있음</span>}
                     </th>
@@ -160,7 +160,7 @@ export function CompareGrid({ items, readOnly = false }: CompareGridProps) {
           </table>
         </div>
       )}
-      <div className="mx-4 mb-4 mt-4 grid gap-3 md:grid-cols-[1fr_0.8fr]">
+      <div className="mx-[10px] mb-4 mt-4 grid gap-3 sm:mx-4 md:grid-cols-[1fr_0.8fr]">
         <section className="rounded-2xl border border-[rgba(203,188,174,0.2)] bg-white p-4 shadow-[0_12px_30px_rgba(129,136,97,0.06)]">
           <h2 className="text-sm font-bold text-[var(--brand-ink)]">먼저 볼 판단 포인트</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

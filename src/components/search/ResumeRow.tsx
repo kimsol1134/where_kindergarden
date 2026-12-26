@@ -18,12 +18,12 @@ export function ResumeRow() {
   const pending = items.filter(row => !row.done).length;
   if (!open && (!ready || hideResume || (!compared && !favorites && !pending))) return null;
   return (
-    <nav aria-label="이어보기" className="flex min-h-11 shrink-0 items-center gap-3 overflow-x-auto whitespace-nowrap border-t border-emerald-50 bg-emerald-50/60 px-4 text-xs font-semibold text-emerald-900">
-      {(open || pending > 0) && <button className="min-h-11" onClick={() => setOpen(true)}>미확인 질문 {pending}</button>}
+    <nav aria-label="이어보기" className="flex min-h-[44px] shrink-0 items-center gap-3 overflow-x-auto whitespace-nowrap border-t border-emerald-50 bg-emerald-50/60 px-4 text-xs font-semibold text-emerald-900">
+      {(open || pending > 0) && <button className="min-h-[44px]" onClick={() => setOpen(true)}>미확인 질문 {pending}</button>}
       {open && <Checklist onClose={() => setOpen(false)} />}
-      {compared > 0 && <Link href="/compare/" className="inline-flex min-h-11 items-center">비교 {compared}곳</Link>}
-      {favorites > 0 && <button onClick={() => showFavorites(true)} className="min-h-11">찜 {favorites}곳</button>}
-      <button onClick={() => setHideResume(true)} className="ml-auto min-h-11 text-slate-700 underline">이어보기 숨기기</button>
+      {compared > 0 && <Link href="/compare/" className="inline-flex min-h-[44px] items-center">비교 {compared}곳</Link>}
+      {favorites > 0 && <button onClick={() => showFavorites(true)} className="min-h-[44px]">찜 {favorites}곳</button>}
+      <button onClick={() => setHideResume(true)} className="ml-auto min-h-[44px] text-slate-700 underline">이어보기 숨기기</button>
     </nav>
   );
 }

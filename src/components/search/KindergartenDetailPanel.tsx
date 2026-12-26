@@ -32,7 +32,7 @@ import UserCheck from 'lucide-react/dist/esm/icons/user-check';
 import type { Kindergarten } from '@/types';
 import { getKindergartenInfoUrl } from '@/lib/utils/kindergarten-url';
 import { ChartErrorBoundary } from './ChartErrorBoundary';
-import { useCompareStore, useFavoriteStore, useReviewStore, useVacancyStore } from '@/stores';
+import { useFavoriteStore, useReviewStore, useVacancyStore } from '@/stores';
 import { ReviewLinkList } from '@/components/review/ReviewLinkList';
 import { ReviewPreview } from '@/components/review/ReviewPreview';
 import { BodyPortal } from '@/components/common/BodyPortal';
@@ -41,8 +41,8 @@ import { useOverlayFocus } from '@/hooks/useOverlayFocus';
 function ChartSkeleton() {
   return (
     <div className="flex flex-col items-center justify-center h-[200px]">
-      <Loader2 className="w-6 h-6 animate-spin text-[var(--brand-ink-soft)]/60" />
-      <span className="text-xs text-[var(--brand-ink-soft)]/60 mt-2">정보를 불러오는 중...</span>
+      <Loader2 className="w-6 h-6 animate-spin text-[var(--brand-ink-soft)]" />
+      <span className="text-xs text-[var(--brand-ink-soft)] mt-2">정보를 불러오는 중...</span>
     </div>
   );
 }
@@ -59,7 +59,7 @@ const RatioBarChart = dynamic(
 
 const TYPE_STYLES = {
   public: { label: '국공립', className: 'text-[var(--brand-leaf)] bg-[rgba(78,169,109,0.06)]' },
-  private: { label: '사립', className: 'text-indigo-600 bg-indigo-50' },
+  private: { label: '사립', className: 'text-indigo-800 bg-indigo-50' },
   home: { label: '가정', className: 'text-[var(--brand-ink-soft)] bg-[var(--brand-mist-strong)]' },
 } as const;
 
@@ -153,8 +153,6 @@ export function KindergartenDetailPanel({
   });
 
   // CompareFloatingBar가 표시되는지 확인 (비교함에 아이템이 있을 때)
-  const compareItems = useCompareStore((state) => state.items);
-  const hasCompareBar = compareItems.length > 0;
 
   // 후기 수
   const reviewCount = useReviewStore((state) => state.getCountByKindergartenId(kindergarten.kindercode));
@@ -265,13 +263,13 @@ export function KindergartenDetailPanel({
         aria-modal={isMobilePresentation ? 'true' : undefined}
         aria-labelledby="kindergarten-detail-title"
         tabIndex={-1}
-        className="fixed top-0 right-0 w-full md:w-[550px] md:max-w-none bg-white shadow-2xl z-50 flex flex-col animate-slide-in-right fixed-bottom-with-ad"
+        className="school-drawer fixed top-0 right-0 w-full overflow-y-auto overscroll-contain safe-area-top md:w-[550px] md:max-w-none bg-white shadow-2xl z-50 flex flex-col animate-slide-in-right fixed-bottom-with-ad"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b-0 bg-white/80 backdrop-blur-md sticky top-0 z-10">
+        <div className="flex shrink-0 items-center justify-between bg-white px-[12px] py-[6px] md:px-5 md:py-4">
           <h2
             id="kindergarten-detail-title"
-            className="text-lg font-bold text-[var(--brand-ink)]"
+            className="min-w-0 truncate text-base font-bold text-[var(--brand-ink)] md:text-lg"
           >
             {kindergarten.name} 상세 정보
           </h2>
@@ -286,12 +284,12 @@ export function KindergartenDetailPanel({
         </div>
 
         {/* Tab Bar */}
-        <div className="flex border-b border-[rgba(203,188,174,0.18)] bg-white sticky top-[60px] z-10" role="tablist">
+        <div className="flex shrink-0 border-b border-[rgba(203,188,174,0.18)] bg-white" role="tablist">
           <button
             onClick={() => setActiveTab('info')}
             role="tab"
             aria-selected={activeTab === 'info'}
-            className={`flex-1 py-4 text-sm font-medium text-center transition-colors relative ${
+            className={`min-h-[44px] min-w-0 flex-1 py-[6px] md:py-4 text-sm font-medium text-center transition-colors relative ${
               activeTab === 'info'
                 ? 'text-[var(--brand-leaf)]'
                 : 'text-[var(--brand-ink-soft)] hover:text-[var(--brand-ink)]'
@@ -306,7 +304,7 @@ export function KindergartenDetailPanel({
             onClick={() => setActiveTab('reviews')}
             role="tab"
             aria-selected={activeTab === 'reviews'}
-            className={`flex-1 py-4 text-sm font-medium text-center transition-colors relative flex items-center justify-center gap-1.5 ${
+            className={`min-h-[44px] min-w-0 flex-1 py-[6px] md:py-4 text-sm font-medium text-center transition-colors relative flex items-center justify-center gap-1.5 ${
               activeTab === 'reviews'
                 ? 'text-[var(--brand-leaf)]'
                 : 'text-[var(--brand-ink-soft)] hover:text-[var(--brand-ink)]'
@@ -318,7 +316,7 @@ export function KindergartenDetailPanel({
               <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                 activeTab === 'reviews'
                   ? 'bg-[rgba(78,169,109,0.12)] text-[var(--brand-leaf-deep)]'
-                  : 'bg-amber-500 text-white'
+                  : 'bg-amber-800 text-white'
               }`}>
                 {reviewCount}
               </span>
@@ -330,7 +328,7 @@ export function KindergartenDetailPanel({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto bg-[var(--brand-mist)]" role="tabpanel">
+        <div className="min-h-[min(40dvh,180px)] flex-1 overflow-y-auto bg-[var(--brand-mist)]" role="tabpanel">
           {activeTab === 'reviews' ? (
             <>
               <div className="px-5 pt-4"><ConsultationButton school={kindergarten} /></div>
@@ -355,13 +353,13 @@ export function KindergartenDetailPanel({
 
             <div className="space-y-2.5">
               <div className="flex items-start gap-3 text-sm text-[var(--brand-ink-soft)]">
-                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-[var(--brand-ink-soft)]/60" />
+                <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-[var(--brand-ink-soft)]" />
                 <span>{kindergarten.address}</span>
               </div>
 
               {kindergarten.phone && (
                 <div className="flex items-center gap-3 text-sm">
-                  <Phone className="w-4 h-4 text-[var(--brand-ink-soft)]/60" />
+                  <Phone className="w-4 h-4 text-[var(--brand-ink-soft)]" />
                   <a
                     href={`tel:${kindergarten.phone}`}
                     className="text-[var(--brand-ink)] hover:text-[var(--brand-leaf)] font-medium transition-colors"
@@ -373,7 +371,7 @@ export function KindergartenDetailPanel({
 
               {kindergarten.homepage && (
                 <div className="flex items-center gap-3 text-sm">
-                  <Globe className="w-4 h-4 text-[var(--brand-ink-soft)]/60" />
+                  <Globe className="w-4 h-4 text-[var(--brand-ink-soft)]" />
                   <a
                     href={kindergarten.homepage.startsWith('http') ? kindergarten.homepage : `http://${kindergarten.homepage}`}
                     target="_blank"
@@ -477,7 +475,7 @@ export function KindergartenDetailPanel({
                       }}
                     />
                   </div>
-                  <div className="text-right text-xs text-[var(--brand-ink-soft)]/60 mt-1">
+                  <div className="text-right text-xs text-[var(--brand-ink-soft)] mt-1">
                     공시 정원과 현원의 차이 {Math.abs(kindergarten.capacity - kindergarten.currentCount)}명
                   </div>
                </div>
@@ -497,10 +495,10 @@ export function KindergartenDetailPanel({
                       </div>
                       <div className="flex items-end gap-1.5">
                         <span className="text-2xl font-bold text-violet-700">{kindergarten.currentMix}명</span>
-                        <span className="text-xs text-violet-500 mb-1.5">/ 정원 {kindergarten.capacityMix}명</span>
+                        <span className="text-xs text-violet-800 mb-1.5">/ 정원 {kindergarten.capacityMix}명</span>
                       </div>
                     </div>
-                    <div className="relative z-10 text-xs text-violet-600 font-medium bg-white/60 w-fit px-2 py-1 rounded">
+                    <div className="relative z-10 text-xs text-violet-800 font-medium bg-white/60 w-fit px-2 py-1 rounded">
                       총 {kindergarten.classCountMix}학급
                     </div>
                   </div>
@@ -515,10 +513,10 @@ export function KindergartenDetailPanel({
                       </div>
                       <div className="flex items-end gap-1.5">
                         <span className="text-2xl font-bold text-pink-700">{kindergarten.currentSpecial}명</span>
-                        <span className="text-xs text-pink-500 mb-1.5">/ 정원 {kindergarten.capacitySpecial}명</span>
+                        <span className="text-xs text-pink-800 mb-1.5">/ 정원 {kindergarten.capacitySpecial}명</span>
                       </div>
                     </div>
-                    <div className="relative z-10 text-xs text-pink-600 font-medium bg-white/60 w-fit px-2 py-1 rounded">
+                    <div className="relative z-10 text-xs text-pink-800 font-medium bg-white/60 w-fit px-2 py-1 rounded">
                       특수교육 대상자
                     </div>
                   </div>
@@ -562,12 +560,12 @@ export function KindergartenDetailPanel({
               <InfoRow
                 label="총 학급 수"
                 value={`${totalClassCount}학급`}
-                icon={<SquareStack className="w-4 h-4 text-[var(--brand-ink-soft)]/60" />}
+                icon={<SquareStack className="w-4 h-4 text-[var(--brand-ink-soft)]" />}
               />
               <InfoRow
                 label="1인당 면적"
                 value={`${kindergarten.areaPerChild.toFixed(1)} ㎡`}
-                icon={<Home className="w-4 h-4 text-[var(--brand-ink-soft)]/60" />}
+                icon={<Home className="w-4 h-4 text-[var(--brand-ink-soft)]" />}
               />
               <InfoRow
                 label="교실 면적"
@@ -576,7 +574,7 @@ export function KindergartenDetailPanel({
               <InfoRow
                 label="실내놀이터"
                 value={kindergarten.indoorPlaygroundArea > 0 ? `${kindergarten.indoorPlaygroundArea.toFixed(1)} ㎡` : '없음'}
-                valueClassName={kindergarten.indoorPlaygroundArea > 0 ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]/60'}
+                valueClassName={kindergarten.indoorPlaygroundArea > 0 ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
               <InfoRow
                 label="실외놀이터"
@@ -585,11 +583,11 @@ export function KindergartenDetailPanel({
                     ? `${kindergarten.outdoorPlaygroundArea.toFixed(1)} ㎡`
                     : '없음'
                 }
-                icon={<Leaf className="w-4 h-4 text-green-500" />}
+                icon={<Leaf className="w-4 h-4 text-green-800" />}
                 valueClassName={
                   kindergarten.hasPlayground && kindergarten.outdoorPlaygroundArea > 0
                     ? 'text-[var(--brand-leaf)]'
-                    : 'text-[var(--brand-ink-soft)]/60'
+                    : 'text-[var(--brand-ink-soft)]'
                 }
               />
               {kindergarten.buildingYear && (
@@ -617,19 +615,19 @@ export function KindergartenDetailPanel({
               <InfoRow
                 label="셔틀버스"
                 value={kindergarten.hasBus ? `운행 (${kindergarten.busCount}대)` : '미운행'}
-                icon={<Bus className="w-4 h-4 text-blue-500" />}
-                valueClassName={kindergarten.hasBus ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]/60'}
+                icon={<Bus className="w-4 h-4 text-blue-800" />}
+                valueClassName={kindergarten.hasBus ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
               <InfoRow
                 label="방과후 과정"
                 value={kindergarten.hasAfterSchool ? '운영' : '미운영'}
-                valueClassName={kindergarten.hasAfterSchool ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]/60'}
+                valueClassName={kindergarten.hasAfterSchool ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
               <InfoRow
                 label="급식 운영"
                 value={MEAL_LABELS[kindergarten.mealType]}
-                icon={<Utensils className="w-4 h-4 text-orange-500" />}
-                valueClassName={kindergarten.mealType !== 'none' ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]/60'}
+                icon={<Utensils className="w-4 h-4 text-orange-800" />}
+                valueClassName={kindergarten.mealType !== 'none' ? 'text-[var(--brand-leaf)]' : 'text-[var(--brand-ink-soft)]'}
               />
             </div>
           </div>
@@ -645,7 +643,7 @@ export function KindergartenDetailPanel({
                 빈 자리 확인 중...
               </div>
             ) : vacancyError ? (
-              <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-5 text-sm text-red-600">
+              <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-5 text-sm text-red-800">
                 {vacancyError}
               </div>
             ) : vacancyData?.availability?.status === 'outside_publication_period' ? (
@@ -669,13 +667,13 @@ export function KindergartenDetailPanel({
                 <div className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-4">
                   <div className="flex items-center justify-between gap-4">
                     <div>
-                      <div className="text-xs font-medium text-rose-500">공식 결원 등록</div>
+                      <div className="text-xs font-medium text-rose-800">공식 결원 등록</div>
                       <div className="mt-1 text-2xl font-bold text-rose-700">
                         총 결원 {vacancySummary.vacancyCount}명
                       </div>
                     </div>
                     {formattedVacancyUpdatedAt && (
-                      <div className="text-right text-xs text-rose-500">
+                      <div className="text-right text-xs text-rose-800">
                         최종 변경
                         <div className="mt-1 font-semibold text-rose-700">
                           {formattedVacancyUpdatedAt}
@@ -697,7 +695,7 @@ export function KindergartenDetailPanel({
                             <div className="text-sm font-semibold text-[var(--brand-ink)]">{detail.age}</div>
                             <div className="text-xs text-[var(--brand-ink-soft)] mt-1">{detail.course}</div>
                           </div>
-                          <div className="text-sm font-bold text-rose-600">
+                          <div className="text-sm font-bold text-rose-800">
                             결원 {detail.vacancyCount}명
                           </div>
                         </div>
@@ -781,7 +779,7 @@ export function KindergartenDetailPanel({
                   <div>
                     <div className="text-base font-semibold text-[var(--brand-ink)] flex items-center gap-1 group-hover:text-[var(--brand-leaf-deep)] transition-colors">
                       교육비용 확인하기
-                      <ExternalLink className="w-3.5 h-3.5 text-[var(--brand-ink-soft)]/60 group-hover:text-emerald-500" />
+                      <ExternalLink className="w-3.5 h-3.5 text-[var(--brand-ink-soft)] group-hover:text-emerald-800" />
                     </div>
                     <div className="text-xs text-[var(--brand-ink-soft)] mt-0.5">
                       유치원 알리미에서 상세 확인 가능
@@ -801,16 +799,16 @@ export function KindergartenDetailPanel({
           )}
         </div>
 
-        {/* Footer - CompareFloatingBar가 있을 때 하단 여백 추가 */}
-        <div className="p-5 border-t border-[rgba(203,188,174,0.18)] bg-white" style={{ paddingBottom: hasCompareBar ? 'calc(var(--compare-bar-height, 0px) + 8px)' : 'calc(env(safe-area-inset-bottom, 0px) + 20px)' }}>
-          <div className="flex gap-3">
+        {/* The panel covers the comparison bar. Its safe area is already applied. */}
+        <div className="shrink-0 border-t border-[rgba(203,188,174,0.18)] bg-white p-[10px] md:p-5">
+          <div className="flex flex-wrap items-center gap-[8px]">
             {/* 찜하기 버튼 */}
             <button
               onClick={handleFavoriteToggle}
-              className={`flex-shrink-0 w-14 h-12 rounded-xl flex items-center justify-center transition-all border ${
+              className={`shrink-0 w-[48px] h-[48px] rounded-xl flex items-center justify-center transition-all border ${
                 isFav
-                  ? 'bg-red-50 border-red-200 text-red-500 hover:bg-red-100'
-                  : 'bg-[var(--brand-mist)] border-[rgba(203,188,174,0.18)] text-[var(--brand-ink-soft)]/60 hover:bg-[var(--brand-mist-strong)] hover:text-red-500'
+                  ? 'bg-red-50 border-red-200 text-red-800 hover:bg-red-100'
+                  : 'bg-[var(--brand-mist)] border-[rgba(203,188,174,0.18)] text-[var(--brand-ink-soft)] hover:bg-[var(--brand-mist-strong)] hover:text-red-800'
               }`}
               title={isFav ? '찜 해제' : '찜하기'}
             >
@@ -821,7 +819,7 @@ export function KindergartenDetailPanel({
             {/* 비교함 담기 버튼 */}
             <button
               onClick={onCompareToggle}
-              className={`flex-1 py-3 rounded-xl font-bold text-sm transition-all active:scale-[0.98] ${
+              className={`min-h-[48px] flex-[1_1_7em] py-[6px] rounded-xl font-bold text-sm transition-all active:scale-[0.98] ${
                 isInCompare
                   ? 'bg-[rgba(78,169,109,0.12)] text-[var(--brand-leaf-deep)] hover:bg-[rgba(78,169,109,0.18)]'
                   : canAddToCompare

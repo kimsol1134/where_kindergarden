@@ -40,7 +40,7 @@ export const TOAST_MANUAL_DISMISS_DELAY = 300;
 
 /** 기관 유형별 라벨 및 스타일 */
 export const TYPE_STYLES = {
-  public: { label: '국공립', className: 'text-emerald-600 bg-emerald-50' },
-  private: { label: '사립', className: 'text-indigo-600 bg-indigo-50' },
+  public: { label: '국공립', className: 'text-emerald-800 bg-emerald-50' },
+  private: { label: '사립', className: 'text-indigo-800 bg-indigo-50' },
   home: { label: '가정', className: 'text-gray-600 bg-gray-100' },
 } as const;

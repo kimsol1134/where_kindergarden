@@ -137,7 +137,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
     estimateSize: () => 255,
     getItemKey: index => results[index]?.kindercode ?? index,
     overscan: 5, // Render 5 extra items above/below viewport
-    paddingEnd: compareBarHeight,
+    scrollPaddingEnd: compareBarHeight,
   });
 
   useEffect(() => {
@@ -169,7 +169,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
         removeItem(kindergarten.kindercode);
         showToast('비교 목록에서 뺐어요', 'success');
       } else if (requestAdd(kindergarten) === 'added') {
-        showToast(`비교 목록에 추가했어요 (${compareItemCount + 1}/3)`, 'success');
+        showToast(`비교에 담았어요 (${compareItemCount + 1}/3)`, 'success');
       }
     },
     [isInCompare, removeItem, requestAdd, showToast, compareItemCount]
@@ -192,27 +192,27 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
       id="listPanel"
     >
       {/* List Header */}
-      <div className="px-5 py-4 border-b border-[rgba(203,188,174,0.12)] flex justify-between items-end bg-white">
-        <div>
-          <h1 className="text-lg font-bold text-[var(--brand-ink)]">
+      <div className="school-list-header flex shrink-0 items-center justify-between gap-[6px] border-b border-slate-100 bg-white px-[10px] py-[6px] md:px-5 md:py-4">
+        <div className="school-result-count min-w-0">
+          <h1 className="truncate text-base font-bold md:text-lg text-[var(--brand-ink)]">
             주변 유치원 <span className="text-[var(--brand-leaf)]">{results.length}</span>곳
           </h1>
-          <p className="text-xs text-[var(--brand-ink-soft)] mt-1">
+          <p className="truncate text-xs text-[var(--brand-ink-soft)] mt-1">
             {keyword ? '‘' + keyword + '’ 검색' : '거리 기준은 직선거리예요'}
             {/* 필터로 인해 결과가 줄어든 경우 안내 표시 */}
             {totalCount > results.length && (
-              <span className="ml-2 text-amber-600">
+              <span className="ml-2 text-amber-800">
                 (전체 {totalCount}곳 중 조건 적용)
               </span>
             )}
           </p>
         </div>
-        <div className="relative">
+        <div className="relative shrink-0">
           <select
             value={sortBy}
             onChange={handleSortChange}
             aria-label="정렬 기준"
-            className="appearance-none bg-[var(--brand-mist)] border border-[rgba(203,188,174,0.18)] rounded-xl pl-3 pr-7 py-1.5 text-xs text-[var(--brand-ink)] cursor-pointer hover:border-[rgba(203,188,174,0.24)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-leaf)] focus:border-[var(--brand-leaf)]"
+            className="min-h-[44px] max-w-full appearance-none bg-[var(--brand-mist)] border border-[rgba(203,188,174,0.18)] rounded-xl pl-[9px] pr-[24px] py-[4px] text-xs text-[var(--brand-ink)] cursor-pointer hover:border-[rgba(203,188,174,0.24)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-leaf)] focus:border-[var(--brand-leaf)]"
           >
             {(Object.entries(SORT_LABELS) as [SortOption, string][]).map(([value, label]) => (
               <option key={value} value={value}>
@@ -220,8 +220,14 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
               </option>
             ))}
           </select>
-          <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-[var(--brand-ink-soft)]/60 pointer-events-none" />
+          <ChevronDown className="absolute right-[8px] top-1/2 -translate-y-1/2 size-[12px] text-[var(--brand-ink-soft)] pointer-events-none" />
         </div>
+        {mobileView === 'list' && (
+          <button onClick={onToggleMobileView}
+            className="flex min-h-[44px] shrink-0 items-center gap-[4px] rounded-xl bg-emerald-50 px-[10px] text-xs font-bold text-emerald-800 md:hidden">
+            <MapPin className="size-[16px]" /> 지도
+          </button>
+        )}
       </div>
 
       {relaxations.length > 0 || undoFilters?.after === filters || keyword ? (
@@ -240,7 +246,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
       {/* List Content */}
       <div
         ref={scrollContainerRef}
-        className="flex-1 overflow-y-auto p-4 bg-[var(--brand-mist)]"
+        className="school-results flex-1 overflow-y-auto p-[12px] md:p-4 bg-[var(--brand-mist)]"
       >
         {/* 로딩 상태 */}
         {isLoading && (
@@ -261,7 +267,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
         {/* 빈 상태 */}
         {!isLoading && !error && results.length === 0 && (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <SearchX className="h-12 w-12 text-[var(--brand-ink-soft)]/60 mb-4" />
+            <SearchX className="h-12 w-12 text-[var(--brand-ink-soft)] mb-4" />
             <p className="text-[var(--brand-ink-soft)] mb-4">
               {filters.radius}km 안에 {keyword ? '‘' + keyword + '’ 검색과 ' : ''}현재 조건에 맞는 원이 없어요.
             </p>
@@ -300,7 +306,7 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
               </div>
             )}
 
-            <p className="text-sm text-[var(--brand-ink-soft)]/60 mt-4">
+            <p className="text-sm text-[var(--brand-ink-soft)] mt-4">
               다른 주소나 동네로 다시 검색해보세요
             </p>
           </div>
@@ -361,16 +367,6 @@ export function KindergartenList({ mobileView, onToggleMobileView, panelWidth }:
         />
       )}
 
-      {/* 모바일 지도 탭 - 우측 중앙 플로팅 탭 (min 44px touch target) */}
-      {mobileView === 'list' && (
-        <button
-          onClick={onToggleMobileView}
-          className="md:hidden fixed right-0 top-1/2 -translate-y-1/2 bg-white/95 backdrop-blur-sm text-[var(--brand-ink)] pl-3 pr-3 min-h-[44px] rounded-l-full shadow-[0_2px_12px_rgba(129,136,97,0.08)] border border-r-0 border-[rgba(203,188,174,0.18)] flex items-center gap-1 font-medium text-xs z-50 active:scale-95 transition-transform"
-        >
-          <MapPin className="w-4 h-4 text-[var(--brand-leaf)]" />
-          <span className="text-[11px] text-[var(--brand-ink-soft)]">지도</span>
-        </button>
-      )}
     </aside>
   );
 }
@@ -407,13 +403,13 @@ function KindergartenCard({
 
   return (
     <div
-      className={`bg-white rounded-2xl p-5 shadow-[0_2px_8px_rgba(129,136,97,0.04)] relative group cursor-pointer transition-all hover:shadow-[0_8px_24px_rgba(129,136,97,0.08)] hover:-translate-y-0.5 ${
+      className={`bg-white rounded-2xl p-[16px] md:p-5 shadow-[0_2px_8px_rgba(129,136,97,0.04)] relative group cursor-pointer transition-all hover:shadow-[0_8px_24px_rgba(129,136,97,0.08)] hover:-translate-y-0.5 ${
         isSelected
           ? 'border-2 border-[var(--brand-leaf)] z-10'
           : 'border border-[rgba(203,188,174,0.12)] hover:border-[rgba(78,169,109,0.24)]'
       }`}
     >
-      <div className="absolute top-5 right-5 z-10">
+      <div className="absolute top-[12px] right-[12px] z-10">
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -421,8 +417,8 @@ function KindergartenCard({
           }}
           className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-colors ${
             isFavorite
-              ? 'text-red-500 hover:text-red-600'
-              : 'text-[var(--brand-ink-soft)]/60 bg-[var(--brand-mist)] hover:text-red-500 hover:bg-red-50'
+              ? 'text-red-800 hover:text-red-900'
+              : 'text-[var(--brand-ink-soft)] bg-[var(--brand-mist)] hover:text-red-800 hover:bg-red-50'
           }`}
           title={isFavorite ? '찜 해제' : '찜하기'}
           aria-label={kindergarten.name + (isFavorite ? ' 찜 해제' : ' 찜하기')}
@@ -440,7 +436,7 @@ function KindergartenCard({
               {typeStyle.label}
             </span>
           </div>
-          <h3 className="font-bold text-[var(--brand-ink)] text-xl tracking-tight leading-snug pr-8">
+          <h3 className="font-bold text-[var(--brand-ink)] text-xl tracking-tight leading-snug pr-[46px]">
             <button onClick={onClick} className="text-left after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-emerald-700">
               {kindergarten.name}
             </button>
@@ -450,7 +446,7 @@ function KindergartenCard({
         {/* 주요 정보 */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-700 font-medium">
           <div className="flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5 text-[var(--brand-ink-soft)]/60" />
+            <MapPin className="w-3.5 h-3.5 text-[var(--brand-ink-soft)]" />
             <span>{kindergarten.distance.toFixed(1)}km</span>
           </div>
           <div className="w-0.5 h-3 bg-[rgba(203,188,174,0.18)]" />
@@ -463,7 +459,7 @@ function KindergartenCard({
         {/* 태그들 */}
         <div className="flex gap-1.5 flex-wrap mt-1">
           {vacancyCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-rose-50 border border-rose-100 text-rose-600 text-xs font-medium">
+            <span className="px-2 py-1 rounded-md bg-rose-50 border border-rose-100 text-rose-800 text-xs font-medium">
               공식 결원 {vacancyCount}명
             </span>
           )}
@@ -473,15 +469,15 @@ function KindergartenCard({
             </span>
           )}
           {reviewCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-amber-50 border border-amber-100 text-amber-600 text-xs font-medium">
+            <span className="px-2 py-1 rounded-md bg-amber-50 border border-amber-100 text-amber-800 text-xs font-medium">
               후기 {reviewCount}건
             </span>
           )}
         </div>
 
         {/* 하단: 주소 + 비교함 버튼 */}
-        <div className="mt-2 pt-4 border-t border-[rgba(203,188,174,0.08)] flex items-center justify-between gap-4">
-          <div className="text-xs text-slate-600 line-clamp-2 break-keep flex-1 min-w-0 font-medium">
+        <div className="mt-2 pt-4 border-t border-[rgba(203,188,174,0.08)] flex flex-wrap items-center justify-between gap-[10px]">
+          <div className="text-xs text-slate-600 break-words flex-[1_1_8em] min-w-0 font-medium">
             {kindergarten.address}
           </div>
           

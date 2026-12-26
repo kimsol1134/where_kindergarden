@@ -108,7 +108,7 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
               <span className="font-semibold text-emerald-800">원문 확인</span>
             </div>
           </div>
-          <ExternalLink className="w-4 h-4 text-gray-300 group-hover:text-emerald-500 flex-shrink-0 mt-1 transition-colors" />
+          <ExternalLink className="w-4 h-4 text-gray-300 group-hover:text-emerald-800 flex-shrink-0 mt-1 transition-colors" />
         </div>
       </a>
       
@@ -119,7 +119,7 @@ export function ReviewLinkCard({ review, onDeleteSuggestion }: ReviewLinkCardPro
           title="삭제 제안"
           aria-label="잘못된 정보 정정·삭제 요청"
         >
-          <Trash2 className="w-3.5 h-3.5 text-red-400 hover:text-red-500" />
+          <Trash2 className="w-3.5 h-3.5 text-red-800 hover:text-red-900" />
         </button>
       )}
     </div>
