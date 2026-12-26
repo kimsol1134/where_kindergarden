@@ -1,182 +1,97 @@
 import { NextResponse } from 'next/server';
-import { supabase, checkRateLimit, getClientIp } from '@/lib/supabase';
-import type { ReviewSuggestion } from '@/types';
+import { submitSuggestion } from '@/lib/supabase';
+import { schoolPages } from '@/lib/school-pages';
+import { loadReviewLinkItems } from '@/lib/review-link-index';
+import type { ReviewSource, ReviewSuggestion } from '@/types';
 import { isSafeReviewUrl } from '@/lib/review-presentation';
 
-// Admin email to receive notifications
-const ADMIN_EMAIL = 'kimsol1134@naver.com';
+const maxBytes = 16_384;
+const sources: ReadonlySet<string> = new Set<ReviewSource>([
+  'studyholic', 'learns', 'naver_blog', 'naver_cafe', 'google', 'naver_place',
+  'starteacher', 'instagram', 'threads', 'x', 'facebook', 'other',
+]);
+
+function clean(value: unknown, max: number) {
+  if (typeof value !== 'string' || value.length > max || value.includes('\0')) return '';
+  return value.trim();
+}
+
+let reviews: ReturnType<typeof loadReviewLinkItems>['reviewsData'] | undefined;
+
+function validate(input: unknown): ReviewSuggestion | null {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
+  const row = input as Record<string, unknown>;
+  const kindergartenId = clean(row.kindergartenId, 50);
+  if (!kindergartenId || !schoolPages().has(kindergartenId)) return null;
+  const submitterEmail = clean(row.submitterEmail, 100);
+  if (row.submitterEmail !== undefined && row.submitterEmail !== '' &&
+      (!submitterEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitterEmail))) return null;
+  const base = { kindergartenId, submitterEmail: submitterEmail || undefined };
+  if (row.type === 'add') {
+    const url = clean(row.url, 2048);
+    const title = clean(row.title, 200);
+    const source = clean(row.source, 20);
+    if (!title || !sources.has(source) || /\s/.test(url) || !isSafeReviewUrl(url)) return null;
+    return { type: 'add', ...base, url, title, source: source as ReviewSource };
+  }
+  if (row.type === 'delete') {
+    const reviewId = clean(row.reviewId, 50);
+    const reason = clean(row.reason, 1000);
+    if (!reason || !reviewId) return null;
+    reviews ??= loadReviewLinkItems().reviewsData;
+    if (!reviews.reviews[kindergartenId]?.some(item => item.id === reviewId)) return null;
+    return { type: 'delete', ...base, reviewId, reason };
+  }
+  return null;
+}
+
+function failure(status: number, error: string) {
+  return NextResponse.json({ error }, { status });
+}
+
+async function readBody(request: Request) {
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const bytes = new Uint8Array(maxBytes);
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (size + value.byteLength > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      bytes.set(value, size);
+      size += value.byteLength;
+    }
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, size)));
+  } catch { return null; }
+  finally { reader.releaseLock(); }
+}
 
 export async function POST(request: Request) {
-  try {
-    // Get client IP for rate limiting
-    const clientIp = getClientIp(request);
-    
-    // Check rate limit
-    const rateLimitResult = await checkRateLimit(clientIp);
-    if (!rateLimitResult.allowed) {
-      return NextResponse.json(
-        { 
-          error: '제안 요청이 너무 많습니다. 잠시 후 다시 시도해주세요.',
-          retryAfter: rateLimitResult.resetAt.toISOString(),
-        },
-        { 
-          status: 429,
-          headers: {
-            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
-            'X-RateLimit-Reset': rateLimitResult.resetAt.toISOString(),
-          },
-        }
-      );
-    }
-
-    // Parse request body
-    const body: ReviewSuggestion = await request.json();
-
-    // Validate required fields
-    if (!body.type || !body.kindergartenId) {
-      return NextResponse.json(
-        { error: '필수 필드가 누락되었습니다.' },
-        { status: 400 }
-      );
-    }
-
-    // Validate based on type
-    if (body.type === 'add') {
-      if (!body.url || !body.title || !body.source) {
-        return NextResponse.json(
-          { error: 'URL, 제목, 출처는 필수입니다.' },
-          { status: 400 }
-        );
-      }
-
-      // Validate URL format
-      if (typeof body.url !== 'string' || !isSafeReviewUrl(body.url)) {
-        return NextResponse.json(
-          { error: '올바른 URL 형식이 아닙니다.' },
-          { status: 400 }
-        );
-      }
-    } else if (body.type === 'delete') {
-      if (!body.reviewId) {
-        return NextResponse.json(
-          { error: '삭제할 후기 ID가 필요합니다.' },
-          { status: 400 }
-        );
-      }
-    } else {
-      return NextResponse.json(
-        { error: '유효하지 않은 제안 유형입니다.' },
-        { status: 400 }
-      );
-    }
-
-    // Validate email format if provided
-    if (body.submitterEmail && !isValidEmail(body.submitterEmail)) {
-      return NextResponse.json(
-        { error: '올바른 이메일 형식이 아닙니다.' },
-        { status: 400 }
-      );
-    }
-
-    // Insert into Supabase
-    const { data: insertedData, error } = await supabase
-      .from('review_suggestions')
-      .insert({
-        type: body.type,
-        kindergarten_id: body.kindergartenId,
-        url: body.type === 'add' ? body.url : null,
-        title: body.type === 'add' ? body.title : null,
-        source: body.type === 'add' ? body.source : null,
-        review_id: body.type === 'delete' ? body.reviewId : null,
-        reason: body.reason || null,
-        submitter_email: body.submitterEmail || null,
-        submitter_ip: clientIp,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      console.error('Review proposal storage failed');
-      return NextResponse.json(
-        { error: '제안 저장 중 오류가 발생했습니다.' },
-        { status: 500 }
-      );
-    }
-
-    // Send email notification to admin
-    await sendEmailNotification(body, insertedData?.id);
-
-    return NextResponse.json(
-      { 
-        success: true, 
-        message: body.type === 'add' 
-          ? '후기 추가 제안이 접수되었습니다. 검토 후 반영됩니다.'
-          : '후기 삭제 제안이 접수되었습니다. 검토 후 처리됩니다.',
-      },
-      { 
-        status: 201,
-        headers: {
-          'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
-        },
-      }
-    );
-  } catch {
-    console.error('Review proposal failed');
-    return NextResponse.json(
-      { error: '서버 오류가 발생했습니다.' },
-      { status: 500 }
-    );
+  if (process.env.NEXT_PUBLIC_REVIEW_SUGGESTIONS_API !== 'enabled') {
+    return failure(503, '웹 내 제안 접수를 사용할 수 없습니다.');
   }
-}
-
-function isValidEmail(email: string): boolean {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
-}
-
-async function sendEmailNotification(
-  suggestion: ReviewSuggestion,
-  suggestionId?: string
-): Promise<void> {
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+    return failure(415, '요청 형식을 확인해 주세요.');
+  }
+  if (Number(request.headers.get('content-length')) > maxBytes) return failure(413, '요청이 너무 큽니다.');
   try {
-    const subject = suggestion.type === 'add'
-      ? `[우리동네유치원] 새 후기 추가 제안`
-      : `[우리동네유치원] 후기 삭제 제안`;
-
-    const bodyText = suggestion.type === 'add'
-      ? `
-새로운 후기 추가 제안이 접수되었습니다.
-
-📋 제안 ID: ${suggestionId || 'N/A'}
-🏫 유치원 ID: ${suggestion.kindergartenId}
-📎 URL: ${suggestion.url}
-📝 제목: ${suggestion.title}
-📂 출처: ${suggestion.source}
-💬 메모: ${suggestion.reason || '없음'}
-📧 제출자 이메일: ${suggestion.submitterEmail || '미제공'}
-
-Supabase 대시보드에서 확인하세요:
-https://supabase.com/dashboard/project/qektqbhrfynnwixsewqs/editor/table/review_suggestions
-      `.trim()
-      : `
-후기 삭제 제안이 접수되었습니다.
-
-📋 제안 ID: ${suggestionId || 'N/A'}
-🏫 유치원 ID: ${suggestion.kindergartenId}
-🗑️ 삭제 대상 후기 ID: ${suggestion.reviewId}
-💬 삭제 사유: ${suggestion.reason || '없음'}
-📧 제출자 이메일: ${suggestion.submitterEmail || '미제공'}
-
-Supabase 대시보드에서 확인하세요:
-https://supabase.com/dashboard/project/qektqbhrfynnwixsewqs/editor/table/review_suggestions
-      `.trim();
-
-    // Email integration placeholder — connect to email service (e.g. Resend) when ready
-    void subject;
-    void bodyText;
-    
-  } catch (emailError) {
-    // Don't fail the request if email fails
-    console.error('Email notification error:', emailError);
+    const body = validate(await readBody(request));
+    if (!body) return failure(400, '대상 원과 후기, 필수 입력 항목을 확인해 주세요.');
+    const result = await submitSuggestion(request, body);
+    const headers = { 'X-RateLimit-Remaining': String(result.remaining), 'X-RateLimit-Reset': result.resetAt.toISOString() };
+    if (!result.accepted) {
+      return NextResponse.json({
+        error: '제안 요청이 너무 많습니다. 다음 정각 이후 다시 시도해 주세요.',
+        retryAfter: result.resetAt.toISOString(),
+      }, { status: 429, headers });
+    }
+    return NextResponse.json({ success: true, message: '제안이 접수되었습니다. 검토 후 처리됩니다.' },
+      { status: 201, headers });
+  } catch {
+    return failure(503, '제안 접수를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.');
   }
 }
