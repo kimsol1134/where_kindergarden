@@ -100,4 +100,4 @@ PY_SCHEMES
     dispose_simulator
   done
 done
-printf 'Native build, package tests and four QA journeys finished. Inspect the 16 screenshots and VoiceOver order in %s\n' "$results"
+printf 'Native build, package tests and four QA journeys finished. Inspect the 20 screenshots and VoiceOver order in %s\n' "$results"

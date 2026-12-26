@@ -53,6 +53,8 @@ final class ParentJourneyTests: XCTestCase {
         let mode = app.buttons["search.switchLayout"]
         XCTAssertTrue(mode.waitForExistence(timeout: 10))
         if mode.label.contains("목록만") { tap(mode, scroll: false) }
+        XCTAssertTrue(button("search.school.").waitForExistence(timeout: 8))
+        snapshot("00-school-list")
         // This step also exercises the separately hosted results sheet on standard type.
         tap(button("search.school."))
         XCTAssertTrue(app.buttons["detail.close"].waitForExistence(timeout: 4))
