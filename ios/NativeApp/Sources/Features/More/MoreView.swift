@@ -87,8 +87,8 @@ public struct MoreView: View {
                         StatRow(title: "후기 목록 대조", value: PublicDataManifest.dateLabel(viewModel.manifest?.reviews?.catalogReconciledAt))
                         StatRow(title: "후기 목록 버전", value: reviewVersionText)
                         StatRow(title: "유보통합포털 결원 수집", value: PublicDataManifest.dateLabel(viewModel.vacancyVersion))
-                        if let next = viewModel.vacancyAvailability?.nextOpensOn {
-                            StatRow(title: "공개 예정일", value: next)
+                        if let period = viewModel.vacancyAvailability {
+                            StatRow(title: "결원 공개", value: period.announcement())
                         }
                         StatRow(title: "지도", value: "카카오맵 · Apple 지도")
                         if viewModel.catalogRefreshFailed || viewModel.catalogNeedsUpdate {

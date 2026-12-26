@@ -1,11 +1,14 @@
 import Domain
+import Foundation
 import Models
 import Services
 
 @MainActor
 extension VacancyProviding {
-    func publicationLabel(for id: String) -> String {
-        if vacancyData?.availability?.isOutsidePublicationPeriod == true { return "공개 기간 종료" }
+    func publicationLabel(for id: String, at now: Date = Date()) -> String {
+        if let availability = vacancyData?.availability, availability.isOutsidePublicationPeriod {
+            return availability.statusLabel(at: now)
+        }
         if isExpired { return "갱신 필요" }
         if let record = vacancy(for: id) { return "\(record.vacancyCount)명" }
         if isLoading { return "확인 중" }

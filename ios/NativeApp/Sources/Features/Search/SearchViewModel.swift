@@ -53,6 +53,7 @@ public final class SearchViewModel {
     public private(set) var catalogError: String?
     public private(set) var reviewsError: String?
     public private(set) var vacancyError: String?
+    public private(set) var nextVacancyCheck: Date?
     public private(set) var locationError: String?
 
     public private(set) var locationPermissionState: LocationPermissionState
@@ -540,6 +541,8 @@ public final class SearchViewModel {
         if let error = vacancyRepo.error {
             vacancyError = error
         }
+        nextVacancyCheck = VacancyDataset.nextCheck(for: vacancyRepo.vacancyData, checkedAt: Date(),
+                                                    failed: vacancyRepo.error != nil)
     }
 
     // MARK: - Search Text

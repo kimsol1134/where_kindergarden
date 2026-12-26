@@ -450,6 +450,7 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
             key={key}
             onClick={() => handleToggleFilter(key)}
             aria-pressed={filters[key] === true}
+            aria-describedby={key === 'hasVacancy' ? 'disclosed-capacity-note' : undefined}
             className={`flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-full border text-xs font-medium whitespace-nowrap ${
               filters[key] === true ? CHIP_ACTIVE : CHIP_INACTIVE
             }`}
@@ -461,6 +462,10 @@ export function SearchHeader({ onLocate, locating: isGeoLoading }: { onLocate: (
         </div>
       </div>
 
+      <p id="disclosed-capacity-note" className={filters.hasVacancy
+        ? 'bg-amber-50 px-4 py-2 text-sm leading-relaxed text-amber-950' : 'sr-only'}>
+        공시 당시 현원이 정원보다 적었던 곳이에요. 지금 모집하는지는 원에 확인하세요.
+      </p>
       <ResumeRow />
       <AreaPicker onPick={() => { if (!keyword) clearSelection(); else setOpen(false); }} />
 

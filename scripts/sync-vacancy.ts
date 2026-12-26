@@ -29,7 +29,7 @@ const DETAIL_URL = `${BASE_URL}/selectPreschVacancyInfoList.do`;
 const REQUEST_DELAY_MS = 150;
 const REQUEST_TIMEOUT_MS = 30_000;
 const MAX_REQUEST_ATTEMPTS = 3;
-const MIN_DETAIL_COVERAGE = 0.98;
+const MIN_DETAIL_COVERAGE = 1;
 const INTERMEDIATE_CA_URL = 'http://public.wisekey.com/crt/tsrsasecureca2.cer';
 const INTERMEDIATE_CA_COMMON_NAME = 'TuringSign RSA Secure CA 2';
 const INTERMEDIATE_CA_SHA256 =
@@ -665,7 +665,7 @@ async function main(): Promise<void> {
   if (!options.isDryRun) {
     if (options.publishPublic) {
       const completedAt = new Date();
-      verifiedPublication(completedAt, options.aidYear, periods);
+      dataset.publicationPeriod = verifiedPublication(completedAt, options.aidYear, periods);
       assertPublishableVacancy(dataset, completedAt, SIGUNGU_CODES.length);
     }
     writeJsonFiles(dataset, options);

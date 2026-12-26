@@ -100,6 +100,8 @@ export function CompareGrid({ items, readOnly = false, example = false }: Compar
           공시 시간과 실제 돌봄 자격, 차량 시간은 다를 수 있어요. 실제 모집 여부는 원에 확인하세요.
         </p>
         {showDifferences && <p role="status" className="text-emerald-900">거리·시간·통학차량·결원은 계속 표시해요. 같은 항목 {rows.length - visible.length}개를 숨겼어요.</p>}
+        {error && <button type="button" onClick={() => void loadData(true)}
+          className="min-h-11 font-bold text-emerald-800 underline">결원 정보 다시 확인</button>}
         <DataSourceNote />
         <button aria-pressed={compact} onClick={() => setCompact(value => !value)} className="min-h-11 font-bold text-emerald-800 underline">
           {compact ? '표로 보기' : '원별로 읽기'}

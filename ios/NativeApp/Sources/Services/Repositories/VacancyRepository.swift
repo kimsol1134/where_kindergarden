@@ -12,11 +12,16 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
 
     private let now: @Sendable () -> Date
     private var observationDate: Date?
+    private var publicationWindow: Range<Date>?
     public var isExpired: Bool {
+        // Re-evaluate mounted comparison/detail/list views as a refresh starts,
+        // even when a network error will leave the underlying snapshot unchanged.
+        _ = isLoading
         guard let data = vacancyData, data.availability == nil, !data.items.isEmpty else { return false }
-        guard let observationDate else { return true }
-        let age = now().timeIntervalSince(observationDate)
-        return age < -300 || age > 72 * 3_600 || String(PublicDataManifest.koreanDate(now()).prefix(4)) != data.aidYear
+        let instant = now()
+        guard let observationDate, publicationWindow?.contains(instant) == true else { return true }
+        let age = instant.timeIntervalSince(observationDate)
+        return age < -300 || age > 72 * 3_600
     }
 
     private let cacheURL: URL?
@@ -101,6 +106,13 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
 
     private func replace(with data: VacancyDataset) {
         observationDate = PublicDataManifest.timestamp(data.version)
+        if let period = data.publicationPeriod, let start = PublicDataManifest.timestamp(period.opensOn),
+           let last = PublicDataManifest.timestamp(period.closesOn), start < last {
+            // The portal publishes through the inclusive last Korean calendar day.
+            publicationWindow = start..<last.addingTimeInterval(86_400)
+        } else {
+            publicationWindow = nil
+        }
         vacancyData = data
     }
 

@@ -7,7 +7,7 @@ is the machine-readable status used to block stale or partial publication.
 | --- | --- | --- | --- | --- |
 | Kindergarten disclosure | 유치원알리미 official disclosure + identifier registry | 14 days | `weekly-catalog-refresh.yml` | complete component coverage; published rows keep official IDs; operating-registry join ≥ 99% (휴원·폐원 omitted) |
 | Region codes | 유치원알리미 official region-code table | 14 days | `weekly-catalog-refresh.yml` | official row set and required current codes |
-| Vacancy | 처음학교로 live vacancy pages | 72 hours | `daily-vacancy-refresh.yml` | all regions, at least 98% detail coverage |
+| Vacancy | 처음학교로 live vacancy pages | 72 hours | `daily-vacancy-refresh.yml` | all districts and every positive row, with matching age-group totals and a verified publication window |
 | Review links | Published review catalog + Naver discovery | discovery twice monthly; published content target 30 days | `semimonthly-review-discovery.yml`, `review-verification-incremental.yml` | strict candidate filter; removals and new publication remain human-approved |
 
 Review discovery is intentionally not allowed to publish search hits directly.
@@ -70,3 +70,9 @@ host; it never disables TLS verification globally.
 - Use `pnpm exec tsx scripts/merge-sigungu-to-region.ts --dry-run` before a regional merge. Explicitly rejected or pending content, unsafe URLs, unsupported access modes and mismatched institution IDs should interrupt publication. Older records can omit access and approval metadata. Omission never establishes public access or the author's identity.
 - Use `pnpm exec tsx scripts/audit-review-access.ts "$PRIVATE_OUTPUT"` in a new, private directory. The CSVs are blank work queues for access coverage, identity conflicts and a reproducible sample of 100 links. Re-running with the same path overwrites those files. Verify the actual institution, address, date and logged-out access manually before recording the results. A shared URL or changed name is a reason to verify the source, not grounds for automatic removal.
 - The static web export includes a count file and 64 small groups spread across regions. They use the same validated review index as the public directory. Search loads counts, details fetch a group, and the full archive remains available on errors. Group checks verify dates, counts and, if Web Crypto is available, the exported digest. Use `pnpm exec tsx scripts/verify-review-export.ts` and `pnpm exec tsx scripts/verify-school-pages.ts` after `pnpm build` to verify the actual files in `out/`. These checks do not establish live access or crawlability.
+
+### Official vacancy reopening
+
+The live file must include `publicationPeriod` with `opensOn`, `closesOn` and the central admissions portal announcement source. The collector obtains that window when public publication is explicitly enabled. An education-office announcement alone is provisional. Nonpublic test output is never a valid substitute for the live file. Run the collector, validator and clients with compatible schemas before reopening.
+
+The KST start and completion dates must match, all districts must succeed, and every positive school must have reconciled detail rows. The web and iOS clients reject active files without this proof, including older cached active records. A closure still contains no live counts. The last day ends at midnight KST even if the snapshot is less than 72 hours old. The client displays a verification notice until a valid new publication is available. If the official district list changes, review the native count and the iOS release before enabling that year's data. The original archived snapshot remains historical and is never used as the live source.

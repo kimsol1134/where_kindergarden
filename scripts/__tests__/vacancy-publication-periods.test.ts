@@ -1,7 +1,13 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { SIGUNGU_CODES } from '../data/sigungu-codes';
 import { parseOfficialVacancyPeriod, publicationPeriods, vacancyClosure } from '../data/vacancy-publication-periods';
 
 describe('official vacancy publication periods in Korea', () => {
+  it('checks that the native completeness threshold agrees with the official district list', () => {
+    const models = readFileSync('ios/NativeApp/Sources/Models/VacancyModels.swift', 'utf8');
+    expect(Number(models.match(/static let expectedRegions = (\d+)/)?.[1])).toBe(SIGUNGU_CODES.length);
+  });
   it('uses a newly announced year from the labelled portal schedule', () => {
     const html = '<p>2028년 03월 06일(월)~&nbsp; 10월 06일(금)</p><b>결원 정보 안내 기간 입니다.</b>';
     const period = parseOfficialVacancyPeriod(html, '2028');
@@ -60,6 +66,8 @@ describe('safe reopening', () => {
       startedAt: '2027-03-02T00:01:00Z', completedAt: now.toISOString(),
     };
     const data = {
+      publicationPeriod: { opensOn: '2027-03-02', closesOn: '2027-10-08',
+        source: 'https://www.go-firstschool.go.kr/PAMS_SS/selectHm10mGridList.do' },
       version: quality.completedAt, quality, aidYear: '2027', source: 'test', items: { a: item }, totalCount: 1, positiveCount: 1,
     };
     expect(() => assertPublishableVacancy(data, now, 1)).not.toThrow();

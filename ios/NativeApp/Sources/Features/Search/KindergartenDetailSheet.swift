@@ -277,10 +277,10 @@ struct KindergartenDetailSheet: View {
         DetailSectionCard(title: "공식 결원정보") {
             VStack(alignment: .leading, spacing: 10) {
                 if let availability = vacancyAvailability, availability.isOutsidePublicationPeriod {
-                    Text("공개 기간 종료").font(.headline)
+                    Text(availability.statusLabel()).font(.headline)
                     Text(availability.announcement()).font(.subheadline).foregroundStyle(slateBlue)
                 } else if vacancyIsExpired {
-                    Text("최근 72시간 내 결원 자료가 없어 인원 표시를 보류했어요.").font(.subheadline)
+                    Text("공개 기간이 아니거나 확인 후 72시간이 지나 인원 표시를 보류했어요.").font(.subheadline)
                 } else if let summary = vacancySummary {
                     Text("공시 결원 \(summary.vacancyCount)명").font(.headline)
                     ForEach(summary.detail) { row in

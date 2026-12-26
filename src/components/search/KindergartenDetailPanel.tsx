@@ -621,7 +621,9 @@ export function KindergartenDetailPanel({
               </div>
             ) : vacancyError ? (
               <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-5 text-sm text-red-800">
-                {vacancyError}
+                <p role="status">공식 결원 자료를 확인하지 못했어요. 원에 문의하거나 다시 시도해 주세요.</p>
+                <button type="button" onClick={() => void loadVacancyData(true)}
+                  className="min-h-11 font-semibold underline">결원 정보 다시 확인</button>
               </div>
             ) : vacancyData?.availability?.status === 'outside_publication_period' ? (
               <div className="rounded-xl border border-[rgba(203,188,174,0.18)] bg-[var(--brand-mist)] px-4 py-5">
@@ -638,7 +640,7 @@ export function KindergartenDetailPanel({
                   target="_blank" rel="noopener noreferrer">유보통합포털에서 모집 일정 확인</a>
               </div>
             ) : vacancyData && isExpired(vacancyData) ? (
-              <p className="text-sm text-amber-800">결원 자료를 갱신해야 해요. 마지막 수집일 {vacancyData.version.slice(0, 10)}</p>
+              <p className="text-sm text-amber-800">결원 자료를 갱신해야 해요. 마지막 수집일 {koreanDay(new Date(vacancyData.version))}</p>
             ) : vacancySummary && vacancySummary.vacancyCount > 0 ? (
               <div className="space-y-4">
                 <div className="rounded-xl border border-rose-100 bg-rose-50 px-4 py-4">

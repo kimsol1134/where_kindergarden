@@ -1,11 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useVacancyStore } from '../vacancyStore';
+import { connectVacancyUpdates, useVacancyStore, vacancyRecheckAt } from '../vacancyStore';
 import type { VacancyDataset } from '@/types';
 
 const mockVacancyData: VacancyDataset = {
   version: '2026-03-17T00:00:00.000Z',
   source: 'https://www.go-firstschool.go.kr/PAMS_SS',
   aidYear: '2026',
+  publicationPeriod: { opensOn: '2026-03-03', closesOn: '2026-10-08',
+    source: 'https://www.go-firstschool.go.kr/PAMS_SS/selectHm10mGridList.do' },
+  quality: {
+    status: 'complete', regionsFailed: 0, regionsRequested: 261, regionsSucceeded: 261, listCompleteness: 1,
+    detailCoverage: 1, detailRequested: 1, detailSucceeded: 1, detailFailed: 0, failures: [],
+    startedAt: '2026-03-16T23:50:00Z', completedAt: '2026-03-17T00:00:00.000Z',
+  },
   totalCount: 2,
   positiveCount: 1,
   items: {
@@ -47,6 +54,7 @@ describe('useVacancyStore', () => {
     vi.setSystemTime(new Date('2026-03-17T08:00:00Z'));
     useVacancyStore.setState({
       data: null,
+      checkedAt: null,
       isLoaded: false,
       isLoading: false,
       error: null,
@@ -113,11 +121,70 @@ describe('useVacancyStore', () => {
     });
   });
 
+  it('rechecks an open page at KST midnight, hides expired results and removes listeners', async () => {
+    vi.useRealTimers();
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-03-17T14:59:59.900Z'));
+    const lastDay = { ...mockVacancyData, publicationPeriod: {
+      ...mockVacancyData.publicationPeriod!, closesOn: '2026-03-17',
+    } };
+    const network = vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: true, json: async () => lastDay,
+    } as Response);
+    const stop = connectVacancyUpdates();
+    try {
+      expect(network).not.toHaveBeenCalled();
+      await useVacancyStore.getState().loadData();
+      expect(useVacancyStore.getState().hasOfficialVacancy('K001')).toBe(true);
+      document.dispatchEvent(new Event('visibilitychange'));
+      await vi.advanceTimersByTimeAsync(99);
+      expect(network).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(network).toHaveBeenCalledTimes(2);
+      expect(useVacancyStore.getState().getByKindergartenId('K001')).toBeNull();
+      expect(vacancyRecheckAt(lastDay, Date.now(), false)).toBe(Date.now() + 6 * 3_600_000);
+    } finally { stop(); }
+    await vi.advanceTimersByTimeAsync(7 * 3_600_000);
+    window.dispatchEvent(new Event('pageshow'));
+    expect(network).toHaveBeenCalledTimes(2);
+  });
+
+  it('does not let a remote or local active file replace an equally dated closure', async () => {
+    const closed: VacancyDataset = {
+      ...mockVacancyData, availability: {
+        status: 'outside_publication_period', nextOpensOn: '2027-03-02', closedAfter: '2026-03-17',
+        scheduleSource: 'source', archivePath: 'archive', archiveSha256: 'test',
+      },
+      publicationPeriod: undefined, quality: undefined, totalCount: 0, positiveCount: 0, items: {},
+    };
+    useVacancyStore.setState({ data: closed, isLoaded: true, checkedAt: Date.now() });
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, json: async () => mockVacancyData } as Response);
+    await useVacancyStore.getState().loadData(true);
+    expect(useVacancyStore.getState().data).toBe(closed);
+    expect(useVacancyStore.getState().getByKindergartenId('K001')).toBeNull();
+    expect(useVacancyStore.getState().error).toContain('이전 결원 자료');
+  });
+
+  it('schedules an expiry just over 72 hours and attempts recovery when connectivity returns', async () => {
+    const edge = Date.parse(mockVacancyData.version) + 72 * 3_600_000;
+    expect(vacancyRecheckAt(mockVacancyData, edge - 60_000, false)).toBe(edge + 1);
+    const network = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce({ ok: false, status: 500 } as Response)
+      .mockResolvedValueOnce({ ok: false, status: 503 } as Response)
+      .mockResolvedValueOnce({ ok: true, json: async () => mockVacancyData } as Response);
+    const stop = connectVacancyUpdates();
+    try {
+      await useVacancyStore.getState().loadData();
+      expect(useVacancyStore.getState().error).toContain('503');
+      window.dispatchEvent(new Event('online'));
+      await useVacancyStore.getState().loadPromise;
+      expect(network).toHaveBeenCalledTimes(3);
+      expect(useVacancyStore.getState().error).toBeNull();
+      expect(useVacancyStore.getState().hasOfficialVacancy('K001')).toBe(true);
+    } finally { stop(); }
+  });
+
   describe('getters', () => {
-    afterEach(() => { vi.useRealTimers(); });
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date('2026-03-17T08:00:00Z'));
+    beforeEach(() => {
       useVacancyStore.setState({
         data: mockVacancyData,
         isLoaded: true,

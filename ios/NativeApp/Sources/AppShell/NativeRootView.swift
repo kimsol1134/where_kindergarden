@@ -8,6 +8,7 @@ import SwiftUI
 @MainActor
 public struct NativeRootView: View {
     private static let shareProcess = UUID()
+    @Environment(\.scenePhase) private var scenePhase
     @State private var router: AppRouter
     @State private var searchVM: SearchViewModel
     @State private var compareVM: CompareViewModel
@@ -145,6 +146,13 @@ public struct NativeRootView: View {
             async let services: Void = initializeServices()
             async let bootstrap: Void = searchVM.bootstrapIfNeeded()
             _ = await (services, bootstrap)
+        }
+        .task(id: scenePhase == .active ? searchVM.nextVacancyCheck : nil) {
+            guard scenePhase == .active, let due = searchVM.nextVacancyCheck else { return }
+            do { try await Task.sleep(for: .seconds(max(0, due.timeIntervalSinceNow))) }
+            catch { return }
+            guard !Task.isCancelled else { return }
+            await searchVM.loadVacancy()
         }
         .onAppear {
             DeviceStability.shared.resume()
