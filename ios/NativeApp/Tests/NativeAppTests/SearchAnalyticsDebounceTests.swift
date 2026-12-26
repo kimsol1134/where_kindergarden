@@ -147,7 +147,8 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
     private func makeViewModel(
         kindergartens: [KindergartenRaw],
         analytics: MockAnalytics,
-        provider: CurrentLocationProviding? = nil
+        provider: CurrentLocationProviding? = nil,
+        remote: (any RemoteLocationSuggesting)? = nil
     ) -> SearchViewModel {
         SearchViewModel(
             kindergartenRepo: StubKindergartenRepo(kindergartens: kindergartens),
@@ -157,11 +158,12 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
             favoriteRepo: StubFavoriteRepo(),
             recentSearchRepo: StubRecentSearchRepo(),
             locationProvider: provider ?? StubLocationProvider(),
-            remoteSearchService: StubRemoteSearch(),
+            remoteSearchService: remote ?? StubRemoteSearch(),
             analytics: analytics,
             router: AppRouter(),
             persistence: NativeAppPersistence(store: InMemoryNativeAppStore()),
             configuration: NativeAppConfiguration(kakaoAppKey: nil),
+            searchDebounceDuration: remote == nil ? .milliseconds(300) : .zero,
             searchAnalyticsDebounce: debounce
         )
     }
@@ -172,6 +174,58 @@ final class SearchAnalyticsDebounceTests: XCTestCase {
     }
 
     // MARK: - Tests
+
+    /// Intentionally ignores cancellation like some callback-based geocoders.
+    private actor ReorderedSearch: RemoteLocationSuggesting {
+        nonisolated let isConfigured = true
+        nonisolated let unavailableMessage = ""
+        private var requests: [(String, CheckedContinuation<RemoteLocationSearchResult, Never>)] = []
+        private var finished = 0
+        func suggestions(for query: String, near origin: Coordinates?) async -> RemoteLocationSearchResult {
+            let result = await withCheckedContinuation { requests.append((query, $0)) }
+            finished += 1
+            return result
+        }
+
+        func hasStarted(_ count: Int) -> Bool { requests.count == count }
+        func hasFinished(_ count: Int) -> Bool { finished == count }
+
+        func resolveLast() {
+            guard let (query, continuation) = requests.popLast() else { return }
+            let suggestion = SearchSuggestion(id: "\(requests.count)", kind: .address, title: query,
+                subtitle: nil, coordinates: Coordinates(lat: 37.5, lng: 127))
+            continuation.resume(returning: RemoteLocationSearchResult(suggestions: [suggestion]))
+        }
+    }
+
+    func testHundredReversedRemoteResultsIncludeRepeatedQueriesAndNeverReplaceLatest() async throws {
+        let remote = ReorderedSearch()
+        let vm = makeViewModel(kindergartens: [try makeKindergarten(kindercode: "A", name: "강남유치원")],
+                               analytics: MockAnalytics(), remote: remote)
+        let start = vm.userLocation
+        for i in 0..<100 {
+            vm.updateSearchText(i.isMultiple(of: 2) ? "강동" : "강남")
+            let deadline = ContinuousClock.now + .seconds(2)
+            while !(await remote.hasStarted(i + 1)) {
+                if ContinuousClock.now >= deadline {
+                    for _ in 0...i { await remote.resolveLast() }
+                    return XCTFail("Request did not start")
+                }
+                await Task.yield()
+            }
+        }
+        for _ in 0..<100 { await remote.resolveLast() }
+        let deadline = ContinuousClock.now + .seconds(2)
+        while !(await remote.hasFinished(100)) || vm.isSearchSuggestionsLoading {
+            if ContinuousClock.now >= deadline { return XCTFail("Results did not settle") }
+            await Task.yield()
+        }
+        await Task.yield()
+        XCTAssertEqual(vm.remoteSearchSuggestions.map(\.id), ["99"])
+        XCTAssertEqual(vm.searchText, "강남")
+        XCTAssertEqual(vm.results.map(\.kindercode), ["A"])
+        XCTAssertEqual(vm.userLocation, start)
+    }
 
     func testTypingHangulEmitsSingleSearchEvent() async throws {
         let analytics = MockAnalytics()

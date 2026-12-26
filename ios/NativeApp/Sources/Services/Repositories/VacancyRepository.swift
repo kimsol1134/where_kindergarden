@@ -19,16 +19,19 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
         return age < -300 || age > 72 * 3_600
     }
 
+    private let cacheURL: URL?
     private let decoder: JSONDecoder
     private let remoteLoader: (@Sendable () async throws -> Data)?
     private let localLoader: @Sendable () throws -> Data
 
     public init(
         decoder: JSONDecoder = JSONDecoder(),
+        cacheURL: URL? = nil,
         remoteLoader: (@Sendable () async throws -> Data)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         localLoader: @escaping @Sendable () throws -> Data
     ) {
+        self.cacheURL = cacheURL
         self.now = now
         self.decoder = decoder
         self.remoteLoader = remoteLoader
@@ -50,28 +53,50 @@ public final class VacancyRepository: VacancyProviding, @unchecked Sendable {
         error = nil
         defer { isLoading = false }
 
-        if let remoteLoader, let data = try? await remoteLoader(), let remote = try? await validated(data) {
-            if remote.availability != nil || observationDate == nil ||
-                (PublicDataManifest.timestamp(remote.version) ?? .distantPast) >= (observationDate ?? .distantPast) {
-                replace(with: remote)
-                return
+        if vacancyData == nil {
+            let instant = now()
+            let local = await Task.detached(priority: .utility) { [cacheURL, localLoader, decoder] in
+                let bundled = try? Self.validated(localLoader(), using: decoder, now: instant)
+                guard let cacheURL, let cached = try? Self.validated(Data(contentsOf: cacheURL), using: decoder, now: instant),
+                      Self.canReplace(bundled, with: cached) else { return bundled }
+                return cached
+            }.value
+            if let local { replace(with: local) }
+        }
+
+        if let remoteLoader {
+            do {
+                let data = try await remoteLoader()
+                let instant = now()
+                let previous = vacancyData
+                let next = try await Task.detached(priority: .utility) { [cacheURL, decoder] in
+                    let candidate = try Self.validated(data, using: decoder, now: instant)
+                    guard Self.canReplace(previous, with: candidate) else { throw ValidationError.inconsistent }
+                    if let cacheURL { try? data.write(to: cacheURL, options: .atomic) }
+                    return candidate
+                }.value
+                replace(with: next)
+            } catch {
+                if vacancyData != nil { self.error = "결원을 갱신하지 못해 이전 자료를 표시해요. 원에 확인해 주세요." }
             }
         }
-        guard vacancyData == nil else { return }
-        do {
-            let data = try await Task.detached { [localLoader] in try localLoader() }.value
-            replace(with: try await validated(data))
-        } catch {
-            self.error = "공식 결원 자료를 확인할 수 없어요. 원에 문의해 주세요."
-        }
+        if vacancyData == nil { error = "공식 결원 자료를 확인할 수 없어요. 원에 문의해 주세요." }
     }
 
-    private func validated(_ data: Data) async throws -> VacancyDataset {
-        try await Task.detached { [decoder] in
-            let dataset = try decoder.decode(VacancyDataset.self, from: data)
-            guard dataset == .empty || dataset.isConsistent else { throw ValidationError.inconsistent }
-            return dataset
-        }.value
+    nonisolated private static func canReplace(_ previous: VacancyDataset?, with next: VacancyDataset) -> Bool {
+        guard let date = PublicDataManifest.timestamp(next.version) else { return false }
+        guard let previousDate = PublicDataManifest.timestamp(previous?.version) else { return true }
+        // A cached positive count must never supersede an equally dated closure.
+        if previous?.availability != nil && next.availability == nil && date == previousDate { return false }
+        return date >= previousDate
+    }
+
+    nonisolated private static func validated(_ data: Data, using decoder: JSONDecoder, now: Date) throws -> VacancyDataset {
+        let dataset = try decoder.decode(VacancyDataset.self, from: data)
+        if dataset == .empty { return dataset }
+        guard dataset.isConsistent, let date = PublicDataManifest.timestamp(dataset.version),
+              date.timeIntervalSince(now) <= 300 else { throw ValidationError.inconsistent }
+        return dataset
     }
 
     private func replace(with data: VacancyDataset) {

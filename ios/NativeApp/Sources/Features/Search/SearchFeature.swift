@@ -1,4 +1,5 @@
 import Foundation
+import Domain
 import Models
 import Services
 import SwiftUI
@@ -189,9 +190,10 @@ public struct SearchHomeView: View {
             .animation(.spring(duration: 0.3, bounce: 0.12), value: isSearchPanelPresented)
             .task {
                 viewModel.refreshLocationPermissionState()
-                await viewModel.bootstrapIfNeeded()
+                async let bootstrap: Void = viewModel.bootstrapIfNeeded()
                 await primeCurrentDeviceLocationIfNeeded()
                 updateResultsDetent(preferredResultsDetentAfterSuggestionDismiss())
+                await bootstrap
             }
             .onChange(of: scenePhase) { _, nextPhase in
                 guard nextPhase == .active else { return }

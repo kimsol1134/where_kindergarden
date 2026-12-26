@@ -46,17 +46,40 @@ public struct CodableStoredValue<Value: Codable> {
         self.store = store
     }
 
+    // Mirror the current snapshot only. Never keep an older version after a
+    // deletion, and never duplicate location history or analytics state.
+    private var mirrorKey: String? {
+        switch key {
+        case .favorites, .compareSelection, .consultationQuestions, .consultationAppointments:
+            return key.rawValue + ".mirror"
+        default: return nil
+        }
+    }
+
     public func load(defaultValue: Value) -> Value {
         guard let data = store.data(forKey: key.rawValue) else {
+            // An absent primary key is a reset, not a decode failure.
+            if let mirrorKey, store.data(forKey: mirrorKey) != nil {
+                store.set(nil, forKey: mirrorKey)
+            }
             return defaultValue
         }
-
-        return (try? decoder.decode(Value.self, from: data)) ?? defaultValue
+        if let decoded = try? decoder.decode(Value.self, from: data) {
+            if let mirrorKey, store.data(forKey: mirrorKey) != data {
+                store.set(data, forKey: mirrorKey)
+            }
+            return decoded
+        }
+        guard let mirrorKey, let mirror = store.data(forKey: mirrorKey),
+              let recovered = try? decoder.decode(Value.self, from: mirror) else { return defaultValue }
+        store.set(mirror, forKey: key.rawValue)
+        return recovered
     }
 
     public func save(_ value: Value) {
-        let encoded = try? encoder.encode(value)
+        guard let encoded = try? encoder.encode(value) else { return }
         store.set(encoded, forKey: key.rawValue)
+        if let mirrorKey { store.set(encoded, forKey: mirrorKey) }
     }
 }
 

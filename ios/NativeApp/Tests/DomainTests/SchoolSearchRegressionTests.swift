@@ -68,6 +68,26 @@ final class SchoolSearchRegressionTests: XCTestCase {
         let origin = Coordinates(lat: 37.5665, lng: 126.9780)
         let index = SchoolSearchIndex(catalog: catalog)
         let useCase = SearchUseCase()
+        if ProcessInfo.processInfo.environment["SCHOOL_BENCHMARK_COLD"] == "1" {
+            // Host-side CPU regression signal, separate from the device launch metric.
+            var startup: [Double] = []
+            for _ in 0..<30 {
+                let start = ProcessInfo.processInfo.systemUptime
+                let rows = try decoder.decode([KindergartenRaw].self, from: Data(contentsOf: catalogURL))
+                let lookup = Dictionary(uniqueKeysWithValues: rows.map { ($0.kindercode, $0) })
+                let prepared = SchoolSearchIndex(catalog: rows)
+                let results = useCase.search(catalog: rows, location: origin, filters: SearchFilters(), query: "")
+                let suggestions = useCase.localSuggestions(query: "서울", catalog: rows, userLocation: origin, index: prepared)
+                startup.append((ProcessInfo.processInfo.systemUptime - start) * 1_000)
+                XCTAssertEqual(lookup.count, catalog.count)
+                XCTAssertFalse(results.isEmpty)
+                XCTAssertFalse(suggestions.isEmpty)
+            }
+            print("30 catalog reads + index + first queries p95 \(startup.sorted()[28]) ms (host, not device launch)")
+            #if !DEBUG
+            XCTAssertLessThan(startup.sorted()[28], 3_000)
+            #endif
+        }
         XCTAssertEqual(cases.count, 60)
         var misses: [String] = []
         var times: [Double] = []

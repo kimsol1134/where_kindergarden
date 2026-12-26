@@ -77,4 +77,32 @@ final class NativeVacancyTests: XCTestCase {
         XCTAssertEqual(repository.observationProperties(for: "school")["load_state"], .string("outside_publication_period"))
         XCTAssertNil(repository.observationProperties(for: "school")["has_vacancy"])
     }
+
+    @MainActor
+    func testPublicationClosureBeatsOldListingsEvenAfterOfflineRestart() async throws {
+        let cache = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: cache) }
+        let earlier = Data("""
+        {"version":"2026-10-07","source":"official","aidYear":"2026","totalCount":1,"positiveCount":1,
+         "items":{"A":{"kindercode":"A","aidYear":"2026","vacancyCount":1,"name":"A","address":"서울","detail":[]}}}
+        """.utf8)
+        let closed = Data("""
+        {"version":"2026-10-08","source":"official","aidYear":"2026","totalCount":0,"positiveCount":0,
+         "availability":{"status":"outside_publication_period","nextOpensOn":"2027-03-02"},"items":{}}
+        """.utf8)
+        let date = try XCTUnwrap(PublicDataManifest.timestamp("2026-10-09"))
+        let initial = VacancyRepository(cacheURL: cache, remoteLoader: { closed }, now: { date }, localLoader: { earlier })
+        await initial.load()
+        XCTAssertEqual(initial.publicationLabel(for: "A"), "공개 기간 종료")
+        for incoming in [Data(), earlier, Data(String(decoding: earlier, as: UTF8.self)
+            .replacingOccurrences(of: "2026-10-07", with: "2099-12-01").utf8)] {
+            let restart = VacancyRepository(cacheURL: cache, remoteLoader: { incoming },
+                                            now: { date }, localLoader: { earlier })
+            await restart.load()
+            XCTAssertNotNil(restart.error)
+            XCTAssertNil(restart.vacancy(for: "A"))
+            XCTAssertEqual(restart.publicationLabel(for: "A"), "공개 기간 종료")
+            XCTAssertEqual(try Data(contentsOf: cache), closed)
+        }
+    }
 }

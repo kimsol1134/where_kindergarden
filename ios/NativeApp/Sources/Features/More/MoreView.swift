@@ -95,6 +95,12 @@ public struct MoreView: View {
                             Text("이전 자료가 포함되어 있어요. 실제 운영과 모집 조건은 원에 확인해 주세요.")
                                 .font(.footnote).foregroundStyle(slateBlue)
                         }
+                        if let error = viewModel.reviewsError {
+                            Text(error).font(.footnote).foregroundStyle(slateBlue)
+                        }
+                        if let error = viewModel.vacancyError {
+                            Text(error).font(.footnote).foregroundStyle(slateBlue)
+                        }
                         Button("자료 다시 확인") {
                             Task {
                                 async let catalog: Void = viewModel.loadCatalog()

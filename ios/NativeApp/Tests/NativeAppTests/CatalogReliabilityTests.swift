@@ -67,4 +67,107 @@ final class CatalogReliabilityTests: XCTestCase {
         XCTAssertEqual(recent.recentSearches.count, 10)
         XCTAssertEqual(recent.recentSearches.first?.label, "동네 12")
     }
+
+    func testSavedItemsSurviveTwelveFaultsAndSuccessfulRetryWithoutDuplication() async throws {
+        let stable = try JSONEncoder().encode(Array(NativePreviewFixtures.kindergartens.prefix(1)))
+        let restored = try JSONEncoder().encode(Array(NativePreviewFixtures.kindergartens.prefix(2)))
+        var row = try XCTUnwrap((JSONSerialization.jsonObject(with: stable) as? [[String: Any]])?.first)
+        let duplicate = try JSONSerialization.data(withJSONObject: [row, row])
+        row["lat"] = 91
+        let invalidLatitude = try JSONSerialization.data(withJSONObject: [row])
+        let stableMeta = metadata(count: 1, day: "2025-10-01")
+        let healthyMeta = metadata(count: 2, day: "2025-10-02")
+        let old = metadata(count: 1, day: "2025-01-01")
+        let future = metadata(count: 2, day: "2099-01-01")
+        let corrupt = Data("{".utf8)
+        let question = ConsultationQuestion(schoolID: "a", schoolName: "A", kind: .departure,
+                                             hours: try XCTUnwrap(SchoolHours(start: 510, end: 1110)))
+        let favorite = FavoriteItem(kindercode: "a", name: "A", address: "서울", type: .public)
+
+        for fault in 1...12 {
+            let store = InMemoryNativeAppStore()
+            let persistence = NativeAppPersistence(store: store)
+            persistence.saveFavorites([favorite])
+            persistence.saveCompareSelection(CompareSelection(ids: ["a", "b"]))
+            let notes = ConsultationStore(store: store)
+            notes.save([question], flowID: "test")
+            notes.toggleDone(id: question.id)
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            defer { try? FileManager.default.removeItem(at: file) }
+            if fault == 10 { try corrupt.write(to: file) }
+            let failed = KindergartenRepository(remoteLoader: {
+                switch fault {
+                case 1: throw URLError(.notConnectedToInternet)
+                case 2: throw URLError(.timedOut)
+                case 3: throw NativeAppDataError.invalidHTTPStatus(503)
+                case 4: return corrupt
+                case 5: return duplicate
+                case 6: return invalidLatitude
+                case 7, 8: return stable
+                case 9, 11: return restored
+                case 10: throw URLError(.networkConnectionLost)
+                default: return Data("[]".utf8)
+                }
+            }, localLoader: { stable }, localManifest: { stableMeta }, remoteManifest: {
+                switch fault {
+                case 6: return stableMeta
+                case 8: return old
+                case 9: return future
+                case 11: return corrupt
+                default: return healthyMeta
+                }
+            }, cacheURL: file)
+            await failed.loadInitial()
+            await failed.load()
+            XCTAssertTrue(failed.refreshFailed, "case \(fault)")
+            XCTAssertEqual(failed.lookup.count, 1)
+            XCTAssertEqual(failed.origin, .bundled)
+            XCTAssertEqual(failed.manifest?.catalog?.checkedAt, "2025-10-01T00:00:00.000Z")
+
+            let retry = KindergartenRepository(remoteLoader: { restored }, localLoader: { stable },
+                localManifest: { stableMeta }, remoteManifest: { healthyMeta }, cacheURL: file)
+            await retry.load()
+            await retry.load()
+            XCTAssertFalse(retry.refreshFailed)
+            XCTAssertEqual(retry.lookup.count, 2)
+            let items = NativeAppPersistence(store: store).restore()
+            XCTAssertEqual(items.favorites, [favorite])
+            XCTAssertEqual(items.compareSelection.ids, ["a", "b"])
+            let recovered = ConsultationStore(store: store)
+            XCTAssertEqual(recovered.save([question], flowID: "test"), 0)
+            XCTAssertEqual(recovered.questions.map(\.id), [question.id])
+            XCTAssertTrue(recovered.questions[0].isDone)
+        }
+    }
+
+    func testDamagedLocalValuesRepairOnlyTheCurrentSnapshotAndNeverReviveDeletions() throws {
+        let store = InMemoryNativeAppStore()
+        let persistence = NativeAppPersistence(store: store)
+        let question = ConsultationQuestion(schoolID: "a", schoolName: "A", kind: .arrival,
+                                             hours: try XCTUnwrap(SchoolHours(start: 510, end: 1110)))
+        let favorite = FavoriteItem(kindercode: "a", name: "A", address: "서울", type: .public)
+        persistence.saveFavorites([favorite])
+        persistence.saveCompareSelection(CompareSelection(ids: ["a", "b"]))
+        let notes = ConsultationStore(store: store)
+        notes.save([question], flowID: "test")
+        let keys: [NativeAppStorageKey] = [.favorites, .compareSelection, .consultationQuestions]
+        for key in keys { store.set(Data("{".utf8), forKey: key.rawValue) }
+        XCTAssertEqual(persistence.restore().favorites, [favorite])
+        XCTAssertEqual(persistence.restore().compareSelection.ids, ["a", "b"])
+        XCTAssertEqual(ConsultationStore(store: store).questions.map(\.id), [question.id])
+        for key in keys {
+            XCTAssertEqual(store.data(forKey: key.rawValue), store.data(forKey: key.rawValue + ".mirror"))
+        }
+        persistence.saveFavorites([])
+        persistence.saveCompareSelection(CompareSelection())
+        notes.deleteAll()
+        for key in keys { store.set(Data(), forKey: key.rawValue) }
+        XCTAssertTrue(persistence.restore().favorites.isEmpty)
+        XCTAssertTrue(persistence.restore().compareSelection.ids.isEmpty)
+        XCTAssertTrue(ConsultationStore(store: store).questions.isEmpty)
+        persistence.saveFavorites([favorite])
+        store.set(nil, forKey: "native.favorites")
+        XCTAssertTrue(persistence.restore().favorites.isEmpty)
+        XCTAssertNil(store.data(forKey: "native.favorites.mirror"))
+    }
 }

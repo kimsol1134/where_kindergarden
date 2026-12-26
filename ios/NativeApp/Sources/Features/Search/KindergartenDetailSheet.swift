@@ -286,17 +286,11 @@ struct KindergartenDetailSheet: View {
     private var sectionVacancy: some View {
         DetailSectionCard(title: "공식 결원정보") {
             VStack(alignment: .leading, spacing: 10) {
-                if isVacancyLoading {
-                    ProgressView("결원정보 확인 중")
-                } else if let availability = vacancyAvailability, availability.isOutsidePublicationPeriod {
+                if let availability = vacancyAvailability, availability.isOutsidePublicationPeriod {
                     Text("공개 기간 종료").font(.headline)
                     Text(availability.announcement()).font(.subheadline).foregroundStyle(slateBlue)
                 } else if vacancyIsExpired {
                     Text("최근 72시간 내 결원 자료가 없어 인원 표시를 보류했어요.").font(.subheadline)
-                } else if let error = vacancyError {
-                    Text(error)
-                        .font(.subheadline)
-                        .foregroundStyle(coralRed)
                 } else if let summary = vacancySummary {
                     Text("공시 결원 \(summary.vacancyCount)명").font(.headline)
                     ForEach(summary.detail) { row in
@@ -311,8 +305,14 @@ struct KindergartenDetailSheet: View {
                             .foregroundStyle(slateSoft)
                             .padding(.top, 4)
                     }
-                } else {
+                } else if isVacancyLoading {
+                    ProgressView("결원정보 확인 중")
+                } else if vacancyError == nil {
                     Text("이 원의 결원정보를 확인할 수 없어요. 모집 여부는 원에 문의해 주세요.")
+                        .font(.subheadline).foregroundStyle(slateBlue)
+                }
+                if let vacancyError {
+                    Text(vacancyError + " 더보기에서 다시 확인할 수 있어요.")
                         .font(.subheadline).foregroundStyle(slateBlue)
                 }
                 Text("공시 인원과 실제 모집 여부는 다를 수 있어요.")

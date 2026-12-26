@@ -71,7 +71,9 @@ public final class ReviewRepository: ReviewProviding {
 
     nonisolated private static func validated(_ data: Data, using decoder: JSONDecoder) throws -> ReviewsData {
         let raw = try decoder.decode(ReviewsData.self, from: data)
-        guard ReviewLink.day(raw.version) != nil, raw.kindergartenCount == raw.reviews.count,
+        guard let date = PublicDataManifest.timestamp(raw.version),
+              date <= Date().addingTimeInterval(300), ReviewLink.day(raw.version) != nil,
+              raw.kindergartenCount == raw.reviews.count,
               raw.totalCount == raw.reviews.values.reduce(0, { $0 + $1.count }) else {
             throw InvalidReviewData.inconsistent
         }

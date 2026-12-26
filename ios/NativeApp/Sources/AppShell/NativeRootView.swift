@@ -41,6 +41,8 @@ public struct NativeRootView: View {
             localLoader: { try bundledLoader.data(named: config.reviewsResourceName) }
         )
         let vacancyRepo = VacancyRepository(
+            cacheURL: FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)
+                .first?.appendingPathComponent("vacancy-v1.json"),
             remoteLoader: { try await remoteLoader.data(from: config.vacancyRemoteURL) },
             localLoader: { try bundledLoader.data(named: config.vacancyResourceName) }
         )
