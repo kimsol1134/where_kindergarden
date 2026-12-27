@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01",
-  "totalCount": 127,
-  "kindergartenCount": 67,
+  "version": "2026-12-26",
+  "totalCount": 126,
+  "kindergartenCount": 66,
   "reviews": {
     "1ecec08c-ed47-b044-e053-0a32095ab044": [
       {
@@ -4268,57 +4268,6 @@
             "searchUrl": "https://www.google.com/search?q=%22DVTJjLEEsek%22+%22bonum5577%22",
             "addressEvidenceRequired": false,
             "snippetOnly": false
-          }
-        },
-        "approvalStatus": "approved",
-        "approvedAt": "2026-07-01T00:00:00.000Z",
-        "approvedBy": "manual-sns-web-search"
-      }
-    ],
-    "d77702c0-4ea9-4d31-b29e-148f8981d24b": [
-      {
-        "id": "rev-d44b0423",
-        "kindergartenId": "d77702c0-4ea9-4d31-b29e-148f8981d24b",
-        "title": "구미 꽃가람유치원 연주회 Instagram",
-        "url": "https://www.instagram.com/reel/DB8Q6qMRfM3/",
-        "source": "other",
-        "sourceName": "Instagram · 꽃가람유치원",
-        "snippet": "Instagram 검색 결과에서 꽃가람유치원 장난감병정들 연주회와 구미유치원·문성유치원·학부모참여수업 문맥이 확인되는 릴.",
-        "tags": [
-          "sns",
-          "instagram",
-          "address-not-required",
-          "school-event",
-          "parent-participation"
-        ],
-        "date": null,
-        "collectedAt": "2026-07-01T00:00:00.000Z",
-        "relevanceScore": 2,
-        "accessMode": "public",
-        "evidenceType": "structured_list_row",
-        "extractionMethod": "sns-search:instagram-snippet",
-        "evidenceChecksum": "c3455e8b",
-        "structuredFields": {
-          "kindergartenName": "꽃가람유치원",
-          "kindergartenAddress": "경상북도 구미시 들성로9길 20-57",
-          "platform": "Instagram",
-          "searchUrl": "https://www.google.com/search?q=%22DB8Q6qMRfM3%22+%22%EA%BD%83%EA%B0%80%EB%9E%8C%EC%9C%A0%EC%B9%98%EC%9B%90%22+%22%EA%B5%AC%EB%AF%B8%22",
-          "addressEvidenceRequired": false,
-          "snippetOnly": true
-        },
-        "evidence": {
-          "canonicalUrl": "https://www.instagram.com/reel/DB8Q6qMRfM3/",
-          "normalizedUrl": "www.instagram.com/reel/db8q6qmrfm3",
-          "normalizedText": "구미 꽃가람유치원 연주회 instagram instagram 검색 결과에서 꽃가람유치원 장난감병정들 연주회와 구미유치원·문성유치원·학부모참여수업 문맥이 확인되는 릴.",
-          "htmlSnapshotHash": "c3455e8b",
-          "extractedAt": "2026-07-01T00:00:00.000Z",
-          "structuredFields": {
-            "kindergartenName": "꽃가람유치원",
-            "kindergartenAddress": "경상북도 구미시 들성로9길 20-57",
-            "platform": "Instagram",
-            "searchUrl": "https://www.google.com/search?q=%22DB8Q6qMRfM3%22+%22%EA%BD%83%EA%B0%80%EB%9E%8C%EC%9C%A0%EC%B9%98%EC%9B%90%22+%22%EA%B5%AC%EB%AF%B8%22",
-            "addressEvidenceRequired": false,
-            "snippetOnly": true
           }
         },
         "approvalStatus": "approved",

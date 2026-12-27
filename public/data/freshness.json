@@ -1,41 +1,43 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T03:23:09.101Z",
-  "overallStatus": "stale",
-  "staleSources": [
-    "kindergartens",
-    "reviews",
-    "regionCodes"
-  ],
+  "generatedAt": "2026-12-26T23:39:27.464Z",
+  "overallStatus": "current",
+  "staleSources": [],
   "attentionSources": [],
   "sources": {
     "kindergartens": {
       "status": "complete",
       "sourceVersion": "20261",
       "sourceLabel": "2026년 1차",
-      "checkedAt": "2026-10-25T23:21:24.941Z",
+      "latestAvailableVersion": "20262",
+      "latestMissingCodes": [
+        "042",
+        "041",
+        "111"
+      ],
+      "checkedAt": "2026-12-26T23:39:25.288Z",
       "maxAgeHours": 336,
-      "totalCount": 7149,
-      "checksumSha256": "0c69e2212b389b8df79791d8be65778c82aca08f8c6a539b2623aed7a395e85f",
-      "registryJoinCoverage": 0.9995805369127517
+      "totalCount": 7144,
+      "checksumSha256": "7f4dfef3e601ff75a5f0a9c16c0c323b4fafa6515f776eca708645afeb23b8fb",
+      "registryJoinCoverage": 0.9988814317673378
     },
     "reviews": {
       "status": "complete",
-      "buildVersion": "2026-12-01",
-      "catalogReconciledAt": "2026-12-01T07:58:39.569Z",
+      "buildVersion": "2026-12-26",
+      "catalogReconciledAt": "2026-12-26T23:39:26.372Z",
       "catalogMaxAgeHours": 336,
       "contentLatestCollectedAt": "2026-12-01T07:57:20Z",
       "contentTargetAgeHours": 720,
-      "contentAgeHours": 595.4303058333334,
+      "contentAgeHours": 615.7020733333334,
       "contentStatus": "within_target",
-      "totalCount": 10891,
-      "kindergartenCount": 6293,
-      "catalogCoverage": 0.8802629738424954,
-      "excludedOrphanReviewCount": 0,
+      "totalCount": 10887,
+      "kindergartenCount": 6290,
+      "catalogCoverage": 0.8804591265397537,
+      "excludedOrphanReviewCount": 4,
       "duplicateReviewCount": 0,
-      "retiredReviewCount": 193,
-      "retiredKindergartenCount": 80,
-      "newlyRetiredReviewCount": 0,
+      "retiredReviewCount": 197,
+      "retiredKindergartenCount": 83,
+      "newlyRetiredReviewCount": 4,
       "restoredReviewCount": 0
     },
     "vacancy": {
@@ -52,7 +54,7 @@
     },
     "regionCodes": {
       "status": "complete",
-      "checkedAt": "2026-10-25T23:20:19.784Z",
+      "checkedAt": "2026-12-26T23:39:12.451Z",
       "maxAgeHours": 336,
       "totalCount": 261,
       "source": "https://e-childschoolinfo.moe.go.kr/openApi/sidoSigunguCode.do"

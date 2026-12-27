@@ -51,6 +51,17 @@ struct NativeBottomSheet<Content: View>: UIViewControllerRepresentable {
 
 private final class ResultsGrabber: UIView {
     var adjust: ((Bool) -> Void)?
+
+    // VoiceOver uses screen coordinates. Resolve them as the sheet moves.
+    override var accessibilityFrame: CGRect {
+        get {
+            guard let container = superview else { return super.accessibilityFrame }
+            let handle = CGRect(x: 0, y: 0, width: container.bounds.width, height: 24)
+            return UIAccessibility.convertToScreenCoordinates(handle, in: container)
+        }
+        set { super.accessibilityFrame = newValue }
+    }
+
     override func accessibilityIncrement() { adjust?(true) }
     override func accessibilityDecrement() { adjust?(false) }
 }
@@ -117,7 +128,6 @@ final class NativeBottomSheetController<Content: View>: UIViewController, UIGest
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        grabberView.accessibilityFrameInContainerSpace = CGRect(x: 0, y: 0, width: containerView.bounds.width, height: 24)
         discoverScrollView()
     }
 

@@ -13,7 +13,15 @@ final class ParentJourneyTests: XCTestCase {
 
     private func visible(_ element: XCUIElement) -> Bool {
         guard element.exists, element.isHittable else { return false }
-        return app.frame.insetBy(dx: 0, dy: 55).contains(CGPoint(x: element.frame.midX, y: element.frame.midY))
+        var viewport = app.frame.insetBy(dx: 0, dy: 55)
+        // A partially visible control can still be hittable behind the fixed share button.
+        if element.identifier.hasSuffix(".compare") {
+            let share = app.buttons["compare.shareButton"].firstMatch
+            if share.exists {
+                viewport.size.height = max(0, share.frame.minY - 8 - viewport.minY)
+            }
+        }
+        return viewport.contains(CGPoint(x: element.frame.midX, y: element.frame.midY))
     }
 
     private func tap(_ element: XCUIElement, scroll: Bool = true,
@@ -75,7 +83,9 @@ final class ParentJourneyTests: XCTestCase {
         tap(button("questions.choice."))
         tap(app.buttons["questions.save"], scroll: false)
         tap(app.buttons["questions.open.compare"])
+        XCTAssertFalse(app.buttons["compare.dismissPreview"].exists)
         let question = button("questions.toggle.")
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
         tap(question)
         XCTAssertTrue(app.buttons["questions.undo"].waitForExistence(timeout: 4))
         snapshot("03-consultation")

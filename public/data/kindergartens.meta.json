@@ -5,11 +5,17 @@
   "identifierSource": "https://e-childschoolinfo.moe.go.kr/kinderMt/combineFind.do",
   "sourceVersion": "20261",
   "sourceLabel": "2026년 1차",
-  "collectedAt": "2026-10-25T23:21:24.941Z",
-  "totalCount": 7149,
-  "registryCount": 7214,
-  "registryJoinCoverage": 0.9995805369127517,
-  "omittedNotInOperatingRegistry": 3,
+  "latestAvailableVersion": "20262",
+  "latestMissingCodes": [
+    "042",
+    "041",
+    "111"
+  ],
+  "collectedAt": "2026-12-26T23:39:25.288Z",
+  "totalCount": 7144,
+  "registryCount": 7208,
+  "registryJoinCoverage": 0.9988814317673378,
+  "omittedNotInOperatingRegistry": 8,
   "componentCoverage": {
     "general": 1,
     "building": 1,
@@ -18,26 +24,31 @@
     "tenure": 1,
     "meal": 1,
     "afterSchool": 1,
-    "bus": 0.9998601202965449,
+    "bus": 0.9998600223964166,
     "safety": 1
   },
   "regionCodeCount": 261,
   "regionResolution": {
-    "official-address": 7119,
-    "current-reform-rule": 30,
+    "official-address": 7115,
+    "current-reform-rule": 29,
     "previous-address": 0
   },
   "coordinateResolution": {
-    "officialBulk": 7118,
-    "officialDetail": 0,
-    "previous": 31,
+    "officialBulk": 7113,
+    "officialDetail": 1,
+    "previous": 30,
     "kakaoAddress": 0
   },
   "newSincePrevious": 0,
-  "removedSincePrevious": 1,
-  "checksumSha256": "0c69e2212b389b8df79791d8be65778c82aca08f8c6a539b2623aed7a395e85f",
+  "removedSincePrevious": 5,
+  "checksumSha256": "7f4dfef3e601ff75a5f0a9c16c0c323b4fafa6515f776eca708645afeb23b8fb",
   "fieldNotes": {
-    "outdoor_playground_area": "2026 공개 교실면적 자료에서 제공되지 않아 0으로 설정; 과거 조리실 면적 오매핑을 제거함",
+    "bus_status": "운영·미운영·미확인을 구분. 기존 has_bus=false만으로 미운영을 단정하지 않음",
+    "teacher_count": "직위별 교사 수 8개 항목의 합계",
+    "senior_teacher_count": "현 기관에서 4년 이상 근무한 교사 수. 교사 자격 또는 직위와 별개로 집계",
+    "area_per_child": "교실면적을 정원으로 나눈 값. 미제공·범위 이상은 0으로 기록",
+    "indoor_playground_area": "교실면적 현황의 실내체육장 면적",
+    "outdoor_playground_area": "공개 교실면적 자료에서 제공되지 않아 0으로 설정. 조리실 면적은 사용하지 않음",
     "has_playground": "실내체육장 또는 놀이시설 안전검사 대상 여부로 계산",
     "omittedNotInOperatingRegistry": "공시자료에 있으나 현재 운영 명부(휴원·폐원 제외)에 없는 기관은 게시하지 않음"
   }
