@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-01",
-  "totalCount": 684,
-  "kindergartenCount": 237,
+  "version": "2026-12-26",
+  "totalCount": 683,
+  "kindergartenCount": 236,
   "reviews": {
     "03dde66e-bbac-43eb-8975-b9ae677293fb": [
       {
@@ -25474,61 +25474,6 @@
         "snippet": "행복의 시작139 리뷰 206사진 34 아이에게 맞는 유치원을 찾다가 지인 추천으로 등록하게 된 곳인데 선생님들도 친절하고, 시설도 깔끔하고 좋은 편 입니다. 학습지도를 잘 해 주시고 안전이나 위생에 관한 부분도 좋은 편입니다. 더보기 1번째 방문",
         "date": "2025-03-28",
         "collectedAt": "2026-04-05T14:25:29.213Z"
-      }
-    ],
-    "cf09b526-11e3-4e3e-ab95-3cbb011c4872": [
-      {
-        "id": "rev-8990c3d4",
-        "kindergartenId": "cf09b526-11e3-4e3e-ab95-3cbb011c4872",
-        "title": "대구경상유치원 추가 원아모집 X",
-        "url": "https://x.com/dgeduon/status/820898281899245568",
-        "source": "other",
-        "sourceName": "X · 대구교육청",
-        "snippet": "대구경상유치원 추가 원아모집 공고가 확인되는 X 검색 결과.",
-        "summary": "대구 남구 대구경상유치원의 추가 원아모집 X 공지 정보.",
-        "tags": [
-          "sns",
-          "search-snippet",
-          "address-not-required",
-          "x",
-          "admission"
-        ],
-        "content": "대구교육청 X 계정에서 대구경상유치원 추가 원아모집 공고 문맥이 확인된다. 공식 교육청 계정과 기관명을 기준으로 수동 반영했다.",
-        "date": null,
-        "collectedAt": "2026-06-30T16:35:00.000Z",
-        "relevanceScore": 2,
-        "accessMode": "public",
-        "evidenceType": "structured_list_row",
-        "extractionMethod": "sns-search:web-search-snippet",
-        "evidenceChecksum": "dbacb5d2",
-        "structuredFields": {
-          "kindergartenName": "대구경상유치원",
-          "kindergartenAddress": "대구광역시 남구 현충로48길 31-9",
-          "platform": "X",
-          "searchUrl": "https://www.google.com/search?q=%22820898281899245568%22+%22%EB%8C%80%EA%B5%AC%EA%B2%BD%EC%83%81%EC%9C%A0%EC%B9%98%EC%9B%90%22",
-          "addressEvidenceRequired": false,
-          "snippetOnly": true,
-          "snippetCaveat": "X 검색 결과 스니펫 기반이며, 교육청 계정 문맥과 원장부 주소를 기준으로 수동 매칭했다."
-        },
-        "evidence": {
-          "canonicalUrl": "https://x.com/dgeduon/status/820898281899245568",
-          "normalizedUrl": "x.com/dgeduon/status/820898281899245568",
-          "normalizedText": "대구경상유치원 추가 원아모집 x 대구경상유치원 추가 원아모집 공고가 확인되는 x 검색 결과. 대구 남구 대구경상유치원의 추가 원아모집 x 공지 정보.",
-          "htmlSnapshotHash": "dbacb5d2",
-          "extractedAt": "2026-06-30T16:35:00.000Z",
-          "structuredFields": {
-            "kindergartenName": "대구경상유치원",
-            "kindergartenAddress": "대구광역시 남구 현충로48길 31-9",
-            "platform": "X",
-            "searchUrl": "https://www.google.com/search?q=%22820898281899245568%22+%22%EB%8C%80%EA%B5%AC%EA%B2%BD%EC%83%81%EC%9C%A0%EC%B9%98%EC%9B%90%22",
-            "addressEvidenceRequired": false,
-            "snippetOnly": true,
-            "snippetCaveat": "X 검색 결과 스니펫 기반이며, 교육청 계정 문맥과 원장부 주소를 기준으로 수동 매칭했다."
-          }
-        },
-        "approvalStatus": "approved",
-        "approvedAt": "2026-06-30T16:35:00.000Z",
-        "approvedBy": "manual-sns-web-search"
       }
     ],
     "d80fdc44-3b94-4cb6-86e8-25361533eb3d": [
