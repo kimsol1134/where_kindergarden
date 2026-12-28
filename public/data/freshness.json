@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T23:39:27.464Z",
+  "generatedAt": "2026-12-28T01:22:00.080Z",
   "overallStatus": "current",
   "staleSources": [],
   "attentionSources": [],
@@ -15,7 +15,7 @@
         "041",
         "111"
       ],
-      "checkedAt": "2026-12-26T23:39:25.288Z",
+      "checkedAt": "2026-12-28T01:21:56.884Z",
       "maxAgeHours": 336,
       "totalCount": 7144,
       "checksumSha256": "7f4dfef3e601ff75a5f0a9c16c0c323b4fafa6515f776eca708645afeb23b8fb",
@@ -23,21 +23,21 @@
     },
     "reviews": {
       "status": "complete",
-      "buildVersion": "2026-12-26",
-      "catalogReconciledAt": "2026-12-26T23:39:26.372Z",
+      "buildVersion": "2026-12-28",
+      "catalogReconciledAt": "2026-12-28T01:21:58.132Z",
       "catalogMaxAgeHours": 336,
       "contentLatestCollectedAt": "2026-12-01T07:57:20Z",
       "contentTargetAgeHours": 720,
-      "contentAgeHours": 615.7020733333334,
+      "contentAgeHours": 641.4111333333333,
       "contentStatus": "within_target",
       "totalCount": 10887,
       "kindergartenCount": 6290,
       "catalogCoverage": 0.8804591265397537,
-      "excludedOrphanReviewCount": 4,
+      "excludedOrphanReviewCount": 0,
       "duplicateReviewCount": 0,
       "retiredReviewCount": 197,
       "retiredKindergartenCount": 83,
-      "newlyRetiredReviewCount": 4,
+      "newlyRetiredReviewCount": 0,
       "restoredReviewCount": 0
     },
     "vacancy": {
@@ -54,7 +54,7 @@
     },
     "regionCodes": {
       "status": "complete",
-      "checkedAt": "2026-12-26T23:39:12.451Z",
+      "checkedAt": "2026-12-28T01:20:55.634Z",
       "maxAgeHours": 336,
       "totalCount": 261,
       "source": "https://e-childschoolinfo.moe.go.kr/openApi/sidoSigunguCode.do"
